@@ -70,7 +70,7 @@ def as_dict(rows, key=0, value=1):
 
 
 def _threshold_minutes(r):
-    return [sum(row[1] > 10_000 for row in r[0])]
+    return [sum(row[1] > 75_000 for row in r[0])]
 
 
 def _buy_share(r):
@@ -142,7 +142,7 @@ GOLD = [
     ([trades(D3, "ACME", fn("max", "price"), **{"from": "09:40", "to": "09:50"})], first_cell),
     ([trades(D1, "CRUX", fn("first", "ts"), where=[NO_CROSS])], first_cell),
     ([trades(D2, "ACME", "ts", "price", order_by=[by("price"), by("ts", "asc")], limit=1)], first_cell),
-    ([trades(D3, "BOLT", COUNT, group_by=["bucket:1s"], **{"from": "09:30", "to": "09:31"})],
+    ([trades(D3, "BOLT", COUNT, group_by=["bucket:100ms"], **{"from": "09:50:00", "to": "09:50:10"})],
      lambda r: [len(r[0])]),
     ([trades(D3, ALL, MONEY, **{"from": "09:30", "to": "09:35"})], first_cell),
     # comparison
@@ -213,5 +213,5 @@ GOLD = [
     ([trades(D1, "BOLT", COUNT, where=[NO_CROSS, is_("qty", 400, ">")])], first_cell),
     ([events(D1, "ACME", COUNT, where=[is_("type", "add"), is_("side", "sell"), is_("price", 187.5, ">=")])], first_cell),
     ([events(D2, "BOLT", COUNT, where=[is_("type", "add")], group_by=["side"], **{"from": "09:40", "to": "09:41"})], _by_side),
-    ([quotes(D2, "CRUX", fn("min", "spread"))], first_cell),
+    ([quotes(D2, "CRUX", fn("min", "spread"), **{"from": "09:31"})], first_cell),
 ]
