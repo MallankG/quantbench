@@ -7,6 +7,7 @@ last 20% of the training rows are the validation part, and windows run over the 
 between stocks and days, because the files do not say where those joins are.
 """
 import argparse
+import dataclasses
 import json
 import pathlib
 import time
@@ -79,18 +80,25 @@ def group_check(folder: pathlib.Path, name: str, horizon: int, data: dict, count
             "largest_difference": float(np.abs(alone - together).max())}
 
 
-def run_network(name: str, horizon: int, data: dict, out: pathlib.Path) -> dict:
+def run_network(name: str, horizon: int, data: dict, out: pathlib.Path, begin_from: int | None = None) -> dict:
+    """`begin_from`: start with the weights that this network learned for another horizon.
+
+    That costs a third of the time. It is not peeking: those weights, too, saw only the training days.
+    """
     build, size, features, cfg = MODELS[name]
     folder = out / f"{name}-h{horizon}"
     torch.manual_seed(cfg.seed)
     model = build()
+    if begin_from:
+        model.load_state_dict(torch.load(out / f"{name}-h{begin_from}" / "best.pt", weights_only=True)["weights"])
+        cfg = dataclasses.replace(cfg, max_rounds=10)
     began = time.time()
     log = fit(model, windows(data["train"], horizon, size, features),
               windows(data["val"], horizon, size, features), cfg, folder)
     torch.save({"config": model.config, "weights": model.state_dict()}, folder / "best.pt")
     test = windows(data["test"], horizon, size, features)
     guess = scores(model, test).argmax(1)
-    return {"model": name, "horizon": horizon, "window": size, "features": features,
+    return {"model": name, "horizon": horizon, "begin_from": begin_from, "window": size, "features": features,
             "parameters": sum(p.numel() for p in model.parameters()),
             "minutes": round((time.time() - began) / 60, 1), **report(test.labels.numpy(), guess), "log": log}
 
@@ -111,19 +119,20 @@ def main() -> None:
     p.add_argument("--data", type=pathlib.Path, default="/data/fi2010")
     p.add_argument("--out", type=pathlib.Path, default="/data/models/fi2010")
     p.add_argument("--threads", type=int, default=3)
-    p.add_argument("runs", nargs="+", help="model:horizon, such as mlplob:10")
+    p.add_argument("runs", nargs="+", help="model:horizon, or model:horizon:other to start from the weights of another horizon")
     a = p.parse_args()
     torch.set_num_threads(a.threads)
     data = load(a.data)
     a.out.mkdir(parents=True, exist_ok=True)
     for run in a.runs:
-        name, horizon = run.split(":")
+        name, horizon, *begin_from = run.split(":")
         target = a.out / f"{name}-h{horizon}.json"
         if target.exists():
             print(f"{target} is already there", flush=True)
             continue
         print(f"--- {run}", flush=True)
-        result = run_logistic(int(horizon), data) if name == "logistic" else run_network(name, int(horizon), data, a.out)
+        result = run_logistic(int(horizon), data) if name == "logistic" else run_network(
+            name, int(horizon), data, a.out, *map(int, begin_from))
         target.write_text(json.dumps(result, indent=1))
         print({k: result[k] for k in ("model", "horizon", "f1", "f1_error")}, flush=True)
 

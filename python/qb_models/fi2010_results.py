@@ -29,9 +29,10 @@ def settings_of(r: dict) -> str:
         return f"144 features of the newest row, {r['iterations']} steps"
     s, rounds = r["log"]["settings"], r["log"]["rounds"]
     seen = sum(e["windows"] for e in rounds)
+    begin = f"; began with its own weights for {r['begin_from']} events ahead" if r.get("begin_from") else ""
     return (f"window {r['window']}, {r['features']} features, {r['parameters']:,} weights, Adam at {s['lr']:g}, groups of "
             f"{s['batch']}, seed {s['seed']}; {len(rounds)} rounds of {s['round_windows']:,} random windows ({seen:,} in all, "
-            f"about {seen / 203_000:.1f} passes), best round by validation loss; CPU only; full test set of {r['test_windows']:,} windows")
+            f"about {seen / 203_000:.1f} passes), best round by validation loss{begin}; CPU only; full test set of {r['test_windows']:,} windows")
 
 
 def entries(runs: dict[tuple[str, int], dict]) -> list[dict]:
