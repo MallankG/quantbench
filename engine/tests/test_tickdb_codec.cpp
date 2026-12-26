@@ -36,7 +36,7 @@ TEST(Bitpack, EveryWidthBothWays) {
         const std::uint64_t biggest = (std::uint64_t{1} << width) - 1;
         for (auto& x : in) x = static_cast<std::uint32_t>(rng() & biggest);
         in[0] = in[255] = static_cast<std::uint32_t>(biggest);
-        std::vector<std::uint8_t> slow(bitpack::packed_bytes(width)), fast = slow;
+        std::vector<std::uint8_t> slow(bitpack::packed_bytes(width) + bitpack::kReadPast), fast = slow;
         bitpack::pack<false>(in, width, slow.data());
         bitpack::pack<true>(in, width, fast.data());
         ASSERT_EQ(slow, fast) << width;

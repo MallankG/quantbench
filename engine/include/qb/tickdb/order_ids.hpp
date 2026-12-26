@@ -13,19 +13,33 @@
 //
 // The event type says which case a row is, so it is not stored again. The
 // price: order_id cannot be read without `type`, nor `aux` without both.
+#include <array>
+
 #include "qb/tickdb/codec.hpp"
 
 namespace qb::order_ids {
 
 namespace detail {
 
-inline bool refers(std::int64_t type) noexcept {  // order_id is an order that already exists
-    const auto t = static_cast<EventType>(type);
-    return t == EventType::Execute || t == EventType::ExecuteAt || t == EventType::Cancel ||
-           t == EventType::Delete || t == EventType::Replace;
-}
-inline bool is(std::int64_t type, EventType t) noexcept {
-    return type == static_cast<std::int64_t>(t);
+// What a row does with order ids. Two of these are true for a Replace.
+struct Rule {
+    bool refers = false;  // order_id is an order that already exists
+    bool creates = false; // order_id (Add) or aux (Replace) is a new order
+    bool in_aux = false;  // ... and it is aux
+};
+inline constexpr auto kRules = [] {
+    std::array<Rule, 16> r{};
+    const auto at = [&](EventType t) -> Rule& { return r[static_cast<std::size_t>(t)]; };
+    for (const EventType t : {EventType::Execute, EventType::ExecuteAt, EventType::Cancel,
+                              EventType::Delete, EventType::Replace})
+        at(t).refers = true;
+    at(EventType::Add).creates = at(EventType::Replace).creates = true;
+    at(EventType::Replace).in_aux = true;
+    return r;
+}();
+// Any number is allowed: a damaged block can hold types that do not exist.
+inline Rule rule_of(std::int64_t type) noexcept {
+    return kRules[std::min<std::uint64_t>(static_cast<std::uint64_t>(type), kRules.size() - 1)];
 }
 
 struct Head {
@@ -78,20 +92,17 @@ public:
         other_aux_.assign(aux.begin(), aux.end());
         for (std::size_t i = 0; i < type.size(); ++i) {
             const auto n = static_cast<std::uint32_t>(created_.size());
-            if (detail::refers(type[i])) {
+            const detail::Rule rule = detail::rule_of(type[i]);
+            if (rule.refers) {
                 const std::uint32_t place = places_.get(order_id[i]);
                 back_.push_back(place == 0 ? 0 : n - place + 1);
                 if (place == 0)
                     older_.push_back(codec::detail::minus(n ? created_[n - 1] : 0, order_id[i]));
-            }
-            if (detail::is(type[i], EventType::Add)) {
-                create(order_id[i]);
-            } else if (detail::is(type[i], EventType::Replace)) {
-                create(aux[i]);
-                other_aux_[i] = 0;
-            } else if (!detail::refers(type[i]) && order_id[i] != 0) {
+            } else if (!rule.creates && order_id[i] != 0) {
                 return false;
             }
+            if (rule.creates) create(rule.in_aux ? aux[i] : order_id[i]);
+            if (rule.in_aux) other_aux_[i] = 0;
         }
         const std::size_t at = id_out.size();
         id_out.resize(at + sizeof(detail::Head));
@@ -155,29 +166,31 @@ bool decode_ids(std::span<const std::uint8_t> bytes, std::uint32_t rows, Scratch
     if (!codec::decode<Simd>(rest.first(head.back_bytes), head.back, s.back.data()) ||
         !codec::decode<Simd>(rest.subspan(head.back_bytes), head.older, s.older.data()))
         return false;
-    std::uint32_t n = 0, back = 0, older = 0;  // how many of each we have used
+    // The types come in no pattern that a CPU could guess, and a wrong guess
+    // costs more than all the work here. So there are no branches: every row
+    // looks up all its possible answers and keeps one of them with a mask.
+    // No index can leave its array: `n`, `back` and `older` grow by at most 1 a
+    // row, and `steps` is cut to `n`. Wrong counts show at the end.
+    std::uint64_t n = 0, back = 0, older = 0;  // how many of each we have used
+    std::uint64_t newest = 0, bad = 0;
+    const auto mask = [](bool b) { return std::uint64_t{0} - std::uint64_t{b}; };
     for (std::uint32_t i = 0; i < rows; ++i) {
-        const std::int64_t type = s.type[i];
-        std::int64_t id = 0;
-        if (detail::refers(type)) {
-            if (back == head.back) return false;
-            const auto steps = static_cast<std::uint64_t>(s.back[back++]);
-            if (steps > n) return false;
-            if (steps > 0) {
-                id = s.created[n - steps];
-            } else {
-                if (older == head.older) return false;
-                id = codec::detail::minus(n ? s.created[n - 1] : 0, s.older[older++]);
-            }
-        }
-        if (detail::is(type, EventType::Add) || detail::is(type, EventType::Replace)) {
-            if (n == head.created) return false;
-            if (detail::is(type, EventType::Add)) id = s.created[n];
-            ++n;
-        }
-        out[i] = id;
+        const detail::Rule rule = detail::rule_of(s.type[i]);
+        const auto steps = static_cast<std::uint64_t>(s.back[back]);
+        const auto here = static_cast<std::uint64_t>(s.created[n]);
+        const auto earlier = static_cast<std::uint64_t>(s.created[n - std::min(steps, n)]);
+        const std::uint64_t before = newest - static_cast<std::uint64_t>(s.older[older]);
+        const std::uint64_t in_block = mask(steps != 0), refers = mask(rule.refers),
+                            creates = mask(rule.creates);
+        const std::uint64_t old_id = (earlier & in_block) | (before & ~in_block);
+        out[i] = static_cast<std::int64_t>((old_id & refers) | (here & creates & ~refers));
+        bad |= refers & mask(steps > n);
+        newest = (here & creates) | (newest & ~creates);
+        back += rule.refers;
+        older += rule.refers & (steps == 0);
+        n += rule.creates;
     }
-    return n == head.created && back == head.back && older == head.older;
+    return !bad && n == head.created && back == head.back && older == head.older;
 }
 
 template <bool Simd = true>
@@ -187,14 +200,12 @@ bool decode_aux(std::span<const std::uint8_t> bytes, std::span<const std::uint8_
     if (bytes.empty() || !detail::read_created<Simd>(id_bytes, rows, head, s) ||
         !codec::decode<Simd>(bytes.subspan(1), rows, out))
         return false;
-    std::uint32_t n = 0;
+    std::uint64_t n = 0;
     for (std::uint32_t i = 0; i < rows; ++i) {
-        const bool replace = detail::is(s.type[i], EventType::Replace);
-        if (replace || detail::is(s.type[i], EventType::Add)) {
-            if (n == head.created) return false;
-            if (replace) out[i] = s.created[n];
-            ++n;
-        }
+        const detail::Rule rule = detail::rule_of(s.type[i]);
+        const std::int64_t take = -std::int64_t{rule.in_aux};  // all ones or all zeros
+        out[i] = (s.created[n] & take) | (out[i] & ~take);
+        n += rule.creates;
     }
     return n == head.created;
 }

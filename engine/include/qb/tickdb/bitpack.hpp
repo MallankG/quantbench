@@ -9,21 +9,24 @@
 //                ...
 //
 // One shift then unpacks eight neighbours that already are in the right order.
-// The width is a template parameter, so the compiler knows every shift amount
-// and unrolls all 32 rows: there is no loop and no branch inside a miniblock.
+//
+// The width is an ordinary variable. We also tried one fully unrolled function
+// per width, as FastPFor does: 5% faster here, because most of the time goes
+// into writing 64-bit results, and it added 7 seconds to every compilation.
 #include <immintrin.h>
 
 #include <array>
 #include <bit>
 #include <cstdint>
 #include <cstring>
-#include <utility>
 
 namespace qb::bitpack {
 
 inline constexpr std::uint32_t kMini = 256;    // numbers in one miniblock
 inline constexpr std::uint32_t kRows = 32;     // registers in one unpacked miniblock
 inline constexpr std::uint32_t kMaxWidth = 32;
+
+inline constexpr std::size_t kReadPast = 32;
 
 constexpr std::size_t packed_bytes(std::uint32_t width) noexcept { return width * 32U; }
 
@@ -62,86 +65,66 @@ inline __m256i load(const void* p) noexcept {
 inline void store(void* p, __m256i v) noexcept {
     _mm256_storeu_si256(static_cast<__m256i*>(p), v);
 }
+inline __m128i bits(std::uint32_t n) noexcept { return _mm_cvtsi32_si128(static_cast<int>(n)); }
 
-template <std::uint32_t W, std::uint32_t Row>
-__attribute__((always_inline)) inline __m256i unpack_row(const std::uint8_t* in) noexcept {
-    if constexpr (W == 0) {
-        return _mm256_setzero_si256();
-    } else {
-        constexpr std::uint32_t word = Row * W / 32, shift = Row * W % 32;
-        __m256i v = _mm256_srli_epi32(load(in + word * 32), shift);
-        if constexpr (shift + W > 32)  // the number continues in the next word
-            v = _mm256_or_si256(v, _mm256_slli_epi32(load(in + (word + 1) * 32), 32 - shift));
-        if constexpr (shift + W != 32)  // then the shift alone left other numbers' bits
-            v = _mm256_and_si256(v, _mm256_set1_epi32(static_cast<int>((1ULL << W) - 1)));
-        return v;
+// A shift by 32 gives 0 in SIMD, unlike in C++. Both functions use that when a
+// number ends exactly at the end of a word.
+inline void pack_simd(const std::uint32_t* in, std::uint32_t width, std::uint8_t* out) noexcept {
+    if (width == 0) return;
+    __m256i word = _mm256_setzero_si256();
+    std::uint32_t used = 0;  // bits of `word`, in every lane
+    for (std::uint32_t row = 0; row < kRows; ++row) {
+        const __m256i v = load(in + row * 8);
+        word = _mm256_or_si256(word, _mm256_sll_epi32(v, bits(used)));
+        if (used + width < 32) {
+            used += width;
+            continue;
+        }
+        store(out, word);
+        out += 32;
+        word = _mm256_srl_epi32(v, bits(32 - used));  // the part that did not fit
+        used = used + width - 32;
     }
 }
 
-template <std::uint32_t W, std::uint32_t Row>
-__attribute__((always_inline)) inline void pack_row(const std::uint32_t* in, __m256i* words) noexcept {
-    constexpr std::uint32_t word = Row * W / 32, shift = Row * W % 32;
-    const __m256i v = load(in + Row * 8);
-    words[word] = shift == 0 ? v : _mm256_or_si256(words[word], _mm256_slli_epi32(v, shift));
-    if constexpr (shift + W > 32) words[word + 1] = _mm256_srli_epi32(v, 32 - shift);
-}
-
-template <std::uint32_t W>
-void pack_simd(const std::uint32_t* in, std::uint8_t* out) noexcept {
-    if constexpr (W > 0) {
-        __m256i words[W];
-        [&]<std::uint32_t... Row>(std::integer_sequence<std::uint32_t, Row...>) {
-            (pack_row<W, Row>(in, words), ...);
-        }(std::make_integer_sequence<std::uint32_t, kRows>{});
-        std::memcpy(out, words, sizeof words);
-    }
-}
-
-// What a miniblock really stores: out[i] = base + scale * number[i], in 64 bits.
-template <std::uint32_t W, bool Scaled>
-void unpack_simd(const std::uint8_t* in, std::int64_t base, std::uint32_t scale,
-                 std::int64_t* out) noexcept {
+template <bool Scaled>
+void unpack_simd(const std::uint8_t* in, std::uint32_t width, std::int64_t base,
+                 std::uint32_t scale, std::int64_t* out) noexcept {
     const __m256i b = _mm256_set1_epi64x(base), s = _mm256_set1_epi64x(scale);
-    const auto widen = [&](__m128i four, std::int64_t* to) __attribute__((always_inline)) {
+    const __m256i mask = _mm256_set1_epi32(static_cast<int>((std::uint64_t{1} << width) - 1));
+    const auto widen = [&](__m128i four, std::int64_t* to) {
         __m256i v = _mm256_cvtepu32_epi64(four);
         if constexpr (Scaled) v = _mm256_mul_epu32(v, s);
         store(to, _mm256_add_epi64(v, b));
     };
-    [&]<std::uint32_t... Row>(std::integer_sequence<std::uint32_t, Row...>) {
-        ([&] {
-            const __m256i v = unpack_row<W, Row>(in);
-            widen(_mm256_castsi256_si128(v), out + Row * 8);
-            widen(_mm256_extracti128_si256(v, 1), out + Row * 8 + 4);
-        }(), ...);
-    }(std::make_integer_sequence<std::uint32_t, kRows>{});
+    for (std::uint32_t row = 0, bit = 0; row < kRows; ++row, bit += width) {
+        const std::uint8_t* word = in + bit / 32 * 32;
+        const __m256i low = _mm256_srl_epi32(load(word), bits(bit % 32));
+        // Always take the next word too: when it is not needed, the mask drops it.
+        const __m256i high = _mm256_sll_epi32(load(word + 32), bits(32 - bit % 32));
+        const __m256i v = _mm256_and_si256(_mm256_or_si256(low, high), mask);
+        widen(_mm256_castsi256_si128(v), out + row * 8);
+        widen(_mm256_extracti128_si256(v, 1), out + row * 8 + 4);
+    }
 }
-
-using PackFn = void (*)(const std::uint32_t*, std::uint8_t*) noexcept;
-using UnpackFn = void (*)(const std::uint8_t*, std::int64_t, std::uint32_t, std::int64_t*) noexcept;
-inline constexpr auto kPack = []<std::uint32_t... W>(std::integer_sequence<std::uint32_t, W...>) {
-    return std::array<PackFn, sizeof...(W)>{pack_simd<W>...};
-}(std::make_integer_sequence<std::uint32_t, kMaxWidth + 1>{});
-template <bool Scaled>
-inline constexpr auto kUnpack = []<std::uint32_t... W>(std::integer_sequence<std::uint32_t, W...>) {
-    return std::array<UnpackFn, sizeof...(W)>{unpack_simd<W, Scaled>...};
-}(std::make_integer_sequence<std::uint32_t, kMaxWidth + 1>{});
 
 }  // namespace detail
 
 // Every number must fit in `width` bits. Writes packed_bytes(width) bytes.
 template <bool Simd = true>
 void pack(const std::uint32_t* in, std::uint32_t width, std::uint8_t* out) noexcept {
-    if constexpr (Simd) detail::kPack[width](in, out);
+    if constexpr (Simd) detail::pack_simd(in, width, out);
     else detail::pack_scalar(in, width, out);
 }
 
-// out[i] = base + scale * number[i] for 256 numbers. Reads packed_bytes(width) bytes.
+// What a miniblock really stores: out[i] = base + scale * number[i], for 256
+// numbers. May read kReadPast bytes behind the packed ones, and ignores them.
 template <bool Simd = true>
 void unpack(const std::uint8_t* in, std::uint32_t width, std::int64_t base, std::uint32_t scale,
             std::int64_t* out) noexcept {
     if constexpr (Simd) {
-        const auto& table = scale == 1 ? detail::kUnpack<false> : detail::kUnpack<true>;
-        table[width](in, base, scale, out);
+        if (scale == 1) detail::unpack_simd<false>(in, width, base, scale, out);
+        else detail::unpack_simd<true>(in, width, base, scale, out);
     } else {
         std::uint32_t v[kMini];
         detail::unpack_scalar(in, width, v);
