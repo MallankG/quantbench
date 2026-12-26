@@ -299,8 +299,8 @@ std::vector<Contest> run_contests(const Job& job) {
                   {}};
         // Only the first of the two on a European option is second order and done early.
         const int most = lr && !job.american() ? 1'600 : 16'000;
-        for (int n = 12; n <= most; n = next_size(n))
-            c.points.push_back(job.exact(text("%d steps", n), [&] {
+        for (int n = 12; n <= most; n = next_size(n))  // Leisen-Reimer rounds up to odd
+            c.points.push_back(job.exact(text("%d steps", lr ? n | 1 : n), [&] {
                 return job.each([&](const OptionSpec& o) { return tree_price(o, n, kind).price; });
             }));
         all.push_back(std::move(c));
