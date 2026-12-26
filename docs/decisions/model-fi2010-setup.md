@@ -19,7 +19,7 @@ So our DeepLOB may be compared with LOBCAST's 71.4 average, and our MLPLOB with 
 ## What we changed, because we have a CPU and no GPU
 
 - **Training goes in rounds of random windows**: 32,768 of them, about a sixth of a pass over the data (65,536 for the small MLPLOB). After each round the validation part is scored. Neighbouring windows share all but one row, so skipping some of them loses less than it seems.
-- **Stop** after 3 or 4 rounds without a better validation loss, or after 10 to 14 rounds. The exact numbers stand next to each score. The rate is halved after each round without progress.
+- **Stop** after 3 to 6 rounds without a better validation loss, or after 10 to 30 rounds. The exact numbers stand next to each score. The learning rate is halved after a round without progress (DeepLOB: after three).
 - **DeepLOB uses ordinary Adam at 0.001.** The original uses 0.01 with a very large epsilon of 1, which behaves like slow plain gradient descent and needs around a hundred passes. We cannot afford these.
 - **16-bit numbers (bfloat16) in training, but only for MLPLOB.** This CPU has special instructions for them. The final score always uses 32-bit numbers.
 - **The full test set is always scored**, all 139,000 windows or so, even though training sees a sample.
@@ -32,6 +32,8 @@ So our DeepLOB may be compared with LOBCAST's 71.4 average, and our MLPLOB with 
 
 ## Two traps worth knowing
 
-**Short numbers erased the spread.** DeepLOB first trained in 16 bits too, and after five rounds it still answered "flat" every time. The reason: DeepLOB reads scaled prices as they are, and there the best ask and the best bid differ only in the third digit. After rounding to bfloat16 they are **equal in 74% of the test rows** (and in none of them in 32 bits). The network could not see the spread at all. MLPLOB does not have this problem, because its first layer spreads the values out before anything is rounded. DeepLOB now trains in 32 bits.
+**Short numbers erase the spread.** DeepLOB reads scaled prices as they are, and there the best ask and the best bid differ only in the third digit. After rounding to bfloat16 they are **equal in 74% of the test rows**, and in none of them in 32 bits. So DeepLOB trains in 32 bits. MLPLOB does not have this problem, because its first layer spreads the values out before anything is rounded.
+
+**A flat start.** At 10 events ahead, DeepLOB answered "flat" every time for the first 390,000 windows, in 16 and in 32 bits and with three different learning rates. The code was not the cause: on 4,000 windows it learned them by heart, and at 100 events ahead it learned from the start. The prices of the five stocks lie far apart after scaling, about 1,000 times further than one price change, so the useful signal is tiny at first. The learning rate is therefore halved only after 3 rounds without progress, and training may go on for 6.
 
 **Softmax twice.** The public re-implementation of DeepLOB applies softmax inside the network, and the loss applies it again. That flattens the gradient and slows down learning. Ours returns plain scores.

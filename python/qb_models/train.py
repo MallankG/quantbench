@@ -24,6 +24,7 @@ class Settings:
     round_windows: int = 65_536
     max_rounds: int = 16
     patience: int = 4       # stop after this many rounds without a better validation loss
+    halve_after: int = 1    # halve the learning rate after this many such rounds in a row
     ema: float = 0.999      # score a slow moving average of the weights, not the last step
     seed: int = 1
     short_numbers: bool = True  # train with 16-bit numbers (bfloat16), which this CPU multiplies much faster
@@ -105,8 +106,9 @@ def fit(model: torch.nn.Module, train: Windows, val: Windows, cfg: Settings, fol
                       "weights": {k: v.clone() for k, v in average.module.state_dict().items()}}
         else:
             state["stale"] += 1
-            for group in opt.param_groups:
-                group["lr"] /= 2
+            if state["stale"] % cfg.halve_after == 0:
+                for group in opt.param_groups:
+                    group["lr"] /= 2
         entry = {"round": number + 1, "windows": len(order), "train_loss": total / len(order),
                  "val_loss": val_loss, "val_f1": val_f1, "lr": opt.param_groups[0]["lr"],
                  "seconds": round(time.time() - began, 1)}

@@ -25,12 +25,12 @@ LABELS = ("up", "flat", "down")   # 1, 2, 3 in the files
 FEATURES = 144                    # the first 40 are ten levels of ask price, ask size, bid price, bid size
 MODELS = {
     # name: (build, window, features, settings)
-    "mlplob": (lambda: MLPLOB(384, FEATURES), 384, FEATURES, Settings(round_windows=32_768, max_rounds=12, patience=3)),
+    "mlplob": (lambda: MLPLOB(384, FEATURES), 384, FEATURES, Settings(round_windows=32_768, max_rounds=30, patience=3)),
     "mlplob-small": (lambda: MLPLOB(128, FEATURES), 128, FEATURES, Settings(max_rounds=10)),
     # The source study trains DeepLOB for 100 epochs at a learning rate of 0.01 (with a huge
     # Adam epsilon of 1 in the public code). We cannot afford that many, so: ordinary Adam at 0.001.
-    # It needs 32-bit numbers. It reads raw prices, and in 16 bits many asks and bids become equal.
-    "deeplob": (DeepLOB, 100, 40, Settings(lr=1e-3, max_rounds=16, short_numbers=False)),
+    # 32-bit numbers, because it reads the prices as they are, and in 16 bits most asks and bids become equal.
+    "deeplob": (DeepLOB, 100, 40, Settings(lr=1e-3, max_rounds=16, patience=6, halve_after=3, short_numbers=False)),
 }
 
 
