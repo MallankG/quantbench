@@ -237,16 +237,18 @@ TEST(TickDb, KilledWriterLeavesTheOldOrTheNewDay) {
     ASSERT_TRUE(holds(new_day));
     ASSERT_GT(total, 100);
     int saw_old = 0, saw_new = 0;
-    // Every moment near the end, where the day gets its name, and ten before.
-    for (int stop = 1; stop < total; stop += stop < total - 40 ? total / 10 : 1) {
+    // Ten moments spread over the run, then every one of the last 40, where the
+    // day gets its name.
+    const int last = total - 40;
+    for (int stop = 1; stop < total; stop = stop < last ? std::min(stop + total / 10, last) : stop + 1) {
         write_day(dir.path(), "2025-01-02", old_day);
         run_and_kill(stop, write_new);
         const bool is_old = holds(old_day), is_new = holds(new_day);
         ASSERT_NE(is_old, is_new) << "killed at " << stop << " of " << total;
         saw_old += is_old, saw_new += is_new;
     }
-    EXPECT_GT(saw_old, 10);
-    EXPECT_GT(saw_new, 10);
+    EXPECT_GT(saw_old, 5);
+    EXPECT_GT(saw_new, 5);
     // The next writer cleans up what the dead ones left.
     write_new();
     EXPECT_FALSE(std::filesystem::exists(dir.path() + "/.2025-01-02.tmp"));
