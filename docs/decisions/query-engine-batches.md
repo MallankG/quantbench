@@ -21,7 +21,7 @@ A day of 20 stocks is 38 million events. Going row by row, and asking for every 
 2. **Decode** only the columns that are needed, and only when the first row needs them.
 3. **Select.** Each condition writes a list of the rows that pass. The first one uses AVX2, which compares four values at once.
 4. **Join.** For each selected trade, walk forward to the latest quote before it. Both sides are sorted, so nothing is searched twice.
-5. **Add up.** Rows come in time order. So when the time bucket changes, the old groups are finished, and no hash table is needed inside a block.
+5. **Add up.** Rows come in time order. So when the time bucket changes, the old groups are finished, and no hash table is needed inside a block. Within a bucket, rows are first sorted by group (count, then deal out), and each function then runs over one list at a time. Going row by row and jumping between groups took about twice as long, because the CPU had to wait for the last addition to the same group.
 
 ## Exact numbers
 
@@ -29,7 +29,7 @@ Prices and shares are added as 128-bit whole numbers and become dollars at the v
 
 ## What it costs us
 
-- A block is decoded completely, also when only one second of it is needed. The needle question of the race (q12) shows this price.
+- A block is decoded completely, also when only one second of it is needed. In the race, most of the time of the needle question (q12) goes into decoding one block for a few hundred rows.
 - Sorting the answer copies cells one by one. Fine for 1,000 rows, slow for a million.
 
 ## How to check it

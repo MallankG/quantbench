@@ -39,4 +39,4 @@ Some questions need two plans and a little arithmetic afterwards.
 
 ## How to check it
 
-`test_query_plan.cpp`: about 60 wrong plans with the exact refusal, and 3,000 random plans that go to JSON and back. `fuzz_plan.cpp` feeds it any bytes.
+`test_query_plan.cpp`: dozens of wrong plans, each with the refusal it must get, and 3,000 random plans that go to JSON and back. `fuzz_plan.cpp` feeds it any bytes.

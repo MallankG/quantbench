@@ -20,8 +20,8 @@ Six of them follow queries of [KX's NYSE TAQ benchmark](https://kx.com/blog/the-
 
 ## Where the others are better
 
-- **Wide, simple scans** (q11, messages by type): DuckDB is as fast as we are or faster. It groups small numbers better than our list-per-group.
-- **Anything we did not build.** They answer all of SQL, sort and join freely, and handle data that does not fit in memory. We answer twelve kinds of question about three fixed tables.
+- **Wide, simple scans** (q11, messages by type): DuckDB beats us, more clearly with four threads. A likely reason, which we did not prove: it keeps the type in 8 bits, so one instruction handles many, while we widen every number to 64 bits.
+- **Anything we did not build.** They answer all of SQL, sort and join freely, and handle data that does not fit in memory. We answer one kind of plan about three fixed tables.
 
 ## Why we win where we do
 
