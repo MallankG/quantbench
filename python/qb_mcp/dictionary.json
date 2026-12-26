@@ -1,0 +1,87 @@
+{
+  "about": "Every market event of a few stocks, as one exchange (Nasdaq) publishes it. Times are New York time. Money is in dollars. The public copy holds made-up stocks and stops at 10:00.",
+  "house_rules": [
+    "Trading hours start at 09:30. Before that, orders only collect for the opening auction, and the best buy price can be above the best sell price. A question about spreads, quotes, mids, sizes or imbalance means trading hours (from 09:30) unless it says otherwise. A question about messages or orders added means the whole recording.",
+    "Volume, turnover, number of trades, VWAP, high and low include everything in the trades table: normal trades, trades with hidden orders, and auctions (one row for each auction). Leave the auction out only when the question says so, with kind != cross.",
+    "Average spread, mid, size at the best price or imbalance is weighted by time (twavg), because a quote that lasted a minute counts more than one that lasted a millisecond. Use avg only when the question says per quote, per update or plain average.",
+    "Average price means VWAP: each price weighted by its shares.",
+    "Buys and sells mean who started the trade (aggressor). Net buying is shares bought by aggressive buyers minus shares sold by aggressive sellers.",
+    "A minute is named by its start. A window includes its start and leaves out its end: 9:35 to 9:40 has 09:35:00 but not 09:40:00.",
+    "Where a stock 'was' at a time means the mid price of the last quote before that time. The size at a time is taken from the same quote.",
+    "Just before a trade means the last quote before it: use the as-of join.",
+    "The open is the price of the opening auction (kind = cross, cross = O). The range is the high minus the low of trade prices.",
+    "Cancels means every message where the owner takes back shares: type delete (the whole order) and type cancel (a part of it). Orders that left by a delete are type delete only.",
+    "Prints and trades are the same thing.",
+    "There is no close in the recording when it stops before 16:00. The last trade is not the close.",
+    "A day, stock or time that is not in the data cannot be answered with 0. Refuse, and say what is missing."
+  ],
+  "not_in_the_data": [
+    "who the traders are", "other exchanges", "news, earnings, dividends or other company facts",
+    "options and their volatility", "our own orders, positions or profit", "short interest",
+    "anything after the recording, so no predictions"
+  ],
+  "tables": {
+    "events": {
+      "text": "Every message about a stock: orders added, traded, cut or removed.",
+      "columns": {
+        "seq": {"unit": "count", "text": "Place of the message in the day's file, counted over all stocks. Never repeats."},
+        "ts": {"unit": "time", "text": "When it happened, New York time, to the nanosecond."},
+        "order_id": {"unit": "id", "text": "The exchange's number for the order. The same number links its events."},
+        "aux": {"unit": "id", "text": "For replace: the new order's number. For trades and auctions: the match number."},
+        "qty": {"unit": "shares", "text": "Shares in this event. For replace: the new size.", "trap": "delete has no size, so its qty is 0."},
+        "price": {"unit": "dollars", "text": "Price in the message.", "trap": "Missing for execute, cancel and delete. For trade prices use the trades table."},
+        "type": {"unit": "name", "text": "add, execute, execute_at, cancel, delete, replace, hidden, cross, action or system.", "trap": "execute_at rows of an auction are counted again in its cross row. For volume use the trades table."},
+        "side": {"unit": "name", "text": "buy or sell: the side of the resting order.", "trap": "Only add and hidden events carry it. Every other type says buy, so filter on type first."},
+        "flag": {"unit": "0 or 1", "text": "For execute_at: 1 when it counts towards volume, 0 when an auction total already counts it."},
+        "code": {"unit": "letter", "text": "For cross: O opening, C closing, H reopening. For action: T trading, Q quotes only, H halted, P paused."}
+      }
+    },
+    "quotes": {
+      "text": "The best buy and sell price, one row for each change of price or size.",
+      "columns": {
+        "seq": {"unit": "count", "text": "Place in the day's file of the event that changed the quote."},
+        "ts": {"unit": "time", "text": "When this quote started. It lasts until the next row of the same stock."},
+        "bid": {"unit": "dollars", "text": "Best buy price.", "trap": "Missing when nobody wants to buy."},
+        "ask": {"unit": "dollars", "text": "Best sell price.", "trap": "Missing when nobody wants to sell."},
+        "bid_qty": {"unit": "shares", "text": "Shares waiting at the best buy price."},
+        "ask_qty": {"unit": "shares", "text": "Shares waiting at the best sell price."},
+        "spread": {"unit": "dollars", "text": "ask minus bid.", "trap": "Can be zero or negative before 09:30. One cent is 0.01."},
+        "mid": {"unit": "dollars", "text": "Halfway between bid and ask."},
+        "imbalance": {"unit": "-1 to 1", "text": "(bid_qty - ask_qty) / (bid_qty + ask_qty). 1 means only buyers, -1 only sellers."}
+      }
+    },
+    "trades": {
+      "text": "Every trade, with each auction as one row.",
+      "columns": {
+        "seq": {"unit": "count", "text": "Place in the day's file."},
+        "ts": {"unit": "time", "text": "When it traded, New York time."},
+        "qty": {"unit": "shares", "text": "Shares traded.", "trap": "One large order that hits several resting orders makes several rows."},
+        "price": {"unit": "dollars", "text": "Price of the trade."},
+        "aggressor": {"unit": "name", "text": "buy or sell: who started the trade.", "trap": "unknown for hidden orders and auctions."},
+        "kind": {"unit": "name", "text": "visible: hit an order that everybody could see. hidden: hit a hidden order. cross: the total of one auction."},
+        "cross": {"unit": "letter", "text": "Which auction: O opening, C closing, H reopening. Otherwise none."},
+        "notional": {"unit": "dollars", "text": "price times qty: the money that changed hands."}
+      }
+    }
+  },
+  "plan": {
+    "text": "A plan is a JSON object. The engine checks every name before it runs.",
+    "keys": {
+      "table": "events, quotes or trades",
+      "day": "one day, a list, or \"all\"",
+      "symbol": "one stock, a list, or \"all\"",
+      "from, to": "New York times such as \"09:30\" or \"09:45:30\". from is included, to is not. Left out: the whole day.",
+      "where": "a list of {col, op, value}; all must hold. op: = != < <= > >= in. A value cannot be another column.",
+      "asof": "{\"table\": \"quotes\", \"cols\": [...]}: adds the last quote before each row. The columns are then called quote.bid, quote.spread and so on, and may be used in where and select.",
+      "group_by": "a list: bucket:<n>ms, s, m or h; symbol; day; or type, side, code, kind, aggressor, cross. Bucket rows are named by their start, in the column bucket.",
+      "select": "a list of {fn, col, as}. fn: count, sum, avg, min, max, first, last, stddev, vwap (trades), twavg (quotes, weighted by time). count needs no col. Or plain column names, to get rows.",
+      "order_by": "a list of {col, dir}: names of the output columns, asc or desc",
+      "limit": "1 to 1000 rows"
+    },
+    "example": {
+      "table": "quotes", "day": "2026-01-05", "symbol": "ACME", "from": "09:30",
+      "group_by": ["bucket:1m"], "select": [{"fn": "twavg", "col": "spread", "as": "avg_spread"}],
+      "order_by": [{"col": "avg_spread", "dir": "desc"}], "limit": 1
+    }
+  }
+}
