@@ -22,7 +22,8 @@ json measure(R& runner, const std::vector<std::vector<float>>& windows, std::siz
     micros.reserve(runs);
     const double scale = le::ns_per_tick() / 1000.0;
     float sum = 0;  // printed, so that the compiler cannot leave the work out
-    for (std::size_t i = 0; i < runs / 20 + 1; ++i) sum += runner.predict(windows[i % windows.size()])[0];
+    for (std::size_t i = 0; i < runs / 20 + 1; ++i)
+        sum += runner.predict(windows[i % windows.size()])[0];
     const std::uint64_t before = g_memory_requests;
     for (std::size_t i = 0; i < runs; ++i) {
         const auto t = le::ticks_begin();
@@ -34,8 +35,8 @@ json measure(R& runner, const std::vector<std::vector<float>>& windows, std::siz
     const auto at = [&](double q) {
         return micros[static_cast<std::size_t>(q * static_cast<double>(runs - 1))];
     };
-    return {{"runs", runs}, {"p50", at(0.5)}, {"p99", at(0.99)}, {"p999", at(0.999)},
-            {"memory_requests", taken}, {"checksum", sum}};
+    return {{"runs", runs},      {"p50", at(0.5)},           {"p99", at(0.99)},
+            {"p999", at(0.999)}, {"memory_requests", taken}, {"checksum", sum}};
 }
 
 void run(const std::string& model, const std::string& answers, std::size_t runs) {
@@ -61,7 +62,8 @@ void run(const std::string& model, const std::string& answers, std::size_t runs)
 
 int main(int argc, char** argv) {
     if (argc < 3) {
-        std::fprintf(stderr, "usage: bench_model MODEL.qbm ANSWERS.qbv [predictions=5000] [cpu=1]\n");
+        std::fprintf(stderr,
+                     "usage: bench_model MODEL.qbm ANSWERS.qbv [predictions=5000] [cpu=1]\n");
         return 2;
     }
     try {

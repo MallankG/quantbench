@@ -19,8 +19,9 @@ inline std::atomic<std::uint64_t> g_memory_requests{0};
 #endif
 #if defined(QB_SANITIZER_MALLOC)  // a sanitizer brings its own malloc, and offers a hook
 // gcc ships this function without its header.
-extern "C" int __sanitizer_install_malloc_and_free_hooks(
-    void (*)(const volatile void*, std::size_t), void (*)(const volatile void*));
+extern "C" int __sanitizer_install_malloc_and_free_hooks(void (*)(const volatile void*,
+                                                                  std::size_t),
+                                                         void (*)(const volatile void*));
 [[maybe_unused]] static const int g_memory_hook = __sanitizer_install_malloc_and_free_hooks(
     [](const volatile void*, std::size_t) { ++qb::model::g_memory_requests; },
     [](const volatile void*) {});

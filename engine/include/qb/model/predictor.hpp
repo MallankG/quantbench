@@ -14,18 +14,25 @@ inline void normalise(const ModelFile& file, std::span<const float> raw, float* 
 }
 
 struct PredictorOptions {
-    std::uint32_t every = kRowEvery;                              // book changes per row
-    std::uint64_t from = 10 * 3600 * kNanos;                      // the hours it was trained on
-    std::uint64_t to = (15 * 3600 + 30 * 60) * kNanos;            // not included
-    std::uint32_t max_orders = 1U << 18;                          // resting at the same time
+    std::uint32_t every = kRowEvery;                    // book changes per row
+    std::uint64_t from = 10 * 3600 * kNanos;            // the hours it was trained on
+    std::uint64_t to = (15 * 3600 + 30 * 60) * kNanos;  // not included
+    std::uint32_t max_orders = 1U << 18;                // resting at the same time
+
+    // A made-up day has no opening auction to keep out, and may end before 10:00.
+    static constexpr PredictorOptions made_up_day() noexcept { return {.from = 0}; }
 };
 
 // One stock. Feed it every event of the day, in order, from the first one on.
 class Predictor {
 public:
     explicit Predictor(const ModelFile& file, PredictorOptions options = {})
-        : options_(options), window_(file.config().window), rows_(options.every),
-          runner_(file), mean_(file.mean()), std_(file.std_dev()),
+        : options_(options),
+          window_(file.config().window),
+          rows_(options.every),
+          runner_(file),
+          mean_(file.mean()),
+          std_(file.std_dev()),
           history_(2 * window_ * kRowFeatures) {
         const auto names = row_feature_names();
         check(std::ranges::equal(file.features(), names),
@@ -49,7 +56,7 @@ public:
         return finished;
     }
     bool ready() const noexcept { return count_ >= window_; }  // a full window of rows
-    bool open() const noexcept { return open_; }  // trading, and inside the hours
+    bool open() const noexcept { return open_; }               // trading, and inside the hours
     std::uint64_t rows() const noexcept { return count_; }
     const BookBuilder& book() const noexcept { return *book_; }
 
@@ -57,7 +64,8 @@ public:
     Probabilities predict() {
         // Not check(): that would put its message together, in new memory, on every call.
         if (!ready())
-            throw std::runtime_error("not enough rows yet: the model needs " + std::to_string(window_));
+            throw std::runtime_error("not enough rows yet: the model needs " +
+                                     std::to_string(window_));
         return runner_.predict(
             std::span(history_).subspan(count_ % window_ * kRowFeatures, window_ * kRowFeatures));
     }

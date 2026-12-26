@@ -66,7 +66,7 @@ If the network changed every week, or if we had ten kinds of networks. Then ONNX
 
 - `test_model_linear`: every tile size against the plain loop, bit for bit.
 - `test_model_math`: GELU against a double precision version on 280,000 values. The largest error is below 1.3e-7, or that times the size of the input for inputs above 1.
-- `test_model_runner`: against the slow version and against PyTorch's answers, groups of 1, 7 and 64, AVX2 against AVX-512, and a counter on `malloc` that must not move.
+- `test_model_runner`: against the slow version and against PyTorch's answers, groups of 1, 7 and 64, AVX2 against AVX-512, one fixed number for the bits that every compiler must reach, and a counter on `malloc` that must not move.
 - `test_model_predictor`: the predictor's windows against the rows that `qb_dataset` writes for training.
 - `test_model_file` and `fuzz_qbm`: broken files.
 - `scripts/bench_model.sh` repeats the comparison with PyTorch on 10,000 windows and measures the time.

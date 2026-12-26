@@ -22,8 +22,9 @@ std::vector<std::uint8_t> damaged(const std::uint8_t* data, std::size_t size) {
 
 extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size) {
     if (size == 0) return 0;
-    const std::vector<std::uint8_t> bytes =
-        data[0] % 2 ? damaged(data + 1, size - 1) : std::vector<std::uint8_t>(data + 1, data + size);
+    const std::vector<std::uint8_t> bytes = data[0] % 2
+                                                ? damaged(data + 1, size - 1)
+                                                : std::vector<std::uint8_t>(data + 1, data + size);
     try {
         const ModelFile file(bytes);
         Runner<> runner(file);

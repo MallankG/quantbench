@@ -17,8 +17,8 @@ namespace qb::simd {
 inline constexpr std::size_t kLanes = 16;
 
 // Ones, then zeros: loading at offset 16-n gives a mask for the first n lanes.
-alignas(64) inline constexpr std::int32_t kMaskBits[32] = {
-    -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+alignas(64) inline constexpr std::int32_t kMaskBits[32] = {-1, -1, -1, -1, -1, -1, -1, -1,
+                                                           -1, -1, -1, -1, -1, -1, -1, -1};
 
 LE_INLINE float sum8(__m256 v) noexcept {
     const __m128 four = _mm_add_ps(_mm256_castps256_ps128(v), _mm256_extractf128_ps(v, 1));
@@ -139,9 +139,8 @@ struct Avx512 {
     }
     LE_INLINE float sum() const noexcept {
         const __m512d halves = _mm512_castps_pd(v);
-        return sum8(_mm256_add_ps(
-            _mm512_castps512_ps256(v),
-            _mm256_castpd_ps(_mm512_maskz_extractf64x4_pd(0xF, halves, 1))));
+        return sum8(_mm256_add_ps(_mm512_castps512_ps256(v),
+                                  _mm256_castpd_ps(_mm512_maskz_extractf64x4_pd(0xF, halves, 1))));
     }
 
 private:

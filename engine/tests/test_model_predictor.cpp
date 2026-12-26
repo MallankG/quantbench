@@ -37,13 +37,14 @@ std::vector<FlowRow> training_rows(std::uint64_t from, std::uint64_t to) {
     const DaySource day("demo:3:12", false);
     RowMaker maker;
     std::vector<FlowRow> rows;
-    walk_day(day.data(), day.size(), {"BOLT"}, [&](const StockBook&, const Trade& t) { maker.trade(t); },
-             [&](const StockBook& s, const Event& e) {
-                 if (e.ts >= to || !s.book.trading()) return;
-                 maker.update(e.ts, read_depth(s.book.book()), [&](const FlowRow& r) {
-                     if (r.ts >= from) rows.push_back(r);
-                 });
-             });
+    walk_day(
+        day.data(), day.size(), {"BOLT"}, [&](const StockBook&, const Trade& t) { maker.trade(t); },
+        [&](const StockBook& s, const Event& e) {
+            if (e.ts >= to || !s.book.trading()) return;
+            maker.update(e.ts, read_depth(s.book.book()), [&](const FlowRow& r) {
+                if (r.ts >= from) rows.push_back(r);
+            });
+        });
     return rows;
 }
 

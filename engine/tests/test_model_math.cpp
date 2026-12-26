@@ -70,8 +70,9 @@ TYPED_TEST(ModelMath, LayerNormMatchesTheSlowOne) {
         for (std::size_t i = 0; i < n; ++i)
             variance += std::pow(double{x[i]} - mean, 2) / static_cast<double>(n);
         for (std::size_t i = 0; i < n; ++i) {
-            const double want = (double{x[i]} - mean) / std::sqrt(variance + 1e-5) * double{scale[i]} +
-                                double{shift[i]};
+            const double want =
+                (double{x[i]} - mean) / std::sqrt(variance + 1e-5) * double{scale[i]} +
+                double{shift[i]};
             ASSERT_NEAR(y[i], want, 2e-6) << "row of " << n << ", place " << i;
         }
         for (std::size_t i = n; i < x.size(); ++i) ASSERT_EQ(y[i], x[i]);
@@ -104,7 +105,8 @@ TEST(ModelMathPlain, TransposeSwapsSides) {
         std::vector<float> y(x.size());
         transpose(x.data(), rows, columns, y.data());
         for (std::size_t r = 0; r < rows; ++r)
-            for (std::size_t c = 0; c < columns; ++c) ASSERT_EQ(y[c * rows + r], x[r * columns + c]);
+            for (std::size_t c = 0; c < columns; ++c)
+                ASSERT_EQ(y[c * rows + r], x[r * columns + c]);
     }
 }
 TEST(ModelMathPlain, SoftmaxByHand) {

@@ -69,7 +69,8 @@ private:
             for (std::size_t j = 0; j < out; ++j)
                 variance += (y[r + j] - mean) * (y[r + j] - mean) / static_cast<float>(out);
             for (std::size_t j = 0; j < out; ++j)
-                y[r + j] = gelu((y[r + j] - mean) / std::sqrt(variance + 1e-5F) * scale[j] + shift[j]);
+                y[r + j] =
+                    gelu((y[r + j] - mean) / std::sqrt(variance + 1e-5F) * scale[j] + shift[j]);
         }
         return y;
     }
@@ -97,16 +98,20 @@ private:
         for (std::size_t f = 0; f < columns; ++f) {  // each feature over time
             const auto at = [&](std::size_t t) { return t * columns + f; };
             const auto [mean, spread] = measure(rows, at);
-            const float scale = file_.tensor("bin.time_scale")[f], shift = file_.tensor("bin.time_shift")[f];
+            const float scale = file_.tensor("bin.time_scale")[f],
+                        shift = file_.tensor("bin.time_shift")[f];
             for (std::size_t t = 0; t < rows; ++t)
-                y[at(t)] += weight("bin.time_weight") * ((x[at(t)] - mean) / spread * scale + shift);
+                y[at(t)] +=
+                    weight("bin.time_weight") * ((x[at(t)] - mean) / spread * scale + shift);
         }
         for (std::size_t t = 0; t < rows; ++t) {  // each moment over its features
             const auto at = [&](std::size_t f) { return t * columns + f; };
             const auto [mean, spread] = measure(columns, at);
-            const float scale = file_.tensor("bin.feature_scale")[t], shift = file_.tensor("bin.feature_shift")[t];
+            const float scale = file_.tensor("bin.feature_scale")[t],
+                        shift = file_.tensor("bin.feature_shift")[t];
             for (std::size_t f = 0; f < columns; ++f)
-                y[at(f)] += weight("bin.feature_weight") * ((x[at(f)] - mean) / spread * scale + shift);
+                y[at(f)] +=
+                    weight("bin.feature_weight") * ((x[at(f)] - mean) / spread * scale + shift);
         }
         return y;
     }

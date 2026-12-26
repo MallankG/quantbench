@@ -1,4 +1,5 @@
 // The whole network: against the plain version, in groups, and without memory.
+#include <bit>
 #include <filesystem>
 
 #include "model_testing.hpp"
@@ -68,7 +69,8 @@ TYPED_TEST(ModelRunner, TakesNoMemoryWhileRunning) {
     const ModelFile file(make_model({100, 46, 40, 2}, 5).file());
     const std::uint64_t before_setup = g_memory_requests;
     Runner<TypeParam> r(file, 8);
-    EXPECT_GT(g_memory_requests, before_setup) << "the counter does not count, so this test shows nothing";
+    EXPECT_GT(g_memory_requests, before_setup)
+        << "the counter does not count, so this test shows nothing";
     const auto x = random_floats(8 * r.input_size(), 1);
     std::vector<Probabilities> out(8);
     const std::uint64_t before = g_memory_requests;
@@ -119,6 +121,31 @@ TYPED_TEST(ModelRunner, DecidesLikePyTorch) {
         }
     }
     EXPECT_GT(files, 0U);
+}
+
+// One number for the bits of 20 answers. It must be the same from gcc and clang,
+// with AVX2 and AVX-512. Whole numbers make the weights and the input, because the
+// standard library's random floats already differ between compilers.
+TYPED_TEST(ModelRunner, GivesTheSameBitsFromEveryCompiler) {
+    std::mt19937_64 random(11);
+    const auto number = [&] { return static_cast<float>(random() % 4'001) / 2'000.0F - 1.0F; };
+    MadeUp made = make_model({32, 9, 24, 2}, 1);
+    for (float& w : made.area) w = 0.25F * number();
+    for (const auto& t : made.header["tensors"])
+        if (t["shape"] == json({1})) made.area[t["offset"].get<std::size_t>() / 4] = 0.5F;
+    Runner<TypeParam> r(ModelFile(made.file()));
+    std::vector<float> x(r.input_size());
+    std::uint64_t bits = 0;
+    float low = 1, high = 0;
+    for (int i = 0; i < 20; ++i) {
+        for (float& v : x) v = number();
+        for (const float p : r.predict(x)) {
+            bits = bits * 1'000'003 + std::bit_cast<std::uint32_t>(p);
+            low = std::min(low, p), high = std::max(high, p);
+        }
+    }
+    EXPECT_GT(high - low, 1e-3F);
+    EXPECT_EQ(bits, 12515418915291704244U);
 }
 
 #if defined(__AVX512F__)

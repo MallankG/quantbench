@@ -23,7 +23,8 @@ public:
     };
     BilinearNorm() = default;
     // `scratch`: room for 4 numbers per feature.
-    BilinearNorm(std::size_t window, std::size_t features, Learned learned, double* scratch) noexcept
+    BilinearNorm(std::size_t window, std::size_t features, Learned learned,
+                 double* scratch) noexcept
         : window_(window), features_(features), learned_(learned), scratch_(scratch) {
         // As in the Python model: a negative weight counts as zero.
         learned_.time_weight = std::max(learned_.time_weight, 0.0F);
@@ -55,9 +56,9 @@ public:
                 sum(n, [&](double so_far, std::size_t f) { return so_far + double{row[f]}; }) /
                 static_cast<double>(n);
             const float row_spread = spread_of(
-                sum(n, [&](double so_far, std::size_t f) {
-                    return add_square(so_far, double{row[f]} - average);
-                }), n);
+                sum(n, [&](double so_far,
+                           std::size_t f) { return add_square(so_far, double{row[f]} - average); }),
+                n);
             const auto row_middle = static_cast<float>(average);
             for (std::size_t f = 0; f < n; ++f) {
                 const float over_time = std::fma((row[f] - middle[f]) / spread[f],

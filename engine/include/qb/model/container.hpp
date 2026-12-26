@@ -91,12 +91,14 @@ private:
                 tensors_[name].shape.push_back(whole_number(
                     d, "a side of tensor " + name, 1, std::max<std::size_t>(area.size() / 4, 1)));
                 count *= tensors_[name].shape.back();
-                check(count <= area.size() / sizeof(float), "tensor " + name + " is larger than the file");
+                check(count <= area.size() / sizeof(float),
+                      "tensor " + name + " is larger than the file");
             }
             const std::size_t offset =
                 whole_number(t.at("offset"), "the offset of tensor " + name, 0, area.size());
             check(offset % kAlign == 0, "tensor " + name + " does not start at a multiple of 64");
-            check(count * sizeof(float) <= area.size() - offset, "tensor " + name + " ends after the file");
+            check(count * sizeof(float) <= area.size() - offset,
+                  "tensor " + name + " ends after the file");
             pieces.push_back({offset, count, name});
             total += padded(count);
         }

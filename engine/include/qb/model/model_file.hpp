@@ -28,9 +28,9 @@ struct Config {
 // those of python/qb_models/ARCHITECTURE.md.
 inline std::vector<std::pair<std::string, Shape>> tensors_of(const Config& c) {
     std::vector<std::pair<std::string, Shape>> all{
-        {"bin.time_scale", {c.features}},   {"bin.time_shift", {c.features}},
-        {"bin.feature_scale", {c.window}},  {"bin.feature_shift", {c.window}},
-        {"bin.time_weight", {1}},           {"bin.feature_weight", {1}},
+        {"bin.time_scale", {c.features}},  {"bin.time_shift", {c.features}},
+        {"bin.feature_scale", {c.window}}, {"bin.feature_shift", {c.window}},
+        {"bin.time_weight", {1}},          {"bin.feature_weight", {1}},
     };
     const auto linear = [&](const std::string& name, std::size_t in, std::size_t out) {
         all.push_back({name + ".weight", {out, in}});
@@ -108,7 +108,8 @@ private:
                                                  json(it->second.shape).dump() + ", expected " +
                                                  json(shape).dump());
         }
-        check(box_.tensors().size() == wanted.size(), "the file has tensors that MLPLOB does not use");
+        check(box_.tensors().size() == wanted.size(),
+              "the file has tensors that MLPLOB does not use");
     }
 
     Container box_;

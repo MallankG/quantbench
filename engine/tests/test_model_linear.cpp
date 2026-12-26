@@ -29,8 +29,7 @@ template <class V>
 struct Packed {
     std::vector<float> strips, shift;
     Linear<V> linear;
-    explicit Packed(const Layer& l)
-        : strips(l.in * Linear<V>::padded(l.out)), shift(l.shift) {
+    explicit Packed(const Layer& l) : strips(l.in * Linear<V>::padded(l.out)), shift(l.shift) {
         shift.resize(Linear<V>::padded(l.out));
         Linear<V>::pack(l.weights.data(), l.in, l.out, strips.data());
         linear = {l.in, l.out, strips.data(), shift.data()};
@@ -51,7 +50,8 @@ TYPED_TEST(ModelLinear, SameBitsAsThePlainLoop) {
                 for (std::size_t r = 0; r < rows; ++r)
                     for (std::size_t j = 0; j < out; ++j)
                         ASSERT_EQ(y[r * out + j], l.slow(&x[r * in], j))
-                            << in << " to " << out << ", row " << r << " of " << rows << ", output " << j;
+                            << in << " to " << out << ", row " << r << " of " << rows << ", output "
+                            << j;
                 for (std::size_t i = rows * out; i < y.size(); ++i) ASSERT_EQ(y[i], 99.0F);
             }
 }

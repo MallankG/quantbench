@@ -68,14 +68,17 @@ TEST(ModelFile, HeadSizes) {
 TEST(ModelFile, RefusesBrokenBytes) {
     const auto good = make_model(kSmall, 1).file();
     for (std::size_t n = 0; n < good.size(); n += n < 200 ? 1 : 997)
-        EXPECT_NE(refusal({good.begin(), good.begin() + static_cast<std::ptrdiff_t>(n)}), "accepted") << n;
+        EXPECT_NE(refusal({good.begin(), good.begin() + static_cast<std::ptrdiff_t>(n)}),
+                  "accepted")
+            << n;
     auto wrong = good;
     wrong[0] = 'X';
     EXPECT_EQ(refusal(wrong), "not a QBM1 file");
     wrong = good;
     wrong[7] = 0xFF;  // a header of about 4 GB
     EXPECT_NE(refusal(wrong).find("which cannot be right"), std::string::npos);
-    EXPECT_NE(refusal(write_file({{"tensors", json::array()}}, {})).find("the header must say"), std::string::npos);
+    EXPECT_NE(refusal(write_file({{"tensors", json::array()}}, {})).find("the header must say"),
+              std::string::npos);
 }
 TEST(ModelFile, RefusesABrokenHeaderAndSaysWhy) {
     struct Case {
@@ -102,7 +105,9 @@ TEST(ModelFile, RefusesABrokenHeaderAndSaysWhy) {
         {"multiple of 64", [](json& h) { h["tensors"][0]["offset"] = 4; }},
         {"outside 0 to", [](json& h) { h["tensors"][0]["offset"] = 1ULL << 60; }},
         {"ends after the file",
-         [](json& h) { h["tensors"][0]["offset"] = h["tensors"].back()["offset"].get<int>() + 64; }},
+         [](json& h) {
+             h["tensors"][0]["offset"] = h["tensors"].back()["offset"].get<int>() + 64;
+         }},
         {"overlap", [](json& h) { h["tensors"][0]["offset"] = h["tensors"][1]["offset"]; }},
     };
     for (const Case& c : cases) {
@@ -133,12 +138,14 @@ TEST(ModelFile, SurvivesRandomDamage) {
 }
 TEST(ModelFile, RefusesTensorsItDoesNotKnow) {
     MadeUp m = make_model(kSmall, 1);
-    m.header["tensors"].push_back({{"name", "extra"}, {"shape", {2}}, {"offset", m.area.size() * 4}});
+    m.header["tensors"].push_back(
+        {{"name", "extra"}, {"shape", {2}}, {"offset", m.area.size() * 4}});
     m.area.resize(m.area.size() + 16);
     EXPECT_NE(refusal(m.file()).find("tensors that MLPLOB does not use"), std::string::npos);
 }
 TEST(ModelFile, RefusesWeightsThatAreNotNumbers) {
-    for (const float bad : {std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::infinity()}) {
+    for (const float bad :
+         {std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::infinity()}) {
         MadeUp m = make_model(kSmall, 1);
         const auto& last = m.header["tensors"].back();
         m.area[last["offset"].get<std::size_t>() / 4 + 2] = bad;

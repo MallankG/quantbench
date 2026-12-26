@@ -23,7 +23,8 @@ int compare(const ModelFile& file, const TestVectors& answers) {
     for (std::size_t i = 0; i < n; ++i) normalise(file, answers.window(i), &x[i * size]);
 
     std::vector<Probabilities> alone(n), grouped(n);
-    for (std::size_t i = 0; i < n; ++i) alone[i] = one.predict(std::span(x).subspan(i * size, size));
+    for (std::size_t i = 0; i < n; ++i)
+        alone[i] = one.predict(std::span(x).subspan(i * size, size));
     for (std::size_t i = 0; i < n; i += kGroup) {
         const std::size_t k = std::min(kGroup, n - i);
         many.predict(std::span(x).subspan(i * size, k * size), std::span(grouped).subspan(i, k));
@@ -50,11 +51,11 @@ int compare(const ModelFile& file, const TestVectors& answers) {
 int predict_at(const ModelFile& file, const std::string& day, const std::string& symbol,
                const std::string& time) {
     std::uint64_t until = 0;
-    if (!qb::parse_time(time, until)) throw std::invalid_argument("write the time as 10:30 or 10:30:15");
+    if (!qb::parse_time(time, until))
+        throw std::invalid_argument("write the time as 10:30 or 10:30:15");
     const qb::DaySource source(day, false);
-    PredictorOptions options;
-    if (day.starts_with("demo:")) options.from = 0;  // made-up days start at 09:30 and are short
-    Predictor predictor(file, options);
+    Predictor predictor(
+        file, day.starts_with("demo:") ? PredictorOptions::made_up_day() : PredictorOptions{});
     std::uint16_t locate = 0;
     qb::ItchDecoder decoder(
         [&](le::SymbolId s, const qb::Event& e) {
@@ -80,7 +81,8 @@ int main(int argc, char** argv) {
             const ModelFile file = ModelFile::load(args[0]);
             return compare(file, TestVectors::load(args[1].substr(8), file.config()));
         }
-        if (args.size() == 4) return predict_at(ModelFile::load(args[0]), args[1], args[2], args[3]);
+        if (args.size() == 4)
+            return predict_at(ModelFile::load(args[0]), args[1], args[2], args[3]);
         std::fprintf(stderr,
                      "usage: qb_predict MODEL.qbm --check=ANSWERS.qbv\n"
                      "       qb_predict MODEL.qbm DAY.itch|demo:SEED:MINUTES SYMBOL TIME\n");
