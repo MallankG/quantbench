@@ -1,0 +1,2454 @@
+[
+ {
+  "id": "q01-quantbench-1t",
+  "suite": "database",
+  "name": "All AAPL quotes before 8:00: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.7635,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
+  }
+ },
+ {
+  "id": "q01-quantbench-4t",
+  "suite": "database",
+  "name": "All AAPL quotes before 8:00: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.828,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
+  }
+ },
+ {
+  "id": "q01-duckdb-1t",
+  "suite": "database",
+  "name": "All AAPL quotes before 8:00: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 6.7787,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
+  }
+ },
+ {
+  "id": "q01-duckdb-4t",
+  "suite": "database",
+  "name": "All AAPL quotes before 8:00: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 2.5179,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
+  }
+ },
+ {
+  "id": "q01-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "All AAPL quotes before 8:00: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 27.2084,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
+  }
+ },
+ {
+  "id": "q01-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "All AAPL quotes before 8:00: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 19.5103,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
+  }
+ },
+ {
+  "id": "q01-polars-1t",
+  "suite": "database",
+  "name": "All AAPL quotes before 8:00: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 22.9792,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
+  }
+ },
+ {
+  "id": "q01-polars-4t",
+  "suite": "database",
+  "name": "All AAPL quotes before 8:00: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 29.8501,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
+  }
+ },
+ {
+  "id": "q02-quantbench-1t",
+  "suite": "database",
+  "name": "Largest trade of each stock: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 7.0354,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
+  }
+ },
+ {
+  "id": "q02-quantbench-4t",
+  "suite": "database",
+  "name": "Largest trade of each stock: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 1.7183,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
+  }
+ },
+ {
+  "id": "q02-duckdb-1t",
+  "suite": "database",
+  "name": "Largest trade of each stock: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 14.1543,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
+  }
+ },
+ {
+  "id": "q02-duckdb-4t",
+  "suite": "database",
+  "name": "Largest trade of each stock: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 11.096,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
+  }
+ },
+ {
+  "id": "q02-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Largest trade of each stock: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 47.7423,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
+  }
+ },
+ {
+  "id": "q02-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Largest trade of each stock: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 27.5584,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
+  }
+ },
+ {
+  "id": "q02-polars-1t",
+  "suite": "database",
+  "name": "Largest trade of each stock: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 36.2632,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
+  }
+ },
+ {
+  "id": "q02-polars-4t",
+  "suite": "database",
+  "name": "Largest trade of each stock: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 23.2053,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
+  }
+ },
+ {
+  "id": "q03-quantbench-1t",
+  "suite": "database",
+  "name": "Average mid per 10 minutes and stock: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 69.1819,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
+  }
+ },
+ {
+  "id": "q03-quantbench-4t",
+  "suite": "database",
+  "name": "Average mid per 10 minutes and stock: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 58.3088,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
+  }
+ },
+ {
+  "id": "q03-duckdb-1t",
+  "suite": "database",
+  "name": "Average mid per 10 minutes and stock: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 467.0952,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
+  }
+ },
+ {
+  "id": "q03-duckdb-4t",
+  "suite": "database",
+  "name": "Average mid per 10 minutes and stock: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 336.3444,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
+  }
+ },
+ {
+  "id": "q03-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Average mid per 10 minutes and stock: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 1105.7508,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
+  }
+ },
+ {
+  "id": "q03-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Average mid per 10 minutes and stock: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 618.6987,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
+  }
+ },
+ {
+  "id": "q03-polars-1t",
+  "suite": "database",
+  "name": "Average mid per 10 minutes and stock: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 322.8838,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
+  }
+ },
+ {
+  "id": "q03-polars-4t",
+  "suite": "database",
+  "name": "Average mid per 10 minutes and stock: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 286.7124,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
+  }
+ },
+ {
+  "id": "q04-quantbench-1t",
+  "suite": "database",
+  "name": "Average spread at the moment of a KO trade: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.9185,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
+  }
+ },
+ {
+  "id": "q04-quantbench-4t",
+  "suite": "database",
+  "name": "Average spread at the moment of a KO trade: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.8871,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
+  }
+ },
+ {
+  "id": "q04-duckdb-1t",
+  "suite": "database",
+  "name": "Average spread at the moment of a KO trade: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 28.7289,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
+  }
+ },
+ {
+  "id": "q04-duckdb-4t",
+  "suite": "database",
+  "name": "Average spread at the moment of a KO trade: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 28.077,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
+  }
+ },
+ {
+  "id": "q04-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Average spread at the moment of a KO trade: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 44.8532,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
+  }
+ },
+ {
+  "id": "q04-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Average spread at the moment of a KO trade: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 25.1071,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
+  }
+ },
+ {
+  "id": "q04-polars-1t",
+  "suite": "database",
+  "name": "Average spread at the moment of a KO trade: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 13.8037,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
+  }
+ },
+ {
+  "id": "q04-polars-4t",
+  "suite": "database",
+  "name": "Average spread at the moment of a KO trade: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 20.9448,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
+  }
+ },
+ {
+  "id": "q05-quantbench-1t",
+  "suite": "database",
+  "name": "Trades of the last ten minutes, each with its quote: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 14.3698,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
+  }
+ },
+ {
+  "id": "q05-quantbench-4t",
+  "suite": "database",
+  "name": "Trades of the last ten minutes, each with its quote: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 15.9923,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
+  }
+ },
+ {
+  "id": "q05-duckdb-1t",
+  "suite": "database",
+  "name": "Trades of the last ten minutes, each with its quote: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 1881.5025,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
+  }
+ },
+ {
+  "id": "q05-duckdb-4t",
+  "suite": "database",
+  "name": "Trades of the last ten minutes, each with its quote: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 1487.3918,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
+  }
+ },
+ {
+  "id": "q05-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Trades of the last ten minutes, each with its quote: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 3870.4122,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
+  }
+ },
+ {
+  "id": "q05-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Trades of the last ten minutes, each with its quote: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 2621.789,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
+  }
+ },
+ {
+  "id": "q05-polars-1t",
+  "suite": "database",
+  "name": "Trades of the last ten minutes, each with its quote: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 335.8336,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
+  }
+ },
+ {
+  "id": "q05-polars-4t",
+  "suite": "database",
+  "name": "Trades of the last ten minutes, each with its quote: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 424.0856,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
+  }
+ },
+ {
+  "id": "q06-quantbench-1t",
+  "suite": "database",
+  "name": "Price statistics of NVDA per hour: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 2.1026,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
+  }
+ },
+ {
+  "id": "q06-quantbench-4t",
+  "suite": "database",
+  "name": "Price statistics of NVDA per hour: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 3.1374,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
+  }
+ },
+ {
+  "id": "q06-duckdb-1t",
+  "suite": "database",
+  "name": "Price statistics of NVDA per hour: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 25.9257,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
+  }
+ },
+ {
+  "id": "q06-duckdb-4t",
+  "suite": "database",
+  "name": "Price statistics of NVDA per hour: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 27.6177,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
+  }
+ },
+ {
+  "id": "q06-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Price statistics of NVDA per hour: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 49.8775,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
+  }
+ },
+ {
+  "id": "q06-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Price statistics of NVDA per hour: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 58.6893,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
+  }
+ },
+ {
+  "id": "q06-polars-1t",
+  "suite": "database",
+  "name": "Price statistics of NVDA per hour: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 15.8987,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
+  }
+ },
+ {
+  "id": "q06-polars-4t",
+  "suite": "database",
+  "name": "Price statistics of NVDA per hour: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 23.7336,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
+  }
+ },
+ {
+  "id": "q07-quantbench-1t",
+  "suite": "database",
+  "name": "Average price weighted by shares (VWAP), per stock: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 18.0721,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
+  }
+ },
+ {
+  "id": "q07-quantbench-4t",
+  "suite": "database",
+  "name": "Average price weighted by shares (VWAP), per stock: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 16.0025,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
+  }
+ },
+ {
+  "id": "q07-duckdb-1t",
+  "suite": "database",
+  "name": "Average price weighted by shares (VWAP), per stock: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 36.9634,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
+  }
+ },
+ {
+  "id": "q07-duckdb-4t",
+  "suite": "database",
+  "name": "Average price weighted by shares (VWAP), per stock: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 25.6837,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
+  }
+ },
+ {
+  "id": "q07-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Average price weighted by shares (VWAP), per stock: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 125.7527,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
+  }
+ },
+ {
+  "id": "q07-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Average price weighted by shares (VWAP), per stock: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 123.1274,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
+  }
+ },
+ {
+  "id": "q07-polars-1t",
+  "suite": "database",
+  "name": "Average price weighted by shares (VWAP), per stock: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 36.3138,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
+  }
+ },
+ {
+  "id": "q07-polars-4t",
+  "suite": "database",
+  "name": "Average price weighted by shares (VWAP), per stock: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 34.4186,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
+  }
+ },
+ {
+  "id": "q08-quantbench-1t",
+  "suite": "database",
+  "name": "One-minute candles of all stocks: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 24.3387,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
+  }
+ },
+ {
+  "id": "q08-quantbench-4t",
+  "suite": "database",
+  "name": "One-minute candles of all stocks: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 19.5895,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
+  }
+ },
+ {
+  "id": "q08-duckdb-1t",
+  "suite": "database",
+  "name": "One-minute candles of all stocks: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 84.2786,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
+  }
+ },
+ {
+  "id": "q08-duckdb-4t",
+  "suite": "database",
+  "name": "One-minute candles of all stocks: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 63.9933,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
+  }
+ },
+ {
+  "id": "q08-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "One-minute candles of all stocks: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 244.0222,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
+  }
+ },
+ {
+  "id": "q08-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "One-minute candles of all stocks: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 207.8647,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
+  }
+ },
+ {
+  "id": "q08-polars-1t",
+  "suite": "database",
+  "name": "One-minute candles of all stocks: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 59.0022,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
+  }
+ },
+ {
+  "id": "q08-polars-4t",
+  "suite": "database",
+  "name": "One-minute candles of all stocks: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 68.8024,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
+  }
+ },
+ {
+  "id": "q09-quantbench-1t",
+  "suite": "database",
+  "name": "Spread weighted by time, per stock: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 86.5463,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
+  }
+ },
+ {
+  "id": "q09-quantbench-4t",
+  "suite": "database",
+  "name": "Spread weighted by time, per stock: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 83.9621,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
+  }
+ },
+ {
+  "id": "q09-duckdb-1t",
+  "suite": "database",
+  "name": "Spread weighted by time, per stock: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 3736.9907,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
+  }
+ },
+ {
+  "id": "q09-duckdb-4t",
+  "suite": "database",
+  "name": "Spread weighted by time, per stock: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 2261.8577,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
+  }
+ },
+ {
+  "id": "q09-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Spread weighted by time, per stock: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 5407.3115,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
+  }
+ },
+ {
+  "id": "q09-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Spread weighted by time, per stock: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 4783.9265,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
+  }
+ },
+ {
+  "id": "q09-polars-1t",
+  "suite": "database",
+  "name": "Spread weighted by time, per stock: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 1171.4325,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
+  }
+ },
+ {
+  "id": "q09-polars-4t",
+  "suite": "database",
+  "name": "Spread weighted by time, per stock: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 1202.3432,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
+  }
+ },
+ {
+  "id": "q10-quantbench-1t",
+  "suite": "database",
+  "name": "How many quotes were at least 5 cents wide: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 51.2104,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
+  }
+ },
+ {
+  "id": "q10-quantbench-4t",
+  "suite": "database",
+  "name": "How many quotes were at least 5 cents wide: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 39.9945,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
+  }
+ },
+ {
+  "id": "q10-duckdb-1t",
+  "suite": "database",
+  "name": "How many quotes were at least 5 cents wide: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 168.1764,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
+  }
+ },
+ {
+  "id": "q10-duckdb-4t",
+  "suite": "database",
+  "name": "How many quotes were at least 5 cents wide: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 100.3032,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
+  }
+ },
+ {
+  "id": "q10-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "How many quotes were at least 5 cents wide: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 692.4897,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
+  }
+ },
+ {
+  "id": "q10-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "How many quotes were at least 5 cents wide: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 561.2521,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
+  }
+ },
+ {
+  "id": "q10-polars-1t",
+  "suite": "database",
+  "name": "How many quotes were at least 5 cents wide: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 72.2986,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
+  }
+ },
+ {
+  "id": "q10-polars-4t",
+  "suite": "database",
+  "name": "How many quotes were at least 5 cents wide: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 60.6307,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
+  }
+ },
+ {
+  "id": "q11-quantbench-1t",
+  "suite": "database",
+  "name": "Messages by type, all stocks: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 288.7067,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
+  }
+ },
+ {
+  "id": "q11-quantbench-4t",
+  "suite": "database",
+  "name": "Messages by type, all stocks: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 246.2766,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
+  }
+ },
+ {
+  "id": "q11-duckdb-1t",
+  "suite": "database",
+  "name": "Messages by type, all stocks: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 268.8391,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
+  }
+ },
+ {
+  "id": "q11-duckdb-4t",
+  "suite": "database",
+  "name": "Messages by type, all stocks: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 168.1859,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
+  }
+ },
+ {
+  "id": "q11-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Messages by type, all stocks: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 621.7515,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
+  }
+ },
+ {
+  "id": "q11-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Messages by type, all stocks: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 556.0923,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
+  }
+ },
+ {
+  "id": "q11-polars-1t",
+  "suite": "database",
+  "name": "Messages by type, all stocks: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 485.4328,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
+  }
+ },
+ {
+  "id": "q11-polars-4t",
+  "suite": "database",
+  "name": "Messages by type, all stocks: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 428.4166,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
+  }
+ },
+ {
+  "id": "q12-quantbench-1t",
+  "suite": "database",
+  "name": "Every TSLA message of one second: QuantBench, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.7651,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
+  }
+ },
+ {
+  "id": "q12-quantbench-4t",
+  "suite": "database",
+  "name": "Every TSLA message of one second: QuantBench, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.8034,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
+  }
+ },
+ {
+  "id": "q12-duckdb-1t",
+  "suite": "database",
+  "name": "Every TSLA message of one second: DuckDB, own tables, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 2.3307,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
+  }
+ },
+ {
+  "id": "q12-duckdb-4t",
+  "suite": "database",
+  "name": "Every TSLA message of one second: DuckDB, own tables, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 2.4054,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
+  }
+ },
+ {
+  "id": "q12-duckdb-parquet-1t",
+  "suite": "database",
+  "name": "Every TSLA message of one second: DuckDB, Parquet files, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 61.7363,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
+  }
+ },
+ {
+  "id": "q12-duckdb-parquet-4t",
+  "suite": "database",
+  "name": "Every TSLA message of one second: DuckDB, Parquet files, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 86.7001,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
+  }
+ },
+ {
+  "id": "q12-polars-1t",
+  "suite": "database",
+  "name": "Every TSLA message of one second: Polars, in memory, 1 thread",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 95.186,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
+  }
+ },
+ {
+  "id": "q12-polars-4t",
+  "suite": "database",
+  "name": "Every TSLA message of one second: Polars, in memory, 4 threads",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 63.818,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
+  }
+ },
+ {
+  "id": "engine-fast-1t",
+  "suite": "database",
+  "name": "VWAP and volume per minute of one stock's day: the engine",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 1.1873,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "AAPL, 1 thread, warm, median of 9"
+  }
+ },
+ {
+  "id": "engine-simple-1t",
+  "suite": "database",
+  "name": "VWAP and volume per minute of one stock's day: the simple version",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 150.9183,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "AAPL, 1 thread, warm, median of 3, row by row with std::map, reads all columns"
+  }
+ },
+ {
+  "id": "engine-steal-4t",
+  "suite": "database",
+  "name": "Uneven work on 4 threads: threads take blocks from busy ones",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 317.7139,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "events of all stocks above 100 dollars, per minute and type, median of 9"
+  }
+ },
+ {
+  "id": "engine-even-4t",
+  "suite": "database",
+  "name": "Uneven work on 4 threads: blocks split evenly",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 335.694,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "events of all stocks above 100 dollars, per minute and type, median of 9"
+  }
+ },
+ {
+  "id": "select-loop-1",
+  "suite": "database",
+  "name": "Pick the 1% of rows that match: plain loop",
+  "metric": "time",
+  "unit": "ns",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.8497,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "per value, batch of 2,048, no branch on the data"
+  }
+ },
+ {
+  "id": "select-simd-1",
+  "suite": "database",
+  "name": "Pick the 1% of rows that match: AVX2",
+  "metric": "time",
+  "unit": "ns",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.4235,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "per value, batch of 2,048, four values at a time"
+  }
+ },
+ {
+  "id": "select-loop-50",
+  "suite": "database",
+  "name": "Pick the 50% of rows that match: plain loop",
+  "metric": "time",
+  "unit": "ns",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.7727,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "per value, batch of 2,048, no branch on the data"
+  }
+ },
+ {
+  "id": "select-simd-50",
+  "suite": "database",
+  "name": "Pick the 50% of rows that match: AVX2",
+  "metric": "time",
+  "unit": "ns",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.4078,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "per value, batch of 2,048, four values at a time"
+  }
+ },
+ {
+  "id": "select-loop-99",
+  "suite": "database",
+  "name": "Pick the 99% of rows that match: plain loop",
+  "metric": "time",
+  "unit": "ns",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.8917,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "per value, batch of 2,048, no branch on the data"
+  }
+ },
+ {
+  "id": "select-simd-99",
+  "suite": "database",
+  "name": "Pick the 99% of rows that match: AVX2",
+  "metric": "time",
+  "unit": "ns",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.3987,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
+   "code": "6eb372031e68",
+   "date": "2026-12-26",
+   "settings": "per value, batch of 2,048, four values at a time"
+  }
+ },
+ {
+  "id": "nyse-taq-sample",
+  "suite": "database",
+  "name": "KX's queries on NYSE's free sample day",
+  "metric": "time",
+  "unit": "ms",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": null,
+  "status": "not_run",
+  "why": "NYSE's file server (ftp.nyse.com) cannot be reached from the machine that runs the tests, so the race uses a Nasdaq day.",
+  "run": null
+ }
+]
