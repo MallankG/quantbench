@@ -219,7 +219,9 @@ inline EndOfDay end_day(const std::string& folder, const std::string& db, const 
     DayWriter writer(db, day, options);
     detail::events_of_log(
         folder, r, [&](const std::string& symbol, const Event& e) { writer.append(symbol, e); });
-    if (r.messages == 0 && r.log.holes == 0) throw std::runtime_error("log: no messages in " + folder + " (each run of the exchange has a folder of its own)");
+    if (r.messages == 0 && r.log.holes == 0)
+        throw std::runtime_error("log: no messages in " + folder +
+                                 " (each run of the exchange has a folder of its own)");
     r.day = writer.finish();
     verify_day(folder, db, day, r);
     return r;
