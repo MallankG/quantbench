@@ -45,9 +45,9 @@ inline const char* kind_name(Kind k) noexcept {
 
 inline constexpr std::uint32_t kRawWidth = 64;       // a miniblock that is not packed at all
 inline constexpr std::size_t kMaxDictionary = 1024;  // 8 KB: stays in the fastest cache
-// Zero bytes at the end of Packed and Delta, so that the decoder may read 8
-// bytes at a time without leaving the block.
-inline constexpr std::size_t kPadding = 8;
+// Zero bytes at the end of Packed and Delta, so that the decoder may read whole
+// registers without leaving the block.
+inline constexpr std::size_t kPadding = bitpack::kReadPast;
 
 namespace detail {
 
@@ -227,7 +227,7 @@ bool read_packed(std::span<const std::uint8_t> bytes, std::uint32_t rows, std::i
     if (head.base_bytes > 8 || head.scale == 0) return false;
     std::size_t at = sizeof head + minis * (3U + head.base_bytes);
     if (bytes.size() < at + kPadding) return false;
-    // Everything up to here may be read, and 8 bytes from here are still inside.
+    // From here on, `at` never passes `end`, and kPadding bytes follow `end`.
     const std::size_t end = bytes.size() - kPadding;
     const std::uint8_t* p = bytes.data();
     const std::uint8_t *widths = p + sizeof head, *counts = widths + minis,
