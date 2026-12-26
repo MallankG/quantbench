@@ -174,7 +174,7 @@ private:
                                  : b.bid_qty != 0 && price <= b.bid;
     }
     void fill(const Print& print, std::uint64_t ts) {
-        if (!book_.trading()) return;
+        if (!book_.trading() || print.qty == 0) return;
         for (const Side s : {Side::Buy, Side::Sell}) {
             const auto& mine = desk().resting(s);
             if (!mine) continue;

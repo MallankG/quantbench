@@ -309,6 +309,45 @@ TEST(BacktestEngine, ReplacesDoNotLeakOpenShares) {
     }
 }
 
+TEST(BacktestEngine, NonsenseDoesNotBreakIt) {
+    // Unknown orders, sizes of 0, wild prices, sides mixed up. The answer means nothing,
+    // but there must be no crash, and the shares must still add up.
+    std::mt19937_64 rng(13);
+    for (const char* name : kStrategies) {
+        BacktestRequest r = request(name);
+        r.latency_us = 1;
+        with_strategy(r, [&](auto s) {
+            Backtester<decltype(s)> b(r.session(), std::move(s));
+            std::uint64_t ts = r.session().from;
+            for (std::uint64_t i = 1; i < 100'000; ++i) {
+                Event e;
+                e.seq = i;
+                e.ts = ts += rng() % 2'000'000;
+                e.type = static_cast<EventType>(1 + rng() % 8);
+                if (rng() % 500 == 0) e.type = EventType::Action, e.code = "THPQ"[rng() % 4];
+                e.order_id = rng() % 300;
+                e.aux = rng() % 300;
+                e.qty = rng() % 4 * 50;
+                e.side = rng() % 2;
+                e.flag = rng() % 2;
+                const std::uint64_t wild = rng() % 100;
+                e.price = wild == 0   ? 2'000'000'000
+                          : wild == 1 ? 1
+                                      : static_cast<Price>(500'000 + 100 * (rng() % 20));
+                b.on_event(e);
+            }
+            b.finish();
+            std::int64_t held = 0;
+            for (const Fill& f : b.desk().fills()) {
+                EXPECT_GT(f.qty, 0U);
+                held += f.side == Side::Buy ? f.qty : -std::int64_t{f.qty};
+            }
+            EXPECT_EQ(held, b.desk().position());
+            return 0;
+        });
+    }
+}
+
 // --------------------------------------------------------------- strategies
 
 TEST(BacktestStrategies, OrderFlowByHand) {
