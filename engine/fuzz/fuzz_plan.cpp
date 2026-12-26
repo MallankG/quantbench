@@ -1,5 +1,6 @@
 // Any bytes as a plan: it is refused with a reason, or it runs, and what we
-// echo runs again as the same plan. The data is small, the plans are not tame.
+// echo runs again as the same plan. With clang and -DQB_FUZZ=ON this is a
+// libFuzzer program; test_query_fuzz.cpp feeds it without one.
 #include "../tests/query_util.hpp"
 #include "qb/query/engine.hpp"
 
