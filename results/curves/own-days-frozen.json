@@ -1,0 +1,275 @@
+{
+ "what": "All choices for the final test on 17 and 18 December, written down before those days were opened. Scores are from 16 December, the day used for choosing; moves and spreads in cents.",
+ "frozen": {
+  "horizon": 50,
+  "after_costs_on_16_december": {
+   "10": {
+    "line": -0.7327162487140446,
+    "network": -0.7269070082639676
+   },
+   "50": {
+    "line": -0.7028032386516664,
+    "network": -0.7781590566480329
+   },
+   "100": {
+    "line": -0.7137501893249194,
+    "network": -0.8356677889522797
+   }
+  },
+  "models": {
+   "CSCO": {
+    "threshold": 0.0001158503059873996,
+    "line_cut": 0.3007469177246094,
+    "network_cut": 0.3070147633552551,
+    "line_sha256": "e1f14dd0b93eb1e00118907a4b2470bf6ecd5679d4d38863bad435325383d509",
+    "network_sha256": "3a69e3e28ae6a9649f7427dcb58e3ddab69fba274f1dce3a083e055ff078be02"
+   },
+   "INTC": {
+    "threshold": 0.00017835481933088534,
+    "line_cut": 0.3298913240432739,
+    "network_cut": 0.32190483808517456,
+    "line_sha256": "4e0408a9892366ecab176c7f3f78a0080f666e5682923d9e03804b6c1caf999f",
+    "network_sha256": "535f87e34f08513c260662fda9bca4907adda998aec597bcd1685db81ce2aa62"
+   },
+   "BAC": {
+    "threshold": 0.00013559708233058766,
+    "line_cut": 0.3295291066169739,
+    "network_cut": 0.3151363730430603,
+    "line_sha256": "05b245d67014d48d5cb9d23d899919c76e38bbd724ca99fc7e0e5a3dfc193212",
+    "network_sha256": "3d31560eb58d9f6dba8b55a767ae0978a836b12215e7c279b060063f36c5cb70"
+   },
+   "PFE": {
+    "threshold": 0.00020718480473354097,
+    "line_cut": 0.48274701833724976,
+    "network_cut": 0.32552069425582886,
+    "line_sha256": "c7020ca95ec90b5166e1411781c8dd4cfd7df2b3df5b03031ca26e7258ec92c6",
+    "network_sha256": "abca8d2bbdb826aa4694ce2e33927d15129e6fd1868ad728a9de63ce5a1acaf2"
+   },
+   "MSFT": {
+    "threshold": 9.867176686928028e-05,
+    "line_cut": 0.3141980469226837,
+    "network_cut": 0.2987070083618164,
+    "line_sha256": "cf1b0aad84e4f44a54428c31e6c9f3b23a2858507b6693d2f29e065b80c509b9",
+    "network_sha256": "6f3a3e730f7b21ae730b4e5c336f1bed2e0939c61482c3a74a3eaefc866197a9"
+   }
+  }
+ },
+ "scores_on_16_december": {
+  "10": {
+   "CSCO": {
+    "line": {
+     "f1": 54.2635,
+     "move": 0.2621,
+     "half_spread": 0.7111,
+     "after": -0.449
+    },
+    "network": {
+     "f1": 53.7547,
+     "move": 0.2559,
+     "half_spread": 0.7583,
+     "after": -0.5024
+    }
+   },
+   "INTC": {
+    "line": {
+     "f1": 61.9267,
+     "move": 0.1856,
+     "half_spread": 0.7167,
+     "after": -0.5311
+    },
+    "network": {
+     "f1": 63.5744,
+     "move": 0.2041,
+     "half_spread": 0.7686,
+     "after": -0.5645
+    }
+   },
+   "BAC": {
+    "line": {
+     "f1": 57.7713,
+     "move": 0.1572,
+     "half_spread": 0.7017,
+     "after": -0.5444
+    },
+    "network": {
+     "f1": 58.0065,
+     "move": 0.1961,
+     "half_spread": 0.7664,
+     "after": -0.5703
+    }
+   },
+   "PFE": {
+    "line": {
+     "f1": 65.942,
+     "move": 0.1688,
+     "half_spread": 0.7463,
+     "after": -0.5775
+    },
+    "network": {
+     "f1": 68.51,
+     "move": 0.1079,
+     "half_spread": 0.6645,
+     "after": -0.5567
+    }
+   },
+   "MSFT": {
+    "line": {
+     "f1": 55.1226,
+     "move": 0.9548,
+     "half_spread": 3.6914,
+     "after": -2.7366
+    },
+    "network": {
+     "f1": 54.0531,
+     "move": 1.183,
+     "half_spread": 3.4357,
+     "after": -2.2527
+    }
+   }
+  },
+  "50": {
+   "CSCO": {
+    "line": {
+     "f1": 34.6901,
+     "move": 0.2095,
+     "half_spread": 0.6818,
+     "after": -0.4723
+    },
+    "network": {
+     "f1": 33.8843,
+     "move": 0.2351,
+     "half_spread": 0.6977,
+     "after": -0.4626
+    }
+   },
+   "INTC": {
+    "line": {
+     "f1": 34.5958,
+     "move": 0.197,
+     "half_spread": 0.6806,
+     "after": -0.4837
+    },
+    "network": {
+     "f1": 34.5097,
+     "move": 0.1982,
+     "half_spread": 0.6907,
+     "after": -0.4924
+    }
+   },
+   "BAC": {
+    "line": {
+     "f1": 34.6772,
+     "move": 0.1995,
+     "half_spread": 0.6669,
+     "after": -0.4674
+    },
+    "network": {
+     "f1": 34.1231,
+     "move": 0.0614,
+     "half_spread": 0.6867,
+     "after": -0.6253
+    }
+   },
+   "PFE": {
+    "line": {
+     "f1": 38.5173,
+     "move": 0.2553,
+     "half_spread": 0.6681,
+     "after": -0.4128
+    },
+    "network": {
+     "f1": 36.3216,
+     "move": 0.1259,
+     "half_spread": 0.7267,
+     "after": -0.6008
+    }
+   },
+   "MSFT": {
+    "line": {
+     "f1": 39.0086,
+     "move": 0.7527,
+     "half_spread": 3.616,
+     "after": -2.8633
+    },
+    "network": {
+     "f1": 35.4731,
+     "move": 0.7514,
+     "half_spread": 3.3759,
+     "after": -2.6245
+    }
+   }
+  },
+  "100": {
+   "CSCO": {
+    "line": {
+     "f1": 32.6098,
+     "move": 0.0083,
+     "half_spread": 0.6723,
+     "after": -0.664
+    },
+    "network": {
+     "f1": 33.3312,
+     "move": 0.2017,
+     "half_spread": 0.6633,
+     "after": -0.4616
+    }
+   },
+   "INTC": {
+    "line": {
+     "f1": 33.3019,
+     "move": 0.1532,
+     "half_spread": 0.6708,
+     "after": -0.5176
+    },
+    "network": {
+     "f1": 35.2056,
+     "move": 0.1567,
+     "half_spread": 0.6582,
+     "after": -0.5015
+    }
+   },
+   "BAC": {
+    "line": {
+     "f1": 36.6115,
+     "move": 0.2443,
+     "half_spread": 0.6725,
+     "after": -0.4281
+    },
+    "network": {
+     "f1": 33.865,
+     "move": 0.0696,
+     "half_spread": 0.6557,
+     "after": -0.5861
+    }
+   },
+   "PFE": {
+    "line": {
+     "f1": 34.605,
+     "move": 0.3254,
+     "half_spread": 0.6629,
+     "after": -0.3374
+    },
+    "network": {
+     "f1": 36.9999,
+     "move": -0.113,
+     "half_spread": 0.7006,
+     "after": -0.8136
+    }
+   },
+   "MSFT": {
+    "line": {
+     "f1": 37.5591,
+     "move": 1.2181,
+     "half_spread": 3.6231,
+     "after": -2.405
+    },
+    "network": {
+     "f1": 36.5249,
+     "move": 1.0415,
+     "half_spread": 3.1125,
+     "after": -2.071
+    }
+   }
+  }
+ }
+}
