@@ -23,8 +23,9 @@ public:
         if (what.rfind("demo:", 0) == 0) {
             const std::size_t colon = what.find(':', 5);
             if (colon == what.npos) throw std::invalid_argument("write demo:SEED:MINUTES");
-            made_up_ = le::demo::make_day(std::stoull(what.substr(5, colon - 5)),
-                                          static_cast<unsigned>(std::stoul(what.substr(colon + 1))));
+            made_up_ =
+                le::demo::make_day(std::stoull(what.substr(5, colon - 5)),
+                                   static_cast<unsigned>(std::stoul(what.substr(colon + 1))));
             return;
         }
         if (is_test_day(what) && !final_run)
@@ -32,7 +33,9 @@ public:
         file_.emplace_back(what);
         file_[0].will_read_in_order();
     }
-    const std::uint8_t* data() const noexcept { return file_.empty() ? made_up_.data() : file_[0].data(); }
+    const std::uint8_t* data() const noexcept {
+        return file_.empty() ? made_up_.data() : file_[0].data();
+    }
     std::size_t size() const noexcept { return file_.empty() ? made_up_.size() : file_[0].size(); }
 
 private:

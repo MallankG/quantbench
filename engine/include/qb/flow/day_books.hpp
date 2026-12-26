@@ -34,8 +34,8 @@ std::vector<std::unique_ptr<StockBook>> walk_day(const std::uint8_t* data, std::
             on_event(*stock, e);
         },
         [&](le::SymbolId s, const std::string& name) {
-            const bool wanted = symbols.empty() ||
-                                std::find(symbols.begin(), symbols.end(), name) != symbols.end();
+            const bool wanted =
+                symbols.empty() || std::find(symbols.begin(), symbols.end(), name) != symbols.end();
             if (!wanted || by_locate[s]) return;
             stocks.push_back(std::make_unique<StockBook>());
             stocks.back()->symbol = name;
@@ -46,7 +46,8 @@ std::vector<std::unique_ptr<StockBook>> walk_day(const std::uint8_t* data, std::
     if (used != size || decoder.counts().bad != 0)
         throw std::runtime_error("this is not a whole ITCH 5.0 day");
     for (const std::string& name : symbols)
-        if (std::none_of(stocks.begin(), stocks.end(), [&](const auto& s) { return s->symbol == name; }))
+        if (std::none_of(stocks.begin(), stocks.end(),
+                         [&](const auto& s) { return s->symbol == name; }))
             throw std::runtime_error("no stock " + name + " in this day");
     for (const auto& s : stocks)
         if (!s->book.clean()) throw std::runtime_error("the book of " + s->symbol + " went wrong");

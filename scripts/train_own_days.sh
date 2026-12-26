@@ -37,9 +37,10 @@ case ${1:-} in
   --demo)
     made_up=${WORK:-/data/own-days/made-up}
     rm -rf "$made_up"
-    for seed in 1001 1002 1003 1004 1005 1006 1007 1008; do
-      "$build/apps/qb_dataset" "demo:$seed:30" --out="$made_up/seed-$seed" --from=09:30
+    for seed in $(seq 1001 1016); do
+      "$build/apps/qb_dataset" "demo:$seed:30" --out="$made_up/seed-$seed" --from=09:30 > /dev/null
     done
+    rm -rf "$out/demo"
     "${py[@]}" demo --data="$made_up" --out="$out" ;;
   *) echo "unknown option $1" >&2; exit 2 ;;
 esac

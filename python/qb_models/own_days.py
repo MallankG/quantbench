@@ -32,7 +32,7 @@ HORIZONS = (10, 50, 100)  # rows ahead
 SMOOTH = 10               # rows in each average of the label
 WINDOW, HIDDEN, BLOCKS = 128, 32, 2
 SHARE = 0.10              # each model speaks up on its most certain tenth of the rows
-NETWORK = Settings(round_windows=65_536, max_rounds=10, patience=3)
+NETWORK = Settings(round_windows=65_536, max_rounds=8, patience=2)
 
 BOOK = 40  # book columns; then mid_change, three order flows, signed trades, time gap
 SIGNED = [40, 41, 42, 43, 44]
@@ -161,8 +161,17 @@ def softmax(z: np.ndarray) -> np.ndarray:
     return e / e.sum(axis=1, keepdims=True)
 
 
-def windows(x: np.ndarray, view: dict, labels: np.ndarray) -> Windows:
-    return Windows(torch.from_numpy(x), torch.from_numpy(view["rows"] - WINDOW + 1), torch.from_numpy(labels), WINDOW)
+def pooled(stocks: list[Stock], scales: list, thresholds: list[float], horizon: int) -> Windows:
+    """The windows of several stocks in one table, each stock on its own scale and with its own threshold."""
+    x, starts, labels, offset = [], [], [], 0
+    for stock, (mean, std), threshold in zip(stocks, scales, thresholds, strict=True):
+        view = stock.view(horizon)
+        x.append((stock.x - mean) / std)
+        starts.append(offset + view["rows"] - WINDOW + 1)
+        labels.append(to_labels(view["change"], threshold))
+        offset += len(stock.x)
+    return Windows(torch.from_numpy(np.concatenate(x)), torch.from_numpy(np.concatenate(starts)),
+                   torch.from_numpy(np.concatenate(labels)), WINDOW)
 
 
 def standard(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -196,53 +205,70 @@ def digest(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def tune(data: pathlib.Path, out: pathlib.Path, stocks) -> dict:
-    """Fits on the training days, scores on 16 December, and picks one horizon for all stocks."""
+def half_threshold(stock: Stock, horizon: int) -> float:
+    """Half the average size of a change, as in the paper's code. It makes three classes of similar size."""
+    return float(np.abs(stock.view(horizon)["change"]).mean() / 2)
+
+
+def tune(data: pathlib.Path, out: pathlib.Path, symbols) -> dict:
+    """Fits on the training days, scores on 16 December, and picks one horizon for all stocks.
+
+    One network learns from all stocks together, because one stock alone has too few rows.
+    Each stock has its own straight line, its own scale and its own threshold.
+    """
+    train, choose = ([Stock(data, s, days) for s in symbols] for days in (TRAIN, CHOOSE))
+    scales = [standard(s.x) for s in train]
     table = {}
-    for symbol in stocks:
-        train, choose = Stock(data, symbol, TRAIN), Stock(data, symbol, CHOOSE)
-        mean, std = standard(train.x)
-        train_x, choose_x = (train.x - mean) / std, (choose.x - mean) / std
-        line_train, line_choose = train.line_inputs(), choose.line_inputs()
-        for h in HORIZONS:
-            folder = out / f"{symbol}-h{h}"
-            folder.mkdir(parents=True, exist_ok=True)
-            done = folder / "tuned.json"
-            if done.exists():
-                table[f"{symbol}-h{h}"] = json.loads(done.read_text())
-                continue
-            seen, unseen = train.view(h), choose.view(h)
-            threshold = float(np.abs(seen["change"]).mean() / 2)  # as in the paper's code: three classes of similar size
-            y, y_choose = to_labels(seen["change"], threshold), to_labels(unseen["change"], threshold)
-            line = train_line(line_train[seen["rows"]], y)
-            network = new_network()
-            print(f"--- {symbol}, {h} rows ahead, {len(y)} windows", flush=True)
-            log = fit(network, windows(train_x, seen, y), windows(choose_x, unseen, y_choose), NETWORK, folder)
-            p = {"line": line_chances(line, line_choose[unseen["rows"]]),
-                 "network": softmax(scores(network, windows(choose_x, unseen, y_choose)))}
-            entry = {"symbol": symbol, "horizon": h, "threshold": threshold, "log": log}
-            for name, chances in p.items():
-                cut = float(np.quantile(np.abs(certainty(chances)), 1 - SHARE))
-                entry[name] = {"cut": cut, **score(chances, y_choose, cut, unseen)}
-            np.savez(folder / "line.npz", **line)
-            export.write_model(folder / "network.qbm", network, names(), mean, std,
-                               f"Nasdaq ITCH, {symbol}, {TRAIN[0]} to {TRAIN[-1]}, {h} rows ahead")
-            done.write_text(json.dumps(entry, indent=1))
-            table[f"{symbol}-h{h}"] = entry
-            print({n: round(entry[n]["f1"], 2) for n in p}, {n: round(entry[n]["after"], 4) for n in p}, flush=True)
+    for h in HORIZONS:
+        folder = out / f"h{h}"
+        done = folder / "tuned.json"
+        if done.exists():
+            table[h] = json.loads(done.read_text())
+            continue
+        thresholds = [half_threshold(s, h) for s in train]
+        network = new_network()
+        learn, check = pooled(train, scales, thresholds, h), pooled(choose, scales, thresholds, h)
+        print(f"--- {h} rows ahead, {len(learn)} windows", flush=True)
+        log = fit(network, learn, check, NETWORK, folder)
+        table[h] = {"horizon": h, "log": log, "stocks": {}}
+        for symbol, seen, unseen, (mean, std), threshold in zip(symbols, train, choose, scales, thresholds):
+            past, now = seen.view(h), unseen.view(h)
+            line = train_line(seen.line_inputs()[past["rows"]], to_labels(past["change"], threshold))
+            np.savez(folder / f"{symbol}-line.npz", **line)
+            export.write_model(folder / f"{symbol}.qbm", network, names(), mean, std,
+                               f"Nasdaq ITCH, {', '.join(symbols)}, {TRAIN[0]} to {TRAIN[-1]}, {h} rows ahead; scale of {symbol}")
+            truth = to_labels(now["change"], threshold)
+            chances = {"line": line_chances(line, unseen.line_inputs()[now["rows"]]),
+                       "network": network_chances(folder / f"{symbol}.qbm", unseen, now, truth)}
+            entry = {"threshold": threshold}
+            for name, p in chances.items():
+                cut = float(np.quantile(np.abs(certainty(p)), 1 - SHARE))
+                entry[name] = {"cut": cut, **score(p, truth, cut, now)}
+            table[h]["stocks"][symbol] = entry
+            print(symbol, {n: [round(entry[n][k], 3) for k in ("f1", "move", "half_spread")] for n in chances}, flush=True)
+        done.write_text(json.dumps(table[h], indent=1))
     # The horizon where the better of the two models earns most after costs on 16 December.
-    earned = {h: max(np.mean([table[f"{s}-h{h}"][m]["after"] / table[f"{s}-h{h}"][m]["half_spread"] for s in stocks])
-                     for m in ("line", "network")) for h in HORIZONS}
-    best = max(earned, key=earned.get)
-    frozen = {"horizon": best, "stocks": list(stocks), "earned_by_horizon": {str(h): float(v) for h, v in earned.items()},
-              "models": {s: {"threshold": table[f"{s}-h{best}"]["threshold"],
-                             "line_cut": table[f"{s}-h{best}"]["line"]["cut"],
-                             "network_cut": table[f"{s}-h{best}"]["network"]["cut"],
-                             "line_sha256": digest(out / f"{s}-h{best}" / "line.npz"),
-                             "network_sha256": digest(out / f"{s}-h{best}" / "network.qbm")} for s in stocks}}
+    earned = {}
+    for h in HORIZONS:
+        of = {m: {s: e[m] for s, e in table[h]["stocks"].items()} for m in ("line", "network")}
+        v = verdict(of["network"], of["line"])
+        earned[h] = {"line": v["line_after_costs"], "network": v["network_after_costs"]}
+    best = max(earned, key=lambda h: max(earned[h].values()))
+    folder = out / f"h{best}"
+    frozen = {"horizon": best, "after_costs_on_16_december": {str(h): v for h, v in earned.items()},
+              "models": {s: {"threshold": e["threshold"], "line_cut": e["line"]["cut"], "network_cut": e["network"]["cut"],
+                             "line_sha256": digest(folder / f"{s}-line.npz"), "network_sha256": digest(folder / f"{s}.qbm")}
+                         for s, e in table[best]["stocks"].items()}}
     (out / "frozen.json").write_text(json.dumps(frozen, indent=1))
-    print("frozen:", json.dumps(frozen["earned_by_horizon"]), "horizon", best, flush=True)
+    print("frozen:", json.dumps(frozen["after_costs_on_16_december"]), "horizon", best, flush=True)
     return frozen
+
+
+def network_chances(path: pathlib.Path, stock: Stock, view: dict, labels: np.ndarray) -> np.ndarray:
+    """Reads the exported file, so what is scored is what would run live."""
+    network, header = export.read_model(path)
+    rows = torch.from_numpy(export.normalise(stock.x, header))
+    return softmax(scores(network, Windows(rows, torch.from_numpy(view["rows"] - WINDOW + 1), torch.from_numpy(labels), WINDOW)))
 
 
 # --- The one test ---------------------------------------------------------
@@ -262,18 +288,18 @@ def apply_frozen(data: pathlib.Path, out: pathlib.Path, days) -> dict:
     """Scores the frozen models on `days`. Nothing is fitted or chosen here."""
     frozen = json.loads((out / "frozen.json").read_text())
     h, scored = frozen["horizon"], {"line": {}, "network": {}}
+    folder = out / f"h{h}"
     for symbol, m in frozen["models"].items():
-        folder = out / f"{symbol}-h{h}"
-        if digest(folder / "network.qbm") != m["network_sha256"] or digest(folder / "line.npz") != m["line_sha256"]:
+        line_file, network_file = folder / f"{symbol}-line.npz", folder / f"{symbol}.qbm"
+        if digest(network_file) != m["network_sha256"] or digest(line_file) != m["line_sha256"]:
             raise SystemExit(f"the model of {symbol} is not the frozen one")
         stock = Stock(data, symbol, days)
         view = stock.view(h)
         y = to_labels(view["change"], m["threshold"])
-        with np.load(folder / "line.npz") as f:
+        with np.load(line_file) as f:
             line = dict(f)
-        network, header = export.read_model(folder / "network.qbm")
         p = {"line": line_chances(line, stock.line_inputs()[view["rows"]]),
-             "network": softmax(scores(network, windows(export.normalise(stock.x, header), view, y)))}
+             "network": network_chances(network_file, stock, view, y)}
         for name, chances in p.items():
             scored[name][symbol] = score(chances, y, m[f"{name}_cut"], view)
     return {"horizon": h, **scored, "verdict": verdict(scored["network"], scored["line"])}
@@ -284,7 +310,7 @@ def write_results(r: dict, days, final_run: bool) -> None:
     data = f"Nasdaq ITCH, {stocks}, tested on {' and '.join(days)}"
     settings = (f"trained on {TRAIN[0]} to {TRAIN[-1]}, settings chosen on {CHOOSE[0]}, a row every 10 book changes, "
                 f"{h} rows ahead, seed {NETWORK.seed}" + ("" if final_run else "; NOT the final run"))
-    titles = {"line": "Straight line on order flow", "network": f"Small MLPLOB, window {WINDOW}"}
+    titles = {"line": "Straight line on order flow, one per stock", "network": f"Small MLPLOB, window {WINDOW}, one for all stocks"}
     entries = []
     for name, title in titles.items():
         s = list(r[name].values())
@@ -312,29 +338,21 @@ def write_results(r: dict, days, final_run: bool) -> None:
 
 def demo(data: pathlib.Path, out: pathlib.Path, models: pathlib.Path) -> None:
     """The model of the public site. It never saw a real price."""
-    h, cfg = 50, Settings(round_windows=32_768, max_rounds=8, patience=3)
+    h, cfg = 10, Settings(round_windows=65_536, max_rounds=8, patience=2)
     folders = sorted(p.name for p in data.iterdir() if p.is_dir())
     kept = {"train": folders[:-2], "val": folders[-2:-1], "test": folders[-1:]}
-    # One model for all three invented stocks, so each stock-day counts as a day of its own.
+    # One model for all three invented stocks. Each has its own threshold, because their prices differ so much.
     parts = {k: [Stock(data, s, days) for s in ("ACME", "BOLT", "CRUX")] for k, days in kept.items()}
-    mean, std = standard(np.concatenate([s.x for s in parts["train"]]))
-    threshold = float(np.mean(np.abs(np.concatenate([s.view(h)["change"] for s in parts["train"]]))) / 2)
-    sets = {}
-    for k, stocks in parts.items():
-        x, starts, labels, offset = [], [], [], 0
-        for s in stocks:
-            v = s.view(h)
-            x.append((s.x - mean) / std), starts.append(offset + v["rows"] - WINDOW + 1)
-            labels.append(to_labels(v["change"], threshold))
-            offset += len(s.x)
-        sets[k] = Windows(torch.from_numpy(np.concatenate(x)), torch.from_numpy(np.concatenate(starts)),
-                          torch.from_numpy(np.concatenate(labels)), WINDOW)
+    scale = standard(np.concatenate([s.x for s in parts["train"]]))
+    thresholds = [half_threshold(s, h) for s in parts["train"]]
+    sets = {k: pooled(stocks, [scale] * 3, thresholds, h) for k, stocks in parts.items()}
     network = new_network()
     fit(network, sets["train"], sets["val"], cfg, out / "demo")
-    guess = scores(network, sets["test"]).argmax(1)
-    f1 = float(macro_f1(confusion(sets["test"].labels.numpy(), guess)))
-    print(f"made-up test day: macro F1 {f1:.1f}", flush=True)
-    export.write_model(models / "demo.qbm", network, names(), mean, std,
+    truth = sets["test"].labels.numpy()
+    f1 = float(macro_f1(confusion(truth, scores(network, sets["test"]).argmax(1))))
+    always = max(float(macro_f1(confusion(truth, np.full_like(truth, k)))) for k in range(3))
+    print(f"made-up test day: macro F1 {f1:.1f}; always the same answer: {always:.1f}", flush=True)
+    export.write_model(models / "demo.qbm", network, names(), *scale,
                        f"made-up days only (le::demo::make_day), {h} rows ahead, a row every 10 book changes; "
                        f"macro F1 {f1:.1f} on a made-up day it never saw")
     rows = parts["test"][0].x

@@ -31,7 +31,7 @@ inline std::array<std::string, kRowFeatures> row_feature_names() {
         names[4 * m + 2] = "bid_distance_" + n;
         names[4 * m + 3] = "bid_size_" + n;
     }
-    constexpr const char* rest[] = {"mid_change", "flow_level_1", "flow_levels_2_5",
+    constexpr const char* rest[] = {"mid_change",       "flow_level_1",  "flow_levels_2_5",
                                     "flow_levels_6_10", "signed_trades", "time_gap"};
     std::copy(std::begin(rest), std::end(rest), names.begin() + 4 * kFlowLevels);
     return names;
@@ -53,8 +53,9 @@ public:
     void update(std::uint64_t ts, const Depth& now, OnRow&& on_row) {
         if (now == last_) return;
         for (std::size_t m = 0; m < kFlowLevels; ++m)
-            flow_[m == 0 ? 0 : m < 5 ? 1 : 2] +=
-                level_flow(last_.bid[m], last_.ask[m], now.bid[m], now.ask[m]);
+            flow_[m == 0  ? 0
+                  : m < 5 ? 1
+                          : 2] += level_flow(last_.bid[m], last_.ask[m], now.bid[m], now.ask[m]);
         last_ = now;
         if (!now.two_sided() || ++count_ < every_) return;
         count_ = 0;
@@ -68,9 +69,11 @@ public:
         rest[2] = squash(flow_[1]);
         rest[3] = squash(flow_[2]);
         rest[4] = squash(trades_);
-        rest[5] = first ? 0.0F : static_cast<float>(std::log1p(static_cast<double>(ts - row_ts_) / 1e6));
+        rest[5] =
+            first ? 0.0F : static_cast<float>(std::log1p(static_cast<double>(ts - row_ts_) / 1e6));
         row_mid2_ = now.mid2(), row_ts_ = ts, trades_ = 0, flow_ = {};
-        if (!first) on_row(static_cast<const FlowRow&>(row));  // the first has nothing to compare with
+        if (!first)
+            on_row(static_cast<const FlowRow&>(row));  // the first has nothing to compare with
     }
 
 private:

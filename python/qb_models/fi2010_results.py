@@ -6,7 +6,7 @@ import pathlib
 import numpy as np
 
 from . import results
-from .fi2010 import HORIZONS
+from .fi2010 import HORIZONS, group_check, load
 
 LOBCAST = ("Prata et al. (2023), LOBCAST, re-run on FI-2010", "https://arxiv.org/pdf/2308.01915")
 BERTI = ("Berti and Kasneci (2025), FI-2010 table", "https://arxiv.org/html/2502.15757v3")
@@ -65,12 +65,25 @@ def entries(runs: dict[tuple[str, int], dict]) -> list[dict]:
     return out
 
 
+def group_entry(checks: dict[str, dict]) -> dict:
+    """The grouping trap: a network can give other answers when rows are scored in other groups."""
+    windows, changed = sum(c["windows"] for c in checks.values()), sum(c["changed"] for c in checks.values())
+    note = "; ".join(f"{k}: largest difference of a score {c['largest_difference']:.1g}" for k, c in checks.items())
+    return results.result("fi-2010", "fi2010-group-size", "Decisions that change between groups of 1 and 64 windows",
+                          "changed decisions", f"of {windows:,}", better="lower", own=results.number(changed, None, note),
+                          data=DATA, settings="PyTorch, 32-bit numbers, windows spread evenly over the test days")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--data", type=pathlib.Path, default="/data/fi2010")
     p.add_argument("--out", type=pathlib.Path, default="/data/models/fi2010")
     a = p.parse_args()
     runs = {(r["model"], r["horizon"]): r for r in (json.loads(f.read_text()) for f in sorted(a.out.glob("*-h*.json")))}
+    data = load(a.data)
     out = entries(runs)
+    out.append(group_entry({f"{m}, {h} events": group_check(a.out, m, h, data)
+                            for m, h in sorted(runs) if m != "logistic" and h == 10}))
     results.write("fi-2010.json", out)
     results.write("curves/fi-2010.json", {
         "data": DATA, "unit": "macro F1 on the validation part, in percent, after each round of training",
@@ -79,7 +92,7 @@ def main() -> None:
                   "val_loss": [round(e["val_loss"], 4) for e in r["log"]["rounds"]]}
                  for (m, h), r in sorted(runs.items()) if "log" in r]})
     for r in out:
-        got = r["reproduced"]
+        got = r["reproduced"] or r["own"]
         print(f"{r['id']:28} published {r['published'] and r['published']['value']}  "
               f"ours {got and round(got['value'], 2)} +- {got and got['error']}  {r['status']}")
 

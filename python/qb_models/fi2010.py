@@ -25,11 +25,11 @@ LABELS = ("up", "flat", "down")   # 1, 2, 3 in the files
 FEATURES = 144                    # the first 40 are ten levels of ask price, ask size, bid price, bid size
 MODELS = {
     # name: (build, window, features, settings)
-    "mlplob": (lambda: MLPLOB(384, FEATURES), 384, FEATURES, Settings()),
-    "mlplob-small": (lambda: MLPLOB(128, FEATURES), 128, FEATURES, Settings()),
+    "mlplob": (lambda: MLPLOB(384, FEATURES), 384, FEATURES, Settings(round_windows=32_768, max_rounds=12, patience=3)),
+    "mlplob-small": (lambda: MLPLOB(128, FEATURES), 128, FEATURES, Settings(max_rounds=10)),
     # The source study trains DeepLOB for 100 epochs at a learning rate of 0.01 (with a huge
     # Adam epsilon of 1 in the public code). We cannot afford that many, so: ordinary Adam at 0.001.
-    "deeplob": (DeepLOB, 100, 40, Settings(lr=1e-3)),
+    "deeplob": (DeepLOB, 100, 40, Settings(lr=1e-3, round_windows=32_768, max_rounds=14, patience=3)),
 }
 
 
@@ -64,6 +64,18 @@ def report(truth: np.ndarray, guess: np.ndarray) -> dict:
     return {"f1": float(macro_f1(counts)), "f1_error": f1_error(truth, guess),
             "accuracy": float(100 * np.trace(counts) / counts.sum()), "test_windows": len(truth),
             "confusion": counts.tolist()}
+
+
+def group_check(folder: pathlib.Path, name: str, horizon: int, data: dict, count: int = 4096) -> dict:
+    """Scores the same test windows one at a time and 64 at a time. The decisions must not change."""
+    build, size, features, _ = MODELS[name]
+    model = build()
+    model.load_state_dict(torch.load(folder / f"{name}-h{horizon}" / "best.pt", weights_only=True)["weights"])
+    test = windows(data["test"], horizon, size, features)
+    some = test.every(len(test) // count)
+    alone, together = scores(model, some, batch=1), scores(model, some, batch=64)
+    return {"windows": len(some), "changed": int((alone.argmax(1) != together.argmax(1)).sum()),
+            "largest_difference": float(np.abs(alone - together).max())}
 
 
 def run_network(name: str, horizon: int, data: dict, out: pathlib.Path) -> dict:

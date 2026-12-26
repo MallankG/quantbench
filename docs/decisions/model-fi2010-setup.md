@@ -18,8 +18,8 @@ So our DeepLOB may be compared with LOBCAST's 71.4 average, and our MLPLOB with 
 
 ## What we changed, because we have a CPU and no GPU
 
-- **Training goes in rounds of 65,536 random windows**, about a third of a pass over the data. After each round the validation part is scored. Neighbouring windows share all but one row, so skipping some of them loses less than it seems.
-- **Stop** after 4 rounds without a better validation loss, or after 16 rounds. The rate is halved after each round without progress.
+- **Training goes in rounds of random windows**: 32,768 of them, about a sixth of a pass over the data (65,536 for the small MLPLOB). After each round the validation part is scored. Neighbouring windows share all but one row, so skipping some of them loses less than it seems.
+- **Stop** after 3 or 4 rounds without a better validation loss, or after 10 to 14 rounds. The exact numbers stand next to each score. The rate is halved after each round without progress.
 - **DeepLOB uses ordinary Adam at 0.001.** The original uses 0.01 with a very large epsilon of 1, which behaves like slow plain gradient descent and needs around a hundred passes. We cannot afford these.
 - **16-bit numbers (bfloat16) in training.** This CPU has special instructions for them. The final score uses 32-bit numbers.
 - **The full test set is always scored**, all 139,000 windows or so, even though training sees a sample.
