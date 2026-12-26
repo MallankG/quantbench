@@ -245,9 +245,9 @@ TEST(BacktestEngine, MoneyAndSharesAddUp) {
             EXPECT_EQ(causes, passive + closing);
             EXPECT_EQ(r.stats.passive_shares, passive);
             EXPECT_GT(passive, 0U) << name;
-            EXPECT_NEAR(
-                r.pnl_before - r.pnl_after,
-                static_cast<double>(passive) * -0.002 + static_cast<double>(closing) * 0.003, 1e-9);
+            EXPECT_NEAR(r.pnl_before - r.pnl_after,
+                        static_cast<double>(passive) * 0.001 + static_cast<double>(closing) * 0.004,
+                        1e-9);
             EXPECT_LE(r.curve.size(), 600U);
             EXPECT_EQ(r.curve.back().value, r.gross);
         }

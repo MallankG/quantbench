@@ -136,6 +136,8 @@ public:
         return ahead;
     }
 
+    // The real order with this id, or nullptr.
+    const le::OrderNode* order(OrderId id) const noexcept { return builder_.market().order(id); }
     const BookBuilder& builder() const noexcept { return builder_; }
     le::Bbo bbo() const noexcept { return builder_.bbo(); }
     bool trading() const noexcept { return builder_.trading(); }
@@ -143,7 +145,6 @@ public:
 
 private:
     const le::OrderPool& pool() const noexcept { return builder_.market().pool(); }
-    const le::OrderNode* order(OrderId id) const noexcept { return builder_.market().order(id); }
     std::size_t slot(const le::OrderNode* o) const noexcept {
         return static_cast<std::size_t>(o - &pool()[0]);
     }

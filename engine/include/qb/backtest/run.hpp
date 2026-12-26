@@ -30,13 +30,15 @@ struct BacktestRequest {
     double skew_per_100 = 0.001;    // maker, maker_ofi: shift per 100 shares held
     double signal_move = 0.002;     // maker_ofi: predicted move for one queue of extra buying
     double signal_half_life = 1.0;  // maker_ofi: seconds
-    double gamma = 0.001;           // avellaneda_stoikov: dislike of risk, per 100 shares
+    double gamma = 0.01;            // avellaneda_stoikov: dislike of risk, per 100 shares
     double sigma = 0;               // avellaneda_stoikov: dollars in one second; 0 = learn it
     double k = 0;                   // avellaneda_stoikov: per dollar; 0 = learn it
 
     double latency_us = 100;
-    double fee_per_share = -0.002;  // when somebody trades with our quote; negative = paid to us
-    double taker_fee_per_share = 0.003;  // when we close the position at the end
+    // Our assumption, not a price list: a small trader pays a broker more than the
+    // exchange gives back for posting orders. A negative fee is money paid to us.
+    double fee_per_share = 0.001;        // when somebody trades with our quote
+    double taker_fee_per_share = 0.004;  // when we close the position at the end
     FillRule fill_rule = FillRule::Queue;
     std::string from = "09:31", to = "15:55";
 
