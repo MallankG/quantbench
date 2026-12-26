@@ -305,14 +305,27 @@ def apply_frozen(data: pathlib.Path, out: pathlib.Path, days) -> dict:
     return {"horizon": h, **scored, "verdict": verdict(scored["network"], scored["line"])}
 
 
-def write_results(r: dict, days, final_run: bool) -> None:
+QUESTION = "Does the network beat the straight line after costs?"
+TITLES = {"line": "Straight line on order flow, one per stock", "network": f"Small MLPLOB, window {WINDOW}, one for all stocks"}
+
+
+def write_waiting() -> None:
+    """Until the final run there is no score, and the results file says so."""
+    ids = {"own-days-verdict": (QUESTION, "1 = keep it, 0 = drop it", "yes or no")}
+    for name, title in TITLES.items():
+        ids[f"own-days-f1-{name}"] = f"{title}: up, flat or down", "macro F1", "percent"
+        ids[f"own-days-cost-{name}"] = f"{title}: average signal after paying half the spread", "earned per signal", "half spreads"
+    why = f"All choices are frozen. The one test needs both days, {TEST[0]} and {TEST[1]}: scripts/train_own_days.sh --final"
+    results.write("own-days.json", [results.result("own-days", i, *text, data="", settings="", why=why) for i, text in ids.items()])
+
+
+def write_results(r: dict, days) -> None:
     h, stocks = r["horizon"], ", ".join(r["line"])
     data = f"Nasdaq ITCH, {stocks}, tested on {' and '.join(days)}"
     settings = (f"trained on {TRAIN[0]} to {TRAIN[-1]}, settings chosen on {CHOOSE[0]}, a row every 10 book changes, "
-                f"{h} rows ahead, seed {NETWORK.seed}" + ("" if final_run else "; NOT the final run"))
-    titles = {"line": "Straight line on order flow, one per stock", "network": f"Small MLPLOB, window {WINDOW}, one for all stocks"}
+                f"{h} rows ahead, seed {NETWORK.seed}")
     entries = []
-    for name, title in titles.items():
+    for name, title in TITLES.items():
         s = list(r[name].values())
         f1 = np.mean([v["f1"] for v in s])
         error = np.sqrt(np.sum([v["f1_error"] ** 2 for v in s])) / len(s)
@@ -327,7 +340,7 @@ def write_results(r: dict, days, final_run: bool) -> None:
                                       settings=settings + f"; signals: the most certain {SHARE:.0%}, cut set on {CHOOSE[0]}"))
     kept = r["verdict"]["keep_network"]
     entries.append(results.result(
-        "own-days", "own-days-verdict", "Does the network beat the straight line after costs?", "1 = keep it, 0 = drop it", "yes or no",
+        "own-days", "own-days-verdict", QUESTION, "1 = keep it, 0 = drop it", "yes or no",
         better="none", own=results.number(int(kept), None, "network minus line on each test day, in half spreads: "
                                           + ", ".join(f"{g:+.3f}" for g in r["verdict"]["network_minus_line_by_day"])),
         data=data, settings=settings))
@@ -376,6 +389,7 @@ def main() -> None:
         demo(a.data, a.out, a.models)
     elif a.command == "tune":
         tune(a.data, a.out, a.stocks.split(","))
+        write_waiting()
     elif a.claim:
         claim_final_run(a.out / "FINAL_RUN.json", a.again)
     else:
@@ -383,7 +397,7 @@ def main() -> None:
             raise SystemExit("claim the final run first: scripts/train_own_days.sh --final does both")
         r = apply_frozen(a.data, a.out, TEST)
         (a.out / "final.json").write_text(json.dumps(r, indent=1))
-        write_results(r, TEST, True)
+        write_results(r, TEST)
         print(json.dumps(r["verdict"], indent=1))
 
 
