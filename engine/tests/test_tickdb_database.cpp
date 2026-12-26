@@ -2,10 +2,13 @@
 #include <gtest/gtest.h>
 #include <signal.h>
 #include <sys/ptrace.h>
+#include <sys/syscall.h>
+#include <sys/user.h>
 #include <sys/wait.h>
 
 #include <fstream>
 #include <map>
+#include <random>
 #include <thread>
 
 #include "le/demo/replay.hpp"
@@ -85,18 +88,21 @@ TEST(TickDb, ADayComesBackExactly) {
 TEST(TickDb, VerifyAcceptsTheDayAndNoOther) {
     const auto bytes = le::demo::make_day(13, 2);
     const Day day = read_day(bytes);
-    const auto verify = [&](const Day& stored) {
+    const auto verify = [&](const Day& stored, std::uint64_t full_every = 64) {
         TempDir dir;
         write_day(dir.path(), "2025-01-02", stored);
         const Database db(dir.path());
-        return DayVerifier(db, "2025-01-02", 1U << 16).run(bytes.data(), bytes.size());
+        return DayVerifier(db, "2025-01-02", 1U << 16, full_every)
+            .run(bytes.data(), bytes.size());
     };
-    const VerifyReport r = verify(day);
+    const VerifyReport r = verify(day), all = verify(day, 1);
     std::uint64_t events = 0;
     for (const auto& [symbol, list] : day.events) events += list.size();
     EXPECT_EQ(r.events, events);
-    EXPECT_GT(r.sides_compared, events / 2);
-    EXPECT_GT(r.levels_compared, r.sides_compared);
+    EXPECT_EQ(all.sides_compared, all.changes_compared);
+    EXPECT_EQ(r.changes_compared, all.changes_compared);
+    EXPECT_EQ(r.sides_compared, r.changes_compared / 64);
+    EXPECT_GT(all.levels_compared, all.sides_compared);
 
     const auto lie = [&](auto&& change) {
         Day wrong = day;
@@ -112,6 +118,26 @@ TEST(TickDb, VerifyAcceptsTheDayAndNoOther) {
         extra.seq += 1'000'000;
         e.push_back(extra);
     });
+}
+
+TEST(TickDb, SharesAtAPrice) {
+    le::OrderPool pool(1000);
+    for (const Price tick : {100, 1}) {  // the ladder has a coarse and a fine grid
+        le::SideLadder side;
+        std::map<std::int32_t, std::uint64_t> want;
+        std::mt19937_64 rng(14);
+        for (int i = 0; i < 300; ++i) {
+            const auto key = static_cast<std::int32_t>(500'000 + tick * static_cast<int>(rng() % 9'000));
+            const le::OrderIdx o = pool.allocate();
+            pool[o] = {1, le::kNil, le::kNil, key, 10, 0, 1, Side::Buy, false};
+            side.append(pool, o, key);
+            want[key] += 10;
+        }
+        for (std::int32_t key = 499'000; key < 500'000 + tick * 9'100; key += tick) {
+            const auto it = want.find(key);
+            ASSERT_EQ(shares_at(side, key), it == want.end() ? 0 : it->second) << key;
+        }
+    }
 }
 
 TEST(TickDb, StatsCoverEveryBlock) {
@@ -194,10 +220,14 @@ TEST(TickDb, WritingADayAgainReplacesIt) {
 }
 
 // Runs `body` in a child process and kills it after `stops` entries to or exits
-// from the kernel (0: never). Returns how many there were. Counting system
-// calls instead of time hits the same moments on every machine.
+// from the kernel (0: never). Returns how many there were, and at which of them
+// the day got its name. Counting system calls instead of time hits the same
+// moments on every machine.
+struct Stops {
+    int all = 0, at_rename = 0;
+};
 template <class F>
-int run_and_kill(int stops, F&& body) {
+Stops run_and_kill(int stops, F&& body) {
     const pid_t child = fork();
     if (child == 0) {
         ptrace(PTRACE_TRACEME, 0, nullptr, nullptr);
@@ -207,14 +237,19 @@ int run_and_kill(int stops, F&& body) {
     }
     int status = 0;
     waitpid(child, &status, 0);
+    Stops seen;
     for (int n = 1;; ++n) {
         ptrace(PTRACE_SYSCALL, child, nullptr, nullptr);
         waitpid(child, &status, 0);
-        if (WIFEXITED(status) || WIFSIGNALED(status)) return n;
+        seen.all = n;
+        if (WIFEXITED(status) || WIFSIGNALED(status)) return seen;
+        user_regs_struct registers{};
+        ptrace(PTRACE_GETREGS, child, nullptr, &registers);
+        if (registers.orig_rax == SYS_renameat2 && seen.at_rename == 0) seen.at_rename = n;
         if (n != stops) continue;
         kill(child, SIGKILL);
         waitpid(child, &status, 0);
-        return n;
+        return seen;
     }
 }
 // Whatever the moment a writer dies, a reader finds the complete old day or the
@@ -233,22 +268,23 @@ TEST(TickDb, KilledWriterLeavesTheOldOrTheNewDay) {
     };
     const auto write_new = [&] { write_day(dir.path(), "2025-01-02", new_day); };
     write_day(dir.path(), "2025-01-02", old_day);
-    const int total = run_and_kill(0, write_new);
+    const Stops full = run_and_kill(0, write_new);
     ASSERT_TRUE(holds(new_day));
-    ASSERT_GT(total, 100);
+    ASSERT_GT(full.at_rename, 20);
+    // 16 moments spread over the run, and every one around the rename.
+    std::vector<int> moments;
+    for (int i = 0; i < 16; ++i) moments.push_back(1 + full.all * i / 16);
+    for (int i = -20; i < 20; ++i) moments.push_back(full.at_rename + i);
     int saw_old = 0, saw_new = 0;
-    // Ten moments spread over the run, then every one of the last 40, where the
-    // day gets its name.
-    const int last = total - 40;
-    for (int stop = 1; stop < total; stop = stop < last ? std::min(stop + total / 10, last) : stop + 1) {
+    for (const int stop : moments) {
         write_day(dir.path(), "2025-01-02", old_day);
         run_and_kill(stop, write_new);
         const bool is_old = holds(old_day), is_new = holds(new_day);
-        ASSERT_NE(is_old, is_new) << "killed at " << stop << " of " << total;
+        ASSERT_NE(is_old, is_new) << "killed at " << stop << " of " << full.all;
         saw_old += is_old, saw_new += is_new;
     }
-    EXPECT_GT(saw_old, 5);
-    EXPECT_GT(saw_new, 5);
+    EXPECT_GE(saw_old, 20);
+    EXPECT_GE(saw_new, 19);
     // The next writer cleans up what the dead ones left.
     write_new();
     EXPECT_FALSE(std::filesystem::exists(dir.path() + "/.2025-01-02.tmp"));

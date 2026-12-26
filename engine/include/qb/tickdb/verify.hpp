@@ -10,8 +10,20 @@
 
 namespace qb {
 
+// Shares resting at one price, 0 when nobody is there. `key` as in the ladder:
+// bigger is better.
+inline std::uint64_t shares_at(const le::SideLadder& side, std::int32_t key) {
+    if (side.empty() || key > side.best_key()) return 0;
+    std::int32_t at = side.best_key();
+    const le::Level* level = &side.best_level();
+    // Start one cent better than `key`, not at the best price: that may be far.
+    if (key < at - le::kPennyTick) at = key + le::kPennyTick, level = side.next_worse(at);
+    while (level && at > key) level = side.next_worse(at);
+    return level && at == key ? level->qty : 0;
+}
+
 // All levels of one side, best to worst, as two arrays. That is faster to
-// compare than walking two ladders in step, and it happens after every message.
+// compare than walking two ladders in step.
 class FlatSide {
 public:
     void read(const le::SideLadder& side) {
@@ -54,6 +66,7 @@ inline bool same_orders(const le::MarketBook& a, const le::SideLadder& x, const 
 
 struct VerifyReport {
     std::uint64_t messages = 0, events = 0, quotes = 0, trades = 0;
+    std::uint64_t changes_compared = 0; // best prices, and every level that a message changed
     std::uint64_t sides_compared = 0;   // all levels of the side that a message changed
     std::uint64_t levels_compared = 0;  // in all of those together
     std::uint64_t books_compared = 0;   // both sides, down to every single order
@@ -62,18 +75,23 @@ struct VerifyReport {
 // Reads the file and the database side by side. The file goes straight into
 // LatencyEngine's book. The database's stocks are merged back into the order of
 // the file by `seq`, and each has a book of its own, built from its rows alone.
-// After every message both books of that stock must have the same best prices,
-// and the same price and shares at EVERY level of the side that it changed. (No
-// message changes both sides.) Now and then every order in every queue is
-// compared too.
+//
+// After every message, both books of that stock must have the same best prices
+// and the same shares at each price that the message touched. A book cannot
+// become different in any other place, so this covers all levels. To not only
+// trust that argument, ALL levels of the changed side are compared after every
+// `full_every`-th message (1: after every one, which takes about ten times
+// longer), and every single order in every queue now and then.
+//
 // Quotes and trades must be the ones that those books produce.
 // Throws at the first difference.
 class DayVerifier {
 public:
     static constexpr std::uint64_t kCompareOrdersEvery = 1'000'000;  // messages
 
-    DayVerifier(const Database& db, std::string day, std::uint32_t max_orders)
-        : raw_(max_orders * 4) {
+    DayVerifier(const Database& db, const std::string& day, std::uint32_t max_orders,
+                std::uint64_t full_every)
+        : raw_(max_orders * 4), full_every_(full_every) {
         auto symbols = db.symbols(day);
         symbols.emplace_back(kMarketSymbol);
         for (const std::string& s : symbols) {
@@ -135,24 +153,29 @@ private:
             next_.push({seq, index});
         }
         if (locate == 0) return;
-        const int side = changed_side(s.book, got);
+        // The order has to be looked up before the event takes it away.
+        const le::OrderNode* old = s.book.market().order(got.order_id);
+        const bool is_add = got.type == EventType::Add;
+        const bool changes_book = is_add || old != nullptr;
+        const Side side = is_add ? static_cast<Side>(got.side) : old ? old->side : Side::Buy;
+        const Price old_price = old ? old->price : got.price;
         s.book.apply(got, [&](const Quote& q) { compare_row(s.quotes, q, quote_at), ++report_.quotes; },
                      [&](const Trade& t) { compare_row(s.trades, t, trade_at), ++report_.trades; });
         require(raw_.bbo(locate) == s.book.bbo(), "best prices differ");
         require(raw_.trading(locate) == s.book.trading(), "trading states differ");
-        if (side < 0) return;
+        if (!changes_book) return;
         const le::Book *a = raw_.book(locate), *b = s.book.book();
         require(a && b, "a book is missing");
-        left_.read(a->sides[side]), right_.read(b->sides[side]);
+        for (const Price price : {old_price, got.price}) {
+            const std::int32_t key = le::price_to_key(side, price);
+            require(shares_at(a->side(side), key) == shares_at(b->side(side), key),
+                    "the shares at a price differ");
+        }
+        if (++report_.changes_compared % full_every_ != 0) return;
+        left_.read(a->side(side)), right_.read(b->side(side));
         require(left_ == right_, "price levels differ");
         ++report_.sides_compared;
         report_.levels_compared += left_.levels();
-    }
-    // Before the event happens. -1: it leaves the book alone.
-    static int changed_side(const BookBuilder& book, const Event& e) {
-        if (e.type == EventType::Add) return e.side;
-        const le::OrderNode* o = book.market().order(e.order_id);
-        return o ? static_cast<int>(o->side) : -1;
     }
     template <class Row, class At>
     void compare_row(TableCursor& c, const Row& want, At&& at) {
@@ -180,6 +203,7 @@ private:
     using Next = std::pair<std::uint64_t, std::size_t>;  // seq, stock
     std::priority_queue<Next, std::vector<Next>, std::greater<>> next_;
     std::map<le::SymbolId, std::string> names_;
+    std::uint64_t full_every_;
     FlatSide left_, right_;
     VerifyReport report_;
 };

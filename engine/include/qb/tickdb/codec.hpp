@@ -257,26 +257,27 @@ void write_packed(std::span<const std::int64_t> v, const Plan& plan, Kind kind, 
 // list starts, and `out` already holds all values without it.
 inline void patch(const std::uint8_t* p, std::uint32_t exceptions, std::uint32_t rest_bits,
                   std::uint32_t width, std::uint32_t scale, std::int64_t* out) noexcept {
-    std::uint8_t from_bits[kMini + 1];
-    const std::uint8_t *where = p, *rest = p + where_bytes(exceptions);
-    if (exceptions > kMini / 8) {
-        std::uint32_t found = 0;
-        for (std::uint32_t w = 0; w < kMini / 64; ++w) {
-            std::uint64_t rows;
-            std::memcpy(&rows, p + w * 8, 8);
-            for (; rows != 0; rows &= rows - 1)
-                from_bits[found++] = static_cast<std::uint8_t>(w * 64 + static_cast<std::uint32_t>(
-                                                                            std::countr_zero(rows)));
-        }
-        // Only a damaged block has another number of rows than it says.
-        exceptions = std::min(exceptions, found);
-        where = from_bits;
-    }
+    const std::uint8_t* rest = p + where_bytes(exceptions);
     const std::uint32_t odd = odd_bits(scale);
     const std::uint64_t odd_mask = (std::uint64_t{1} << odd) - 1;
-    for (std::uint32_t e = 0; e < exceptions; ++e) {
-        const std::uint64_t missing = get_bits(rest, std::size_t{e} * rest_bits, rest_bits);
-        out[where[e]] = s(u(out[where[e]]) + scale * (missing >> odd << width) + (missing & odd_mask));
+    std::size_t at = 0;
+    const auto add = [&](std::size_t row) {
+        const std::uint64_t missing = get_bits(rest, at, rest_bits);
+        at += rest_bits;
+        out[row] = s(u(out[row]) + (missing >> odd << width) * scale + (missing & odd_mask));
+    };
+    if (exceptions <= kMini / 8) {
+        for (std::uint32_t e = 0; e < exceptions; ++e) add(p[e]);
+        return;
+    }
+    // A damaged block can have more bits set than exceptions. The list would
+    // then be read past its end, so `at` stops there.
+    const std::size_t end = std::size_t{exceptions} * rest_bits;
+    for (std::size_t w = 0; w < kMini / 64; ++w) {
+        std::uint64_t rows;
+        std::memcpy(&rows, p + w * 8, 8);
+        for (; rows != 0 && at < end; rows &= rows - 1)
+            add(w * 64 + static_cast<std::size_t>(std::countr_zero(rows)));
     }
 }
 

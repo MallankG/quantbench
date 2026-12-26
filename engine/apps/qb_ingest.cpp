@@ -1,7 +1,7 @@
 // Turns one day of Nasdaq's ITCH file into the tick database, or proves that an
 // earlier run did it without losing anything.
 //   qb_ingest --file X.itch --db DIR --day 2025-12-08
-//   qb_ingest --file X.itch --db DIR --day 2025-12-08 --verify
+//   qb_ingest --file X.itch --db DIR --day 2025-12-08 --verify [--full-every 64]
 #include <chrono>
 #include <cstdio>
 #include <map>
@@ -14,10 +14,12 @@ using namespace qb;
 struct Options {
     std::string file, db, day;
     bool verify = false;
+    std::string full_every = "64";  // see DayVerifier
 };
 [[noreturn]] void usage(const std::string& problem) {
     std::fprintf(stderr,
-                 "%s\nusage: qb_ingest --file X.itch --db DIR --day YYYY-MM-DD [--verify]\n",
+                 "%s\nusage: qb_ingest --file X.itch --db DIR --day YYYY-MM-DD "
+                 "[--verify [--full-every N]]\n",
                  problem.c_str());
     std::exit(2);
 }
@@ -26,12 +28,13 @@ Options read_options(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         const std::string name = argv[i];
         std::string* to = name == "--file" ? &o.file : name == "--db" ? &o.db
-                          : name == "--day" ? &o.day : nullptr;
+                          : name == "--day" ? &o.day : name == "--full-every" ? &o.full_every : nullptr;
         if (name == "--verify") o.verify = true;
         else if (!to) usage("unknown option " + name);
         else if (++i == argc) usage(name + " needs a value");
         else *to = argv[i];
     }
+    if (std::atoi(o.full_every.c_str()) < 1) usage("--full-every needs a number from 1 up");
     if (o.file.empty() || o.db.empty() || o.day.empty()) usage("--file, --db and --day are needed");
     return o;
 }
@@ -74,14 +77,16 @@ int verify(const Options& o) {
     file.will_read_in_order();
     const Database db(o.db);
     const VerifyReport r =
-        DayVerifier(db, o.day, WriterOptions{}.max_orders).run(file.data(), file.size());
+        DayVerifier(db, o.day, WriterOptions{}.max_orders,
+                    static_cast<std::uint64_t>(std::atoi(o.full_every.c_str())))
+            .run(file.data(), file.size());
     std::printf("%s: the same as the file. %.0f messages; %.0f events, %.0f quotes and %.0f trades "
-                "equal in every column\n  %.0f times all price levels of the changed side were equal "
-                "(%.0f levels), and %.0f times every order in a book. %.0f s\n",
-                o.day.c_str(), count(r.messages), count(r.events), count(r.quotes),
-                count(r.trades), count(r.sides_compared), count(r.levels_compared),
-                count(r.books_compared),
-                seconds_since(start));
+                "equal in every column\n",
+                o.day.c_str(), count(r.messages), count(r.events), count(r.quotes), count(r.trades));
+    std::printf("  best prices and changed levels equal after %.0f book changes; all levels of the "
+                "side after %.0f of them (%.0f levels); every order in a book %.0f times. %.0f s\n",
+                count(r.changes_compared), count(r.sides_compared), count(r.levels_compared),
+                count(r.books_compared), seconds_since(start));
     return 0;
 }
 }  // namespace

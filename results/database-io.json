@@ -1,0 +1,186 @@
+[
+ {
+  "better": "higher",
+  "id": "db-read-cold-mmap",
+  "metric": "read speed",
+  "name": "Reading a day from disk: memory-mapped",
+  "own": {
+   "error": null,
+   "value": 0.7017955029396413
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "db2dca8dd4e9",
+   "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 1.0% stayed), the disk's host may still cache"
+  },
+  "status": "done",
+  "suite": "database",
+  "unit": "GB/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "db-read-warm-mmap",
+  "metric": "read speed",
+  "name": "Reading a day from memory: memory-mapped",
+  "own": {
+   "error": null,
+   "value": 1.6261282165130428
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "db2dca8dd4e9",
+   "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 1.0% stayed), the disk's host may still cache"
+  },
+  "status": "done",
+  "suite": "database",
+  "unit": "GB/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "db-read-cold-mmap-hint",
+  "metric": "read speed",
+  "name": "Reading a day from disk: memory-mapped, telling the kernel to fetch the file ahead",
+  "own": {
+   "error": null,
+   "value": 0.5552980275071622
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "db2dca8dd4e9",
+   "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 1.0% stayed), the disk's host may still cache"
+  },
+  "status": "done",
+  "suite": "database",
+  "unit": "GB/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "db-read-warm-mmap-hint",
+  "metric": "read speed",
+  "name": "Reading a day from memory: memory-mapped, telling the kernel to fetch the file ahead",
+  "own": {
+   "error": null,
+   "value": 1.268343133545241
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "db2dca8dd4e9",
+   "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 1.0% stayed), the disk's host may still cache"
+  },
+  "status": "done",
+  "suite": "database",
+  "unit": "GB/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "db-read-cold-pread",
+  "metric": "read speed",
+  "name": "Reading a day from disk: ordinary reads of 256 KB",
+  "own": {
+   "error": null,
+   "value": 0.7072429030566407
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "db2dca8dd4e9",
+   "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 1.0% stayed), the disk's host may still cache"
+  },
+  "status": "done",
+  "suite": "database",
+  "unit": "GB/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "db-read-warm-pread",
+  "metric": "read speed",
+  "name": "Reading a day from memory: ordinary reads of 256 KB",
+  "own": {
+   "error": null,
+   "value": 1.4345062237003534
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "db2dca8dd4e9",
+   "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 1.0% stayed), the disk's host may still cache"
+  },
+  "status": "done",
+  "suite": "database",
+  "unit": "GB/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "db-read-cold-io-uring",
+  "metric": "read speed",
+  "name": "Reading a day from disk: io_uring, 32 reads of 256 KB at a time",
+  "own": {
+   "error": null,
+   "value": 0.6520445154994827
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "db2dca8dd4e9",
+   "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 1.0% stayed), the disk's host may still cache"
+  },
+  "status": "done",
+  "suite": "database",
+  "unit": "GB/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "db-read-warm-io-uring",
+  "metric": "read speed",
+  "name": "Reading a day from memory: io_uring, 32 reads of 256 KB at a time",
+  "own": {
+   "error": null,
+   "value": 1.0128430955403225
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "db2dca8dd4e9",
+   "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 1.0% stayed), the disk's host may still cache"
+  },
+  "status": "done",
+  "suite": "database",
+  "unit": "GB/s",
+  "why": ""
+ }
+]
