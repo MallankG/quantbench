@@ -220,9 +220,9 @@ TEST(TickDb, WritingADayAgainReplacesIt) {
 }
 
 // Runs `body` in a child process and kills it after `stops` entries to or exits
-// from the kernel (0: never). Returns how many there were, and at which of them
-// the day got its name. Counting system calls instead of time hits the same
-// moments on every machine.
+// from the calls that change the disk (0: never). Returns how many there were,
+// and at which of them the day got its name. Counting these calls instead of
+// time hits the same moments on every machine and in every kind of build.
 struct Stops {
     int all = 0, at_rename = 0;
 };
@@ -238,15 +238,19 @@ Stops run_and_kill(int stops, F&& body) {
     int status = 0;
     waitpid(child, &status, 0);
     Stops seen;
-    for (int n = 1;; ++n) {
+    for (;;) {
         ptrace(PTRACE_SYSCALL, child, nullptr, nullptr);
         waitpid(child, &status, 0);
-        seen.all = n;
         if (WIFEXITED(status) || WIFSIGNALED(status)) return seen;
         user_regs_struct registers{};
         ptrace(PTRACE_GETREGS, child, nullptr, &registers);
-        if (registers.orig_rax == SYS_renameat2 && seen.at_rename == 0) seen.at_rename = n;
-        if (n != stops) continue;
+        const auto call = static_cast<long>(registers.orig_rax);
+        if (call != SYS_write && call != SYS_fsync && call != SYS_mkdir && call != SYS_unlinkat &&
+            call != SYS_renameat2)
+            continue;
+        ++seen.all;
+        if (call == SYS_renameat2 && seen.at_rename == 0) seen.at_rename = seen.all;
+        if (seen.all != stops) continue;
         kill(child, SIGKILL);
         waitpid(child, &status, 0);
         return seen;
