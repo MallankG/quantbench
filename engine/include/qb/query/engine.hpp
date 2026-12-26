@@ -125,6 +125,7 @@ private:
     // Blocks that can hold a matching row, from the statistics alone.
     void find_units() {
         std::uint64_t rows = 0;
+        bool outside = false;
         const auto from = static_cast<std::int64_t>(plan_.from), to = static_cast<std::int64_t>(plan_.to);
         for (std::uint32_t p = 0; p < parts_.size(); ++p) {
             const Table& t = *parts_[p].table;
@@ -136,6 +137,7 @@ private:
                 const auto ts = t.stats(parts_[p].ts, b);
                 const bool carries = carry.carry != kNoRow && carry.block == b;
                 if (!carries && (ts.max < from || ts.min >= to)) continue;
+                outside |= std::max(ts.min, from) < kSessionOpen || std::min(ts.max, to - 1) >= kSessionClose;
                 reader.open(b);
                 if (!std::all_of(filters_.begin(), filters_.end(),
                                  [&](const Filter* f) { return can_match(reader.bounds(*f->column.def), f->test); }))
@@ -144,6 +146,7 @@ private:
                 rows += ts.rows;
             }
         }
+        if (outside) notes_.push_back("This includes time outside the regular session, 09:30 to 16:00.");
         if (rows > options_.max_rows_scanned)
             throw Refusal("too_much_work", "This question reads " + std::to_string(rows) + " rows; the limit is " +
                                                std::to_string(options_.max_rows_scanned) +

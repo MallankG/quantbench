@@ -1,7 +1,12 @@
 // Whole days: what goes in must come out, and nothing half-written is ever seen.
 #include <gtest/gtest.h>
+#include <signal.h>
+#include <sys/ptrace.h>
+#include <sys/wait.h>
 
+#include <fstream>
 #include <map>
+#include <thread>
 
 #include "le/demo/replay.hpp"
 #include "qb/ingest/itch_reader.hpp"
@@ -152,5 +157,140 @@ TEST(TickDb, WritingADayAgainReplacesIt) {
     before.scan_events("2025-01-02", "BOLT", [&](const Event& e) {
         ASSERT_EQ(e, old_day.events.at("BOLT")[n++]);
     });
+}
+
+// Runs `body` in a child process and kills it after `stops` entries to or exits
+// from the kernel (0: never). Returns how many there were. Counting system
+// calls instead of time hits the same moments on every machine.
+template <class F>
+int run_and_kill(int stops, F&& body) {
+    const pid_t child = fork();
+    if (child == 0) {
+        ptrace(PTRACE_TRACEME, 0, nullptr, nullptr);
+        raise(SIGSTOP);
+        body();
+        _exit(0);
+    }
+    int status = 0;
+    waitpid(child, &status, 0);
+    for (int n = 1;; ++n) {
+        ptrace(PTRACE_SYSCALL, child, nullptr, nullptr);
+        waitpid(child, &status, 0);
+        if (WIFEXITED(status) || WIFSIGNALED(status)) return n;
+        if (n != stops) continue;
+        kill(child, SIGKILL);
+        waitpid(child, &status, 0);
+        return n;
+    }
+}
+// Whatever the moment a writer dies, a reader finds the complete old day or the
+// complete new one.
+TEST(TickDb, KilledWriterLeavesTheOldOrTheNewDay) {
+    TempDir dir;
+    const Day old_day = read_day(le::demo::make_day(6, 1)), new_day = read_day(le::demo::make_day(7, 1));
+    const auto holds = [&](const Day& want) {
+        const Database db(dir.path());
+        for (const auto& [symbol, events] : want.events) {
+            std::vector<Event> got;
+            db.scan_events("2025-01-02", symbol, [&](const Event& e) { got.push_back(e); });
+            if (got != events) return false;
+        }
+        return true;
+    };
+    const auto write_new = [&] { write_day(dir.path(), "2025-01-02", new_day); };
+    write_day(dir.path(), "2025-01-02", old_day);
+    const int total = run_and_kill(0, write_new);
+    ASSERT_TRUE(holds(new_day));
+    ASSERT_GT(total, 100);
+    int saw_old = 0, saw_new = 0;
+    // Every moment near the end, where the day gets its name, and some before.
+    for (int stop = 1; stop < total; stop += stop < total - 60 ? total / 20 : 1) {
+        write_day(dir.path(), "2025-01-02", old_day);
+        run_and_kill(stop, write_new);
+        const bool is_old = holds(old_day), is_new = holds(new_day);
+        ASSERT_NE(is_old, is_new) << "killed at " << stop << " of " << total;
+        saw_old += is_old, saw_new += is_new;
+    }
+    EXPECT_GT(saw_old, 10);
+    EXPECT_GT(saw_new, 10);
+    // The next writer cleans up what the dead ones left.
+    write_new();
+    EXPECT_FALSE(std::filesystem::exists(dir.path() + "/.2025-01-02.tmp"));
+}
+
+// Readers open the database again and again while a writer replaces the day.
+TEST(TickDb, ReadersNeverSeeAMixWhileADayIsReplaced) {
+    TempDir dir;
+    const Day a = read_day(le::demo::make_day(8, 1)), b = read_day(le::demo::make_day(9, 1));
+    write_day(dir.path(), "2025-01-02", a);
+    std::atomic<bool> stop{false};
+    std::thread writer([&] {
+        for (int i = 0; i < 20; ++i) write_day(dir.path(), "2025-01-02", i % 2 ? a : b);
+        stop = true;
+    });
+    int opened = 0;
+    while (!stop) {
+        const Database db(dir.path());
+        std::vector<std::uint64_t> got, want_a, want_b;
+        for (const char* symbol : {"ACME", "BOLT", "CRUX"}) {
+            got.push_back(db.table("2025-01-02", symbol, "events").rows());
+            got.push_back(db.table("2025-01-02", symbol, "quotes").rows());
+            want_a.push_back(a.events.at(symbol).size()), want_a.push_back(a.quotes.at(symbol).size());
+            want_b.push_back(b.events.at(symbol).size()), want_b.push_back(b.quotes.at(symbol).size());
+        }
+        EXPECT_TRUE(got == want_a || got == want_b);
+        ++opened;
+    }
+    writer.join();
+    EXPECT_GT(opened, 0);
+}
+
+TEST(TickDb, ManyThreadsReadOneTable) {
+    TempDir dir;
+    const Day day = read_day(le::demo::make_day(10, 5));
+    write_day(dir.path(), "2025-01-02", day);
+    const Database db(dir.path());
+    std::vector<std::thread> threads;
+    std::atomic<int> right{0};
+    for (int t = 0; t < 4; ++t)
+        threads.emplace_back([&] {
+            std::vector<Event> got;
+            db.scan_events("2025-01-02", "ACME", [&](const Event& e) { got.push_back(e); });
+            right += got == day.events.at("ACME");
+        });
+    for (auto& t : threads) t.join();
+    EXPECT_EQ(right, 4);
+}
+
+// One wrong byte anywhere in a file: the reader must notice, and other tables
+// must stay readable.
+TEST(TickDb, OneWrongByteIsNoticed) {
+    TempDir dir;
+    const Day day = read_day(le::demo::make_day(11, 1));
+    write_day(dir.path(), "2025-01-02", day);
+    const std::string path = dir.path() + "/2025-01-02/ACME/events.qbt";
+    const auto size = std::filesystem::file_size(path);
+    const auto flip = [&](std::uint64_t at) {
+        std::fstream f(path, std::ios::in | std::ios::out | std::ios::binary);
+        f.seekg(static_cast<std::streamoff>(at));
+        const int c = f.get();
+        f.seekp(static_cast<std::streamoff>(at));
+        f.put(static_cast<char>(c ^ 0x10));
+    };
+    // From byte 8 on: the first 8 are a label for people and are not checked.
+    for (std::uint64_t at = 8; at < size; at += 1 + size / 97) {
+        flip(at);
+        const Database db(dir.path());
+        EXPECT_THROW(db.scan_events("2025-01-02", "ACME", [](const Event&) {}), std::runtime_error)
+            << "byte " << at;
+        EXPECT_GT(db.table("2025-01-02", "ACME", "quotes").rows(), 0U);
+        flip(at);
+    }
+    Database(dir.path()).scan_events("2025-01-02", "ACME", [](const Event&) {});
+    for (const std::uint64_t cut : {std::uint64_t{0}, std::uint64_t{10}, size / 2, size - 1}) {
+        std::filesystem::resize_file(path, cut);
+        EXPECT_THROW((void)Database(dir.path()).table("2025-01-02", "ACME", "events"),
+                     std::runtime_error);
+    }
 }
 }  // namespace

@@ -56,6 +56,10 @@ inline std::vector<OutputColumn> output_columns(const Plan& p) {
     return out;
 }
 
+// The regular session.
+inline constexpr std::int64_t kSessionOpen = (9 * 60 + 30) * 60 * std::int64_t{kNanos};
+inline constexpr std::int64_t kSessionClose = 16 * 3600 * std::int64_t{kNanos};
+
 // Facts about the question itself that change what the answer means.
 inline std::vector<std::string> plan_notes(const Plan& p) {
     std::vector<std::string> notes;
@@ -71,15 +75,12 @@ inline std::vector<std::string> plan_notes(const Plan& p) {
     const auto groups = [&](std::string_view name) {
         return std::any_of(p.group_by.begin(), p.group_by.end(), [&](const GroupKey& g) { return g.text == name; });
     };
-    constexpr std::uint64_t open = (9 * 60 + 30) * 60 * kNanos, close = 16 * 3600 * kNanos;
-    if (p.from < open || p.to > close)
-        notes.push_back("This includes time outside the regular session, 09:30 to 16:00.");
     if (p.table == TableId::Trades && !p.rows() && !filters("kind") && !filters("cross") && !groups("kind") &&
         !groups("cross") && (selects("qty", false) || selects("notional", false) || p.uses(Fn::Vwap)))
         notes.push_back("Auctions are included. To leave them out, add the condition kind != cross.");
     if (p.table == TableId::Quotes && (selects("spread", true) || selects("mid", true)))
         notes.push_back("avg counts every quote once, however short it was. twavg weighs each quote by time.");
-    if (p.uses(Fn::Twavg) && p.to > close)
+    if (p.uses(Fn::Twavg) && p.to > static_cast<std::uint64_t>(kSessionClose))
         notes.push_back("The last quote of the day counts until " + format_time(p.to) + ".");
     if (p.table == TableId::Events && (filters("side") || groups("side")) && !filters("type") && !groups("type"))
         notes.push_back("Only add and hidden events know their side. Every other event is counted as buy.");

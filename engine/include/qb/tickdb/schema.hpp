@@ -19,6 +19,7 @@ inline constexpr std::string_view kMarketSymbol = "_MARKET";
 
 inline constexpr std::array<std::string_view, 10> kEventColumns{
     "seq", "ts", "order_id", "aux", "qty", "price", "type", "side", "flag", "code"};
+inline constexpr int kIdColumn = 2, kAuxColumn = 3, kTypeColumn = 6;
 inline constexpr std::array<std::string_view, 6> kQuoteColumns{
     "seq", "ts", "bid", "ask", "bid_qty", "ask_qty"};
 inline constexpr std::array<std::string_view, 7> kTradeColumns{

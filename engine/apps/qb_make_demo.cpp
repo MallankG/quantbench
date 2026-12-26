@@ -74,8 +74,14 @@ private:
     }
     void run(const le::Command& c) {
         engine_.process(c, [&](const le::Event& e) {
-            for (Crowd& k : crowds_) k.on_event(e);
-            if (e.type == le::EventType::Trade) prices_[e.symbol] = e.price;  // tomorrow starts here
+            le::Event seen = e;
+            if (e.type == le::EventType::Trade) {
+                prices_[e.symbol] = e.price;  // tomorrow starts here
+                // The crowd rounds its idea of a fair price down to a cent. Left alone,
+                // that half a cent makes every price sink all day.
+                seen.price += le::kPennyTick / 2;
+            }
+            for (Crowd& k : crowds_) k.on_event(seen);
             le::encode_event(e, names_, match_, [&](const std::uint8_t* m, std::size_t n) { put(m, n); });
         });
     }

@@ -1,6 +1,7 @@
 #pragma once
 // Command line options, "--name value" or "--name=value".
 #include <charconv>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <map>
