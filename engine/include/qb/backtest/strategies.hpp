@@ -159,7 +159,7 @@ public:
         }
         second_ = second;
         const bool normal = v.trading && v.bbo.two_sided() && v.bbo.bid < v.bbo.ask;
-        mid_ = normal ? (std::int64_t{v.bbo.bid} + v.bbo.ask) / 20'000.0 : 0;
+        mid_ = normal ? (static_cast<double>(v.bbo.bid) + v.bbo.ask) / 20'000 : 0;
         if (!normal) sampled_ = 0;
     }
 
