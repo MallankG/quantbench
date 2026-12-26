@@ -1,5 +1,5 @@
 // Rows for the price-move models, one small binary file per stock.
-//   qb_dataset DAY.itch|demo:SEED:MINUTES --out=FOLDER [--symbols=CSCO,INTC] [--every=20]
+//   qb_dataset DAY.itch|demo:SEED:MINUTES --out=FOLDER [--symbols=CSCO,INTC] [--every=10]
 //              [--from=10:00] [--to=15:30] [--final]
 //
 // File: "QBS1", uint32 features, uint64 rows, then the rows as they are in

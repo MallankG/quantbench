@@ -11,7 +11,7 @@
 namespace qb {
 
 inline constexpr std::size_t kRowFeatures = 4 * kFlowLevels + 6;
-inline constexpr std::uint32_t kRowEvery = 20;
+inline constexpr std::uint32_t kRowEvery = 10;
 
 struct FlowRow {
     std::uint64_t ts = 0;

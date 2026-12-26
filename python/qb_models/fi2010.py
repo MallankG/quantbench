@@ -86,7 +86,7 @@ def run_logistic(horizon: int, data: dict) -> dict:
     """The straight-line baseline: it sees only the newest row, all 144 features."""
     column = HORIZONS.index(horizon)
     x, y = data["train"]
-    model = LogisticRegression(C=1.0, max_iter=300).fit(x, y[:, column])
+    model = LogisticRegression(alpha=1.0, max_iter=300).fit(x, y[:, column])
     tx, ty = data["test"]
     return {"model": "logistic", "horizon": horizon, "window": 1, "features": FEATURES,
             "parameters": int(model.coef_.size + model.intercept_.size),
