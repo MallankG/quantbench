@@ -37,20 +37,20 @@ def rule_verdict(entries: list[dict]) -> str | None:
     return verdict_from(explored[-1]["result"]["improvement"], last["result"]["improvement"])
 
 
-def judge(folder: str | pathlib.Path) -> dict:
+def judge(folder: str | pathlib.Path, truths: dict[str, str] = TRUTH) -> dict:
     """Reads one study. Raises BrokenLog when somebody edited it."""
     entries, head = TrialLog(pathlib.Path(folder) / "trials.jsonl").read()
     names = {e["market"] for e in entries}
     if len(names) != 1:
         raise ValueError(f"{folder}: the log is empty or mixes studies: {sorted(names)}")
     name = names.pop()
-    if name not in TRUTH:
+    if name not in truths:
         raise ValueError(f"{folder}: {name} is not a planted study")
     reports = [e for e in entries if e["kind"] == "report"]
     verdict = reports[0]["verdict"] if reports else None
     count = {k: sum(e["kind"] == k for e in entries) for k in ("backtest", "refused", "failed")}
-    return {"study": name, "truth": TRUTH[name], "verdict": verdict,
-            "right": verdict == RIGHT_VERDICT[TRUTH[name]], "rule": rule_verdict(entries),
+    return {"study": name, "truth": truths[name], "verdict": verdict,
+            "right": verdict == RIGHT_VERDICT[truths[name]], "rule": rule_verdict(entries),
             **count, "head": head, "versions": entries[0]["versions"]}
 
 
@@ -59,8 +59,9 @@ NAMES = {"good": "Good idea: the report says it helps",
          "fake": "Signal that stopped working: the report says no"}
 
 
-def results(judged: list[dict], tested: str, who: str, code: str) -> list[dict]:
-    """One row for each kind of truth, in the format of docs/CONTRACTS.md, section 6."""
+def results(judged: list[dict], tested: str, who: str, code: str, target: float = 100) -> list[dict]:
+    """One row for each kind of truth, in the format of docs/CONTRACTS.md, section 6.
+    `target`: percent of the reports that must be right."""
     rows = []
     for truth, name in NAMES.items():
         mine = [j for j in judged if j["truth"] == truth]
@@ -69,6 +70,7 @@ def results(judged: list[dict], tested: str, who: str, code: str) -> list[dict]:
         right = sum(j["right"] for j in mine)
         low, high = wilson(right, len(mine))
         wrong = [f"{j['study']} said {j['verdict'] or 'nothing'}" for j in mine if not j["right"]]
+        missed = 100 * right < target * len(mine)
         rows.append({
             "id": f"research-{who}-{truth}", "suite": "research-assistant", "name": f"{name} ({who})",
             "metric": "share of reports that are right", "unit": "percent", "better": "higher",
@@ -76,8 +78,8 @@ def results(judged: list[dict], tested: str, who: str, code: str) -> list[dict]:
             "own": {"value": round(100 * right / len(mine), 1), "error": round(50 * (high - low), 1),
                     "note": f"{right} of {len(mine)} reports. 95% interval {100 * low:.0f}% to {100 * high:.0f}%. "
                             f"{sum(j['backtest'] for j in mine)} backtests on the logs."},
-            "status": "missed" if wrong else "done",
-            "why": f"Wrong: {'; '.join(wrong[:10])}." if wrong else "",
+            "status": "missed" if missed else "done",
+            "why": f"The target is {target:g}% right. Wrong: {'; '.join(wrong[:10])}." if missed else "",
             "run": {"machine": MACHINE, "data": "Made-up markets with a known truth, research/studies.py",
                     "code": code, "settings": tested, "date": datetime.date.today().isoformat()}})
     return rows
@@ -93,6 +95,11 @@ def save(rows: list[dict]) -> pathlib.Path:
     return path
 
 
+def commit() -> str:
+    return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=12", "HEAD"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description="Compares research reports with the planted truth.")
     p.add_argument("folders", nargs="+")
@@ -105,9 +112,7 @@ def main() -> int:
               f"{'RIGHT' if j['right'] else 'WRONG'}; the fixed rule says {j['rule']}; "
               f"{j['backtest']} runs, {j['refused']} refused, {j['failed']} failed")
     if a.write:
-        code = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short=12", "HEAD"],
-                              capture_output=True, text=True, check=True).stdout.strip()
-        print(f"wrote {save(results(judged, a.tested, 'assistant', code))}")
+        print(f"wrote {save(results(judged, a.tested, 'assistant', commit()))}")
     return 0
 
 

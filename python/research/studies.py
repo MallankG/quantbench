@@ -5,7 +5,7 @@
     fake   it does on the explore days, and stops on the check days: the kind of
            signal that looks great in research and is dead by the time you trade it
 
-    python -m research.studies --import build/apps/... --out planted
+    python -m research.build_studies writes them to disk.
 
 What the assistant gets to see is market.json. It holds no hint about the truth.
 """
@@ -46,8 +46,10 @@ SETTINGS = {
 }
 ENGINE = {
     "symbol": STOCK, "strategy": "maker_ofi",
-    # 50 minutes with 10 points of the profit curve in each.
     "from": "09:31", "to": "10:21",
+    # Costs are pinned here: with other fees, trading less often could look like a good idea.
+    # Minus means that the exchange pays us, as it does for orders that wait in the book.
+    "fixed": {"latency_us": 100, "fee_per_share": -0.002, "taker_fee_per_share": 0.003},
     "baseline_grid": {"setting": "signal_move", "values": [0.0025, 0.005, 0.01]},
 }
 

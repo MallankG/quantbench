@@ -16,7 +16,7 @@ From the repository root, with `PYTHONPATH=python`:
 
 ```bash
 # 1. Make the six markets (about 2 minutes, 150 MB)
-python -m research.build_studies --ingest engine/build/apps/qb_ingest --out /tmp/qb-studies
+python -m research.build_studies --backtest engine/build/apps/qb_backtest --out /tmp/qb-studies
 
 # 2. The server that the MCP client starts (standard input and output), one for each study
 python -m research.server --market /tmp/qb-studies/study-a/market.json --folder /tmp/qb-runs/study-a

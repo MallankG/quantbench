@@ -106,6 +106,7 @@ class Lab:
             "settings": {k: {"from": s.low, "to": s.high, "default": s.default, "unit": s.unit,
                              "whole_numbers_only": s.whole, "meaning": s.meaning}
                          for k, s in m.settings.items()},
+            "fixed": m.engine.get("fixed", {}),
             "days": {
                 "explore": {"dates": list(m.days.explore), "use": "Look around. The default."},
                 "check": {"dates": list(m.days.check),

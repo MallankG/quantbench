@@ -11,8 +11,10 @@ matters is `link`, set per day:
     0.5  pressure says nothing about the next move (a coin toss)
     0.9  nine moves in ten follow the pressure
 
-Everything else is the same in every market: as many moves, as many trades, as
-much pressure. So nobody can tell the markets apart without testing the link.
+Everything else has the same settings in every market: as many moves, as much
+pressure, as many uninformed traders. Counting messages does not give the answer
+away. Only the volume differs a little (about 15%), because a move that follows
+the pressure finds fewer shares in its way.
 
 The output is Nasdaq's ITCH 5.0 format, so it takes the same road as a real day:
 parser, tick database, order book, backtester.
@@ -37,7 +39,7 @@ class World:
     step_ms: int = 50         # one small thing happens in each step
     pressure_seconds: float = 4.0   # how long pressure lasts, on average
     pressure_share: float = 0.6     # part of the time there is pressure
-    moves_per_minute: float = 12.0
+    moves_per_minute: float = 30.0
     trades_per_second: float = 3.0  # by traders who know nothing
     level_shares: int = 600         # usual size at each price
     start_price: int = 500_000      # 50 dollars

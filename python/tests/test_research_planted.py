@@ -43,10 +43,14 @@ def test_the_flow_predicts_only_where_it_was_planted():
 
 
 def test_worlds_look_alike_from_outside():
-    """Same activity whatever the link is, so counting messages gives nothing away."""
+    """Same settings, so about the same activity, whatever the link is."""
     a, b = tape(3, 0.9), tape(3, 0.5)
-    for get in (lambda t: len(t.events), lambda t: len(t.trades), lambda t: sum(x.qty for x in t.trades)):
-        assert get(a) == pytest.approx(get(b), rel=0.1)
+
+    def moves(t):
+        return sum(x.bid != y.bid for x, y in zip(t.quotes, t.quotes[1:]))
+    assert len(a.events) == pytest.approx(len(b.events), rel=0.05)
+    assert moves(a) == pytest.approx(moves(b), rel=0.1)
+    assert len(a.trades) == pytest.approx(len(b.trades), rel=0.25)
 
 
 def test_the_book_is_sane_all_day():
