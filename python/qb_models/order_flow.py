@@ -207,7 +207,7 @@ def write_results(bars: pd.DataFrame) -> None:
         entry("ofi-10s", "Same ten seconds, best price", ten, "all", results.published(65, *CKS),
               f"price change in cents over 10 seconds, {hours}"),
         entry("ofi-10s-still", "Same ten seconds, without the events that moved the price", ten, "still", None,
-              f"as above; the source says this lowers the score to between 35% and 60%"),
+              "as above; the source says this lowers the score to between 35% and 60%"),
         entry("ofi-1m-best-in", "Same minute, best price, on the data that was fitted", one, "best_in",
               results.published(71.16, "Cont, Cucuringu and Zhang (2023), best level, in sample", CCZ),
               f"adjusted R-squared of one-minute log returns, {hours}"),
@@ -223,7 +223,10 @@ def write_results(bars: pd.DataFrame) -> None:
         entry("ofi-next-minute", "Next minute, seven lags", ahead, "seven_lags",
               results.published(-37, "Cont, Cucuringu and Zhang (2023), Table 6, FPI[1], printed as -0.37 without a unit", CCZ),
               f"lags of 1 to 30 minutes, refitted each minute on the last 30; pure noise scores {noise:.1f} in this "
-              "design, which is why -0.37 is read as a fraction and not as -0.37%"),
+              "design, which is why -0.37 is read as a fraction and not as -0.37%",
+              extra="Both numbers say the same thing: order flow does not predict the next minute. Ours is further below "
+              "zero because the seven lags overlap and a line through 30 minutes is unstable. The paper does not say how it "
+              "averages or if it trims outliers. With one lag instead of seven, see the next row."),
         entry("ofi-next-minute-one-lag", "Next minute, last minute's flow only", ahead, "one_lag", None,
               "one lag, refitted each minute on the last 30"),
     ]
