@@ -28,4 +28,6 @@ Sell one made-up option. Hold **delta** shares, the amount that cancels out smal
 
 **Settings were chosen once and not tuned.** The goal is an honest picture, not a good one. Expect losses: the paper assumes random fills and no queue, while in real life others trade with us mostly when the price is about to move against us.
 
+**Read the rebate column with care.** With our cost assumption all three strategies come out below zero or too close to it. If the exchange pays $0.002 a share for quotes, which only some firms get, the maker with a short delay comes out above zero on these days, but only under the `queue` rule. Under the `strict` rule it still loses. So the sign of the result depends on the fee and on the fill rule, over a handful of days, with nobody reacting to our orders. That is no evidence that it would make money.
+
 **The signal hook.** `maker_ofi` moves the fair price by a prediction. Any callable that takes an event and the book and returns a price move fits, also a neural network. The simple signal counts shares added by buyers minus shares added by sellers at the best prices.
