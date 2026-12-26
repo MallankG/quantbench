@@ -92,7 +92,8 @@ def added(kind, label, q):  # mean of the differences between the two runs of ea
     print(f"{kind} {q}: with {statistics.median(a):.0f}, without {statistics.median(b):.0f}, added {statistics.mean(d):.0f} +- {half or 0:.0f} ns")
     return statistics.mean(d), half, statistics.median(a), statistics.median(b)
 
-busy = " Preliminary: other programs kept the machine busy." if float(load) > 1.5 else ""
+crowded = float(load) > 1.5
+busy = " Preliminary: other programs kept the machine busy." if crowded else ""
 kills, lost = int(bench["kills"]), int(bench["lost"])
 whole = bench["complete"] == 1
 limit = ("At the next rate the sender could not keep up; the recorder still did." if bench["sender_was_slow"]
@@ -120,8 +121,12 @@ for q in ("p50", "p99"):
     results.append(result(f"recorder-exchange-{q}", f"Delay added to the exchange's answers, {q}", "added delay", "ns", "lower",
                           round(d), half and round(half), f"Order sent until reply received: {a:.0f} ns with a recorder, {b:.0f} ns without "
                           "(middle of all runs). On one machine the exchange itself copies each packet to one more listener, "
-                          "and both share the CPU. On a real network the switch does the copying." + busy,
+                          "and both share the CPU. On a real network the switch does the copying.",
                           f"{pairs} pairs of 4 seconds, {rate:,} orders per second"))
+    if crowded:  # the exchange, the traders and the recorder want a CPU each, so this would only be noise
+        results[-1] |= {"own": None, "status": "not_run",
+                        "why": f"Other programs kept the machine busy (load {load}), so an answer took {b / 1e6:.0f} ms even "
+                               "without a recorder. Only a quiet machine can show the difference."}
 added("exchange", "command -> all events queued", "p50")
 added("exchange", "command -> all events queued", "p99")
 pathlib.Path("results/recorder.json").write_text(json.dumps(results, indent=2) + "\n")

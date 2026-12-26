@@ -138,7 +138,7 @@ int main(int argc, char** argv) {
                 "requests", "p50 ns", "p99 ns", "whole");
     // Sustained: three runs in a row in which nothing had to be fetched again.
     double sustained = 0;
-    LiveRun calm;
+    std::vector<double> p50, p99;  // at 100,000 messages per second
     bool whole = true, sender_was_slow = false;
     for (const double rate : {1e5, 2e5, 4e5, 6e5, 8e5, 1e6, 1.5e6, 2e6, 3e6, 4e6}) {
         bool clean = true;
@@ -149,7 +149,7 @@ int main(int argc, char** argv) {
             clean = r.queue_full == 0 && r.requests == 0 && r.whole && r.sent_per_s > 0.98 * rate;
             whole &= r.whole;
             sender_was_slow = !clean && r.queue_full == 0 && r.requests == 0 && r.whole;
-            if (rate == 1e5) calm = r;
+            if (rate == 1e5) p50.push_back(r.p50), p99.push_back(r.p99);
         }
         if (!clean) break;
         sustained = rate;
@@ -159,6 +159,6 @@ int main(int argc, char** argv) {
         "\nkills %llu\nsent %llu\nlost %llu\ncomplete %d\nwrite %.0f\nread %.0f\nsustained %.0f\n"
         "sender_was_slow %d\np50 %.0f\np99 %.0f\n",
         ull(sum.kills), ull(sum.sent), ull(sum.reported_lost + sum.wrong), sum.complete && whole,
-        alone.write, alone.read, sustained, sender_was_slow, calm.p50, calm.p99);
+        alone.write, alone.read, sustained, sender_was_slow, median(p50), median(p99));
     return sum.complete && whole && sum.reported_lost + sum.wrong == 0 ? 0 : 1;
 }
