@@ -18,8 +18,8 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "20 days, 50 kills each; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "20 days, 50 kills each; load average before: 12.31",
       "date": "2026-12-26"
     }
   },
@@ -42,8 +42,8 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "20 days, 50 kills each; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "20 days, 50 kills each; load average before: 12.31",
       "date": "2026-12-26"
     }
   },
@@ -57,17 +57,17 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 1500000.0,
+      "value": 1000000.0,
       "error": null,
-      "note": "Highest tested rate at which three runs in a row fetched nothing again. At the next rate the sender could not keep up; the recorder still did. Preliminary: other programs kept the machine busy."
+      "note": "Highest tested rate at which three runs in a row fetched nothing again. At the next rate some messages had to be fetched again. Preliminary: other programs kept the machine busy."
     },
     "status": "done",
     "why": "",
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
       "date": "2026-12-26"
     }
   },
@@ -81,7 +81,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 7807790.0,
+      "value": 8063967.0,
       "error": null,
       "note": "One thread, no network, a flush for every 100,000 messages. Middle of 5 runs. Preliminary: other programs kept the machine busy."
     },
@@ -90,8 +90,8 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "2,000,000 messages a run; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "2,000,000 messages a run; load average before: 12.31",
       "date": "2026-12-26"
     }
   },
@@ -105,7 +105,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 24635387.0,
+      "value": 20616613.0,
       "error": null,
       "note": "Every checksum is checked. The log was still in memory. Middle of 5 runs. Preliminary: other programs kept the machine busy."
     },
@@ -114,8 +114,8 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "2,000,000 messages a run; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "2,000,000 messages a run; load average before: 12.31",
       "date": "2026-12-26"
     }
   },
@@ -129,7 +129,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 891.0,
+      "value": 887.0,
       "error": null,
       "note": "At most this long for half of the packets. Preliminary: other programs kept the machine busy."
     },
@@ -138,8 +138,8 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
       "date": "2026-12-26"
     }
   },
@@ -153,7 +153,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 2087.0,
+      "value": 2118.0,
       "error": null,
       "note": "At most this long for 99 of 100 packets. Preliminary: other programs kept the machine busy."
     },
@@ -162,8 +162,8 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
       "date": "2026-12-26"
     }
   },
@@ -176,18 +176,14 @@
     "better": "lower",
     "published": null,
     "reproduced": null,
-    "own": {
-      "value": -14224458,
-      "error": 6176874,
-      "note": "Order sent until reply received: 22469520 ns with a recorder, 35202246 ns without (middle of all runs). On one machine the exchange itself copies each packet to one more listener, and both share the CPU. On a real network the switch does the copying. Preliminary: other programs kept the machine busy."
-    },
-    "status": "done",
-    "why": "",
+    "own": null,
+    "status": "not_run",
+    "why": "Other programs kept the machine busy (load 12.31), so an answer took 56 ms even without a recorder. Only a quiet machine can show the difference.",
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 12.31",
       "date": "2026-12-26"
     }
   },
@@ -200,18 +196,14 @@
     "better": "lower",
     "published": null,
     "reproduced": null,
-    "own": {
-      "value": -6640962,
-      "error": 14567529,
-      "note": "Order sent until reply received: 69405954 ns with a recorder, 79641935 ns without (middle of all runs). On one machine the exchange itself copies each packet to one more listener, and both share the CPU. On a real network the switch does the copying. Preliminary: other programs kept the machine busy."
-    },
-    "status": "done",
-    "why": "",
+    "own": null,
+    "status": "not_run",
+    "why": "Other programs kept the machine busy (load 12.31), so an answer took 106 ms even without a recorder. Only a quiet machine can show the difference.",
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "78331ffc37c4",
-      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 14.76",
+      "code": "7357a46a3447",
+      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 12.31",
       "date": "2026-12-26"
     }
   }
