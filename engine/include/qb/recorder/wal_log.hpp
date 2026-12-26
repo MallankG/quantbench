@@ -23,10 +23,10 @@ struct LogExtent {
     le::net::MoldSession session{};
     wal::Position at;
     std::vector<std::filesystem::path> files;  // all segments, in order
-    std::size_t good_files = 0;   // files before this one are good from start to end
-    std::uint64_t keep = 0;       // bytes to keep of files[good_files]; 0 = nothing at all
-    std::uint64_t holes = 0;      // snapshots in the log
-    std::uint64_t missing = 0;    // messages that those snapshots stand for
+    std::size_t good_files = 0;                // files before this one are good from start to end
+    std::uint64_t keep = 0;     // bytes to keep of files[good_files]; 0 = nothing at all
+    std::uint64_t holes = 0;    // snapshots in the log
+    std::uint64_t missing = 0;  // messages that those snapshots stand for
     bool damaged() const noexcept { return good_files != files.size(); }
 };
 
@@ -44,16 +44,16 @@ LogExtent read_log(const std::string& folder, F&& on_record) {
         const std::uint64_t first = wal::read_segment_header(file.data(), file.size(), session);
         if (x.good_files == 0) x.session = session;
         if (first != x.at.next || session != x.session || x.at.ended) break;
-        x.keep = wal::kSegmentHeader +
-                 wal::read_records(file.data() + wal::kSegmentHeader,
-                                   file.size() - wal::kSegmentHeader, x.at,
-                                   [&](const wal::Record& r) {
-                                       if (r.kind == wal::Kind::Hole) {
-                                           ++x.holes;
-                                           x.missing += r.seq - wal::load<std::uint64_t>(r.data);
-                                       }
-                                       on_record(r);
-                                   });
+        x.keep =
+            wal::kSegmentHeader +
+            wal::read_records(file.data() + wal::kSegmentHeader, file.size() - wal::kSegmentHeader,
+                              x.at, [&](const wal::Record& r) {
+                                  if (r.kind == wal::Kind::Hole) {
+                                      ++x.holes;
+                                      x.missing += r.seq - wal::load<std::uint64_t>(r.data);
+                                  }
+                                  on_record(r);
+                              });
         if (x.keep != file.size()) break;
         ++x.good_files;
         x.keep = 0;
@@ -196,8 +196,8 @@ public:
         flush();
     }
 
-    std::uint64_t next() const noexcept { return at_.next; }        // the number we want next
-    std::uint64_t durable() const noexcept { return durable_; }     // all below it is logged
+    std::uint64_t next() const noexcept { return at_.next; }     // the number we want next
+    std::uint64_t durable() const noexcept { return durable_; }  // all below it is logged
     std::uint64_t unsynced() const noexcept { return at_.next - durable_; }
     bool ended() const noexcept { return at_.ended; }
     std::uint64_t syncs() const noexcept { return syncs_; }

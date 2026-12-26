@@ -32,7 +32,8 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size
     for (std::size_t i = 0; i + 3 <= size; i += 3) {
         const auto kind = static_cast<wal::Kind>(data[i] % 6);
         seq += static_cast<std::uint64_t>(data[i + 1] % 4) - 1;
-        if (kind == wal::Kind::Hole) wal::append_hole(log, seq - data[i + 2] % 3, seq, data[i + 2] % 4);
+        if (kind == wal::Kind::Hole)
+            wal::append_hole(log, seq - data[i + 2] % 3, seq, data[i + 2] % 4);
         else wal::append_record(log, kind, seq, data, std::min<std::size_t>(size, data[i + 2]));
     }
     (void)check(log.data(), log.size());

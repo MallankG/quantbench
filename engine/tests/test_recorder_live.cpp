@@ -73,17 +73,18 @@ TEST(RecorderLive, IgnoresBrokenPackets) {
     Recorder<> r(rig::config_for(at, tmp / "log"));
     const auto wire = le::net::udp_sender(at.a);
     std::uint8_t p[200] = {};
-    const auto forge = [&](std::uint64_t seq, std::uint16_t count, std::uint16_t len, std::size_t n) {
+    const auto forge = [&](std::uint64_t seq, std::uint16_t count, std::uint16_t len,
+                           std::size_t n) {
         le::net::write_mold_header(p, {rig::session_name("0000000001"), seq, count});
         le::itch::store_be(p + 20, len);
         le::net::udp_send(wire, p, n);
     };
     const auto all = [&] {
-        forge(1, 1, 60, 82);    // longer than any ITCH message
-        forge(1, 1, 30, 40);    // shorter than it says
-        forge(1, 1, 10, 40);    // longer than it says
-        forge(1, 9, 10, 32);    // fewer messages than it says
-        forge(0, 1, 10, 32);    // there is no message 0
+        forge(1, 1, 60, 82);  // longer than any ITCH message
+        forge(1, 1, 30, 40);  // shorter than it says
+        forge(1, 1, 10, 40);  // longer than it says
+        forge(1, 9, 10, 32);  // fewer messages than it says
+        forge(0, 1, 10, 32);  // there is no message 0
         le::net::udp_send(wire, p, 7);
     };
     all();

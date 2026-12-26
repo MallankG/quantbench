@@ -30,7 +30,8 @@ std::map<std::string, Option> g_options{
     {"feed-a", {"239.192.0.1:31001", "market data feed A"}},
     {"feed-b", {"239.192.0.2:31002", "market data feed B"}},
     {"retransmit", {"127.0.0.1:31003", "the exchange's address for lost messages"}},
-    {"snapshot", {"127.0.0.1:31004", "snapshot service, for what the exchange forgot; empty = none"}},
+    {"snapshot",
+     {"127.0.0.1:31004", "snapshot service, for what the exchange forgot; empty = none"}},
     {"interface", {"127.0.0.1", "local IP of the multicast network card"}},
     {"log", {"", "folder for logs (record), or one log in it (check, end-day)"}},
     {"segment-mb", {"256", "start a new file after this many MB"}},
@@ -166,18 +167,18 @@ int compare_with_journal(const std::string& folder, const std::string& path) {
             });
         });
     const std::uint64_t extra = logged.size() > sent ? logged.size() - sent : 0;
-    std::printf("journal: %zu orders make %llu messages. Missing in the log %llu, different %llu, "
-                "too many %llu\n", journal.records().size(), ull(sent), ull(missing),
-                ull(different), ull(extra));
+    std::printf(
+        "journal: %zu orders make %llu messages. Missing in the log %llu, different %llu, "
+        "too many %llu\n",
+        journal.records().size(), ull(sent), ull(missing), ull(different), ull(extra));
     return missing + different + extra == 0 ? 0 : 1;
 }
 
 int check() {
     const std::string& folder = needed("log");
     std::uint64_t messages = 0;
-    const qb::LogExtent x = qb::read_log(folder, [&](const qb::wal::Record& r) {
-        messages += r.kind == qb::wal::Kind::Message;
-    });
+    const qb::LogExtent x = qb::read_log(
+        folder, [&](const qb::wal::Record& r) { messages += r.kind == qb::wal::Kind::Message; });
     std::printf("log: %llu messages in %zu files, last one is number %llu, %s, end %s\n",
                 ull(messages), x.files.size(), ull(x.at.next - 1),
                 x.at.ended ? "closed by the exchange" : "still open",
@@ -195,9 +196,11 @@ int end_day() {
     const qb::EndOfDay r = qb::end_day(folder, needed("db"), needed("day"));
     std::printf("%s: %llu messages in the log, %llu events in the database, all compared\n",
                 needed("day").c_str(), ull(r.messages), ull(r.events));
-    std::printf("%zu stocks, %llu quotes, %llu trades, %.1f MB; %llu messages of kinds that the "
-                "database does not keep\n", r.day.symbols, ull(r.day.quotes), ull(r.day.trades),
-                static_cast<double>(r.day.bytes) / 1e6, ull(r.skipped));
+    std::printf(
+        "%zu stocks, %llu quotes, %llu trades, %.1f MB; %llu messages of kinds that the "
+        "database does not keep\n",
+        r.day.symbols, ull(r.day.quotes), ull(r.day.trades), static_cast<double>(r.day.bytes) / 1e6,
+        ull(r.skipped));
     if (r.log.missing != 0) std::printf("%llu messages are gone for good\n", ull(r.log.missing));
     if (r.bad != 0) std::printf("%llu MESSAGES COULD NOT BE READ\n", ull(r.bad));
     if (!r.day.clean) std::printf("SOME EVENTS DID NOT FIT THE BOOKS, do not trust the quotes\n");

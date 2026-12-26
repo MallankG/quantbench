@@ -19,12 +19,19 @@ double median(std::vector<double> v) {
 }
 
 // The log alone: no network, no queue, one flush for every 100,000 messages.
-double log_alone(const rig::Truth& truth) {
-    std::vector<double> rates;
+// Then reading it back, which is what a restart does first.
+struct LogSpeed {
+    double write = 0, read = 0;  // messages per second
+};
+LogSpeed log_alone(const rig::Truth& truth) {
+    std::vector<double> write, read;
     for (int run = 0; run < 5; ++run) {
         const rig::TempFolder tmp("alone");
         LogWriter w(tmp / "log", rig::session_name("0000000001"));
         constexpr std::uint64_t kMessages = 2'000'000;
+        const auto per_second = [](std::uint64_t since) {
+            return kMessages * 1e9 / static_cast<double>(le::mono_ns() - since);
+        };
         const std::uint64_t t0 = le::mono_ns();
         while (w.next() <= kMessages) {
             const auto m = truth[w.next()];
@@ -32,9 +39,12 @@ double log_alone(const rig::Truth& truth) {
             if (w.unsynced() == 100'000) w.sync();
         }
         w.sync();
-        rates.push_back(kMessages * 1e9 / static_cast<double>(le::mono_ns() - t0));
+        write.push_back(per_second(t0));
+        const std::uint64_t t1 = le::mono_ns();
+        if (read_log(tmp / "log").at.next != w.next()) throw std::runtime_error("log is damaged");
+        read.push_back(per_second(t1));
     }
-    return median(rates);
+    return {median(write), median(read)};
 }
 
 struct LiveRun {
@@ -65,7 +75,8 @@ LiveRun live(const rig::Truth& truth, double rate, double seconds) {
         feed.send(kBatch);
     }
     LiveRun out;
-    out.sent_per_s = static_cast<double>(feed.total) * 1e9 / static_cast<double>(le::mono_ns() - t0);
+    out.sent_per_s =
+        static_cast<double>(feed.total) * 1e9 / static_cast<double>(le::mono_ns() - t0);
     const std::uint64_t limit = le::mono_ns() + 20'000'000'000;
     while (!over && le::mono_ns() < limit) {
         feed.close();
@@ -101,8 +112,8 @@ int main(int argc, char** argv) {
         RecorderConfig tweak;
         // Odd days: normal settings. Even days: many small files, constant flushes.
         if (seed % 2 == 0) tweak.segment_bytes = 5'000, tweak.sync_ns = 100'000;
-        const auto r = rig::run_kills(truth, tmp / "log", std::min(kPerDay, kills - sum.kills), seed,
-                                      tweak);
+        const auto r =
+            rig::run_kills(truth, tmp / "log", std::min(kPerDay, kills - sum.kills), seed, tweak);
         sum.kills += r.kills;
         sum.while_recording += r.while_recording;
         sum.sent += r.sent;
@@ -112,15 +123,16 @@ int main(int argc, char** argv) {
         sum.refetched += r.refetched;
         sum.complete &= r.complete;
     }
-    std::printf("%llu kills (%llu after new messages were logged), %llu messages sent, %llu in the "
-                "logs\nlogged but lost %llu, wrong %llu, fetched again after a kill %llu, "
-                "every log complete: %s\n\n", ull(sum.kills), ull(sum.while_recording),
-                ull(sum.sent), ull(sum.in_log), ull(sum.reported_lost), ull(sum.wrong),
-                ull(sum.refetched), sum.complete ? "yes" : "NO");
+    std::printf(
+        "%llu kills (%llu after new messages were logged), %llu messages sent, %llu in the "
+        "logs\nlogged but lost %llu, wrong %llu, fetched again after a kill %llu, "
+        "every log complete: %s\n\n",
+        ull(sum.kills), ull(sum.while_recording), ull(sum.sent), ull(sum.in_log),
+        ull(sum.reported_lost), ull(sum.wrong), ull(sum.refetched), sum.complete ? "yes" : "NO");
 
     const rig::Truth truth(1, 30);
-    const double alone = log_alone(truth);
-    std::printf("log alone: %.0f messages/s\n\n", alone);
+    const LogSpeed alone = log_alone(truth);
+    std::printf("log alone: writes %.0f messages/s, reads %.0f\n\n", alone.write, alone.read);
 
     std::printf("%12s %12s %10s %10s %10s %10s %6s\n", "asked msg/s", "sent msg/s", "queue full",
                 "requests", "p50 ns", "p99 ns", "whole");
@@ -143,9 +155,10 @@ int main(int argc, char** argv) {
         sustained = rate;
     }
     if (sender_was_slow) std::printf("the sender could not go faster, the recorder kept up\n");
-    std::printf("\nkills %llu\nsent %llu\nlost %llu\ncomplete %d\nalone %.0f\nsustained %.0f\n"
-                "sender_was_slow %d\np50 %.0f\np99 %.0f\n", ull(sum.kills), ull(sum.sent),
-                ull(sum.reported_lost + sum.wrong), sum.complete && whole, alone, sustained,
-                sender_was_slow, calm.p50, calm.p99);
+    std::printf(
+        "\nkills %llu\nsent %llu\nlost %llu\ncomplete %d\nwrite %.0f\nread %.0f\nsustained %.0f\n"
+        "sender_was_slow %d\np50 %.0f\np99 %.0f\n",
+        ull(sum.kills), ull(sum.sent), ull(sum.reported_lost + sum.wrong), sum.complete && whole,
+        alone.write, alone.read, sustained, sender_was_slow, calm.p50, calm.p99);
     return sum.complete && whole && sum.reported_lost + sum.wrong == 0 ? 0 : 1;
 }

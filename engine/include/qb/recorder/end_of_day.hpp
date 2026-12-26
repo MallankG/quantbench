@@ -32,7 +32,8 @@ public:
     template <class F>
     void record(const wal::Record& r, F&& on_event) {
         if (r.kind == wal::Kind::Message) {
-            if (hole_) close_hole(r.len >= 11 ? le::itch::load_be48(r.data + 5) : last_ts_, on_event);
+            if (hole_)
+                close_hole(r.len >= 11 ? le::itch::load_be48(r.data + 5) : last_ts_, on_event);
             ItchDecoder decoder(
                 [&](le::SymbolId s, const Event& e) {
                     Event out = e;
@@ -51,8 +52,9 @@ public:
             hole_first_ = wal::load<std::uint64_t>(r.data);
             hole_next_ = r.seq;
         } else if (r.kind == wal::Kind::State) {
-            ItchDecoder decoder([&](le::SymbolId s, const Event& e) { snapshot_.emplace_back(s, e); },
-                                [&](le::SymbolId s, const std::string& t) { names_[s] = t; });
+            ItchDecoder decoder(
+                [&](le::SymbolId s, const Event& e) { snapshot_.emplace_back(s, e); },
+                [&](le::SymbolId s, const std::string& t) { names_[s] = t; });
             decoder.message(r.data, r.len);
             bad_ += decoder.counts().bad;
         }
@@ -204,7 +206,8 @@ inline void verify_day(const std::string& folder, const std::string& db, const s
         ++r.events;
     });
     for (const auto& [symbol, c] : cursors)
-        if (!c.done()) throw std::runtime_error("the database has more events than the log: " + symbol);
+        if (!c.done())
+            throw std::runtime_error("the database has more events than the log: " + symbol);
 }
 
 // Repairs the log if the recorder died, writes the day, and verifies it.
@@ -214,10 +217,9 @@ inline EndOfDay end_day(const std::string& folder, const std::string& db, const 
     (void)cut_damage(folder, read_log(folder));
     EndOfDay r;
     DayWriter writer(db, day, options);
-    detail::events_of_log(folder, r, [&](const std::string& symbol, const Event& e) {
-        writer.append(symbol, e);
-    });
-    if (r.messages == 0 && r.log.holes == 0) throw std::runtime_error("log: empty: " + folder);
+    detail::events_of_log(
+        folder, r, [&](const std::string& symbol, const Event& e) { writer.append(symbol, e); });
+    if (r.messages == 0 && r.log.holes == 0) throw std::runtime_error("log: no messages in " + folder + " (each run of the exchange has a folder of its own)");
     r.day = writer.finish();
     verify_day(folder, db, day, r);
     return r;

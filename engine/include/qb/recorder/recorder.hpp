@@ -181,8 +181,7 @@ private:
         if (LE_LIKELY(status == le::net::MoldStatus::Delivered))
             packet_to_queue_.record(le::ticks() - t0);
         if (LE_UNLIKELY(status == le::net::MoldStatus::WrongSession)) {
-            if (now_ - last_good_ > cfg_.session_timeout_ns)
-                outcome_ = RecorderOutcome::NewSession;
+            if (now_ - last_good_ > cfg_.session_timeout_ns) outcome_ = RecorderOutcome::NewSession;
             return true;
         }
         last_good_ = now_;
@@ -288,8 +287,8 @@ private:
     }
     // Sleeps until a packet comes, but not past the next retransmit timeout.
     void wait_for_packets() const noexcept {
-        pollfd p[3] = {{feed_a_.get(), POLLIN, 0}, {feed_b_.get(), POLLIN, 0},
-                       {retransmit_.get(), POLLIN, 0}};
+        pollfd p[3] = {
+            {feed_a_.get(), POLLIN, 0}, {feed_b_.get(), POLLIN, 0}, {retransmit_.get(), POLLIN, 0}};
         // A late answer may wait there while nothing is missing: do not wake up for it.
         (void)::poll(p, rx_.in_gap() ? 3 : 2, 1);
     }

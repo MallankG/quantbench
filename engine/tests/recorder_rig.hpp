@@ -17,9 +17,7 @@
 namespace rig {
 using namespace le;
 
-inline std::uint16_t free_port() {
-    return net::local_port(net::udp_receiver({"127.0.0.1", 0}));
-}
+inline std::uint16_t free_port() { return net::local_port(net::udp_receiver({"127.0.0.1", 0})); }
 
 // A folder of its own for each test program, gone at the end.
 class TempFolder {
@@ -82,8 +80,13 @@ public:
 
     FeedServer(const Truth& truth, const Addresses& to, const char* session = "0000000001",
                std::uint64_t history = ~0ULL)
-        : total(truth.count()), truth_(&truth), history_(history), session_(session_name(session)), out_(session_),
-          a_(net::udp_sender(to.a)), b_(net::udp_sender(to.b)),
+        : total(truth.count()),
+          truth_(&truth),
+          history_(history),
+          session_(session_name(session)),
+          out_(session_),
+          a_(net::udp_sender(to.a)),
+          b_(net::udp_sender(to.b)),
           retransmit_(net::udp_receiver(to.retransmit)) {}
 
     void also_send_to(const net::Endpoint& e) { more_.push_back(net::udp_sender(e)); }
@@ -103,8 +106,8 @@ public:
         std::uint8_t req[64];
         sockaddr_in from{};
         socklen_t from_len = sizeof from;
-        while (::recvfrom(retransmit_.get(), req, sizeof req, 0,
-                          reinterpret_cast<sockaddr*>(&from), &from_len) == net::kMoldHeader) {
+        while (::recvfrom(retransmit_.get(), req, sizeof req, 0, reinterpret_cast<sockaddr*>(&from),
+                          &from_len) == net::kMoldHeader) {
             const auto h = net::read_mold_header(req);
             const std::uint64_t oldest = next_ > history_ ? next_ - history_ : 1;
             if (!answering || h.session != session_ || h.sequence < oldest || h.sequence >= next_)
@@ -201,9 +204,7 @@ inline std::string record_with_a_hole(const Truth& truth, const std::string& log
     cfg.snapshot = net::Endpoint{"127.0.0.1", service.tcp_port()};
     const auto live = [&](std::uint64_t until_seq, qb::Recorder<>* r) {
         const bool ok = until(
-            [&] {
-                return service.expected() == until_seq && (!r || r->expected() == until_seq);
-            },
+            [&] { return service.expected() == until_seq && (!r || r->expected() == until_seq); },
             [&] {
                 feed.send(std::min<std::uint64_t>(50, until_seq - feed.next()));
                 feed.heartbeat();
@@ -230,13 +231,13 @@ inline std::string record_with_a_hole(const Truth& truth, const std::string& log
 struct KillReport {
     std::uint64_t kills = 0;
     std::uint64_t while_recording = 0;  // kills after which the log had grown
-    std::uint64_t sent = 0;            // messages of the day
-    std::uint64_t in_log = 0;          // at the end
-    std::uint64_t reported = 0;        // logged, as the killed programs said, all runs together
-    std::uint64_t reported_lost = 0;   // must stay 0: reported as logged, not in the log
-    std::uint64_t wrong = 0;           // must stay 0: other bytes than were sent
-    std::uint64_t refetched = 0;       // sent before a kill, not logged yet, so fetched again
-    bool complete = false;             // the whole day, each message exactly once, in order
+    std::uint64_t sent = 0;             // messages of the day
+    std::uint64_t in_log = 0;           // at the end
+    std::uint64_t reported = 0;         // logged, as the killed programs said, all runs together
+    std::uint64_t reported_lost = 0;    // must stay 0: reported as logged, not in the log
+    std::uint64_t wrong = 0;            // must stay 0: other bytes than were sent
+    std::uint64_t refetched = 0;        // sent before a kill, not logged yet, so fetched again
+    bool complete = false;              // the whole day, each message exactly once, in order
 };
 
 // Runs the recorder in a process of its own while a day is being sent. Kills it

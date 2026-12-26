@@ -238,7 +238,10 @@ TEST(RecorderLog, HalfASnapshotIsNone) {
     for (std::size_t n = 0; n <= b.size(); ++n) {
         wal::Position at;
         const std::size_t keep = wal::read_records(b.data(), n, at, [](const wal::Record&) {});
-        const std::size_t want = n < ends[0] ? 0 : n < ends[4] ? ends[0] : n < ends[5] ? ends[4] : ends[5];
+        const std::size_t want = n < ends[0]   ? 0
+                                 : n < ends[4] ? ends[0]
+                                 : n < ends[5] ? ends[4]
+                                               : ends[5];
         const std::uint64_t next = n < ends[0] ? 1 : n < ends[4] ? 2 : n < ends[5] ? 10 : 11;
         ASSERT_EQ(keep, want) << n;
         ASSERT_EQ(at.next, next) << n;

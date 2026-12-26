@@ -92,6 +92,7 @@ def added(kind, label, q):  # mean of the differences between the two runs of ea
     print(f"{kind} {q}: with {statistics.median(a):.0f}, without {statistics.median(b):.0f}, added {statistics.mean(d):.0f} +- {half or 0:.0f} ns")
     return statistics.mean(d), half, statistics.median(a), statistics.median(b)
 
+busy = " Preliminary: other programs kept the machine busy." if float(load) > 1.5 else ""
 kills, lost = int(bench["kills"]), int(bench["lost"])
 whole = bench["complete"] == 1
 limit = ("At the next rate the sender could not keep up; the recorder still did." if bench["sender_was_slow"]
@@ -105,19 +106,21 @@ results = [
            + ("held each of them once, in order." if whole else "SHOULD have held each of them, but did not."),
            f"{kills // 50} days, 50 kills each", lost == 0 and whole, "" if lost == 0 and whole else "see bench_recorder"),
     result("recorder-throughput", "Messages per second, recorded without falling behind", "throughput", "messages per second",
-           "higher", bench["sustained"], None, "Highest tested rate at which three runs in a row fetched nothing again. " + limit, live),
+           "higher", bench["sustained"], None, "Highest tested rate at which three runs in a row fetched nothing again. " + limit + busy, live),
     result("recorder-log-alone", "Messages per second, writing the log only", "throughput", "messages per second", "higher",
-           bench["alone"], None, "One thread, no network, a flush for every 100,000 messages. Middle of 5 runs.", "2,000,000 messages a run"),
+           bench["write"], None, "One thread, no network, a flush for every 100,000 messages. Middle of 5 runs." + busy, "2,000,000 messages a run"),
+    result("recorder-restart", "Messages per second, reading the log after a crash", "throughput", "messages per second", "higher",
+           bench["read"], None, "Every checksum is checked. The log was still in memory. Middle of 5 runs." + busy, "2,000,000 messages a run"),
 ]
 for q, words in (("p50", "half of the packets"), ("p99", "99 of 100 packets")):
     results.append(result(f"recorder-queue-{q}", f"Packet read until all of it is in the queue, {q}", "delay", "ns", "lower",
-                          bench[q], None, f"At most this long for {words}.", "100,000 messages per second; " + live))
+                          bench[q], None, f"At most this long for {words}." + busy, "100,000 messages per second; " + live))
 for q in ("p50", "p99"):
     d, half, a, b = added("loadgen", "order sent -> reply received", q)
     results.append(result(f"recorder-exchange-{q}", f"Delay added to the exchange's answers, {q}", "added delay", "ns", "lower",
                           round(d), half and round(half), f"Order sent until reply received: {a:.0f} ns with a recorder, {b:.0f} ns without "
                           "(middle of all runs). On one machine the exchange itself copies each packet to one more listener, "
-                          "and both share the CPU. On a real network the switch does the copying.",
+                          "and both share the CPU. On a real network the switch does the copying." + busy,
                           f"{pairs} pairs of 4 seconds, {rate:,} orders per second"))
 added("exchange", "command -> all events queued", "p50")
 added("exchange", "command -> all events queued", "p99")
