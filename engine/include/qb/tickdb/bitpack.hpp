@@ -149,9 +149,10 @@ std::int64_t prefix_sum(std::int64_t* v, std::int64_t start) noexcept {
             x = _mm256_add_epi64(x, _mm256_slli_si256(x, 8));         // a, a+b, c, c+d
             const __m256i low = _mm256_permute4x64_epi64(x, 0b01'01'01'01);  // a+b everywhere
             x = _mm256_add_epi64(x, _mm256_blend_epi32(_mm256_setzero_si256(), low, 0xF0));
-            x = _mm256_add_epi64(x, sum);
-            detail::store(v + i, x);
-            sum = _mm256_permute4x64_epi64(x, 0b11'11'11'11);  // the last one everywhere
+            detail::store(v + i, _mm256_add_epi64(x, sum));
+            // Only this one addition waits for the step before, so four values
+            // cost about one cycle of waiting.
+            sum = _mm256_add_epi64(sum, _mm256_permute4x64_epi64(x, 0b11'11'11'11));
         }
         return v[kMini - 1];
     } else {

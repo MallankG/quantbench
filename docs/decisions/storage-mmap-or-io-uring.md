@@ -20,8 +20,8 @@ Memory-mapped. [table.hpp](../../engine/include/qb/tickdb/table.hpp) maps the wh
 
 [bench_tickdb_io.cpp](../../engine/bench/bench_tickdb_io.cpp) reads a whole real day in four ways and calculates the checksum of every byte. The numbers are in `results/database-io.json`. What we saw in our runs on a shared virtual machine:
 
-- **From memory**, mapped files were the fastest each time, because nothing is copied. `io_uring` was a quarter to a third slower.
-- **From disk**, `io_uring` with 32 reads at a time was the fastest each time, but the size of its lead changed a lot between runs, from 5% to 40%.
+- **From memory**, mapped files were the fastest each time, because nothing is copied. `io_uring` was 25 to 40% slower.
+- **From disk** there was no clear winner. `io_uring` with 32 reads at a time was 42% faster than mapped files in one run, 5% faster in the next, then 7% slower, then 6% faster.
 - **Unpacking is slower than both.** One core reads a full event scan at a few hundred MB of packed bytes per second, and the disk gives about 1 GB per second. A faster disk read would not make a query on one core faster.
 
 People come back to the same days, so most reads are from memory. There the simplest way is also the fastest.

@@ -1,0 +1,3465 @@
+[
+ {
+  "better": "lower",
+  "id": "size-events",
+  "metric": "size",
+  "name": "All ten columns of an event",
+  "own": {
+   "error": null,
+   "note": "80 as plain int64",
+   "value": 6.450395806319555
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "size-day",
+  "metric": "ratio",
+  "name": "The raw file against the whole day in the database",
+  "own": {
+   "error": null,
+   "note": "the database also holds quotes and trades, which the raw file does not",
+   "value": 3.6590607363165453
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "times smaller",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-seq",
+  "metric": "size",
+  "name": "events.seq",
+  "own": {
+   "error": null,
+   "value": 0.4044090052545463
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-ts",
+  "metric": "size",
+  "name": "events.ts",
+  "own": {
+   "error": null,
+   "value": 2.60753073530233
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-order_id",
+  "metric": "size",
+  "name": "events.order_id",
+  "own": {
+   "error": null,
+   "value": 1.469422992324492
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-aux",
+  "metric": "size",
+  "name": "events.aux",
+  "own": {
+   "error": null,
+   "value": 0.06989068755853604
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-qty",
+  "metric": "size",
+  "name": "events.qty",
+  "own": {
+   "error": null,
+   "value": 0.52237939294
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-price",
+  "metric": "size",
+  "name": "events.price",
+  "own": {
+   "error": null,
+   "value": 0.9696449257083062
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-type",
+  "metric": "size",
+  "name": "events.type",
+  "own": {
+   "error": null,
+   "value": 0.2662669715837435
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-side",
+  "metric": "size",
+  "name": "events.side",
+  "own": {
+   "error": null,
+   "value": 0.12151069106344677
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-flag",
+  "metric": "size",
+  "name": "events.flag",
+  "own": {
+   "error": null,
+   "value": 0.013012378065066946
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-column-code",
+  "metric": "size",
+  "name": "events.code",
+  "own": {
+   "error": null,
+   "value": 0.0011422884525961797
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "size-one-stock",
+  "metric": "size",
+  "name": "All ten columns of an event, NVDA only",
+  "own": {
+   "error": null,
+   "note": "our codecs",
+   "value": 6.129052690795113
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bytes per event",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-seq",
+  "metric": "decoding speed",
+  "name": "Decoding events.seq of NVDA",
+  "own": {
+   "error": null,
+   "value": 1.0578733427215208
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-ts",
+  "metric": "decoding speed",
+  "name": "Decoding events.ts of NVDA",
+  "own": {
+   "error": null,
+   "value": 0.5230224363345766
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-order_id",
+  "metric": "decoding speed",
+  "name": "Decoding events.order_id of NVDA",
+  "own": {
+   "error": null,
+   "value": 0.13222412486422705
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-aux",
+  "metric": "decoding speed",
+  "name": "Decoding events.aux of NVDA",
+  "own": {
+   "error": null,
+   "value": 0.2450851499791412
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-qty",
+  "metric": "decoding speed",
+  "name": "Decoding events.qty of NVDA",
+  "own": {
+   "error": null,
+   "value": 0.695193796257187
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-price",
+  "metric": "decoding speed",
+  "name": "Decoding events.price of NVDA",
+  "own": {
+   "error": null,
+   "value": 0.8570873083820385
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-type",
+  "metric": "decoding speed",
+  "name": "Decoding events.type of NVDA",
+  "own": {
+   "error": null,
+   "value": 1.4040319458093597
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-side",
+  "metric": "decoding speed",
+  "name": "Decoding events.side of NVDA",
+  "own": {
+   "error": null,
+   "value": 2.505159935659004
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-flag",
+  "metric": "decoding speed",
+  "name": "Decoding events.flag of NVDA",
+  "own": {
+   "error": null,
+   "value": 3.8209410968739466
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-code",
+  "metric": "decoding speed",
+  "name": "Decoding events.code of NVDA",
+  "own": {
+   "error": null,
+   "value": 4.162535005014349
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "decode-all",
+  "metric": "decoding speed",
+  "name": "Decoding all ten columns of NVDA",
+  "own": {
+   "error": null,
+   "value": 53.421822286804016
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "million rows/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "scan-warm-packed",
+  "metric": "scan speed",
+  "name": "Scanning every event of NVDA, in memory: compressed",
+  "own": {
+   "error": null,
+   "value": 36.10881614933202
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "million rows/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "scan-warm-plain",
+  "metric": "scan speed",
+  "name": "Scanning every event of NVDA, in memory: the simple version, plain int64",
+  "own": {
+   "error": null,
+   "value": 28.343432201951078
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "million rows/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "scan-cold-packed",
+  "metric": "scan speed",
+  "name": "Scanning every event of NVDA, cold: compressed",
+  "own": {
+   "error": null,
+   "value": 33.73065213372484
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "million rows/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "scan-cold-plain",
+  "metric": "scan speed",
+  "name": "Scanning every event of NVDA, cold: the simple version, plain int64",
+  "own": {
+   "error": null,
+   "value": 11.125278911232806
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "million rows/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "ingest",
+  "metric": "writing speed",
+  "name": "From the raw file to a finished day on disk",
+  "own": {
+   "error": null,
+   "note": "one run; includes building every book, and waiting for the disk",
+   "value": 0.9126871932432259
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, table already in memory unless it says cold; decoding: fastest of 7; scans: median of 7"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "million messages/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-seq-bp128-bits",
+  "metric": "size",
+  "name": "Same numbers, events.seq: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 7.97708460159632
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-seq-bp128-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.seq: FastPFor library, SIMD-BP128, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 1.2445546271087666
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-seq-bp128-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.seq: FastPFor library, SIMD-BP128, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 3.9458479929532175
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-seq-bp128-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.seq: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 1.7239389003757546
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-seq-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Same numbers, events.seq: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 4.428084204207251
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-seq-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.seq: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 1.1961687211786423
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-seq-simdfastpfor-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.seq: FastPFor library, SIMDFastPFor256, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 2.254536194167384
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-seq-simdfastpfor-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.seq: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 0.13639116694516876
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-seq-ours-bits",
+  "metric": "size",
+  "name": "Same numbers, events.seq: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 3.2278714530911796
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-seq-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.seq: ours, patched packing only, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 0.9415665901817213
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-seq-ours-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.seq: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 0.10946901376609282
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-seq-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Whole job, events.seq: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 4.428084204207251
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-seq-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.seq: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps",
+   "value": 0.8669387219373208
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-seq-ours-bits",
+  "metric": "size",
+  "name": "Whole job, events.seq: ours, everything",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 3.2278714530911796
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-seq-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.seq: ours, everything, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 0.707318995049104
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-ts-bp128-bits",
+  "metric": "size",
+  "name": "Same numbers, events.ts: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 27.046767197646105
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-ts-bp128-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.ts: FastPFor library, SIMD-BP128, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 0.7793987462025151
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-ts-bp128-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.ts: FastPFor library, SIMD-BP128, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 1.3665598232396257
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-ts-bp128-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.ts: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 0.751138033350954
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-ts-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Same numbers, events.ts: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 22.075188971185064
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-ts-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.ts: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 0.7093306009943213
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-ts-simdfastpfor-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.ts: FastPFor library, SIMDFastPFor256, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 1.01373643289074
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-ts-simdfastpfor-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.ts: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 0.13493524212883304
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-ts-ours-bits",
+  "metric": "size",
+  "name": "Same numbers, events.ts: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 20.862392673244724
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-ts-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.ts: ours, patched packing only, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 0.5800636234726351
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-ts-ours-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.ts: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 0.11714760765199149
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-ts-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Whole job, events.ts: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 22.075188971185064
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-ts-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.ts: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps in nanoseconds. 19857 of 30277632 numbers were cut to 32 bits, because FastPFor takes no larger ones",
+   "value": 0.5060530720041145
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-ts-ours-bits",
+  "metric": "size",
+  "name": "Whole job, events.ts: ours, everything",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 20.87967487021442
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-ts-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.ts: ours, everything, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 0.4711690975919026
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-order_id-bp128-bits",
+  "metric": "size",
+  "name": "Same numbers, events.order_id: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 28.879022507440474
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-order_id-bp128-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.order_id: FastPFor library, SIMD-BP128, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.7953189768781798
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-order_id-bp128-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.order_id: FastPFor library, SIMD-BP128, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 1.4059055903280246
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-order_id-bp128-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.order_id: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.6644237903474538
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-order_id-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Same numbers, events.order_id: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 28.8715492677895
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-order_id-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.order_id: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.868947129099022
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-order_id-simdfastpfor-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.order_id: FastPFor library, SIMDFastPFor256, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 1.670687389886993
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-order_id-simdfastpfor-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.order_id: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.2025497603939267
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-order_id-ours-bits",
+  "metric": "size",
+  "name": "Same numbers, events.order_id: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 27.764619637361335
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-order_id-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.order_id: ours, patched packing only, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.7707088978937535
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-order_id-ours-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.order_id: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.10405465124754892
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-order_id-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Whole job, events.order_id: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 28.8715492677895
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-order_id-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.order_id: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.9956893604803333
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-order_id-ours-bits",
+  "metric": "size",
+  "name": "Whole job, events.order_id: ours, everything",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 11.678587810301677
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-order_id-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.order_id: ours, everything, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 0.13005372549562677
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-price-bp128-bits",
+  "metric": "size",
+  "name": "Same numbers, events.price: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 21.40471751555736
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-price-bp128-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.price: FastPFor library, SIMD-BP128, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 1.1132569824927385
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-price-bp128-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.price: FastPFor library, SIMD-BP128, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 2.02572226192657
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-price-bp128-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.price: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 1.0324050860633882
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-price-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Same numbers, events.price: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 18.909725040584416
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-price-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.price: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.8421430668209344
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-price-simdfastpfor-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.price: FastPFor library, SIMDFastPFor256, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.9326572784761874
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-price-simdfastpfor-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.price: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.08994706732857477
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-price-ours-bits",
+  "metric": "size",
+  "name": "Same numbers, events.price: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 15.124542896881763
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-price-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.price: ours, patched packing only, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.5513537402980876
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-price-ours-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.price: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.07874464764995943
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-price-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Whole job, events.price: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 18.909725040584416
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-price-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.price: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.7760407737260024
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-price-ours-bits",
+  "metric": "size",
+  "name": "Whole job, events.price: ours, everything",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 7.815679112554113
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-price-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.price: ours, everything, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 0.8935780153880385
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-qty-bp128-bits",
+  "metric": "size",
+  "name": "Same numbers, events.qty: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 8.663946242559524
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-qty-bp128-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.qty: FastPFor library, SIMD-BP128, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 1.2748251725580084
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-qty-bp128-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.qty: FastPFor library, SIMD-BP128, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 4.280663249314269
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-qty-bp128-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.qty: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 1.5195578323046826
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-qty-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Same numbers, events.qty: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 7.333163174715909
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-qty-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.qty: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 1.1043277422551319
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-qty-simdfastpfor-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.qty: FastPFor library, SIMDFastPFor256, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 2.694792005062476
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-qty-simdfastpfor-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.qty: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.14776208796585366
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-events-qty-ours-bits",
+  "metric": "size",
+  "name": "Same numbers, events.qty: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 6.932655763832521
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-qty-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, events.qty: ours, patched packing only, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.7609154035647503
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-events-qty-ours-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, events.qty: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 0.13585988892549544
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-qty-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Whole job, events.qty: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 7.333163174715909
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-qty-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.qty: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: distance from the block's lowest",
+   "value": 1.6386222071023266
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-events-qty-ours-bits",
+  "metric": "size",
+  "name": "Whole job, events.qty: ours, everything",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 4.191479439343209
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-events-qty-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, events.qty: ours, everything, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 0.6436160001421678
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-quotes-bid-bp128-bits",
+  "metric": "size",
+  "name": "Same numbers, quotes.bid: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 8.504269330929487
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-quotes-bid-bp128-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, quotes.bid: FastPFor library, SIMD-BP128, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 2.451375509733338
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-quotes-bid-bp128-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, quotes.bid: FastPFor library, SIMD-BP128, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 7.53357851788371
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-quotes-bid-bp128-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, quotes.bid: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 3.755675051374304
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-quotes-bid-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Same numbers, quotes.bid: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 1.5947234324919872
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-quotes-bid-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, quotes.bid: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 2.3907453353693473
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-quotes-bid-simdfastpfor-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, quotes.bid: FastPFor library, SIMDFastPFor256, to 32 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 6.451916147182923
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-quotes-bid-simdfastpfor-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, quotes.bid: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 0.1932105266499937
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-quotes-bid-ours-bits",
+  "metric": "size",
+  "name": "Same numbers, quotes.bid: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 1.492618658603766
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-quotes-bid-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, quotes.bid: ours, patched packing only, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 2.834697961902047
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-quotes-bid-ours-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, quotes.bid: ours, patched packing only",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 0.13910784085949668
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-quotes-bid-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Whole job, quotes.bid: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 1.5947234324919872
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-quotes-bid-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, quotes.bid: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "both get: steps, sign in the lowest bit",
+   "value": 0.900749674959355
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-quotes-bid-ours-bits",
+  "metric": "size",
+  "name": "Whole job, quotes.bid: ours, everything",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 2.057407476963141
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-quotes-bid-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, quotes.bid: ours, everything, to 64 bits",
+  "own": {
+   "error": null,
+   "note": "as stored in the database",
+   "value": 1.6208049158652704
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-all-bp128-bits",
+  "metric": "size",
+  "name": "Same numbers, all six columns together: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "value": 18.14335628611618
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-all-bp128-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, all six columns together: FastPFor library, SIMD-BP128, to 64 bits",
+  "own": {
+   "error": null,
+   "value": 1.0335637257845705
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-all-bp128-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, all six columns together: FastPFor library, SIMD-BP128, to 32 bits",
+  "own": {
+   "error": null,
+   "value": 2.16225616166996
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-all-bp128-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, all six columns together: FastPFor library, SIMD-BP128",
+  "own": {
+   "error": null,
+   "value": 1.0398619200025727
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-all-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Same numbers, all six columns together: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "value": 15.391792043668897
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-all-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, all six columns together: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "value": 0.9479382001763635
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-all-simdfastpfor-unpack32",
+  "metric": "unpacking speed",
+  "name": "Same numbers, all six columns together: FastPFor library, SIMDFastPFor256, to 32 bits",
+  "own": {
+   "error": null,
+   "value": 1.5145817021253982
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-all-simdfastpfor-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, all six columns together: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "value": 0.1357741619393726
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "race-all-ours-bits",
+  "metric": "size",
+  "name": "Same numbers, all six columns together: ours, patched packing only",
+  "own": {
+   "error": null,
+   "value": 13.941699347453493
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-all-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Same numbers, all six columns together: ours, patched packing only, to 64 bits",
+  "own": {
+   "error": null,
+   "value": 0.7281387035597036
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "race-all-ours-pack",
+  "metric": "packing speed",
+  "name": "Same numbers, all six columns together: ours, patched packing only",
+  "own": {
+   "error": null,
+   "value": 0.10724933711002228
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-all-simdfastpfor-bits",
+  "metric": "size",
+  "name": "Whole job, all six columns together: FastPFor library, SIMDFastPFor256",
+  "own": {
+   "error": null,
+   "value": 15.391792043668897
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-all-simdfastpfor-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, all six columns together: FastPFor library, SIMDFastPFor256, to 64 bits",
+  "own": {
+   "error": null,
+   "value": 0.8330179684604132
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "job-all-ours-bits",
+  "metric": "size",
+  "name": "Whole job, all six columns together: ours, everything",
+  "own": {
+   "error": null,
+   "value": 9.084126839865927
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "bits per value",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "job-all-ours-unpack",
+  "metric": "unpacking speed",
+  "name": "Whole job, all six columns together: ours, everything, to 64 bits",
+  "own": {
+   "error": null,
+   "value": 0.37838458907288164
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "lemire-boytsov-unpack",
+  "metric": "unpacking speed",
+  "name": "SIMD-BP128 unpacking speed: the paper, and the same code here",
+  "own": {
+   "error": null,
+   "note": "FastPFor library's SIMD-BP128 to 32 bits, on our columns and our machine",
+   "value": 2.16225616166996
+  },
+  "published": {
+   "error": null,
+   "source": "Lemire and Boytsov, Decoding billions of integers per second through vectorization: 2.3 to 2.5 on one core of a 2011 desktop CPU, lists from web search. Another machine and other data, so only the order of size compares",
+   "url": "https://arxiv.org/pdf/1209.2137v5.pdf",
+   "value": 2.3
+  },
+  "reproduced": null,
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one core, blocks of 65,536 values, fastest of 7 passes over the day"
+  },
+  "status": "done",
+  "suite": "compression",
+  "unit": "billion values/s",
+  "why": ""
+ },
+ {
+  "id": "file-raw",
+  "suite": "compression",
+  "name": "Raw ITCH file, 20 stocks",
+  "metric": "size",
+  "unit": "MB",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 993.200821,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "file-ours",
+  "suite": "compression",
+  "name": "The day in our database",
+  "metric": "size",
+  "unit": "MB",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 271.437249,
+   "error": null,
+   "note": "events, quotes and trades"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "file-gzip",
+  "suite": "compression",
+  "name": "Raw file, gzip level 6",
+  "metric": "size",
+  "unit": "MB",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 350.982925,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "file-zstd-1",
+  "suite": "compression",
+  "name": "Raw file, zstd level 1",
+  "metric": "size",
+  "unit": "MB",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 335.443908,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "file-zstd-1-unpack",
+  "suite": "compression",
+  "name": "Raw file, zstd level 1",
+  "metric": "unpacking speed",
+  "unit": "GB/s",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.41749718064687197,
+   "error": null,
+   "note": "of raw messages, which still have to be read after that"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "file-zstd-3",
+  "suite": "compression",
+  "name": "Raw file, zstd level 3",
+  "metric": "size",
+  "unit": "MB",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 372.988207,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "file-zstd-3-unpack",
+  "suite": "compression",
+  "name": "Raw file, zstd level 3",
+  "metric": "unpacking speed",
+  "unit": "GB/s",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.32986985176768086,
+   "error": null,
+   "note": "of raw messages, which still have to be read after that"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "columns-zstd-1",
+  "suite": "compression",
+  "name": "The same stock's columns, zstd level 1 for each block",
+  "metric": "size",
+  "unit": "bytes per event",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 8.874246953607916,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "columns-zstd-1-unpack",
+  "suite": "compression",
+  "name": "The same stock's columns, zstd level 1 for each block",
+  "metric": "decoding speed",
+  "unit": "million rows/s",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 9.264350390159157,
+   "error": null,
+   "note": "all ten columns; compare with decode-all"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "columns-zstd-3",
+  "suite": "compression",
+  "name": "The same stock's columns, zstd level 3 for each block",
+  "metric": "size",
+  "unit": "bytes per event",
+  "better": "lower",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 8.416122771881438,
+   "error": null
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ },
+ {
+  "id": "columns-zstd-3-unpack",
+  "suite": "compression",
+  "name": "The same stock's columns, zstd level 3 for each block",
+  "metric": "decoding speed",
+  "unit": "million rows/s",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 9.874652342960195,
+   "error": null,
+   "note": "all ten columns; compare with decode-all"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "code": "5fe4fe0799c6",
+   "data": "20 stocks of 2025-12-09",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "zstandard 0.26.0 for Python, one thread"
+  }
+ }
+]

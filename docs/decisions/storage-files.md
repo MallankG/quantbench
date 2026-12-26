@@ -39,4 +39,4 @@ Writing a day ([day_writer.hpp](../../engine/include/qb/tickdb/day_writer.hpp)):
 
 ## How to check it
 
-`test_tickdb_database`: a writer is killed at about 50 chosen system calls, among them every one of the last 40. Each time the reader finds the complete old day or the complete new one. Another test flips single bits all over a file, and each one is noticed.
+`test_tickdb_database`: a writer is killed at 56 chosen moments (before or after a system call that changes the disk), among them all 40 around the rename. Each time the reader finds the complete old day or the complete new one. Another test flips single bits all over a file, and each one is noticed.
