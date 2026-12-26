@@ -59,6 +59,14 @@ inline Greeks bs_greeks(const OptionSpec& o) {
     return g;
 }
 
+// Vega alone, for code that searches for a volatility.
+inline double bs_vega(const OptionSpec& o) {
+    const double root = std::sqrt(o.years), sd = o.vol * root;
+    const double d1 =
+        (std::log(o.spot / o.strike) + (o.rate - o.dividend) * o.years) / sd + 0.5 * sd;
+    return o.spot * std::exp(-o.dividend * o.years) * norm_pdf(d1) * root;
+}
+
 // Delta alone, for code that hedges at every step. Right at the end date the
 // option is either stock or nothing, so delta is all or nothing too.
 inline double bs_delta(const OptionSpec& o) {

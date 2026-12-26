@@ -58,9 +58,7 @@ inline void implied_vol_batch_scalar(const OptionBatch& in, std::span<const doub
                                      std::span<double> out, std::size_t from = 0) {
     for (std::size_t i = from; i < in.size(); ++i) {
         try {
-            OptionSpec o = in.at(i);
-            o.vol = kMinVol;
-            out[i] = implied_vol(o, price[i]).vol;
+            out[i] = find_vol(in.at(i), price[i], [](const VolStep&) {});
         } catch (const PricerError&) {
             out[i] = std::nan("");
         }

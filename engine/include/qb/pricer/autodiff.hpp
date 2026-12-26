@@ -28,7 +28,10 @@ struct Var {
 
 class Tape {
 public:
-    Tape() { steps_.push_back({}); }  // place 0 is a bin for the slopes of constants
+    Tape() {
+        steps_.reserve(64);    // enough for a formula without growing
+        steps_.push_back({});  // place 0 is a bin for the slopes of constants
+    }
 
     Var input(double v) { return {v, this, push(0, 0, 0, 0)}; }
 

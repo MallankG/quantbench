@@ -91,10 +91,12 @@ Answer: `{"columns": [{"name","type"}], "rows": [[...]], "stats": {"rows_scanned
 | GET `/book?day&symbol&time&levels` | | `{ts, bids: [[price, qty, orders]], asks, trading, last_trade}` |
 | GET `/candles?day&symbol&bucket` | | `[{t, o, h, l, c, v}]` |
 | POST `/price` | `{type: "put"/"call", style: "american"/"european", spot, strike, rate, dividend, vol, years, steps?, paths?}` | `{methods: [{name, price, error, micros, delta, gamma, vega, theta, note}], reference}` |
-| POST `/implied-vol` | same with `price` instead of `vol` | `{vol, iterations: [{vol, price, step: "newton"/"bisect"}]}` |
+| POST `/implied-vol` | same with `price` instead of `vol` | `{vol, iterations: [{vol, price, step: "start"/"newton"/"bisect"}]}` |
 | POST `/backtest` | `{day, symbol, strategy: "maker"/"maker_ofi"/"avellaneda_stoikov", params, latency_us, fee_per_share, fill_rule: "queue"/"strict"}` | `{summary: {pnl_before, pnl_after, fills, shares, max_position, rejected}, curve: [{t, before, after, position, mid}], fills: [...first 200], hash, micros, caveat}` |
 | POST `/hedge` | `{source: "simulated"/"tape", rebalances: [..], cost_per_share, paths, ...}` | `{points: [{rebalances, error, cost, error_se}], caveat}` |
 | POST `/predict` | `{day, symbol, time}` | `{probs: {down, flat, up}, micros, caveat}` |
+
+Prices: `error` and each Greek can be `null` where a method does not give it. Vega is per 1.00 of volatility, theta per year. `qb::answer_price(body)` and `qb::answer_implied_vol(body)` in `qb/pricer/price_all.hpp` take the JSON body and return the answer. They throw `qb::PricerError` (`code`, `what()`) for a 400. One `/price` call can take about half a second of one core, so limit how many run at once.
 
 Errors use `{"error": {"code", "message"}}` with status 400, 404 or 413. The server is read-only, limits body size (64 KB), threads and work per request.
 

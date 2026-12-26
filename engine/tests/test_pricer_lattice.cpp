@@ -13,9 +13,9 @@ const std::array kSpots = {90.0, 100.0, 110.0};
 OptionSpec benchop(OptionType type, ExerciseStyle style, double spot) {
     return {type, style, spot, 100, 0.03, 0, 0.15, 1};
 }
-// Our own fine grid, 4,800 x 2,400 with Richardson. QuantLib's high-precision
-// engine gives the same nine digits (scripts/check_quantlib.py).
-const std::array kFinePut = {10.72654163, 4.82064379, 1.82822510};
+// From QuantLib 1.44's high-precision engine (scripts/check_quantlib.py). Our own grid
+// of 4,800 prices by 2,400 times gives the same to 2e-8.
+const std::array kFinePut = {10.726541634, 4.820643787, 1.828225104};
 
 // Largest error over the three stock prices.
 template <class F>
@@ -29,7 +29,7 @@ double worst_error(OptionType type, ExerciseStyle style, F&& price) {
     return worst;
 }
 
-// BENCHOP (2015), problem 1b. Its own references are 2e-5 to 6e-5 below ours, which
+// BENCHOP (2015), problem 1b. Its references are 2e-5 to 6e-5 below ours, which
 // is inside the 1e-4 relative error that BENCHOP asks for.
 TEST(American, BenchopPut) {
     const std::array published = {10.726486710094511, 4.820608184813253, 1.828207584020458};

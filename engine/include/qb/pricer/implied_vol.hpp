@@ -82,7 +82,9 @@ double solve_vol(double target, double guess, double tolerance, Value&& value, O
     return vol;
 }
 
-inline ImpliedVol implied_vol(OptionSpec o, double price) {
+// Checks the input, picks the model for the option's style, and searches.
+template <class OnStep>
+double find_vol(OptionSpec o, double price, OnStep&& on_step) {
     o.vol = 0.2;  // not used, but validate() looks at every field
     validate(o);
     const auto refuse = [&](bool low, const char* text, double bound) {
@@ -97,37 +99,42 @@ inline ImpliedVol implied_vol(OptionSpec o, double price) {
         refuse(true, "with no volatility at all this option is still worth", lowest);
     if (price >= highest) refuse(false, "this option can never be worth", highest);
 
-    ImpliedVol r;
-    const auto keep = [&](const VolStep& s) { r.iterations.push_back(s); };
     struct Value {
         double price, vega;
     };
     const double guess = first_vol_guess(o, price);
+    double vol = 0;
     if (o.american()) {
-        const auto grid = [&](double vol) {
+        const auto grid = [&](double v) {
             OptionSpec at = o;
-            at.vol = vol;
+            at.vol = v;
             return PriceGrid(at, {400, 100}).at(at.spot).price;
         };
-        r.vol = solve_vol(
+        vol = solve_vol(
             price, guess, 1e-8,
-            [&](double vol) {
-                const double h = 1e-3 * vol;
-                return Value{grid(vol), (grid(vol + h) - grid(vol - h)) / (2 * h)};
+            [&](double v) {
+                const double h = 1e-3 * v;
+                return Value{grid(v), (grid(v + h) - grid(v - h)) / (2 * h)};
             },
-            keep);
+            on_step);
     } else {
-        r.vol = solve_vol(
+        vol = solve_vol(
             price, guess, 1e-13,
-            [&](double vol) {
+            [&](double v) {
                 OptionSpec at = o;
-                at.vol = vol;
-                return Value{bs_price(at), bs_greeks(at).vega};
+                at.vol = v;
+                return Value{bs_price(at), bs_vega(at)};
             },
-            keep);
+            on_step);
     }
-    if (r.vol <= kMinVol * 1.0001) refuse(true, "it means a volatility below", kMinVol);
-    if (r.vol >= kMaxVol * 0.9999) refuse(false, "it means a volatility above", kMaxVol);
+    if (vol <= kMinVol * 1.0001) refuse(true, "it means a volatility below", kMinVol);
+    if (vol >= kMaxVol * 0.9999) refuse(false, "it means a volatility above", kMaxVol);
+    return vol;
+}
+
+inline ImpliedVol implied_vol(const OptionSpec& o, double price) {
+    ImpliedVol r;
+    r.vol = find_vol(o, price, [&](const VolStep& s) { r.iterations.push_back(s); });
     return r;
 }
 
