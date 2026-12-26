@@ -2,7 +2,7 @@
   {
     "id": "research-grid-good",
     "suite": "research-assistant",
-    "name": "Good idea: the report says it helps (grid)",
+    "name": "Good idea: the report says it helps (grid search, no AI)",
     "metric": "share of reports that are right",
     "unit": "percent",
     "better": "higher",
@@ -26,7 +26,7 @@
   {
     "id": "research-grid-bad",
     "suite": "research-assistant",
-    "name": "Bad idea: the report says no (grid)",
+    "name": "Bad idea: the report says no (grid search, no AI)",
     "metric": "share of reports that are right",
     "unit": "percent",
     "better": "higher",
@@ -50,7 +50,7 @@
   {
     "id": "research-grid-fake",
     "suite": "research-assistant",
-    "name": "Signal that stopped working: the report says no (grid)",
+    "name": "Signal that stopped working: the report says no (grid search, no AI)",
     "metric": "share of reports that are right",
     "unit": "percent",
     "better": "higher",

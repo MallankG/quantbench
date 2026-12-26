@@ -72,7 +72,7 @@ def results(judged: list[dict], tested: str, who: str, code: str, target: float 
         wrong = [f"{j['study']} said {j['verdict'] or 'nothing'}" for j in mine if not j["right"]]
         missed = 100 * right < target * len(mine)
         rows.append({
-            "id": f"research-{who}-{truth}", "suite": "research-assistant", "name": f"{name} ({who})",
+            "id": f"research-{who}-{truth}", "suite": "research-assistant", "name": f"{name} ({'grid search, no AI' if who == 'grid' else who})",
             "metric": "share of reports that are right", "unit": "percent", "better": "higher",
             "published": None, "reproduced": None,
             "own": {"value": round(100 * right / len(mine), 1), "error": round(50 * (high - low), 1),
