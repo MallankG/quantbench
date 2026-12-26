@@ -38,6 +38,14 @@ AVX2 instructions work on eight 32-bit numbers at once, so eight neighbours are 
 - **One unrolled function per width**, as FastPFor does. It was 5% faster in a quick test, and added 7 seconds to every compilation. Most of the time goes into writing 64-bit results.
 - **Pieces of 128 or 64 values** instead of 256: 1 to 4% smaller time steps, but twice or four times the headers, and six of the ten event columns did not get smaller.
 
+## What the race says
+
+On six real columns of 9 December ([race_fastpfor.cpp](../../engine/race/race_fastpfor.cpp)):
+
+- **Same 32-bit numbers for both:** ours is about 10% smaller than FastPFor's best patched codec, and about a quarter slower to unpack to 64 bits. Its loops for each width and its patches are better tuned than ours. Its simplest codec, SIMD-BP128, unpacks faster than both and is 30% larger than ours.
+- **Whole job, from disk to a 64-bit column:** ours is 41% smaller, because it knows cents, zeros and order ids. It is about half as fast, almost only because of order ids.
+- **zstd on our columns:** 37 to 45% larger than ours, and more than 5 times slower to unpack.
+
 ## What it costs us
 
 - Time steps are still the largest column. They are close to random, so there is little left to find.

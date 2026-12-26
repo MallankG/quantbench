@@ -32,7 +32,8 @@ Most orders live for a very short time. The order that is deleted now was usuall
 ## What it costs us
 
 - `order_id` cannot be read alone: it needs `type`. `aux` needs both. The other eight columns are independent.
-- It is the slowest column to decode, because each row depends on how many orders came before it. The first version had a branch per event type and the CPU guessed wrong all the time. The version without branches is two to three times faster, but still several times slower than the other columns. Few queries read order ids. The backtester does.
+- It is the slowest column to decode, 4 to 8 times slower than `ts` or `price`, because each row depends on how many orders came before it. The first version had a branch per event type and the CPU guessed wrong all the time. The version without branches is about twice as fast. Few queries read order ids. The backtester does.
+- In the race against FastPFor this one column decides the result: we need 11.7 bits and it needs 28.9, but it is about 8 times faster to unpack.
 
 ## How to check it
 
