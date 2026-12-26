@@ -71,30 +71,63 @@ public:
         const BlockEntry& e = entries_[cell(column, block)];
         return {e.min, e.max, rows_in(block)};
     }
-    // The bytes as they lie on disk.
-    std::span<const std::uint8_t> packed(int column, std::size_t block) const {
-        const BlockEntry& e = entries_[cell(column, block)];
-        return {file_.data() + e.offset, e.bytes};
+    // How the block is stored, and how many bytes that takes.
+    codec::Kind kind(int column, std::size_t block) const {
+        const auto b = packed(column, block);
+        return b.empty() ? codec::Kind::Plain : static_cast<codec::Kind>(b[0]);
+    }
+    std::uint32_t packed_bytes(int column, std::size_t block) const {
+        return entries_[cell(column, block)].bytes;
     }
 
     // Returns the number of rows. `out` needs room for kBlockRows + kDecodeSlack.
-    // Throws when the block is damaged. The checksum is checked the first time
-    // only: the file is never changed after it got its name.
+    // Throws when the block is damaged.
     std::uint32_t decode(int column, std::size_t block, std::int64_t* out) const {
-        const std::size_t i = cell(column, block);
-        const auto bytes = packed(column, block);
-        if (!checked_[i].load(std::memory_order_relaxed)) {
-            if (crc32c(bytes.data(), bytes.size()) != entries_[i].crc) damaged(column, block);
-            checked_[i].store(true, std::memory_order_relaxed);
-        }
+        const auto bytes = checked(column, block);
         const std::uint32_t rows = rows_in(block);
-        if (!codec::decode(bytes, rows, out)) damaged(column, block);
+        bool good = false;
+        switch (kind(column, block)) {
+            case codec::Kind::OrderIds:
+                good = columns_.size() > kTypeColumn &&
+                       order_ids::decode_ids(bytes, rows, with_types(block), out);
+                break;
+            case codec::Kind::Aux:
+                good = columns_.size() > kTypeColumn &&
+                       order_ids::decode_aux(bytes, checked(kIdColumn, block), rows,
+                                             with_types(block), out);
+                break;
+            default: good = codec::decode(bytes, rows, out);
+        }
+        if (!good) damaged(column, block);
         return rows;
     }
     const std::string& path() const noexcept { return path_; }
     std::uint64_t file_bytes() const noexcept { return file_.size(); }
 
 private:
+    std::span<const std::uint8_t> packed(int column, std::size_t block) const {
+        const BlockEntry& e = entries_[cell(column, block)];
+        return {file_.data() + e.offset, e.bytes};
+    }
+    // The bytes of a block, after its checksum was compared. That happens the
+    // first time only: the file is never changed after it got its name.
+    std::span<const std::uint8_t> checked(int column, std::size_t block) const {
+        const std::size_t i = cell(column, block);
+        const auto bytes = packed(column, block);
+        if (!checked_[i].load(std::memory_order_relaxed)) {
+            if (crc32c(bytes.data(), bytes.size()) != entries_[i].crc) damaged(column, block);
+            checked_[i].store(true, std::memory_order_relaxed);
+        }
+        return bytes;
+    }
+    // Order ids are stored with the help of the event types, so those come first.
+    order_ids::Scratch& with_types(std::size_t block) const {
+        static thread_local order_ids::Scratch scratch;
+        if (!codec::decode(checked(kTypeColumn, block), rows_in(block), scratch.type.data()))
+            damaged(kTypeColumn, block);
+        return scratch;
+    }
+
     std::uint32_t rows_in(std::size_t block) const noexcept {
         return static_cast<std::uint32_t>(
             std::min<std::uint64_t>(rows_ - block * kBlockRows, kBlockRows));
