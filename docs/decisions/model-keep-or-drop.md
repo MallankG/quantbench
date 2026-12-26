@@ -8,8 +8,8 @@ A bigger model nearly always looks better somewhere. If we choose the test after
 
 Two models get the same rows and the same question: will the price be higher, lower or about the same, a set number of rows from now?
 
-- **The straight line:** logistic regression on summed order flow and on who waits at the best prices.
-- **The network:** a small MLPLOB.
+- **The straight line:** logistic regression on summed order flow and on who waits at the best prices. One per stock.
+- **The network:** a small MLPLOB. One for all five stocks, because one stock alone has too few rows. Each stock keeps its own scale.
 
 Each model speaks up only on its most certain tenth of the rows. The cut for "certain" is set on 16 December. One signal earns the price move in the predicted direction, minus half the spread, because getting in costs that much. The network stays only if both are true, averaged over the five stocks and counted in half spreads:
 

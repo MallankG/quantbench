@@ -6,6 +6,7 @@ import subprocess
 
 import numpy as np
 import pytest
+import torch
 
 from qb_models import own_days as od
 
@@ -115,19 +116,33 @@ def test_windows_stay_inside_one_day(rows):
 
 
 @needs_build
+def test_pooled_windows_keep_each_stock_apart(rows):
+    stocks = [od.Stock(rows, s, ("d1", "d2")) for s in ("ACME", "BOLT")]
+    scales = [od.standard(s.x) for s in stocks]
+    both = od.pooled(stocks, scales, [1e-5, 2e-5], 10)
+    a, b = (s.view(10) for s in stocks)
+    assert len(both) == len(a["rows"]) + len(b["rows"])
+    x, y = both.batch(torch.tensor([len(a["rows"]) + 7]))  # the eighth window of the second stock
+    end = b["rows"][7]
+    mean, std = scales[1]
+    assert x[0].numpy() == pytest.approx((stocks[1].x[end - od.WINDOW + 1:end + 1] - mean) / std)
+    assert y[0] == od.to_labels(b["change"][7], 2e-5)
+
+
+@needs_build
 def test_tune_freeze_and_apply(rows, tmp_path, monkeypatch):
     monkeypatch.setattr(od, "TRAIN", ("d1", "d2"))
     monkeypatch.setattr(od, "CHOOSE", ("d3",))
     monkeypatch.setattr(od, "HORIZONS", (10,))
     monkeypatch.setattr(od, "NETWORK", od.Settings(round_windows=640, max_rounds=1, val_stride=4))
     od.tune(rows, tmp_path, ("ACME", "BOLT"))
-    tuned = json.loads((tmp_path / "ACME-h10" / "tuned.json").read_text())
+    tuned = json.loads((tmp_path / "h10" / "tuned.json").read_text())["stocks"]["ACME"]
     r = od.apply_frozen(rows, tmp_path, ("d3",))
     # The same day scored through the files gives the numbers from training.
     for name in ("line", "network"):
         assert r[name]["ACME"]["f1"] == pytest.approx(tuned[name]["f1"], abs=0.2)
         assert r[name]["ACME"]["after"] == pytest.approx(tuned[name]["after"], abs=0.02)
-    model = tmp_path / "ACME-h10" / "network.qbm"
+    model = tmp_path / "h10" / "ACME.qbm"
     model.write_bytes(model.read_bytes()[:-64] + bytes(64))
     with pytest.raises(SystemExit):
         od.apply_frozen(rows, tmp_path, ("d3",))

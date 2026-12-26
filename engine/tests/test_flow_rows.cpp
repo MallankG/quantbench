@@ -27,7 +27,7 @@ TEST(FlowRows, ByHand) {
     maker.update(2'500'000, book(10'000, 200, 10'200, 300), keep);  // no change: does not count
     maker.trade({0, 0, 50, 10'200, 1, TradeKind::Visible, 0});
     maker.trade({0, 0, 20, 10'000, -1, TradeKind::Visible, 0});
-    maker.trade({0, 0, 999, 10'100, 0, TradeKind::Hidden, 0});      // nobody knows who started it
+    maker.trade({0, 0, 999, 10'100, 0, TradeKind::Hidden, 0});  // nobody knows who started it
     maker.update(3'000'000, book(10'000, 200, 10'200, 250), keep);
     maker.update(5'000'000, book(10'100, 80, 10'200, 250), keep);
     ASSERT_EQ(rows.size(), 1U);
@@ -35,17 +35,17 @@ TEST(FlowRows, ByHand) {
     EXPECT_EQ(r.ts, 5'000'000U);
     EXPECT_EQ(r.bid, 10'100);
     EXPECT_EQ(r.ask, 10'200);
-    EXPECT_FLOAT_EQ(r.x[0], 0.5F);               // ask, cents above the mid price of 1.015
+    EXPECT_FLOAT_EQ(r.x[0], 0.5F);  // ask, cents above the mid price of 1.015
     EXPECT_FLOAT_EQ(r.x[1], squash(250));
     EXPECT_FLOAT_EQ(r.x[2], 0.5F);
     EXPECT_FLOAT_EQ(r.x[3], squash(80));
-    EXPECT_FLOAT_EQ(r.x[4], 1.5F);               // no second ask: one cent further, empty
+    EXPECT_FLOAT_EQ(r.x[4], 1.5F);  // no second ask: one cent further, empty
     EXPECT_FLOAT_EQ(r.x[5], 0.0F);
     EXPECT_FLOAT_EQ(r.x[6], 2.5F);
     EXPECT_FLOAT_EQ(r.x[7], squash(400));
-    EXPECT_FLOAT_EQ(r.x[40], 0.5F);              // the mid price rose by half a cent
-    EXPECT_FLOAT_EQ(r.x[41], squash(50 + 80));   // 50 sellers gone, then a better bid of 80
-    EXPECT_FLOAT_EQ(r.x[42], squash(400));       // the second bid moved up from 9,800 to 9,900
+    EXPECT_FLOAT_EQ(r.x[40], 0.5F);             // the mid price rose by half a cent
+    EXPECT_FLOAT_EQ(r.x[41], squash(50 + 80));  // 50 sellers gone, then a better bid of 80
+    EXPECT_FLOAT_EQ(r.x[42], squash(400));      // the second bid moved up from 9,800 to 9,900
     EXPECT_FLOAT_EQ(r.x[43], 0.0F);
     EXPECT_FLOAT_EQ(r.x[44], squash(50 - 20));
     EXPECT_FLOAT_EQ(r.x[45], static_cast<float>(std::log1p(3.0)));  // 3 ms since the last row
@@ -55,12 +55,16 @@ TEST(FlowRows, ByHand) {
 std::vector<FlowRow> rows_of(const std::vector<std::uint8_t>& day, std::uint64_t until) {
     std::vector<FlowRow> rows;
     RowMaker maker;
-    walk_day(day.data(), day.size(), {"ACME"},
-             [&](const StockBook&, const Trade& t) { if (t.ts < until) maker.trade(t); },
-             [&](const StockBook& s, const Event& e) {
-                 if (e.ts < until && s.book.trading())
-                     maker.update(e.ts, read_depth(s.book.book()), [&](const FlowRow& r) { rows.push_back(r); });
-             });
+    walk_day(
+        day.data(), day.size(), {"ACME"},
+        [&](const StockBook&, const Trade& t) {
+            if (t.ts < until) maker.trade(t);
+        },
+        [&](const StockBook& s, const Event& e) {
+            if (e.ts < until && s.book.trading())
+                maker.update(e.ts, read_depth(s.book.book()),
+                             [&](const FlowRow& r) { rows.push_back(r); });
+        });
     return rows;
 }
 

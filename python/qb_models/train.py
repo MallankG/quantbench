@@ -76,7 +76,8 @@ def fit(model: torch.nn.Module, train: Windows, val: Windows, cfg: Settings, fol
     state = {"log": [], "best": float("inf"), "stale": 0, "weights": None}
     if checkpoint.exists():
         saved = torch.load(checkpoint, weights_only=True)
-        if saved["cfg"] != dataclasses.asdict(cfg):
+        # How long to go on may change between two starts. Everything else changes the result.
+        if saved["cfg"] | {"max_rounds": cfg.max_rounds, "patience": cfg.patience} != dataclasses.asdict(cfg):
             raise SystemExit(f"{checkpoint} was made with other settings; remove it to start again")
         model.load_state_dict(saved["model"]), average.load_state_dict(saved["average"])
         opt.load_state_dict(saved["opt"])

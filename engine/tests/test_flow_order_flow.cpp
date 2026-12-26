@@ -19,18 +19,18 @@ Quote quote(Price bid, std::uint64_t bid_qty, Price ask, std::uint64_t ask_qty) 
 TEST(OrderFlow, ByHand) {
     const Quote was = quote(1000, 300, 1100, 500);
     EXPECT_EQ(quote_flow(was, was), 0);
-    EXPECT_EQ(quote_flow(was, quote(1000, 450, 1100, 500)), 150);         // more buyers wait
-    EXPECT_EQ(quote_flow(was, quote(1000, 200, 1100, 500)), -100);        // some buyers left
-    EXPECT_EQ(quote_flow(was, quote(1000, 300, 1100, 800)), -300);        // more sellers wait
-    EXPECT_EQ(quote_flow(was, quote(1000, 300, 1100, 100)), 400);         // sellers were bought up
-    EXPECT_EQ(quote_flow(was, quote(1050, 70, 1100, 500)), 70);           // a better bid: all of it
-    EXPECT_EQ(quote_flow(was, quote(900, 1000, 1100, 500)), -300);        // the bid is gone: all it had
-    EXPECT_EQ(quote_flow(was, quote(1000, 300, 1050, 60)), -60);          // a better ask
-    EXPECT_EQ(quote_flow(was, quote(1000, 300, 1200, 9000)), 500);        // the ask is gone
-    EXPECT_EQ(quote_flow(was, quote(1050, 10, 1200, 20)), 10 + 500);      // both at once
-    EXPECT_EQ(quote_flow(was, quote(0, 0, 1100, 500)), -300);             // nobody buys any more
-    EXPECT_EQ(quote_flow(was, quote(1000, 300, 0, 0)), 500);              // nobody sells any more
-    EXPECT_EQ(quote_flow(quote(1000, 300, 0, 0), was), -500);             // sellers come back
+    EXPECT_EQ(quote_flow(was, quote(1000, 450, 1100, 500)), 150);     // more buyers wait
+    EXPECT_EQ(quote_flow(was, quote(1000, 200, 1100, 500)), -100);    // some buyers left
+    EXPECT_EQ(quote_flow(was, quote(1000, 300, 1100, 800)), -300);    // more sellers wait
+    EXPECT_EQ(quote_flow(was, quote(1000, 300, 1100, 100)), 400);     // sellers were bought up
+    EXPECT_EQ(quote_flow(was, quote(1050, 70, 1100, 500)), 70);       // a better bid: all of it
+    EXPECT_EQ(quote_flow(was, quote(900, 1000, 1100, 500)), -300);    // the bid is gone: all it had
+    EXPECT_EQ(quote_flow(was, quote(1000, 300, 1050, 60)), -60);      // a better ask
+    EXPECT_EQ(quote_flow(was, quote(1000, 300, 1200, 9000)), 500);    // the ask is gone
+    EXPECT_EQ(quote_flow(was, quote(1050, 10, 1200, 20)), 10 + 500);  // both at once
+    EXPECT_EQ(quote_flow(was, quote(0, 0, 1100, 500)), -300);         // nobody buys any more
+    EXPECT_EQ(quote_flow(was, quote(1000, 300, 0, 0)), 500);          // nobody sells any more
+    EXPECT_EQ(quote_flow(quote(1000, 300, 0, 0), was), -500);         // sellers come back
 }
 
 Depth depth(std::vector<DepthLevel> bid, std::vector<DepthLevel> ask) {
@@ -56,7 +56,7 @@ TEST(OrderFlow, LevelsMoveTogether) {
     EXPECT_EQ(bars[0].flow[1], 5);
     EXPECT_EQ(bars[0].flow[2], 7);  // there was no third bid: price 0
     EXPECT_EQ(bars[0].flow[3], 0);
-    EXPECT_EQ(bars[0].still, 0);    // this update moved the best price
+    EXPECT_EQ(bars[0].still, 0);  // this update moved the best price
     EXPECT_EQ(bars[0].updates, 1U);
     EXPECT_EQ(bars[0].depth_sum, 2U + 5 + 7 + 9);
     EXPECT_EQ(bars[0].mid2_open, 2100);
@@ -112,27 +112,33 @@ TEST(OrderFlow, DepthAgreesWithTheQuoteStream) {
     std::vector<std::int64_t> slow(30, 0);
     Quote last;
     for (const Event& e : events) {
-        book.apply(e, [&](const Quote& q) {
-            if (q.ts >= from && q.ts < to) {
-                const auto n = [](std::uint64_t v) { return static_cast<std::int64_t>(v); };
-                std::int64_t f = 0;
-                if (q.bid >= last.bid) f += n(q.bid_qty);
-                if (q.bid <= last.bid) f -= n(last.bid_qty);
-                if (q.ask <= last.ask) f -= n(q.ask_qty);
-                if (q.ask >= last.ask) f += n(last.ask_qty);
-                EXPECT_EQ(f, quote_flow(last, q));
-                slow[(q.ts - from) / (10 * kNanos)] += f;
-            }
-            last = q;
-        }, [](const Trade&) {});
-        maker.update(e.ts, read_depth(book.book()), book.trading(), [&](const FlowBar& b) { bars.push_back(b); });
+        book.apply(
+            e,
+            [&](const Quote& q) {
+                if (q.ts >= from && q.ts < to) {
+                    const auto n = [](std::uint64_t v) { return static_cast<std::int64_t>(v); };
+                    std::int64_t f = 0;
+                    if (q.bid >= last.bid) f += n(q.bid_qty);
+                    if (q.bid <= last.bid) f -= n(last.bid_qty);
+                    if (q.ask <= last.ask) f -= n(q.ask_qty);
+                    if (q.ask >= last.ask) f += n(last.ask_qty);
+                    EXPECT_EQ(f, quote_flow(last, q));
+                    slow[(q.ts - from) / (10 * kNanos)] += f;
+                }
+                last = q;
+            },
+            [](const Trade&) {});
+        maker.update(e.ts, read_depth(book.book()), book.trading(),
+                     [&](const FlowBar& b) { bars.push_back(b); });
     }
     maker.advance(to, [&](const FlowBar& b) { bars.push_back(b); });
     ASSERT_EQ(bars.size(), 30U);
     std::uint64_t updates = 0;
     for (std::size_t i = 0; i < bars.size(); ++i) {
         EXPECT_EQ(bars[i].flow[0], slow[i]) << i;
-        if (i) { EXPECT_EQ(bars[i].mid2_open, bars[i - 1].mid2_close); }
+        if (i) {
+            EXPECT_EQ(bars[i].mid2_open, bars[i - 1].mid2_close);
+        }
         updates += bars[i].updates;
     }
     EXPECT_GT(updates, 1000U);
@@ -151,7 +157,8 @@ TEST(Depth, SameAsSortingAllOrders) {
             if ((left -= q) == 0) orders.erase(id);
         };
         if (e.type == EventType::Add) orders[e.order_id] = {e.side, {e.price, e.qty}};
-        if (e.type == EventType::Execute || e.type == EventType::ExecuteAt || e.type == EventType::Cancel)
+        if (e.type == EventType::Execute || e.type == EventType::ExecuteAt ||
+            e.type == EventType::Cancel)
             take(e.order_id, e.qty);
         if (e.type == EventType::Delete) orders.erase(e.order_id);
         if (e.type == EventType::Replace) {

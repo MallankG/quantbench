@@ -83,10 +83,10 @@ constexpr std::int64_t quote_flow(const Quote& was, const Quote& now) noexcept {
 // All that happened in one stretch of time. Bars add up: twelve bars of ten
 // seconds hold exactly what one bar of two minutes holds.
 struct FlowBar {
-    std::uint64_t start = 0;                       // ns since midnight
-    std::int64_t mid2_open = 0, mid2_close = 0;    // twice the mid price; 0 = none
-    std::uint64_t updates = 0;                     // changes within the ten levels
-    std::uint64_t depth_sum = 0;                   // shares in the ten levels, summed over updates
+    std::uint64_t start = 0;                     // ns since midnight
+    std::int64_t mid2_open = 0, mid2_close = 0;  // twice the mid price; 0 = none
+    std::uint64_t updates = 0;                   // changes within the ten levels
+    std::uint64_t depth_sum = 0;                 // shares in the ten levels, summed over updates
     std::int64_t still = 0;  // best level, only updates that left both best prices alone
     std::array<std::int64_t, kFlowLevels> flow{};  // one per level
 };
