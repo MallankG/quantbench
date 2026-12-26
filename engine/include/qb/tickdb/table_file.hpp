@@ -13,9 +13,9 @@
 #include <stdexcept>
 #include <vector>
 
-#include "qb/tickdb/codec.hpp"
 #include "qb/tickdb/crc32c.hpp"
 #include "qb/tickdb/files.hpp"
+#include "qb/tickdb/order_ids.hpp"
 #include "qb/tickdb/schema.hpp"
 
 namespace qb {
@@ -55,7 +55,9 @@ public:
     TableWriter(const std::string& path, std::span<const std::string_view> columns)
         : file_(Fd::open(path, O_WRONLY | O_CREAT | O_EXCL)),
           names_(columns.begin(), columns.end()),
-          values_(columns.size()) {
+          linked_(std::ranges::equal(columns, kEventColumns)),
+          values_(columns.size()),
+          packed_(columns.size()) {
         std::vector<std::uint8_t> head;
         append_bytes(head, kTableMagic);
         write(head);
@@ -96,22 +98,29 @@ private:
         at_ += bytes.size();
     }
     void flush_block() {
-        for (auto& v : values_) {
-            packed_.clear();
-            codec::encode(v, packed_);
+        for (auto& p : packed_) p.clear();
+        const bool ids = linked_ && id_encoder_.encode(values_[kTypeColumn], values_[kIdColumn],
+                                                       values_[kAuxColumn], packed_[kIdColumn],
+                                                       packed_[kAuxColumn]);
+        for (std::size_t c = 0; c < values_.size(); ++c) {
+            auto& v = values_[c];
+            if (!ids || (c != kIdColumn && c != kAuxColumn)) encoder_.encode(v, packed_[c]);
             const auto [lo, hi] = std::minmax_element(v.begin(), v.end());
-            entries_.push_back({*lo, *hi, at_, static_cast<std::uint32_t>(packed_.size()),
-                                crc32c(packed_.data(), packed_.size())});
-            write(packed_);
-            v.clear();
+            entries_.push_back({*lo, *hi, at_, static_cast<std::uint32_t>(packed_[c].size()),
+                                crc32c(packed_[c].data(), packed_[c].size())});
+            write(packed_[c]);
         }
+        for (auto& v : values_) v.clear();
     }
 
     Fd file_;
     std::vector<std::string> names_;
+    bool linked_;  // an events table, where order ids are stored with the help of `type`
     std::vector<std::vector<std::int64_t>> values_;
     std::vector<BlockEntry> entries_;  // block by block, all columns of a block together
-    std::vector<std::uint8_t> packed_;
+    std::vector<codec::Bytes> packed_;
+    codec::Encoder<> encoder_;
+    order_ids::Encoder<> id_encoder_;
     std::uint64_t rows_ = 0, at_ = 0;
 };
 
