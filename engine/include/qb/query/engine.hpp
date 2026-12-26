@@ -27,7 +27,9 @@ namespace detail {
 struct Scratch {
     ReadBuffers read;
     OpenGroups groups;
-    std::uint32_t selected[kBatch + 4], some[kBatch + 4], codes[kBatch];
+    std::uint32_t selected[kBatch + 4], some[kBatch], present[kBatch], codes[kBatch], sorted[kBatch];
+    std::vector<std::uint32_t> rows_of;  // per code: how many rows of the run, then where its list ends
+    std::vector<std::uint32_t> seen;     // the codes of the run
 };
 inline Scratch& scratch() {
     thread_local const std::unique_ptr<Scratch> mine = std::make_unique<Scratch>();
@@ -291,12 +293,8 @@ private:
 
     void add_groups(BlockReader<Table>& reader, Scratch& s, const Part& part, const Unit& unit,
                     const kernel::Selection& keep, std::uint32_t at) {
-        const std::uint32_t* codes = nullptr;
-        if (codes_ > 1) {
-            codes = s.codes;
-            fold_codes(reader, keep, s.codes);
-        }
-        if (width_ == 0) return add_run(reader, s, part, unit, keep, codes, at, 0);
+        if (codes_ > 1) fold_codes(reader, keep, s.codes);
+        if (width_ == 0) return add_run(reader, s, part, unit, keep, at, 0);
         const std::int64_t* ts = reader.raw(kTs) + at;
         for (std::uint32_t k = 0; k < keep.n;) {  // rows are in time order: cut where the bucket changes
             const std::int64_t bucket = ts[keep[k]] / width_, end = (bucket + 1) * width_;
@@ -313,7 +311,7 @@ private:
                 for (std::uint32_t i = k; i < next; ++i) s.some[i - k] = i;
                 run.at = s.some;
             }
-            add_run(reader, s, part, unit, run, codes, at, bucket);
+            add_run(reader, s, part, unit, run, at, bucket);
             k = next;
         }
     }
@@ -333,42 +331,63 @@ private:
 
     // Rows of one time bucket into their groups.
     void add_run(BlockReader<Table>& reader, Scratch& s, const Part& part, const Unit& unit,
-                 const kernel::Selection& run, const std::uint32_t* codes, std::uint32_t at, std::int64_t bucket) {
+                 const kernel::Selection& run, std::uint32_t at, std::int64_t bucket) {
         s.groups.move_to(bucket);
-        if (codes) kernel::each(run, [&](std::uint32_t i) { s.groups.touch(codes[i]); });
-        else s.groups.touch(0);
-        std::uint32_t present[kBatch];
+        if (codes_ == 1) {
+            add_group(reader, s, part, unit, run, at, 0);
+            if (weighs_time_) add_time(reader, s, run, at);
+            return;
+        }
+        // Sort the rows by group first (count, then deal out). After that each
+        // group is one list, and every function can use its fast loop on it.
+        s.rows_of.resize(codes_);
+        s.seen.clear();
+        std::uint32_t* const rows_of = s.rows_of.data();
+        const std::uint32_t* const codes = s.codes;
+        kernel::each(run, [&](std::uint32_t i) {
+            if (rows_of[codes[i]]++ == 0) s.seen.push_back(codes[i]);
+        });
+        std::uint32_t begin = 0;
+        for (const std::uint32_t code : s.seen) begin += std::exchange(rows_of[code], begin);
+        kernel::each(run, [&, sorted = s.sorted](std::uint32_t i) { sorted[rows_of[codes[i]]++] = i; });
+        begin = 0;
+        for (const std::uint32_t code : s.seen) {
+            const std::uint32_t end = std::exchange(rows_of[code], 0);
+            add_group(reader, s, part, unit, {s.sorted + begin, end - begin}, at, code);
+            begin = end;
+        }
+    }
+    // Rows of one group, for every function.
+    void add_group(BlockReader<Table>& reader, Scratch& s, const Part& part, const Unit& unit,
+                   const kernel::Selection& rows, std::uint32_t at, std::uint32_t code) {
+        s.groups.touch(code);
+        Tally* tallies = s.groups.tallies(code);
         for (std::size_t f = 0; f < plan_.select.size(); ++f) {
             const Select& what = plan_.select[f];
             if (what.fn == Fn::Twavg) continue;
-            const auto tally = [&](std::uint32_t code) -> Tally& { return s.groups.tallies(code)[f]; };
             if (what.fn == Fn::Count && !what.column.def) {
-                if (codes) kernel::each(run, [&](std::uint32_t i) { ++tally(codes[i]).n; });
-                else tally(0).n += run.n;
+                tallies[f].n += rows.n;
                 continue;
             }
             const Column column = what.fn == Fn::Vwap ? Column{&def_.columns[trade_at::price], false} : what.column;
             const Values v = reader.values(column);
-            kernel::Selection there = run;  // the rows that have a value
+            kernel::Selection there = rows;  // the ones that have a value
             if (v.missing) {
-                there.n = v.d ? kernel::keep_if(run, present, [&](std::uint32_t i) { return v.d[i] == v.d[i]; })
-                              : kernel::keep_if(run, present, [&](std::uint32_t i) { return v.i[i] != kMissing; });
-                there.at = present;
+                there.n = v.d ? kernel::keep_if(rows, s.present, [&](std::uint32_t i) { return v.d[i] == v.d[i]; })
+                              : kernel::keep_if(rows, s.present, [&](std::uint32_t i) { return v.i[i] != kMissing; });
+                there.at = s.present;
             }
             if (there.n == 0) continue;
             const auto place = [&](std::uint32_t i) {  // for first and last
-                const std::uint32_t row = at + i;
-                if (one_stock_per_group()) return static_cast<std::int64_t>(unit.block) * 65'536 + row;
-                return reader.raw(kSeq)[row];
+                if (one_stock_per_group()) return static_cast<std::int64_t>(unit.block) * 65'536 + at + i;
+                return reader.raw(kSeq)[at + i];
             };
-            if (codes) kernel::each(there, [&](std::uint32_t i) { add_one(what.fn, reader, tally(codes[i]), v, i, part.day, place, at); });
-            else add_all(what.fn, reader, tally(0), column, v, there, part.day, place, at);
+            add_all(what.fn, reader, tallies[f], column, v, there, part.day, place, at);
         }
-        if (weighs_time_) add_time(reader, s, run, at);
     }
     bool one_stock_per_group() const noexcept { return by_symbol_ || plan_.symbols.size() == 1; }
 
-    // Many rows for one group.
+    // One function over the rows of one group.
     template <class Place>
     void add_all(Fn fn, BlockReader<Table>& reader, Tally& t, const Column& column, const Values& v,
                  const kernel::Selection& rows, std::uint32_t day, const Place& place, std::uint32_t at) const {
@@ -439,55 +458,43 @@ private:
             default: break;
         }
     }
-    // One row for its own group, when group_by has columns.
-    template <class Place>
-    void add_one(Fn fn, BlockReader<Table>& reader, Tally& t, const Values& v, std::uint32_t i, std::uint32_t day,
-                 const Place& place, std::uint32_t at) const {
-        switch (fn) {
-            case Fn::Count: ++t.n; break;
-            case Fn::Sum:
-            case Fn::Avg:
-                ++t.n;
-                if (v.d) t.real += v.d[i];
-                else t.sum += v.i[i];
-                break;
-            case Fn::Vwap: {
-                const std::int64_t qty = (reader.raw(trade_at::qty) + at)[i];
-                ++t.n, t.sum += Int128{v.i[i]} * qty, t.weight += qty;
-                break;
-            }
-            case Fn::Stddev: add_spread(t, 1, v.d ? v.d[i] : static_cast<double>(v.i[i]), 0); break;
-            default:
-                merge(fn, v.d != nullptr, t, {.n = 1, .value = v.d ? bits(v.d[i]) : v.i[i], .at = place(i), .day = day});
-        }
-    }
-
     // twavg: each quote counts for as long as it lasted, cut to [from, to) and
-    // shared out over the buckets it reaches into. Only the last quote of a run
-    // can reach past the run's bucket.
+    // shared out over the buckets it reaches into. The rows are of one bucket,
+    // and that is where every quote but the last one also ends.
     void add_time(BlockReader<Table>& reader, Scratch& s, const kernel::Selection& rows, std::uint32_t at) {
         const std::int64_t* ts = reader.raw(kTs) + at;
-        const auto from = static_cast<std::int64_t>(plan_.from), to = static_cast<std::int64_t>(plan_.to);
-        for (std::uint32_t k = 0; k < rows.n; ++k) {
-            const std::uint32_t i = rows[k];
-            std::int64_t start = std::max(ts[i], from);
-            const std::int64_t end = std::min(ts[i + 1], to);
-            while (start < end) {
-                const std::int64_t bucket = width_ == 0 ? 0 : start / width_;
-                const std::int64_t stop = width_ == 0 ? end : std::min(end, (bucket + 1) * width_);
-                s.groups.move_to(bucket);
-                s.groups.touch(0);
-                for (std::size_t f = 0; f < plan_.select.size(); ++f) {
-                    if (plan_.select[f].fn != Fn::Twavg) continue;
-                    const Values v = reader.values(plan_.select[f].column);
-                    Tally& t = s.groups.tallies(0)[f];
-                    if (v.d ? v.d[i] != v.d[i] : v.i[i] == kMissing) continue;
-                    if (v.d) t.real += v.d[i] * static_cast<double>(stop - start);
-                    else t.sum += Int128{v.i[i]} * (stop - start);
-                    t.weight += stop - start;
-                }
-                start = stop;
+        for (std::size_t f = 0; f < plan_.select.size(); ++f) {
+            if (plan_.select[f].fn != Fn::Twavg) continue;
+            const Values v = reader.values(plan_.select[f].column);
+            Tally& t = s.groups.tallies(0)[f];
+            Int128 sum = 0;
+            std::int64_t weight = 0;
+            kernel::each(kernel::Selection{rows.at, rows.n - 1}, [&](std::uint32_t i) {
+                const std::int64_t lasted = ts[i + 1] - ts[i];
+                if (v.d ? v.d[i] != v.d[i] : v.i[i] == kMissing) return;
+                if (v.d) t.real += v.d[i] * static_cast<double>(lasted);
+                else sum += Int128{v.i[i]} * lasted;
+                weight += lasted;
+            });
+            t.sum += sum, t.weight += weight;
+        }
+        const std::uint32_t i = rows[rows.n - 1];
+        const std::int64_t end = std::min(ts[i + 1], static_cast<std::int64_t>(plan_.to));
+        for (std::int64_t start = std::max(ts[i], static_cast<std::int64_t>(plan_.from)); start < end;) {
+            const std::int64_t bucket = width_ == 0 ? 0 : start / width_;
+            const std::int64_t stop = width_ == 0 ? end : std::min(end, (bucket + 1) * width_);
+            s.groups.move_to(bucket);
+            s.groups.touch(0);
+            for (std::size_t f = 0; f < plan_.select.size(); ++f) {
+                if (plan_.select[f].fn != Fn::Twavg) continue;
+                const Values v = reader.values(plan_.select[f].column);
+                Tally& t = s.groups.tallies(0)[f];
+                if (v.d ? v.d[i] != v.d[i] : v.i[i] == kMissing) continue;
+                if (v.d) t.real += v.d[i] * static_cast<double>(stop - start);
+                else t.sum += Int128{v.i[i]} * (stop - start);
+                t.weight += stop - start;
             }
+            start = stop;
         }
     }
 

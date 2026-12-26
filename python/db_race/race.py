@@ -40,9 +40,9 @@ def ours(program: str, db: str, day: str, threads: int, runs: int) -> dict:
         plan = {**q.plan, "day": day, "limit": MOST_ROWS}
         p = subprocess.run([program, "--db", db, "--plan", "-", "--threads", str(threads), "--max-rows", str(MOST_ROWS),
                             "--repeat", str(runs + 1)], input=json.dumps(plan), capture_output=True, text=True)
+        if p.returncode:
+            raise RuntimeError(f"{q.id}: {p.stdout}{p.stderr}")
         answer = json.loads(p.stdout)
-        if "error" in answer:
-            raise RuntimeError(f"{q.id}: {answer['error']['message']}")
         kinds = [c["type"] for c in answer["columns"]]
         rows = [[ns(v) if kind == "time" else TYPES[v] if c["name"] == "type" else v
                  for v, kind, c in zip(row, kinds, answer["columns"])] for row in answer["rows"]]
