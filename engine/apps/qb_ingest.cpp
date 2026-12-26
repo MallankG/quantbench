@@ -76,10 +76,11 @@ int verify(const Options& o) {
     const VerifyReport r =
         DayVerifier(db, o.day, WriterOptions{}.max_orders).run(file.data(), file.size());
     std::printf("%s: the same as the file. %.0f messages; %.0f events, %.0f quotes and %.0f trades "
-                "equal in every column\n  %.0f times all price levels compared, %.0f times every "
-                "order in every queue. %.0f s\n",
+                "equal in every column\n  %.0f times all price levels of the changed side were equal "
+                "(%.0f levels), and %.0f times every order in a book. %.0f s\n",
                 o.day.c_str(), count(r.messages), count(r.events), count(r.quotes),
-                count(r.trades), count(r.books_compared), count(r.queues_compared),
+                count(r.trades), count(r.sides_compared), count(r.levels_compared),
+                count(r.books_compared),
                 seconds_since(start));
     return 0;
 }

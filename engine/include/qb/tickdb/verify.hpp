@@ -3,35 +3,48 @@
 #include <queue>
 #include <stdexcept>
 #include <string>
+#include <tuple>
 
 #include "qb/ingest/itch_reader.hpp"
 #include "qb/tickdb/database.hpp"
 
 namespace qb {
 
-// Same prices and same shares at every level of one side, best to worst.
-inline bool same_levels(const le::SideLadder& a, const le::SideLadder& b) {
-    if (a.empty() != b.empty()) return false;
-    if (a.empty()) return true;
-    std::int32_t key = b.best_key();
-    const le::Level* other = &b.best_level();
-    bool same = true;
-    a.for_each([&](std::int32_t k, const le::Level& level) {
-        same = other && key == k && other->qty == level.qty;
-        if (same) other = b.next_worse(key);
-        return same;
-    });
-    return same && other == nullptr;
-}
-// The same, and at every level the same orders in the same queue.
+// All levels of one side, best to worst, as two arrays. That is faster to
+// compare than walking two ladders in step, and it happens after every message.
+class FlatSide {
+public:
+    void read(const le::SideLadder& side) {
+        const std::size_t most = le::SideLadder::kWindow + side.cold_levels();
+        if (keys_.size() < most) keys_.resize(most), shares_.resize(most);
+        levels_ = 0;
+        side.for_each([&](std::int32_t key, const le::Level& level) {
+            keys_[levels_] = key, shares_[levels_] = level.qty;
+            ++levels_;
+            return true;
+        });
+    }
+    std::size_t levels() const noexcept { return levels_; }
+    bool operator==(const FlatSide& o) const noexcept {
+        return levels_ == o.levels_ &&
+               (levels_ == 0 ||
+                (std::memcmp(keys_.data(), o.keys_.data(), levels_ * sizeof(keys_[0])) == 0 &&
+                 std::memcmp(shares_.data(), o.shares_.data(), levels_ * sizeof(shares_[0])) == 0));
+    }
+
+private:
+    std::vector<std::int32_t> keys_;
+    std::vector<std::uint64_t> shares_;
+    std::size_t levels_ = 0;
+};
+// The same orders in the same queues.
 inline bool same_orders(const le::MarketBook& a, const le::SideLadder& x, const le::MarketBook& b,
                         const le::SideLadder& y) {
-    if (!same_levels(x, y)) return false;
-    std::vector<std::pair<OrderId, le::Qty>> left, right;
+    std::vector<std::tuple<std::int32_t, OrderId, le::Qty>> left, right;
     const auto list = [](const le::MarketBook& m, const le::SideLadder& side, auto& out) {
-        side.for_each([&](std::int32_t, const le::Level& level) {
+        side.for_each([&](std::int32_t key, const le::Level& level) {
             for (le::OrderIdx i = level.head; i != le::kNil; i = m.pool()[i].next)
-                out.push_back({m.pool()[i].id, m.pool()[i].qty});
+                out.emplace_back(key, m.pool()[i].id, m.pool()[i].qty);
             return true;
         });
     };
@@ -41,19 +54,23 @@ inline bool same_orders(const le::MarketBook& a, const le::SideLadder& x, const 
 
 struct VerifyReport {
     std::uint64_t messages = 0, events = 0, quotes = 0, trades = 0;
-    std::uint64_t books_compared = 0;   // all levels of both sides
-    std::uint64_t queues_compared = 0;  // and every single order in them
+    std::uint64_t sides_compared = 0;   // all levels of the side that a message changed
+    std::uint64_t levels_compared = 0;  // in all of those together
+    std::uint64_t books_compared = 0;   // both sides, down to every single order
 };
 
 // Reads the file and the database side by side. The file goes straight into
 // LatencyEngine's book. The database's stocks are merged back into the order of
 // the file by `seq`, and each has a book of its own, built from its rows alone.
-// After every message both books of that stock must agree at every level.
+// After every message both books of that stock must have the same best prices,
+// and the same price and shares at EVERY level of the side that it changed. (No
+// message changes both sides.) Now and then every order in every queue is
+// compared too.
 // Quotes and trades must be the ones that those books produce.
 // Throws at the first difference.
 class DayVerifier {
 public:
-    static constexpr std::uint64_t kCompareQueuesEvery = 1'000'000;  // messages
+    static constexpr std::uint64_t kCompareOrdersEvery = 1'000'000;  // messages
 
     DayVerifier(const Database& db, std::string day, std::uint32_t max_orders)
         : raw_(max_orders * 4) {
@@ -74,14 +91,14 @@ public:
             if (size - at < 2 + len) break;
             raw_.apply(data + at + 2, len);
             decoder.message(data + at + 2, len);
-            if (++report_.messages % kCompareQueuesEvery == 0) compare_queues();
+            if (++report_.messages % kCompareOrdersEvery == 0) compare_orders();
             at += 2 + len;
         }
         require(decoder.counts().bad == 0, "the file has messages we cannot read");
         require(next_.empty(), "the database has events that the file does not");
         for (const auto& s : stocks_)
             require(s->quotes.done() && s->trades.done(), "left over quotes or trades");
-        compare_queues();
+        compare_orders();
         return report_;
     }
 
@@ -118,30 +135,38 @@ private:
             next_.push({seq, index});
         }
         if (locate == 0) return;
+        const int side = changed_side(s.book, got);
         s.book.apply(got, [&](const Quote& q) { compare_row(s.quotes, q, quote_at), ++report_.quotes; },
                      [&](const Trade& t) { compare_row(s.trades, t, trade_at), ++report_.trades; });
         require(raw_.bbo(locate) == s.book.bbo(), "best prices differ");
         require(raw_.trading(locate) == s.book.trading(), "trading states differ");
+        if (side < 0) return;
         const le::Book *a = raw_.book(locate), *b = s.book.book();
-        require((a == nullptr) == (b == nullptr), "one book is missing");
-        if (!a) return;
-        require(same_levels(a->sides[0], b->sides[0]) && same_levels(a->sides[1], b->sides[1]),
-                "price levels differ");
-        ++report_.books_compared;
+        require(a && b, "a book is missing");
+        left_.read(a->sides[side]), right_.read(b->sides[side]);
+        require(left_ == right_, "price levels differ");
+        ++report_.sides_compared;
+        report_.levels_compared += left_.levels();
+    }
+    // Before the event happens. -1: it leaves the book alone.
+    static int changed_side(const BookBuilder& book, const Event& e) {
+        if (e.type == EventType::Add) return e.side;
+        const le::OrderNode* o = book.market().order(e.order_id);
+        return o ? static_cast<int>(o->side) : -1;
     }
     template <class Row, class At>
     void compare_row(TableCursor& c, const Row& want, At&& at) {
         require(!c.done() && at(c.columns(), c.row()) == want, "a quote or trade is not the same");
         c.next();
     }
-    void compare_queues() {
+    void compare_orders() {
         for (const auto& s : stocks_) {
             const le::Book *a = raw_.book(s->locate), *b = s->book.book();
             if (s->locate == 0 || !a || !b) continue;
             for (int side = 0; side < 2; ++side)
                 require(same_orders(raw_, a->sides[side], s->book.market(), b->sides[side]),
                         "orders in a queue differ");
-            ++report_.queues_compared;
+            ++report_.books_compared;
         }
     }
     void require(bool ok, const char* what) const {
@@ -155,6 +180,7 @@ private:
     using Next = std::pair<std::uint64_t, std::size_t>;  // seq, stock
     std::priority_queue<Next, std::vector<Next>, std::greater<>> next_;
     std::map<le::SymbolId, std::string> names_;
+    FlatSide left_, right_;
     VerifyReport report_;
 };
 

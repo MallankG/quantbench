@@ -106,11 +106,11 @@ TEST(Codec, PicksTheRightWay) {
     EXPECT_EQ(kind("a counter"), Kind::Delta);
     EXPECT_LT(bits("a counter"), 0.15);
     EXPECT_EQ(kind("times"), Kind::Delta);
-    EXPECT_LT(bits("times"), 16);
+    EXPECT_LT(bits("times"), 15.5);  // most steps are below 20,000, which needs 14.3 bits
     EXPECT_EQ(kind("1,024 values"), Kind::Dictionary);
     EXPECT_NE(kind("1,025 values"), Kind::Dictionary);
     EXPECT_EQ(kind("prices or nothing"), Kind::Sparse);
-    EXPECT_NEAR(bits("prices or nothing"), 1 + 6 * 2.0 / 3, 0.3);  // 40 prices in 6 bits
+    EXPECT_NEAR(bits("prices or nothing"), 1 + 12 * 2.0 / 3, 0.3);  // 4,096 prices, 12 bits
     EXPECT_LT(bits("one in a thousand"), 0.2);
 }
 TEST(Codec, DamagedBlocksAreRefused) {

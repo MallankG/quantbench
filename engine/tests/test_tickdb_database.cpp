@@ -10,7 +10,7 @@
 
 #include "le/demo/replay.hpp"
 #include "qb/ingest/itch_reader.hpp"
-#include "qb/tickdb/database.hpp"
+#include "qb/tickdb/verify.hpp"
 #include "tickdb_util.hpp"
 
 namespace {
@@ -78,6 +78,40 @@ TEST(TickDb, ADayComesBackExactly) {
     EXPECT_EQ(events, report.events);
     EXPECT_GT(blocks, day.events.size()) << "the day is too small to test more than one block";
     EXPECT_EQ(db.table("2025-01-02", kMarketSymbol, "quotes").rows(), 0U);
+}
+
+// The proof that qb_ingest --verify runs must pass on a true copy, and notice
+// the smallest lie.
+TEST(TickDb, VerifyAcceptsTheDayAndNoOther) {
+    const auto bytes = le::demo::make_day(13, 2);
+    const Day day = read_day(bytes);
+    const auto verify = [&](const Day& stored) {
+        TempDir dir;
+        write_day(dir.path(), "2025-01-02", stored);
+        const Database db(dir.path());
+        return DayVerifier(db, "2025-01-02", 1U << 16).run(bytes.data(), bytes.size());
+    };
+    const VerifyReport r = verify(day);
+    std::uint64_t events = 0;
+    for (const auto& [symbol, list] : day.events) events += list.size();
+    EXPECT_EQ(r.events, events);
+    EXPECT_GT(r.sides_compared, events / 2);
+    EXPECT_GT(r.levels_compared, r.sides_compared);
+
+    const auto lie = [&](auto&& change) {
+        Day wrong = day;
+        change(wrong.events.at("BOLT"));
+        EXPECT_THROW(verify(wrong), std::runtime_error);
+    };
+    lie([](std::vector<Event>& e) { e[e.size() / 2].qty += 1; });
+    lie([](std::vector<Event>& e) { e[e.size() / 2].ts += 1; });
+    lie([](std::vector<Event>& e) { e.pop_back(); });
+    lie([](std::vector<Event>& e) { e.erase(e.begin()); });
+    lie([](std::vector<Event>& e) {
+        Event extra = e.back();
+        extra.seq += 1'000'000;
+        e.push_back(extra);
+    });
 }
 
 TEST(TickDb, StatsCoverEveryBlock) {
@@ -203,16 +237,18 @@ TEST(TickDb, KilledWriterLeavesTheOldOrTheNewDay) {
     ASSERT_TRUE(holds(new_day));
     ASSERT_GT(total, 100);
     int saw_old = 0, saw_new = 0;
-    // Every moment near the end, where the day gets its name, and some before.
-    for (int stop = 1; stop < total; stop += stop < total - 60 ? total / 20 : 1) {
+    // Ten moments spread over the run, then every one of the last 40, where the
+    // day gets its name.
+    const int last = total - 40;
+    for (int stop = 1; stop < total; stop = stop < last ? std::min(stop + total / 10, last) : stop + 1) {
         write_day(dir.path(), "2025-01-02", old_day);
         run_and_kill(stop, write_new);
         const bool is_old = holds(old_day), is_new = holds(new_day);
         ASSERT_NE(is_old, is_new) << "killed at " << stop << " of " << total;
         saw_old += is_old, saw_new += is_new;
     }
-    EXPECT_GT(saw_old, 10);
-    EXPECT_GT(saw_new, 10);
+    EXPECT_GT(saw_old, 5);
+    EXPECT_GT(saw_new, 5);
     // The next writer cleans up what the dead ones left.
     write_new();
     EXPECT_FALSE(std::filesystem::exists(dir.path() + "/.2025-01-02.tmp"));

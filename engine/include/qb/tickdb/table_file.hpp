@@ -52,10 +52,14 @@ void append_bytes(std::vector<std::uint8_t>& out, const T& v) {
 
 class TableWriter {
 public:
-    TableWriter(const std::string& path, std::span<const std::string_view> columns)
+    // compress = false stores plain int64. Only the benchmarks use it, to
+    // measure what compression is worth.
+    TableWriter(const std::string& path, std::span<const std::string_view> columns,
+                bool compress = true)
         : file_(Fd::open(path, O_WRONLY | O_CREAT | O_EXCL)),
           names_(columns.begin(), columns.end()),
-          linked_(std::ranges::equal(columns, kEventColumns)),
+          compress_(compress),
+          linked_(compress && std::ranges::equal(columns, kEventColumns)),
           values_(columns.size()),
           packed_(columns.size()) {
         std::vector<std::uint8_t> head;
@@ -104,7 +108,8 @@ private:
                                                        packed_[kAuxColumn]);
         for (std::size_t c = 0; c < values_.size(); ++c) {
             auto& v = values_[c];
-            if (!ids || (c != kIdColumn && c != kAuxColumn)) encoder_.encode(v, packed_[c]);
+            if (!compress_) codec::encode_plain(v, packed_[c]);
+            else if (!ids || (c != kIdColumn && c != kAuxColumn)) encoder_.encode(v, packed_[c]);
             const auto [lo, hi] = std::minmax_element(v.begin(), v.end());
             entries_.push_back({*lo, *hi, at_, static_cast<std::uint32_t>(packed_[c].size()),
                                 crc32c(packed_[c].data(), packed_[c].size())});
@@ -115,6 +120,7 @@ private:
 
     Fd file_;
     std::vector<std::string> names_;
+    bool compress_;
     bool linked_;  // an events table, where order ids are stored with the help of `type`
     std::vector<std::vector<std::int64_t>> values_;
     std::vector<BlockEntry> entries_;  // block by block, all columns of a block together
