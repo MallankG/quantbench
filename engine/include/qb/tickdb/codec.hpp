@@ -15,7 +15,9 @@
 //               the above
 //
 // Packed and Delta are PATCHED: a few large values must not make all 256 wide.
-// They are stored on the side as exceptions, and the width fits the rest.
+// The width fits most of them. A larger one still puts its lowest bits in its
+// ordinary place, and its other bits go to a list behind the miniblock. This
+// idea is from the PFOR family of codecs (Lemire and Boytsov compare them).
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
@@ -80,6 +82,22 @@ inline std::int64_t get_signed(const std::uint8_t* p, std::uint32_t bytes) noexc
     return s(v << unused) >> unused;
 }
 
+// Numbers of up to 57 bits, one after the other without gaps.
+inline void put_bits(std::uint8_t* p, std::size_t at, std::uint32_t bits, std::uint64_t v) noexcept {
+    for (std::uint32_t done = 0; done < bits;) {
+        const auto shift = static_cast<std::uint32_t>((at + done) % 8);
+        std::uint8_t& byte = p[(at + done) / 8];
+        byte = static_cast<std::uint8_t>(byte | (v >> done << shift & 0xFF));
+        done += 8 - shift;
+    }
+}
+// Reads 8 bytes, whatever `bits` is.
+inline std::uint64_t get_bits(const std::uint8_t* p, std::size_t at, std::uint32_t bits) noexcept {
+    std::uint64_t v;
+    std::memcpy(&v, p + at / 8, 8);
+    return v >> (at % 8) & ((std::uint64_t{1} << bits) - 1);
+}
+
 struct PackedHead {
     Kind kind = Kind::Packed;
     std::uint8_t base_bytes = 0;    // for each miniblock's base, minus `reference`
@@ -90,59 +108,66 @@ struct PackedHead {
 };
 static_assert(sizeof(PackedHead) == 24);
 
-// How one miniblock will be stored: value = base + scale * number, except for
-// `exceptions` of them, which are stored as value - base in `exception_bytes`.
+// How one miniblock will be stored. Every value is split like this:
+//   value = base + scale * number + odd
+// `odd` is almost always 0: it is only there for a price that is not in whole
+// cents. The lowest `width` bits of `number` are packed. A value that does not
+// fit, or has an `odd`, is an exception. What is missing is stored apart, in
+// `rest_bits` bits: the rest of `number`, then `odd`.
 struct MiniPlan {
     std::int64_t base = 0;
     std::uint8_t width = 0;
     std::uint8_t exceptions = 0;
-    std::uint8_t exception_bytes = 0;
-    std::uint32_t bytes() const noexcept {
-        if (width == kRawWidth) return kMini * 8;
-        return static_cast<std::uint32_t>(bitpack::packed_bytes(width)) +
-               exceptions * (1U + exception_bytes);
-    }
+    std::uint8_t rest_bits = 0;
 };
+// The decoder reads 8 bytes at once, starting at any bit of a byte.
+inline constexpr std::uint32_t kMaxRestBits = 57;
+constexpr std::uint32_t odd_bits(std::uint32_t scale) noexcept {
+    return static_cast<std::uint32_t>(std::bit_width(scale - 1));
+}
+// Which rows are exceptions: one byte each, or one bit for every row if that is smaller.
+constexpr std::uint32_t where_bytes(std::uint32_t exceptions) noexcept {
+    return std::min(exceptions, kMini / 8);
+}
+constexpr std::uint32_t mini_bytes(std::uint32_t width, std::uint32_t exceptions,
+                                   std::uint32_t rest_bits) noexcept {
+    if (width == kRawWidth) return kMini * 8;
+    return static_cast<std::uint32_t>(bitpack::packed_bytes(width)) + where_bytes(exceptions) +
+           (exceptions * rest_bits + 7) / 8;
+}
 
 // Scale is 1, or 100 for prices that move in whole cents. It is a template
 // parameter so that dividing by it is a multiplication.
 template <std::uint32_t Scale>
 MiniPlan plan_mini(const std::int64_t* v) noexcept {
-    std::int64_t base = std::numeric_limits<std::int64_t>::max(), odd_low = base;
-    std::int64_t top = std::numeric_limits<std::int64_t>::min(), odd_high = top;
-    std::uint32_t odd = 0;  // values that are not a multiple of Scale
-    for (std::uint32_t i = 0; i < kMini; ++i) {
-        if (Scale == 1 || v[i] % Scale == 0) {
-            base = std::min(base, v[i]), top = std::max(top, v[i]);
-        } else {
-            odd_low = std::min(odd_low, v[i]), odd_high = std::max(odd_high, v[i]);
-            ++odd;
-        }
+    std::int64_t low = v[0], high = v[0];
+    for (std::uint32_t i = 1; i < kMini; ++i) low = std::min(low, v[i]), high = std::max(high, v[i]);
+    const MiniPlan raw{.base = low, .width = kRawWidth};
+    std::int64_t base = low;
+    if constexpr (Scale != 1) {
+        constexpr std::int64_t limit = std::int64_t{1} << 62;  // so that nothing below wraps
+        if (low < -limit || high > limit) return raw;
+        base -= (low % Scale + Scale) % Scale;
     }
-    const MiniPlan raw{.base = std::min(base, odd_low), .width = kRawWidth};
-    if (odd == kMini) return raw;
-
     std::uint32_t count[65] = {};  // how many numbers need exactly this many bits
+    std::uint32_t odd = 0;
     for (std::uint32_t i = 0; i < kMini; ++i) {
-        if (Scale != 1 && v[i] % Scale != 0) continue;
-        const std::uint64_t number = (u(v[i]) - u(base)) / Scale;
-        ++count[std::bit_width(number)];
+        const std::uint64_t above = u(v[i]) - u(base), number = above / Scale;
+        const bool whole = number * Scale == above;
+        count[std::bit_width(number)] += whole;
+        odd += !whole;
     }
-    const auto widest = static_cast<std::uint32_t>(std::bit_width((u(top) - u(base)) / Scale));
-    // The largest exception decides how many bytes each of them gets.
-    std::uint32_t odd_bytes = 0;
-    if (odd > 0) odd_bytes = std::max(distance_bytes(odd_low, base), distance_bytes(odd_high, base));
-    const std::uint32_t wide_bytes = std::max(odd_bytes, distance_bytes(top, base));
-
+    const auto widest = static_cast<std::uint32_t>(std::bit_width((u(high) - u(base)) / Scale));
     MiniPlan best = raw;
-    std::uint32_t exceptions = odd;
-    for (std::uint32_t width = widest;; --width) {
-        if (exceptions > 255) break;
-        if (width <= bitpack::kMaxWidth) {
-            const MiniPlan p{base, static_cast<std::uint8_t>(width),
-                             static_cast<std::uint8_t>(exceptions),
-                             static_cast<std::uint8_t>(width == widest ? odd_bytes : wide_bytes)};
-            if (p.bytes() < best.bytes()) best = p;
+    std::uint32_t best_bytes = kMini * 8, exceptions = odd;
+    for (std::uint32_t width = widest;; --width) {  // each bit less makes more exceptions
+        const std::uint32_t rest = exceptions == 0 ? 0 : widest - width + odd_bits(Scale);
+        if (exceptions > 255 || rest > kMaxRestBits) break;
+        const std::uint32_t bytes = mini_bytes(width, exceptions, rest);
+        if (width <= bitpack::kMaxWidth && bytes < best_bytes) {
+            best = {base, static_cast<std::uint8_t>(width), static_cast<std::uint8_t>(exceptions),
+                    static_cast<std::uint8_t>(rest)};
+            best_bytes = bytes;
         }
         if (width == 0) break;
         exceptions += count[width];
@@ -167,8 +192,9 @@ void make_plan(std::span<const std::int64_t> v, Plan& plan) {
     std::int64_t low = std::numeric_limits<std::int64_t>::max();
     for (std::size_t at = 0; at < v.size(); at += kMini) {
         plan.minis.push_back(plan_mini<Scale>(v.data() + at));
-        plan.bytes += plan.minis.back().bytes();
-        low = std::min(low, plan.minis.back().base);
+        const MiniPlan& m = plan.minis.back();
+        plan.bytes += mini_bytes(m.width, m.exceptions, m.rest_bits);
+        low = std::min(low, m.base);
     }
     plan.reference = low;
     plan.base_bytes = 0;
@@ -186,7 +212,7 @@ void write_packed(std::span<const std::int64_t> v, const Plan& plan, Kind kind, 
     out.insert(out.end(), h, h + sizeof head);
     for (const MiniPlan& m : plan.minis) out.push_back(m.width);
     for (const MiniPlan& m : plan.minis) out.push_back(m.exceptions);
-    for (const MiniPlan& m : plan.minis) out.push_back(m.exception_bytes);
+    for (const MiniPlan& m : plan.minis) out.push_back(m.rest_bits);
     for (const MiniPlan& m : plan.minis)
         put_signed(out, minus(m.base, plan.reference), plan.base_bytes);
 
@@ -198,24 +224,60 @@ void write_packed(std::span<const std::int64_t> v, const Plan& plan, Kind kind, 
             continue;
         }
         std::uint32_t numbers[kMini];
-        std::uint8_t where[kMini];
+        std::uint8_t where[kMini] = {};
+        std::uint64_t rest[kMini];
         std::uint32_t exceptions = 0;
         for (std::uint32_t i = 0; i < kMini; ++i) {
             const std::uint64_t above = u(in[i]) - u(m.base);
             const std::uint64_t number = plan.scale == 1 ? above : above / 100;
-            const bool fits = number >> m.width == 0 && number * plan.scale == above;
-            numbers[i] = fits ? static_cast<std::uint32_t>(number) : 0;
+            const std::uint64_t odd = above - number * plan.scale, wide = number >> m.width;
+            numbers[i] = static_cast<std::uint32_t>(number & ((std::uint64_t{1} << m.width) - 1));
             where[exceptions] = static_cast<std::uint8_t>(i);
-            exceptions += !fits;
+            rest[exceptions] = wide << odd_bits(plan.scale) | odd;
+            exceptions += wide != 0 || odd != 0;
         }
         const std::size_t at = out.size();
-        out.resize(at + bitpack::packed_bytes(m.width));
+        out.resize(at + mini_bytes(m.width, m.exceptions, m.rest_bits));
         bitpack::pack<Simd>(numbers, m.width, out.data() + at);
-        out.insert(out.end(), where, where + exceptions);
+        std::uint8_t* to = out.data() + at + bitpack::packed_bytes(m.width);
+        if (exceptions <= kMini / 8) {
+            std::copy(where, where + exceptions, to);
+        } else {
+            for (std::uint32_t e = 0; e < exceptions; ++e)
+                to[where[e] / 8] = static_cast<std::uint8_t>(to[where[e] / 8] | 1U << where[e] % 8);
+        }
+        to += where_bytes(exceptions);
         for (std::uint32_t e = 0; e < exceptions; ++e)
-            put_signed(out, minus(in[where[e]], m.base), m.exception_bytes);
+            put_bits(to, std::size_t{e} * m.rest_bits, m.rest_bits, rest[e]);
     }
     out.insert(out.end(), kPadding, 0);
+}
+
+// Adds what was missing to the exceptions of one miniblock. `p` is where their
+// list starts, and `out` already holds all values without it.
+inline void patch(const std::uint8_t* p, std::uint32_t exceptions, std::uint32_t rest_bits,
+                  std::uint32_t width, std::uint32_t scale, std::int64_t* out) noexcept {
+    std::uint8_t from_bits[kMini + 1];
+    const std::uint8_t *where = p, *rest = p + where_bytes(exceptions);
+    if (exceptions > kMini / 8) {
+        std::uint32_t found = 0;
+        for (std::uint32_t w = 0; w < kMini / 64; ++w) {
+            std::uint64_t rows;
+            std::memcpy(&rows, p + w * 8, 8);
+            for (; rows != 0; rows &= rows - 1)
+                from_bits[found++] = static_cast<std::uint8_t>(w * 64 + static_cast<std::uint32_t>(
+                                                                            std::countr_zero(rows)));
+        }
+        // Only a damaged block has another number of rows than it says.
+        exceptions = std::min(exceptions, found);
+        where = from_bits;
+    }
+    const std::uint32_t odd = odd_bits(scale);
+    const std::uint64_t odd_mask = (std::uint64_t{1} << odd) - 1;
+    for (std::uint32_t e = 0; e < exceptions; ++e) {
+        const std::uint64_t missing = get_bits(rest, std::size_t{e} * rest_bits, rest_bits);
+        out[where[e]] = s(u(out[where[e]]) + scale * (missing >> odd << width) + (missing & odd_mask));
+    }
 }
 
 template <bool Simd>
@@ -230,30 +292,28 @@ bool read_packed(std::span<const std::uint8_t> bytes, std::uint32_t rows, std::i
     // From here on, `at` never passes `end`, and kPadding bytes follow `end`.
     const std::size_t end = bytes.size() - kPadding;
     const std::uint8_t* p = bytes.data();
-    const std::uint8_t *widths = p + sizeof head, *counts = widths + minis,
-                       *sizes = counts + minis, *bases = sizes + minis;
+    const std::uint8_t *widths = p + sizeof head, *counts = widths + minis, *rests = counts + minis,
+                       *bases = rests + minis;
     std::int64_t last = head.start;
     for (std::size_t k = 0; k < minis; ++k, out += kMini) {
-        const std::uint32_t width = widths[k], exceptions = counts[k], size = sizes[k];
+        const std::uint32_t width = widths[k], exceptions = counts[k], rest_bits = rests[k];
+        const bool raw = width == kRawWidth;
+        if ((width > bitpack::kMaxWidth && !raw) || rest_bits > kMaxRestBits) return false;
+        const std::uint32_t size = mini_bytes(width, exceptions, rest_bits);
+        if (end - at < size) return false;
         const std::int64_t offset =
             head.base_bytes ? get_signed(bases + k * head.base_bytes, head.base_bytes) : 0;
         const std::uint64_t base = u(head.reference) + u(offset);
-        if (width == kRawWidth) {
-            if (end - at < kMini * 8) return false;
+        if (raw) {
             for (std::uint32_t i = 0; i < kMini; ++i)
                 out[i] = s(base + u(get_signed(p + at + i * 8, 8)));
-            at += kMini * 8;
         } else {
-            const std::size_t packed = bitpack::packed_bytes(width);
-            if (width > bitpack::kMaxWidth || size > 8 || (exceptions > 0 && size == 0) ||
-                end - at < packed + exceptions * (1U + size))
-                return false;
             bitpack::unpack<Simd>(p + at, width, s(base), head.scale, out);
-            const std::uint8_t *where = p + at + packed, *values = where + exceptions;
-            for (std::uint32_t e = 0; e < exceptions; ++e)
-                out[where[e]] = s(base + u(get_signed(values + e * size, size)));
-            at += packed + exceptions * (1U + size);
+            if (exceptions > 0)
+                patch(p + at + bitpack::packed_bytes(width), exceptions, rest_bits, width,
+                      head.scale, out);
         }
+        at += size;
         if (head.kind == Kind::Delta) last = bitpack::prefix_sum<Simd>(out, last);
     }
     return at == end;
@@ -309,6 +369,12 @@ private:
 
 }  // namespace detail
 
+inline void encode_plain(std::span<const std::int64_t> v, Bytes& out) {
+    out.push_back(static_cast<std::uint8_t>(Kind::Plain));
+    const auto* p = reinterpret_cast<const std::uint8_t*>(v.data());
+    out.insert(out.end(), p, p + v.size_bytes());
+}
+
 // Keeps its working memory between blocks. One per thread.
 template <bool Simd = true>
 class Encoder {
@@ -360,9 +426,7 @@ private:
                 return detail::write_packed<Simd>(dictionary_.places(), place_plan_, Kind::Packed,
                                                   0, out);
             }
-            default:
-                out.push_back(static_cast<std::uint8_t>(Kind::Plain));
-                for (const std::int64_t x : v) detail::put_signed(out, x, 8);
+            default: encode_plain(v, out);
         }
     }
 

@@ -49,7 +49,7 @@ inline std::vector<std::pair<std::string, Values>> make_blocks(std::size_t n, st
         price += 100 * (below(3) - 1);
         return below(50) == 0 ? price + below(100) : price;
     });
-    add("prices or nothing", [&](auto) { return below(3) == 0 ? 0 : 1'874'200 + 100 * below(40); });
+    add("prices or nothing", [&](auto) { return below(3) == 0 ? 0 : 1'874'200 + 100 * below(4096); });
     add("one in a thousand", [&](auto) { return below(1000) == 0 ? below(1'000'000'000) : 0; });
     add("few values", [&](auto) {
         static constexpr std::int64_t sizes[] = {100, 100, 100, 1, 200, 300, 5'000, 1'000'000'007};

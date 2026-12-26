@@ -21,25 +21,22 @@ namespace qb::order_ids {
 
 namespace detail {
 
-// What a row does with order ids. Two of these are true for a Replace.
-struct Rule {
-    bool refers = false;  // order_id is an order that already exists
-    bool creates = false; // order_id (Add) or aux (Replace) is a new order
-    bool in_aux = false;  // ... and it is aux
-};
+// What a row does with order ids, as bits. A Replace does all three.
+inline constexpr std::uint8_t kRefers = 1;   // order_id is an order that already exists
+inline constexpr std::uint8_t kCreates = 2;  // order_id (Add) or aux (Replace) is a new order
+inline constexpr std::uint8_t kInAux = 4;    // ... and it is aux
 inline constexpr auto kRules = [] {
-    std::array<Rule, 16> r{};
-    const auto at = [&](EventType t) -> Rule& { return r[static_cast<std::size_t>(t)]; };
-    for (const EventType t : {EventType::Execute, EventType::ExecuteAt, EventType::Cancel,
-                              EventType::Delete, EventType::Replace})
-        at(t).refers = true;
-    at(EventType::Add).creates = at(EventType::Replace).creates = true;
-    at(EventType::Replace).in_aux = true;
+    std::array<std::uint8_t, 16> r{};
+    const auto at = [&](EventType t) -> std::uint8_t& { return r[static_cast<std::size_t>(t)]; };
+    at(EventType::Add) = kCreates;
+    at(EventType::Execute) = at(EventType::ExecuteAt) = kRefers;
+    at(EventType::Cancel) = at(EventType::Delete) = kRefers;
+    at(EventType::Replace) = kRefers | kCreates | kInAux;
     return r;
 }();
 // Any number is allowed: a damaged block can hold types that do not exist.
-inline Rule rule_of(std::int64_t type) noexcept {
-    return kRules[std::min<std::uint64_t>(static_cast<std::uint64_t>(type), kRules.size() - 1)];
+inline std::uint64_t rule_of(std::int64_t type) noexcept {
+    return kRules[static_cast<std::uint64_t>(type) % kRules.size()];
 }
 
 struct Head {
@@ -92,17 +89,17 @@ public:
         other_aux_.assign(aux.begin(), aux.end());
         for (std::size_t i = 0; i < type.size(); ++i) {
             const auto n = static_cast<std::uint32_t>(created_.size());
-            const detail::Rule rule = detail::rule_of(type[i]);
-            if (rule.refers) {
+            const std::uint64_t rule = detail::rule_of(type[i]);
+            if (rule & detail::kRefers) {
                 const std::uint32_t place = places_.get(order_id[i]);
                 back_.push_back(place == 0 ? 0 : n - place + 1);
                 if (place == 0)
                     older_.push_back(codec::detail::minus(n ? created_[n - 1] : 0, order_id[i]));
-            } else if (!rule.creates && order_id[i] != 0) {
+            } else if (!(rule & detail::kCreates) && order_id[i] != 0) {
                 return false;
             }
-            if (rule.creates) create(rule.in_aux ? aux[i] : order_id[i]);
-            if (rule.in_aux) other_aux_[i] = 0;
+            if (rule & detail::kCreates) create(rule & detail::kInAux ? aux[i] : order_id[i]);
+            if (rule & detail::kInAux) other_aux_[i] = 0;
         }
         const std::size_t at = id_out.size();
         id_out.resize(at + sizeof(detail::Head));
@@ -137,7 +134,9 @@ private:
 // Working memory for decoding. One per thread.
 struct Scratch {
     using Block = std::vector<std::int64_t>;
-    Block type = Block(kBlockRows + kDecodeSlack), created = type, back = type, older = type;
+    Block type = Block(kBlockRows + kDecodeSlack), back = type, older = type;
+    // Starts with one extra 0, so that "the newest id" exists from the first row on.
+    Block created = Block(1 + kBlockRows + kDecodeSlack);
 };
 
 namespace detail {
@@ -151,7 +150,7 @@ bool read_created(std::span<const std::uint8_t> bytes, std::uint32_t rows, Head&
            bytes.size() == sizeof head + std::uint64_t{head.created_bytes} + head.back_bytes +
                                head.older_bytes &&
            codec::decode<Simd>(bytes.subspan(sizeof head, head.created_bytes), head.created,
-                               s.created.data());
+                               s.created.data() + 1);
 }
 }  // namespace detail
 
@@ -171,24 +170,24 @@ bool decode_ids(std::span<const std::uint8_t> bytes, std::uint32_t rows, Scratch
     // looks up all its possible answers and keeps one of them with a mask.
     // No index can leave its array: `n`, `back` and `older` grow by at most 1 a
     // row, and `steps` is cut to `n`. Wrong counts show at the end.
+    const std::int64_t *types = s.type.data(), *created = s.created.data(),
+                       *backs = s.back.data(), *olders = s.older.data();
     std::uint64_t n = 0, back = 0, older = 0;  // how many of each we have used
-    std::uint64_t newest = 0, bad = 0;
-    const auto mask = [](bool b) { return std::uint64_t{0} - std::uint64_t{b}; };
+    std::uint64_t bad = 0;
     for (std::uint32_t i = 0; i < rows; ++i) {
-        const detail::Rule rule = detail::rule_of(s.type[i]);
-        const auto steps = static_cast<std::uint64_t>(s.back[back]);
-        const auto here = static_cast<std::uint64_t>(s.created[n]);
-        const auto earlier = static_cast<std::uint64_t>(s.created[n - std::min(steps, n)]);
-        const std::uint64_t before = newest - static_cast<std::uint64_t>(s.older[older]);
-        const std::uint64_t in_block = mask(steps != 0), refers = mask(rule.refers),
-                            creates = mask(rule.creates);
-        const std::uint64_t old_id = (earlier & in_block) | (before & ~in_block);
-        out[i] = static_cast<std::int64_t>((old_id & refers) | (here & creates & ~refers));
-        bad |= refers & mask(steps > n);
-        newest = (here & creates) | (newest & ~creates);
-        back += rule.refers;
-        older += rule.refers & (steps == 0);
-        n += rule.creates;
+        const std::uint64_t rule = detail::rule_of(types[i]);
+        const std::uint64_t refers = rule & 1, creates = rule >> 1 & 1;
+        const auto steps = static_cast<std::uint64_t>(backs[back]);
+        const std::int64_t here = created[n + 1];
+        const std::int64_t in_block = created[n + 1 - std::min(steps, n)];
+        const std::int64_t before = codec::detail::minus(created[n], olders[older]);
+        const std::int64_t old_id = steps != 0 ? in_block : before;
+        out[i] = (old_id & -static_cast<std::int64_t>(refers)) |
+                 (here & -static_cast<std::int64_t>(creates & ~refers));
+        bad |= refers & (steps > n);
+        older += refers & (steps == 0);
+        back += refers;
+        n += creates;
     }
     return !bad && n == head.created && back == head.back && older == head.older;
 }
@@ -202,10 +201,10 @@ bool decode_aux(std::span<const std::uint8_t> bytes, std::span<const std::uint8_
         return false;
     std::uint64_t n = 0;
     for (std::uint32_t i = 0; i < rows; ++i) {
-        const detail::Rule rule = detail::rule_of(s.type[i]);
-        const std::int64_t take = -std::int64_t{rule.in_aux};  // all ones or all zeros
-        out[i] = (s.created[n] & take) | (out[i] & ~take);
-        n += rule.creates;
+        const std::uint64_t rule = detail::rule_of(s.type[i]);
+        const auto take = -static_cast<std::int64_t>(rule >> 2);  // all ones or all zeros
+        out[i] = (s.created[n + 1] & take) | (out[i] & ~take);
+        n += rule >> 1 & 1;
     }
     return n == head.created;
 }

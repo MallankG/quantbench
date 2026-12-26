@@ -90,6 +90,10 @@ inline void pack_simd(const std::uint32_t* in, std::uint32_t width, std::uint8_t
 template <bool Scaled>
 void unpack_simd(const std::uint8_t* in, std::uint32_t width, std::int64_t base,
                  std::uint32_t scale, std::int64_t* out) noexcept {
+    if (width == 0) {
+        for (std::uint32_t i = 0; i < kMini; ++i) out[i] = base;
+        return;
+    }
     const __m256i b = _mm256_set1_epi64x(base), s = _mm256_set1_epi64x(scale);
     const __m256i mask = _mm256_set1_epi32(static_cast<int>((std::uint64_t{1} << width) - 1));
     const auto widen = [&](__m128i four, std::int64_t* to) {
