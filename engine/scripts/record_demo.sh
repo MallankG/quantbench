@@ -3,14 +3,14 @@
 # the middle with kill -9, again and again. At the end the log is compared with
 # the exchange's own journal, message by message, and turned into a database day.
 #
-#   scripts/record_demo.sh LE_BUILD [QB_BUILD]
-#     LE_BUILD  build folder of LatencyEngine with its programs (-DLE_LIBRARY_ONLY=OFF)
-#     QB_BUILD  build folder of QuantBench, default: build
+#   scripts/record_demo.sh BUILD [LE_BUILD]
+#     BUILD     build folder of QuantBench, with qb_record in it
+#     LE_BUILD  build folder of LatencyEngine with its programs. Made if not given
 #   KILLS=5 RATE=20000 SECONDS_TO_RUN=8 DROP_A=50 DROP_B=70
 set -euo pipefail
 
-le=${1:?usage: record_demo.sh LE_BUILD [QB_BUILD]}
-qb=${2:-build}
+qb=${1:?usage: record_demo.sh BUILD [LE_BUILD]}
+le=${2:-$("$(dirname "$0")/build_le_programs.sh" "$qb")}
 kills=${KILLS:-5}
 rate=${RATE:-20000}
 seconds=${SECONDS_TO_RUN:-8}

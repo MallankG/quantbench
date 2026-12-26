@@ -38,7 +38,8 @@ private:
     std::string path_;
 };
 
-// The messages of a made-up day. Numbers start at 1, as on the feed.
+// The messages of a made-up day. Numbers start at 1, as on the feed. Behind the
+// last one it starts over, for benchmarks that need more.
 class Truth {
 public:
     explicit Truth(std::uint64_t seed, unsigned minutes) : bytes_(demo::make_day(seed, minutes)) {
@@ -46,7 +47,7 @@ public:
     }
     std::uint64_t count() const { return at_.size(); }
     std::span<const std::uint8_t> operator[](std::uint64_t seq) const {
-        const std::size_t at = at_.at(seq - 1);
+        const std::size_t at = at_[(seq - 1) % at_.size()];
         return {bytes_.data() + at + 2, len_at(at)};
     }
     const std::vector<std::uint8_t>& bytes() const { return bytes_; }
@@ -77,17 +78,18 @@ public:
     };
     bool answering = true;
     std::uint64_t requests = 0;
+    std::uint64_t total;  // messages to send, normally the whole day once
 
     FeedServer(const Truth& truth, const Addresses& to, const char* session = "0000000001",
                std::uint64_t history = ~0ULL)
-        : truth_(&truth), history_(history), session_(session_name(session)), out_(session_),
+        : total(truth.count()), truth_(&truth), history_(history), session_(session_name(session)), out_(session_),
           a_(net::udp_sender(to.a)), b_(net::udp_sender(to.b)),
           retransmit_(net::udp_receiver(to.retransmit)) {}
 
     void also_send_to(const net::Endpoint& e) { more_.push_back(net::udp_sender(e)); }
 
     std::uint64_t next() const { return next_; }
-    bool done() const { return next_ > truth_->count(); }
+    bool done() const { return next_ > total; }
     void send(std::uint64_t messages) {
         const auto wire = [this](const std::uint8_t* p, std::size_t n) { packet(p, n); };
         for (; messages != 0 && !done(); --messages, ++next_)
@@ -158,8 +160,7 @@ inline Comparison compare(const std::string& folder, const Truth& truth) {
     c.log = qb::read_log(folder, [&](const qb::wal::Record& r) {
         if (r.kind != qb::wal::Kind::Message) return;
         ++c.messages;
-        c.wrong += r.seq > truth.count() ||
-                   !std::ranges::equal(truth[r.seq], std::span(r.data, r.len));
+        c.wrong += !std::ranges::equal(truth[r.seq], std::span(r.data, r.len));
     });
     return c;
 }
@@ -273,9 +274,14 @@ KillReport run_kills(const Truth& truth, const std::string& log, std::uint64_t k
     const std::uint64_t per_life = truth.count() / (kills + 1) + 1;
     for (; out.kills < kills; ++out.kills) {
         const pid_t pid = start();
-        const std::uint64_t die_at = mono_ns() + rng() % 40'000'000;
+        // One in four dies at any moment, perhaps while it starts. The others die
+        // when they have logged something, however slow this machine is today.
+        const std::uint64_t enough =
+            rng() % 4 == 0 ? 0 : logged_before + 1 + rng() % (per_life / 2);
+        const std::uint64_t give_up = mono_ns() + 5'000'000'000;
+        const std::uint64_t die_at = mono_ns() + rng() % 20'000'000;
         const std::uint64_t until = feed.next() + per_life;
-        while (mono_ns() < die_at) {
+        while (mono_ns() < die_at || (reported->load() < enough && mono_ns() < give_up)) {
             if (feed.next() < until) feed.send(1 + rng() % 100);
             else feed.heartbeat();
             feed.answer();
