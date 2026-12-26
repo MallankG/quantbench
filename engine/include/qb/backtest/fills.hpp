@@ -72,7 +72,7 @@ struct Print {
 // The real book, plus the arrival number of each order in it.
 class QueueBook {
 public:
-    explicit QueueBook(std::uint32_t max_orders = 1U << 20)
+    explicit QueueBook(std::uint32_t max_orders = 1U << 19)
         : builder_(max_orders), arrival_(static_cast<std::size_t>(max_orders) + 1) {}
 
     Print print(const Event& e) const {

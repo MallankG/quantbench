@@ -79,6 +79,16 @@ TEST(BacktestResult, ADayWithNothingInItIsNotAnError) {
     EXPECT_EQ(r.curve.size(), 1U);
     (void)r.to_json().dump();
 }
+TEST(BacktestResult, ABrokenDayIsAnErrorAndNotAResult) {
+    Tape t;
+    t.at(1).trade(7, 100);  // nobody ever added order 7
+    EXPECT_THROW(run_backtest(
+                     [&](auto&& f) {
+                         for (const Event& e : t.events) f(e);
+                     },
+                     BacktestRequest{}),
+                 std::runtime_error);
+}
 TEST(BacktestSweep, ThreadsChangeNothing) {
     const std::vector<Event> day = made_up(2, 8);
     std::vector<BacktestRequest> requests;

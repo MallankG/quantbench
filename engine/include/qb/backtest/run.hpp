@@ -231,6 +231,8 @@ BacktestResult run_strategy(Scan&& scan, const BacktestRequest& r, S strategy) {
         ++events;
     });
     b.finish();
+    if (!b.book().builder().clean())
+        throw std::runtime_error("the events of this day do not add up to a book");
     BacktestResult out = collect(r, b.session());
     out.events = events;
     out.micros =
@@ -353,7 +355,7 @@ inline void run_parallel(std::size_t n, unsigned threads,
 
 // Many independent runs. `scan_for(request)` gives the scan of that request's stock and
 // day; it may be called from several threads, so it must only read shared data. Every
-// run has its own book (about 60 MB), so threads cost memory as well.
+// run has its own book (about 30 MB), so threads cost memory as well.
 template <class ScanFor>
 std::vector<BacktestResult> sweep(const std::vector<BacktestRequest>& requests, ScanFor&& scan_for,
                                   unsigned threads) {

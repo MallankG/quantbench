@@ -95,8 +95,11 @@ Answer: `{"columns": [{"name","type"}], "rows": [[...]], "stats": {"rows_scanned
 | POST `/price` | `{type: "put"/"call", style: "american"/"european", spot, strike, rate, dividend, vol, years, steps?, paths?}` | `{methods: [{name, price, error, micros, delta, gamma, vega, theta, note}], reference}` |
 | POST `/implied-vol` | same with `price` instead of `vol` | `{vol, iterations: [{vol, price, step: "newton"/"bisect"}]}` |
 | POST `/backtest` | `{day, symbol, strategy: "maker"/"maker_ofi"/"avellaneda_stoikov", params, latency_us, fee_per_share, fill_rule: "queue"/"strict"}` | `{summary: {pnl_before, pnl_after, fills, shares, max_position, rejected}, curve: [{t, before, after, position, mid}], fills: [...first 200], hash, micros, caveat}` |
-| POST `/hedge` | `{source: "simulated"/"tape", rebalances: [..], cost_per_share, paths, ...}` | `{points: [{rebalances, error, cost, error_se}], caveat}` |
+| POST `/hedge` | `{source: "simulated"/"tape", rebalances: [..], cost_per_share, paths, ...}` | `{points: [{rebalances, error, cost, error_se, mean, total, rule}], unit, options, caveat}` |
 | POST `/predict` | `{day, symbol, time}` | `{probs: {down, flat, up}, micros, caveat}` |
+
+`/backtest`: `from`, `to` (default `"09:31"`, `"15:55"`) and `taker_fee_per_share` (for closing the position at the end) are optional. `params`: `quote_qty max_position half_spread skew_per_100 signal_move signal_half_life gamma sigma k`, money in dollars. The answer also holds `events` and `request` (as run).
+`/hedge`: all numbers in `points` are in percent of the option's price at the start (`unit` says so), because on the tape options of many sizes are mixed. `error` is the standard deviation of the profit before costs, `rule` is Derman and Kamal's value for it. For `tape`, `minutes` is the life of one option. The caller looks up `day` and `symbol` and passes the prices in.
 
 Errors use `{"error": {"code", "message"}}` with status 400, 404 or 413. The server is read-only, limits body size (64 KB), threads and work per request.
 
