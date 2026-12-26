@@ -234,7 +234,7 @@ inline void delete_log(const std::string& folder, const std::string& db, const s
                                                  ? "the exchange has not closed yet"
                                                  : "some of its messages are not in the database"));
     std::filesystem::remove_all(folder);
-    sync_folder(std::filesystem::absolute(folder).parent_path().string());
+    sync_folder(parent_folder(folder));
 }
 
 }  // namespace qb

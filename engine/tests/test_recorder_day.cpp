@@ -115,7 +115,7 @@ TEST(RecorderDay, DeletesOnlyWhatIsSafe) {
         EXPECT_THROW(delete_log(good, db, kDay), std::system_error);
     }
     for (const auto& f : {open, good, bad}) EXPECT_FALSE(read_log(f).files.empty()) << f;
-    delete_log(good, db, kDay);
+    delete_log(good + "/", db, kDay);
     EXPECT_FALSE(std::filesystem::exists(good));
 }
 

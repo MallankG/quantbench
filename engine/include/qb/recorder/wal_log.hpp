@@ -78,6 +78,13 @@ private:
     Fd fd_;
 };
 
+// "logs/today/" and "logs/today" both live in "logs".
+inline std::string parent_folder(const std::string& folder) {
+    auto p = std::filesystem::absolute(folder).lexically_normal();
+    if (!p.has_filename()) p = p.parent_path();
+    return p.parent_path().string();
+}
+
 struct LogRecovery {
     std::uint64_t cut_bytes = 0;  // damaged or behind the damage, moved to a .cut file
     std::uint64_t cut_files = 0;
@@ -133,10 +140,7 @@ public:
     LogWriter(const std::string& folder, const le::net::MoldSession& session,
               std::uint64_t segment_bytes = 256 << 20)
         : folder_(folder), session_(session), segment_bytes_(segment_bytes) {
-        if (std::filesystem::create_directories(folder)) {
-            const auto parent = std::filesystem::absolute(folder).parent_path();
-            sync_folder(parent.string());
-        }
+        if (std::filesystem::create_directories(folder)) sync_folder(parent_folder(folder));
         lock_.emplace(folder);
         const LogExtent found = read_log(folder);
         // Someone else's log, not a damaged one: do not touch it.
