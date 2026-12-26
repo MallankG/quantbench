@@ -42,4 +42,4 @@ The score is the **deflated Sharpe ratio** ([Bailey and Lopez de Prado](https://
 
 ## How to check it
 
-[test_research_lab.py](../../python/tests/test_research_lab.py) asks for the final days in ten ways and checks that nothing was opened. [test_research_log.py](../../python/tests/test_research_log.py) flips bytes. [test_research_stats.py](../../python/tests/test_research_stats.py) repeats the example in the paper.
+[test_research_lab.py](../../python/tests/test_research_lab.py) asks for closed and unknown days in ten ways and checks that nothing was opened. [test_research_log.py](../../python/tests/test_research_log.py) flips bytes. [test_research_stats.py](../../python/tests/test_research_stats.py) repeats the example in the paper.

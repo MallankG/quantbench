@@ -4,6 +4,7 @@
     "Trading hours start at 09:30. Before that, orders only collect for the opening auction, and the best buy price can be above the best sell price. A question about spreads, quotes, mids, sizes or imbalance means trading hours (from 09:30) unless it says otherwise. A question about messages or orders added means the whole recording.",
     "Volume, turnover, number of trades, VWAP, high and low include everything in the trades table: normal trades, trades with hidden orders, and auctions (one row for each auction). Leave the auction out only when the question says so, with kind != cross.",
     "Average spread, mid, size at the best price or imbalance is weighted by time (twavg), because a quote that lasted a minute counts more than one that lasted a millisecond. Use avg only when the question says per quote, per update or plain average.",
+    "With twavg always give an end (to), at most the end of the recording: 10:00 in the public copy. The last quote counts until that end, so without one it counts until midnight and swamps everything else.",
     "Average price means VWAP: each price weighted by its shares.",
     "Buys and sells mean who started the trade (aggressor). Net buying is shares bought by aggressive buyers minus shares sold by aggressive sellers.",
     "A minute is named by its start. A window includes its start and leaves out its end: 9:35 to 9:40 has 09:35:00 but not 09:40:00.",

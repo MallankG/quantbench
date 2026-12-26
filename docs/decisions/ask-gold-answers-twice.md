@@ -26,7 +26,7 @@ The two ways can still make the same mistake in reading a question, because the 
 
 ## What it costs us
 
-About 300 extra lines. Each new question needs two answers.
+About 450 extra lines. Each new question needs two answers.
 
 ## How to check it
 

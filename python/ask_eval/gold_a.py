@@ -23,7 +23,9 @@ def trades(day, symbol, *select, **more):
 
 
 def quotes(day, symbol, *select, **more):
-    more.setdefault("from", "09:30")  # house rule: trading hours
+    # House rule: trading hours. The recording stops at 10:00, and without an end the
+    # last quote would count until midnight.
+    more = {"from": "09:30", "to": "10:00", **more}
     return _plan("quotes", day, symbol, list(select), **more)
 
 
@@ -176,13 +178,13 @@ GOLD = [
              where=[NO_CROSS, is_("quote.spread", 0.01)]), trades(D3, "BOLT", COUNT, where=[NO_CROSS])], _per),
     ([trades(D2, "CRUX", fn("avg", "quote.ask_qty"), asof={"table": "quotes", "cols": ["ask_qty"]}, where=[BUY])], first_cell),
     # time-weighted
-    ([quotes(D2, "ACME", fn("twavg", "mid"), to="10:00")], first_cell),
+    ([quotes(D2, "ACME", fn("twavg", "mid"))], first_cell),
     ([quotes(D1, "CRUX", fn("twavg", "spread"), **{"from": "09:40", "to": "09:45"})], first_cell),
-    ([quotes(D3, "BOLT", fn("twavg", "bid_qty"), to="10:00")], first_cell),
-    ([quotes(D1, "ACME", fn("twavg", "imbalance"), to="10:00")], first_cell),
-    ([quotes(D2, ALL, fn("twavg", "spread"), group_by=["symbol"], order_by=[by("symbol", "asc")], to="10:00")], column(1)),
+    ([quotes(D3, "BOLT", fn("twavg", "bid_qty"))], first_cell),
+    ([quotes(D1, "ACME", fn("twavg", "imbalance"))], first_cell),
+    ([quotes(D2, ALL, fn("twavg", "spread"), group_by=["symbol"], order_by=[by("symbol", "asc")])], column(1)),
     ([quotes(D3, "ACME", fn("twavg", "spread"), to="09:31")], first_cell),
-    ([quotes(D1, "ACME", fn("twavg", "spread"), fn("avg", "spread"), to="10:00")], first_row),
+    ([quotes(D1, "ACME", fn("twavg", "spread"), fn("avg", "spread"))], first_row),
     # auction
     ([trades(D1, "BOLT", fn("first", "price"), where=[CROSS])], first_cell),
     ([trades(D2, "ACME", VOLUME, where=[is_("cross", "O")])], first_cell),
@@ -199,7 +201,7 @@ GOLD = [
      lambda r: [100 * ((r[0][0][0] if r[0] else 0) or 0) / r[1][0][0]]),
     # loose wording
     ([trades(D1, "BOLT", VOLUME)], first_cell),
-    ([quotes(D3, "CRUX", fn("twavg", "spread"), to="10:00")], first_cell),
+    ([quotes(D3, "CRUX", fn("twavg", "spread"))], first_cell),
     ([trades(D2, "ACME", VWAP)], first_cell),
     ([trades(D1, "BOLT", COUNT, where=[SELL])], first_cell),
     ([quotes(D1, "ACME", fn("last", "mid"), to="09:45")], first_cell),
