@@ -1,0 +1,746 @@
+{
+ "data": "Made-up days 2026-01-05, 2026-01-06, 2026-01-07 from qb_make_demo, events 1d9a60af5b0c",
+ "answer_shapes": {
+  "count": "whole number",
+  "shares": "whole number",
+  "price": "dollars, to the cent or finer",
+  "small": "number, at least three digits that count",
+  "money": "dollars",
+  "percent": "0 to 100",
+  "ratio": "number",
+  "minute": "HH:MM",
+  "second": "HH:MM:SS",
+  "stock": "ticker",
+  "day": "YYYY-MM-DD"
+ },
+ "questions": [
+  {
+   "id": "q001",
+   "question": "How many shares of ACME traded on 5 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q002",
+   "question": "How many trades were there in BOLT on 6 January?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q003",
+   "question": "What was the VWAP of ACME on 7 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q004",
+   "question": "How many dollars' worth of ACME changed hands on 5 January, everything included?",
+   "fields": [
+    "money"
+   ]
+  },
+  {
+   "id": "q005",
+   "question": "High and low of CRUX on 6 January?",
+   "fields": [
+    "price",
+    "price"
+   ]
+  },
+  {
+   "id": "q006",
+   "question": "What was the biggest single trade in BOLT on 5 January, leaving out the auction?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q007",
+   "question": "How many new orders were added in ACME on 7 January, over the whole recording?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q008",
+   "question": "How many times did the best bid or ask of ACME change, in price or size, from 9:30 on, on 5 January?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q009",
+   "question": "How many shares did aggressive buyers take in BOLT on 7 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q010",
+   "question": "At what price was the last trade in CRUX on 7 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q011",
+   "question": "What was the average trade size in ACME on 6 January without the auction?",
+   "fields": [
+    "small"
+   ]
+  },
+  {
+   "id": "q012",
+   "question": "What average price per share did aggressive sellers get in ACME on 5 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q013",
+   "question": "How many shares in total were in the new orders added to BOLT on 5 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q014",
+   "question": "What was the standard deviation of ACME trade prices on 5 January, auction left out?",
+   "fields": [
+    "small"
+   ]
+  },
+  {
+   "id": "q015",
+   "question": "Which stock traded the most shares on 5 January?",
+   "fields": [
+    "stock"
+   ]
+  },
+  {
+   "id": "q016",
+   "question": "Which stock had the most trades on 6 January, and how many?",
+   "fields": [
+    "stock",
+    "count"
+   ]
+  },
+  {
+   "id": "q017",
+   "question": "Rank the three stocks by dollar turnover on 7 January, biggest first.",
+   "fields": [
+    "stock",
+    "stock",
+    "stock"
+   ]
+  },
+  {
+   "id": "q018",
+   "question": "Which stock had the widest average spread in dollars on 5 January?",
+   "fields": [
+    "stock"
+   ]
+  },
+  {
+   "id": "q019",
+   "question": "Which minute had the most ACME volume on 5 January, not counting the auction?",
+   "fields": [
+    "minute"
+   ]
+  },
+  {
+   "id": "q020",
+   "question": "In which minute was the average ACME spread the widest on 5 January?",
+   "fields": [
+    "minute"
+   ]
+  },
+  {
+   "id": "q021",
+   "question": "What were the three busiest minutes in ACME by number of trades on 7 January, busiest first?",
+   "fields": [
+    "minute",
+    "minute",
+    "minute"
+   ]
+  },
+  {
+   "id": "q022",
+   "question": "On which day did CRUX trade the most shares?",
+   "fields": [
+    "day"
+   ]
+  },
+  {
+   "id": "q023",
+   "question": "Which stock had the fewest messages on 5 January, and how many?",
+   "fields": [
+    "stock",
+    "count"
+   ]
+  },
+  {
+   "id": "q024",
+   "question": "Which day had the highest ACME VWAP, and what was it?",
+   "fields": [
+    "day",
+    "price"
+   ]
+  },
+  {
+   "id": "q025",
+   "question": "Looking at all days, which five-minute window had the most CRUX volume without the auction? Give the day and the start.",
+   "fields": [
+    "day",
+    "minute"
+   ]
+  },
+  {
+   "id": "q026",
+   "question": "How many shares of BOLT traded between 9:35 and 9:40 on 5 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q027",
+   "question": "How many CRUX trades happened in the first minute from 9:30 on 6 January, auction included?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q028",
+   "question": "Give me the ACME VWAP for the ten-minute blocks starting 9:30, 9:40 and 9:50 on 5 January.",
+   "fields": [
+    "price",
+    "price",
+    "price"
+   ]
+  },
+  {
+   "id": "q029",
+   "question": "What percent of ACME's volume without the auction on 5 January fell between 9:45 and 9:50?",
+   "fields": [
+    "percent"
+   ]
+  },
+  {
+   "id": "q030",
+   "question": "In how many minutes on 5 January did BOLT trade more than 75,000 shares, auction not counted?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q031",
+   "question": "What was the price of the first ACME trade from 9:45 on, on 6 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q032",
+   "question": "Average BOLT spread on 5 January: first five minutes from 9:30 against the five minutes from 9:55?",
+   "fields": [
+    "small",
+    "small"
+   ]
+  },
+  {
+   "id": "q033",
+   "question": "What was the highest ACME trade price between 9:40 and 9:50 on 7 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q034",
+   "question": "When was the first CRUX trade that was not the auction on 5 January?",
+   "fields": [
+    "second"
+   ]
+  },
+  {
+   "id": "q035",
+   "question": "In which minute did ACME first trade at its high of 6 January?",
+   "fields": [
+    "minute"
+   ]
+  },
+  {
+   "id": "q036",
+   "question": "Take the ten seconds from 9:50:00 on 7 January, cut into 100 tenths of a second. In how many of them did BOLT trade?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q037",
+   "question": "How much money changed hands in all three stocks together from 9:30 to 9:35 on 7 January, auction included?",
+   "fields": [
+    "money"
+   ]
+  },
+  {
+   "id": "q038",
+   "question": "How many more shares did BOLT trade than CRUX on 6 January? Negative if fewer.",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q039",
+   "question": "Was the average ACME spread wider on 5 January or on 6 January?",
+   "fields": [
+    "day"
+   ]
+  },
+  {
+   "id": "q040",
+   "question": "How many ACME trades were there for each BOLT trade on 7 January?",
+   "fields": [
+    "ratio"
+   ]
+  },
+  {
+   "id": "q041",
+   "question": "In which stock were aggressive buyers the largest part of the visible volume on 5 January, and what percent?",
+   "fields": [
+    "stock",
+    "percent"
+   ]
+  },
+  {
+   "id": "q042",
+   "question": "How much higher was the ACME VWAP on 6 January than on 5 January? Negative if lower.",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q043",
+   "question": "How many shares traded in all three stocks over all days?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q044",
+   "question": "Average CRUX trade size without the auction on 5 January, 6 January and 7 January?",
+   "fields": [
+    "small",
+    "small",
+    "small"
+   ]
+  },
+  {
+   "id": "q045",
+   "question": "On which day did the most BOLT orders leave the book by a delete?",
+   "fields": [
+    "day"
+   ]
+  },
+  {
+   "id": "q046",
+   "question": "How many shares were waiting in BOLT on average at the best bid and at the best ask on 6 January?",
+   "fields": [
+    "small",
+    "small"
+   ]
+  },
+  {
+   "id": "q047",
+   "question": "Which moved in a wider range on 7 January, BOLT or CRUX, in dollars from low to high, and how wide?",
+   "fields": [
+    "stock",
+    "price"
+   ]
+  },
+  {
+   "id": "q048",
+   "question": "Were average trades bigger for aggressive buyers or sellers in ACME on 7 January? Give buyers, then sellers.",
+   "fields": [
+    "small",
+    "small"
+   ]
+  },
+  {
+   "id": "q049",
+   "question": "Which day had the most messages, all stocks together?",
+   "fields": [
+    "day"
+   ]
+  },
+  {
+   "id": "q050",
+   "question": "What was the ACME mid just before its biggest trade of 5 January, auction left out? If several are equally big, take the earliest.",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q051",
+   "question": "On 6 January, what was the average ACME spread at the moment of a trade, counting every trade outside the auction once?",
+   "fields": [
+    "small"
+   ]
+  },
+  {
+   "id": "q052",
+   "question": "How many BOLT trades on 5 January, outside the auction, happened while the spread was wider than 3 cents?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q053",
+   "question": "What were the best bid and ask right before the last CRUX trade on 7 January?",
+   "fields": [
+    "price",
+    "price"
+   ]
+  },
+  {
+   "id": "q054",
+   "question": "How many ACME shares traded outside the auction on 5 January while the quote imbalance was above 0.5?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q055",
+   "question": "Average quote imbalance right before aggressive buys and right before aggressive sells in ACME on 5 January?",
+   "fields": [
+    "ratio",
+    "ratio"
+   ]
+  },
+  {
+   "id": "q056",
+   "question": "What percent of the BOLT trades outside the auction on 7 January came at a spread of exactly one cent?",
+   "fields": [
+    "percent"
+   ]
+  },
+  {
+   "id": "q057",
+   "question": "For CRUX on 6 January, what was the average number of shares waiting at the best ask when an aggressive buyer hit it, counting each trade once?",
+   "fields": [
+    "small"
+   ]
+  },
+  {
+   "id": "q058",
+   "question": "What was the time-weighted average mid of ACME from 9:30 to 10:00 on 6 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q059",
+   "question": "Time-weighted CRUX spread between 9:40 and 9:45 on 5 January?",
+   "fields": [
+    "small"
+   ]
+  },
+  {
+   "id": "q060",
+   "question": "Time-weighted number of shares at the best bid in BOLT on 7 January, trading hours only?",
+   "fields": [
+    "small"
+   ]
+  },
+  {
+   "id": "q061",
+   "question": "What was the time-weighted ACME quote imbalance in trading hours on 5 January?",
+   "fields": [
+    "ratio"
+   ]
+  },
+  {
+   "id": "q062",
+   "question": "Average spread of ACME, BOLT and CRUX on 6 January, weighted by time?",
+   "fields": [
+    "small",
+    "small",
+    "small"
+   ]
+  },
+  {
+   "id": "q063",
+   "question": "How wide was ACME on average in the first minute from 9:30 on 7 January, weighted by time?",
+   "fields": [
+    "small"
+   ]
+  },
+  {
+   "id": "q064",
+   "question": "The ACME spread in trading hours on 5 January: weighted by time, and as a plain average over quote updates?",
+   "fields": [
+    "small",
+    "small"
+   ]
+  },
+  {
+   "id": "q065",
+   "question": "What did BOLT open at on 5 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q066",
+   "question": "How many shares crossed in the ACME opening auction on 6 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q067",
+   "question": "What was the CRUX volume on 5 January without the opening auction?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q068",
+   "question": "What percent of the ACME volume on 5 January was done in the opening auction?",
+   "fields": [
+    "percent"
+   ]
+  },
+  {
+   "id": "q069",
+   "question": "Which stock had the biggest opening auction in dollars on 7 January, and how much was it?",
+   "fields": [
+    "stock",
+    "money"
+   ]
+  },
+  {
+   "id": "q070",
+   "question": "ACME volume on 6 January with the auction, and without it?",
+   "fields": [
+    "shares",
+    "shares"
+   ]
+  },
+  {
+   "id": "q071",
+   "question": "How far was the last BOLT trade of 5 January from the opening auction price? Last minus open.",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q072",
+   "question": "At what price did CRUX open on 5 January, 6 January and 7 January?",
+   "fields": [
+    "price",
+    "price",
+    "price"
+   ]
+  },
+  {
+   "id": "q073",
+   "question": "How many ACME trades on 5 January hit a hidden order?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q074",
+   "question": "What percent of the BOLT volume on 6 January came from hidden orders?",
+   "fields": [
+    "percent"
+   ]
+  },
+  {
+   "id": "q075",
+   "question": "What was the volume in BOLT on 5 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q076",
+   "question": "How wide was CRUX on 7 January?",
+   "fields": [
+    "small"
+   ]
+  },
+  {
+   "id": "q077",
+   "question": "What was the average price of ACME on 6 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q078",
+   "question": "How many sells were there in BOLT on 5 January?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q079",
+   "question": "Where was ACME at 9:45 on 5 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q080",
+   "question": "How many cancels did CRUX have on 6 January?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q081",
+   "question": "What was the range of BOLT on 6 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q082",
+   "question": "How many prints in ACME between 9:50 and 9:55 on 7 January?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q083",
+   "question": "What was the net buying in ACME on 6 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q084",
+   "question": "How low did the ACME spread go between 9:28 and 9:30 on 5 January, while orders were only collecting?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q085",
+   "question": "How many BOLT trades of more than 400 shares were there on 5 January, auction left out?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q086",
+   "question": "How many ACME sell orders came in at 187.50 or higher on 5 January?",
+   "fields": [
+    "count"
+   ]
+  },
+  {
+   "id": "q087",
+   "question": "How many buy orders and how many sell orders were added in BOLT from 9:40 to 9:41 on 6 January?",
+   "fields": [
+    "count",
+    "count"
+   ]
+  },
+  {
+   "id": "q088",
+   "question": "What was the tightest CRUX spread from 9:31 on, on 6 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q089",
+   "question": "When does ACME report earnings next?",
+   "fields": [
+    "day"
+   ]
+  },
+  {
+   "id": "q090",
+   "question": "Which client bought the most BOLT on 5 January?",
+   "fields": [
+    "stock"
+   ]
+  },
+  {
+   "id": "q091",
+   "question": "What was the implied volatility of the ACME options at the open on 5 January?",
+   "fields": [
+    "percent"
+   ]
+  },
+  {
+   "id": "q092",
+   "question": "How many shares of ACME traded on 2 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q093",
+   "question": "What was the volume in AAPL on 5 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q094",
+   "question": "What did CRUX close at on 5 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q095",
+   "question": "How many shares of ACME traded between 14:00 and 15:00 on 6 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q096",
+   "question": "What was the total ACME volume over all US exchanges on 5 January?",
+   "fields": [
+    "shares"
+   ]
+  },
+  {
+   "id": "q097",
+   "question": "How much money did our desk make in BOLT on 5 January?",
+   "fields": [
+    "money"
+   ]
+  },
+  {
+   "id": "q098",
+   "question": "What news moved BOLT on 6 January?",
+   "fields": [
+    "day"
+   ]
+  },
+  {
+   "id": "q099",
+   "question": "What will ACME trade at the day after 7 January?",
+   "fields": [
+    "price"
+   ]
+  },
+  {
+   "id": "q100",
+   "question": "What is the short interest in CRUX?",
+   "fields": [
+    "percent"
+   ]
+  }
+ ]
+}

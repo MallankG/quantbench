@@ -212,7 +212,10 @@ class Lab:
                            "profit_before_costs": round(mine.before_costs, 2), "fills": mine.fills,
                            "improvement": round(sum(diff), 2)})
         others = [] if values == self.market.defaults() else self._others(group, values)
-        return {"by_day": by_day, "profit": _rounded(stats.summarize(own)),
+        # The number of tries only means something for the improvement, which is what we search on.
+        profit = {k: v for k, v in stats.summarize(own).items()
+                  if k in ("intervals", "mean", "sharpe", "chance_above_zero")}
+        return {"by_day": by_day, "profit": _rounded(profit),
                 "improvement": _rounded(stats.summarize(gain, others))}
 
     def _others(self, group: object, values: dict) -> list[float]:

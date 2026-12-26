@@ -13,11 +13,13 @@ No model is called from this repository. This page is for whoever connects one f
 
 ## Steps
 
-From the repository root, with `PYTHONPATH=python`:
+From the repository root. Once: `cmake --build engine/build --target qb_query qb_make_demo`, then `python -m pip install -r python/requirements-ai.txt`.
 
 ```bash
+export PYTHONPATH=$PWD/python
+
 # 1. A database with the made-up days
-engine/build/apps/qb_make_demo --out /tmp/qb-demo        # see the program's --help
+engine/build/apps/qb_make_demo --out /tmp/qb-demo
 
 # 2. The answers match this database (must end with "88 of 88 agree")
 python -m ask_eval.build --query engine/build/apps/qb_query --db /tmp/qb-demo

@@ -2,7 +2,7 @@
 
 Each of the 88 answerable questions has two answers: a query plan (`gold_a.py`) and plain Python over the raw events (`gold_b.py`). This page lists every difference that was found, and what was done.
 
-**First full comparison: 86 of 88 agreed.** After the fixes: 88 of 88.
+**First full comparison: 86 of 88 agreed.** After the fixes: 88 of 88. The numbers in the table are from the first version of the made-up days, which changed later. On the final days all 88 agreed at once.
 
 | Question | Plan said | Python said | Who was wrong | What was done |
 |---|---|---|---|---|

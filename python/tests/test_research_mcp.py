@@ -24,10 +24,12 @@ def test_exactly_four_tools_and_a_whole_study(tmp_path):
             assert not any(d in json.dumps(info) for d in DAYS["final"])
             out = await ask("run_backtest", settings={"days": DAYS["final"][0]}, hypothesis="peek")
             assert out["error"]["code"] == "final_days"
-            out = await ask("run_backtest", settings={"lean": 2, "days": "check"}, hypothesis="holds")
+            out = await ask("run_backtest", settings='{"lean": 2, "days": "check"}', hypothesis="holds")
             assert out["improvement"]["mean"] > 1
             assert (await ask("write_report", verdict="helps", text="yes"))["tries"]["backtest"] == 1
+            # A wrong type must not be stopped before it reaches the log.
+            assert (await ask("write_report", verdict=5, text=None))["error"]["code"] == "bad_verdict"
             log = await ask("read_log")
-            assert [e["kind"] for e in log["entries"]] == ["refused", "backtest", "report"]
+            assert [e["kind"] for e in log["entries"]] == ["refused", "backtest", "report", "refused"]
     anyio.run(talk)
     assert set(lab.backtester.opened) == set(DAYS["check"])

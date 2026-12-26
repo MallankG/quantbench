@@ -12,9 +12,11 @@ No model is called from this repository. This page is for whoever connects one f
 
 ## Steps
 
-From the repository root, with `PYTHONPATH=python`:
+From the repository root. Once: `cmake --build engine/build --target qb_backtest`, then `python -m pip install -r python/requirements-ai.txt`.
 
 ```bash
+export PYTHONPATH=$PWD/python
+
 # 1. Make the six markets (about 2 minutes, 150 MB)
 python -m research.build_studies --backtest engine/build/apps/qb_backtest --out /tmp/qb-studies
 
@@ -41,5 +43,9 @@ The verdict must match the planted truth. The judge also prints what the fixed r
 ## The comparison without AI
 
 ```bash
+# one study
 python -m research.baseline --market /tmp/qb-studies/study-a/market.json --folder /tmp/qb-runs/grid-a
+
+# 60 other markets, and the score of the grid search (half an hour on two slow cores)
+python -m research.many_markets --backtest engine/build/apps/qb_backtest --markets 20 --write
 ```

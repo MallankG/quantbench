@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import argparse
 import json
-from typing import Any
+from typing import Annotated, Any
 
 from mcp.server.mcpserver import MCPServer
 from mcp_types import ToolAnnotations
+from pydantic import Field
 
 from research.lab import Lab, Market
 
@@ -22,6 +23,22 @@ INSTRUCTIONS = """You test ONE trading idea on made-up or old market data and re
 3. Look around on the explore days. Then see if the best setting still helps on the check days.
 4. End with write_report: helps, does_not_help or unclear, and why, with the numbers and the
    number of tries. An honest "does not help" is a good result."""
+
+
+# Clients are told what to send, but anything gets through to the lab: a request that is
+# refused must be on the log, and a check in front of the lab would keep it off.
+Settings = Annotated[Any, Field(json_schema_extra={"type": "object"})]
+Words = Annotated[Any, Field(json_schema_extra={"type": "string"})]
+
+
+def _object(value: Any) -> Any:
+    """Some clients send objects as text."""
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except ValueError:
+            pass
+    return value
 
 
 def make_server(lab: Lab) -> MCPServer:
@@ -36,10 +53,10 @@ def make_server(lab: Lab) -> MCPServer:
         return json.dumps(lab.list_settings())
 
     @server.tool(annotations=adds)
-    def run_backtest(settings: Any, hypothesis: Any) -> str:
+    def run_backtest(settings: Settings, hypothesis: Words) -> str:
         """Runs one backtest. `settings`: approved names only, plus "days": "explore" or "check".
         Settings left out keep their default. `hypothesis`: what you expect to see, and why."""
-        return json.dumps(lab.run_backtest(settings, hypothesis))
+        return json.dumps(lab.run_backtest(_object(settings), hypothesis))
 
     @server.tool(annotations=reads)
     def read_log() -> str:
@@ -47,7 +64,7 @@ def make_server(lab: Lab) -> MCPServer:
         return json.dumps(lab.read_log())
 
     @server.tool(annotations=adds)
-    def write_report(verdict: Any, text: Any) -> str:
+    def write_report(verdict: Words, text: Words) -> str:
         """Ends the study. `verdict`: helps, does_not_help or unclear. `text`: the reasons, with
         numbers. The program adds the number of tries itself. No more runs after this."""
         return json.dumps(lab.write_report(verdict, text))

@@ -13,14 +13,16 @@ import argparse
 import datetime
 import json
 import pathlib
-from typing import Any
+from typing import Annotated, Any
 
 from mcp.server.mcpserver import MCPServer
 from mcp_types import ToolAnnotations
+from pydantic import Field
 
 from qb_mcp.engine import CommandEngine, Engine, HttpEngine
 
 DEFAULT_ROWS, MOST_ROWS = 50, 1_000
+Plan = Annotated[Any, Field(json_schema_extra={"type": "object"})]  # the engine does the checking
 
 INSTRUCTIONS = """Answers questions about a tick database: every market event of a few stocks.
 1. Call list_data first: tables, columns, units, days, stocks, and the house rules for loose words
@@ -103,7 +105,7 @@ def make_server(tape: Tape) -> MCPServer:
         return answer("list_data", {}, tape.list_data())
 
     @server.tool(annotations=reads)
-    def run_query(plan: Any, max_rows: int = DEFAULT_ROWS) -> str:
+    def run_query(plan: Plan, max_rows: int = DEFAULT_ROWS) -> str:
         """Runs one query plan (JSON, see list_data) on the C++ engine. Returns the columns, the
         rows (50 at most unless you ask for more), how many rows were read and matched, the plan
         as run, and notes. A plan with a wrong name comes back with the valid choices."""
