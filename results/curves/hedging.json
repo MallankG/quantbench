@@ -1,0 +1,306 @@
+{
+ "simulated": [
+  {
+   "cost": 0.0,
+   "error": 70.3655,
+   "error_se": 0.3518,
+   "mean": -1.0648,
+   "rebalances": 1,
+   "rule": 80.8437,
+   "total": 70.3718
+  },
+  {
+   "cost": 0.0,
+   "error": 50.9418,
+   "error_se": 0.2547,
+   "mean": -0.7738,
+   "rebalances": 2,
+   "rule": 57.1652,
+   "total": 50.9464
+  },
+  {
+   "cost": 0.0,
+   "error": 33.5117,
+   "error_se": 0.1676,
+   "mean": -0.0929,
+   "rebalances": 5,
+   "rule": 36.1544,
+   "total": 33.511
+  },
+  {
+   "cost": 0.0,
+   "error": 24.2138,
+   "error_se": 0.1211,
+   "mean": -0.5174,
+   "rebalances": 10,
+   "rule": 25.565,
+   "total": 24.2187
+  },
+  {
+   "cost": 0.0,
+   "error": 16.8864,
+   "error_se": 0.0844,
+   "mean": -0.0122,
+   "rebalances": 21,
+   "rule": 17.6416,
+   "total": 16.886
+  },
+  {
+   "cost": 0.0,
+   "error": 12.3107,
+   "error_se": 0.0616,
+   "mean": 0.1248,
+   "rebalances": 42,
+   "rule": 12.4745,
+   "total": 12.3111
+  },
+  {
+   "cost": 0.0,
+   "error": 8.7148,
+   "error_se": 0.0436,
+   "mean": -0.0393,
+   "rebalances": 84,
+   "rule": 8.8208,
+   "total": 8.7147
+  },
+  {
+   "cost": 0.0,
+   "error": 6.1752,
+   "error_se": 0.0309,
+   "mean": -0.0268,
+   "rebalances": 168,
+   "rule": 6.2372,
+   "total": 6.1751
+  },
+  {
+   "cost": 0.0,
+   "error": 4.4083,
+   "error_se": 0.022,
+   "mean": 0.0471,
+   "rebalances": 336,
+   "rule": 4.4104,
+   "total": 4.4084
+  }
+ ],
+ "simulated_with_costs": [
+  {
+   "cost": 0.4301,
+   "error": 70.3655,
+   "error_se": 0.3518,
+   "mean": -1.0648,
+   "rebalances": 1,
+   "rule": 80.8437,
+   "total": 70.3797
+  },
+  {
+   "cost": 0.5246,
+   "error": 50.9418,
+   "error_se": 0.2547,
+   "mean": -0.7738,
+   "rebalances": 2,
+   "rule": 57.1652,
+   "total": 50.9851
+  },
+  {
+   "cost": 0.6626,
+   "error": 33.5117,
+   "error_se": 0.1676,
+   "mean": -0.0929,
+   "rebalances": 5,
+   "rule": 36.1544,
+   "total": 33.5572
+  },
+  {
+   "cost": 0.7972,
+   "error": 24.2138,
+   "error_se": 0.1211,
+   "mean": -0.5174,
+   "rebalances": 10,
+   "rule": 25.565,
+   "total": 24.2921
+  },
+  {
+   "cost": 0.9837,
+   "error": 16.8864,
+   "error_se": 0.0844,
+   "mean": -0.0122,
+   "rebalances": 21,
+   "rule": 17.6416,
+   "total": 16.9578
+  },
+  {
+   "cost": 1.233,
+   "error": 12.3107,
+   "error_se": 0.0616,
+   "mean": 0.1248,
+   "rebalances": 42,
+   "rule": 12.4745,
+   "total": 12.4036
+  },
+  {
+   "cost": 1.5706,
+   "error": 8.7148,
+   "error_se": 0.0436,
+   "mean": -0.0393,
+   "rebalances": 84,
+   "rule": 8.8208,
+   "total": 8.9147
+  },
+  {
+   "cost": 2.0496,
+   "error": 6.1752,
+   "error_se": 0.0309,
+   "mean": -0.0268,
+   "rebalances": 168,
+   "rule": 6.2372,
+   "total": 6.5898
+  },
+  {
+   "cost": 2.7363,
+   "error": 4.4083,
+   "error_se": 0.022,
+   "mean": 0.0471,
+   "rebalances": 336,
+   "rule": 4.4104,
+   "total": 5.2614
+  }
+ ],
+ "tape": [
+  {
+   "cost": 8.8617,
+   "error": 127.0638,
+   "error_se": 50.93,
+   "mean": 15.3694,
+   "rebalances": 1,
+   "rule": 88.6227,
+   "total": 127.6105
+  },
+  {
+   "cost": 10.9503,
+   "error": 87.0281,
+   "error_se": 29.0987,
+   "mean": 15.7823,
+   "rebalances": 2,
+   "rule": 62.6657,
+   "total": 89.0717
+  },
+  {
+   "cost": 13.1261,
+   "error": 78.1758,
+   "error_se": 23.8141,
+   "mean": 13.6323,
+   "rebalances": 4,
+   "rule": 44.3113,
+   "total": 81.4095
+  },
+  {
+   "cost": 15.3363,
+   "error": 71.1436,
+   "error_se": 22.9982,
+   "mean": 12.2025,
+   "rebalances": 8,
+   "rule": 31.3329,
+   "total": 76.1027
+  },
+  {
+   "cost": 17.7671,
+   "error": 52.1005,
+   "error_se": 7.242,
+   "mean": 12.0044,
+   "rebalances": 15,
+   "rule": 22.8823,
+   "total": 60.2025
+  },
+  {
+   "cost": 21.3791,
+   "error": 45.1496,
+   "error_se": 14.0727,
+   "mean": 12.4454,
+   "rebalances": 30,
+   "rule": 16.1802,
+   "total": 59.7948
+  },
+  {
+   "cost": 25.3531,
+   "error": 43.7291,
+   "error_se": 10.1657,
+   "mean": 12.5865,
+   "rebalances": 60,
+   "rule": 11.4411,
+   "total": 62.8376
+  }
+ ],
+ "tape_days": [
+  "2025-12-08",
+  "2025-12-09",
+  "2025-12-10",
+  "2025-12-11"
+ ],
+ "tape_options": 400,
+ "tape_right_volatility": [
+  {
+   "cost": 10.0967,
+   "error": 67.6545,
+   "error_se": 5.6973,
+   "mean": 10.7381,
+   "rebalances": 1,
+   "rule": 88.6227,
+   "total": 67.9985
+  },
+  {
+   "cost": 12.6686,
+   "error": 52.8178,
+   "error_se": 2.4149,
+   "mean": 5.8531,
+   "rebalances": 2,
+   "rule": 62.6657,
+   "total": 55.9903
+  },
+  {
+   "cost": 15.1708,
+   "error": 41.5465,
+   "error_se": 1.0872,
+   "mean": 3.593,
+   "rebalances": 4,
+   "rule": 44.3113,
+   "total": 47.5148
+  },
+  {
+   "cost": 17.9704,
+   "error": 30.146,
+   "error_se": 1.7247,
+   "mean": 1.8167,
+   "rebalances": 8,
+   "rule": 31.3329,
+   "total": 41.4913
+  },
+  {
+   "cost": 20.8054,
+   "error": 23.2495,
+   "error_se": 0.631,
+   "mean": 0.5368,
+   "rebalances": 15,
+   "rule": 22.8823,
+   "total": 39.6227
+  },
+  {
+   "cost": 25.0959,
+   "error": 15.9676,
+   "error_se": 0.8814,
+   "mean": 1.2007,
+   "rebalances": 30,
+   "rule": 16.1802,
+   "total": 43.0111
+  },
+  {
+   "cost": 29.88,
+   "error": 10.864,
+   "error_se": 0.2821,
+   "mean": 1.4734,
+   "rebalances": 60,
+   "rule": 11.4411,
+   "total": 46.5711
+  }
+ ],
+ "unit": "percent of the option's price"
+}
