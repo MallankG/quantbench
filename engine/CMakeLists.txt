@@ -61,9 +61,12 @@ if(QB_SANITIZE)
   target_compile_options(qb INTERFACE -fsanitize=${QB_SANITIZE} -fno-omit-frame-pointer -g)
   target_link_options(qb INTERFACE -fsanitize=${QB_SANITIZE})
 endif()
+set(QB_COMMIT_OVERRIDE "" CACHE STRING "The commit, where there is no git folder to ask")
 execute_process(COMMAND git rev-parse --short=12 HEAD WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
   OUTPUT_VARIABLE QB_COMMIT OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
-if(NOT QB_COMMIT)
+if(QB_COMMIT_OVERRIDE)
+  string(SUBSTRING "${QB_COMMIT_OVERRIDE}" 0 12 QB_COMMIT)
+elseif(NOT QB_COMMIT)
   set(QB_COMMIT "unknown")
 endif()
 # Included only where a result or an answer names its version, so that a new
