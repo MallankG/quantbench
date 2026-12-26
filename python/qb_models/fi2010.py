@@ -29,7 +29,8 @@ MODELS = {
     "mlplob-small": (lambda: MLPLOB(128, FEATURES), 128, FEATURES, Settings(max_rounds=10)),
     # The source study trains DeepLOB for 100 epochs at a learning rate of 0.01 (with a huge
     # Adam epsilon of 1 in the public code). We cannot afford that many, so: ordinary Adam at 0.001.
-    "deeplob": (DeepLOB, 100, 40, Settings(lr=1e-3, round_windows=32_768, max_rounds=14, patience=3)),
+    # It needs 32-bit numbers. It reads raw prices, and in 16 bits many asks and bids become equal.
+    "deeplob": (DeepLOB, 100, 40, Settings(lr=1e-3, max_rounds=16, short_numbers=False)),
 }
 
 

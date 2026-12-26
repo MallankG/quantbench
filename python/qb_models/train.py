@@ -26,6 +26,7 @@ class Settings:
     patience: int = 4       # stop after this many rounds without a better validation loss
     ema: float = 0.999      # score a slow moving average of the weights, not the last step
     seed: int = 1
+    short_numbers: bool = True  # train with 16-bit numbers (bfloat16), which this CPU multiplies much faster
     val_stride: int = 4     # validation looks at every fourth window; the test looks at all
 
 
@@ -48,18 +49,18 @@ class Windows:
 
 
 @torch.no_grad()
-def scores(model: torch.nn.Module, data: Windows, batch: int = 256, fast: bool = False) -> np.ndarray:
-    """The three raw outputs for every window. `fast` uses 16-bit numbers: fine for validation."""
+def scores(model: torch.nn.Module, data: Windows, batch: int = 256, short_numbers: bool = False) -> np.ndarray:
+    """The three raw outputs for every window. Final scores always use 32-bit numbers."""
     model.eval()
     out = []
     for which in torch.arange(len(data)).split(batch):
-        with torch.autocast("cpu", torch.bfloat16, enabled=fast):
+        with torch.autocast("cpu", torch.bfloat16, enabled=short_numbers):
             out.append(model(data.batch(which)[0]).float())
     return torch.cat(out).numpy()
 
 
-def _validate(model, data) -> tuple[float, float]:
-    logits = torch.from_numpy(scores(model, data, fast=True))
+def _validate(model, data, short_numbers: bool) -> tuple[float, float]:
+    logits = torch.from_numpy(scores(model, data, short_numbers=short_numbers))
     loss = cross_entropy(logits, data.labels).item()
     return loss, float(macro_f1(confusion(data.labels.numpy(), logits.argmax(1).numpy())))
 
@@ -77,7 +78,8 @@ def fit(model: torch.nn.Module, train: Windows, val: Windows, cfg: Settings, fol
     if checkpoint.exists():
         saved = torch.load(checkpoint, weights_only=True)
         # How long to go on may change between two starts. Everything else changes the result.
-        if saved["cfg"] | {"max_rounds": cfg.max_rounds, "patience": cfg.patience} != dataclasses.asdict(cfg):
+        if Settings(**saved["cfg"]) != dataclasses.replace(cfg, max_rounds=saved["cfg"]["max_rounds"],
+                                                           patience=saved["cfg"]["patience"]):
             raise SystemExit(f"{checkpoint} was made with other settings; remove it to start again")
         model.load_state_dict(saved["model"]), average.load_state_dict(saved["average"])
         opt.load_state_dict(saved["opt"])
@@ -89,7 +91,7 @@ def fit(model: torch.nn.Module, train: Windows, val: Windows, cfg: Settings, fol
         total = 0.0
         for which in torch.from_numpy(order).split(cfg.batch):
             x, y = train.batch(which)
-            with torch.autocast("cpu", torch.bfloat16):
+            with torch.autocast("cpu", torch.bfloat16, enabled=cfg.short_numbers):
                 out = model(x)
             loss = cross_entropy(out.float(), y)
             opt.zero_grad()
@@ -97,7 +99,7 @@ def fit(model: torch.nn.Module, train: Windows, val: Windows, cfg: Settings, fol
             opt.step()
             average.update_parameters(model)
             total += loss.item() * len(which)
-        val_loss, val_f1 = _validate(average.module, val)
+        val_loss, val_f1 = _validate(average.module, val, cfg.short_numbers)
         if val_loss < state["best"]:
             state |= {"best": val_loss, "stale": 0,
                       "weights": {k: v.clone() for k, v in average.module.state_dict().items()}}
