@@ -1,0 +1,16 @@
+build*/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+.vercel
+.env*
+# Market data may not be republished, and demo databases are generated.
+*.itch
+*.gz
+*.zip
+/data/
+/engine/demo-db/
+*.pt
+.DS_Store

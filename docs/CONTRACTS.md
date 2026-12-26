@@ -1,0 +1,128 @@
+# Contracts between the parts
+
+The parts are built separately, so what crosses a border is written down here first. Change this page and the code in one commit.
+
+```
+ITCH bytes -> ItchDecoder -> Event -> DayWriter -> files -> Database -> Query engine -> JSON
+                               |                                |
+                               +--> BookBuilder -> Quote, Trade |
+                               +--> Backtester  <---------------+
+```
+
+## 1. Events (done: `qb/common/event.hpp`, `qb/ingest/*.hpp`)
+
+`Event`, `Quote`, `Trade`. Price is an integer in 1/10000 dollar. Time is ns since midnight, New York. `seq` counts every message of the day's file.
+
+## 2. Tick database (`qb/tickdb/`)
+
+Folders: `<root>/<YYYY-MM-DD>/<SYMBOL>/<table>.qbt`. Market-wide system events use the symbol `_MARKET`. Three tables:
+
+| Table | Columns (all read as int64) |
+|---|---|
+| `events` | seq, ts, order_id, aux, qty, price, type, side, flag, code |
+| `quotes` | seq, ts, bid, ask, bid_qty, ask_qty |
+| `trades` | seq, ts, qty, price, aggressor, kind, cross |
+
+Blocks of 65,536 rows. Each block of each column keeps min, max and a checksum.
+
+```cpp
+namespace qb {
+struct ColumnInfo { std::string name; };
+struct BlockStats { std::int64_t min, max; std::uint32_t rows; };
+
+class DayWriter {                       // one day, many stocks, bounded memory
+  DayWriter(std::string root, std::string day, WriterOptions = {});
+  void append(std::string_view symbol, const Event&);   // in seq order per stock;
+                                        // derives quotes and trades with BookBuilder
+  DayReport finish();                   // flush, fsync, rename. Nothing is visible before this
+};
+class Table {                           // memory-mapped, read-only, safe from many threads
+  std::uint64_t rows() const; std::size_t blocks() const;
+  int column(std::string_view name) const;              // -1 when there is none
+  BlockStats stats(int column, std::size_t block) const;
+  std::uint32_t decode(int column, std::size_t block, std::int64_t* out) const;  // out: 65,536 + 64
+};
+class Database {
+  explicit Database(std::string root);
+  std::vector<std::string> days() const; std::vector<std::string> symbols(std::string_view day) const;
+  const Table& table(std::string_view day, std::string_view symbol, std::string_view table) const;  // throws
+  template <class F> void scan_events(std::string_view day, std::string_view symbol, F&&) const;   // const Event&, in order
+};
+}
+```
+
+## 3. Query plan (`qb/query/`)
+
+A plan is JSON. The engine checks every name before it runs, and refuses with a clear message that names the valid choices. Money comes out in dollars (`price / 10000`).
+
+```json
+{
+  "table": "quotes",
+  "day": "2025-12-09",
+  "symbol": "AAPL",
+  "from": "09:30", "to": "16:00",
+  "where": [{"col": "spread", "op": ">", "value": 0.01}],
+  "asof": {"table": "quotes", "cols": ["bid", "ask", "mid"]},
+  "group_by": ["bucket:1m"],
+  "select": [{"fn": "avg", "col": "spread", "as": "avg_spread"}],
+  "order_by": [{"col": "avg_spread", "dir": "desc"}],
+  "limit": 1
+}
+```
+
+- `day`, `symbol`: one name or a list. `from` is included, `to` is not.
+- `where` ops: `= != < <= > >= in`. All conditions must hold.
+- `asof`: for each row (normally a trade), the latest quote before it. Joined columns are named `quote.bid`, `quote.ask`, `quote.mid`...
+- `group_by`: `bucket:<n>(ms|s|m|h)`, `symbol`, `day`, or a column with few values (`type`, `side`, `kind`, `aggressor`, `cross`, `code`).
+- `select` functions: `count sum avg min max first last stddev`, `vwap` (trades), `twavg` (time-weighted average; quotes). Without functions, `select` lists plain columns and rows come back.
+- Computed columns: quotes `spread mid imbalance`; trades `notional`.
+- `limit` is at most 1,000 rows.
+
+Answer: `{"columns": [{"name","type"}], "rows": [[...]], "stats": {"rows_scanned","rows_matched","blocks_read","blocks_skipped","micros","threads"}, "plan": {...as run...}, "notes": ["..."]}`. Refusal: `{"error": {"code": "unknown_column", "message": "...", "choices": [...]}}`.
+
+## 4. HTTP (`apps/qb_server.cpp`, all under `/api`)
+
+| Method, path | Body | Answer |
+|---|---|---|
+| GET `/health` | | `{ok, version, commit, data: "made-up", days, symbols, uptime_s}` |
+| GET `/schema` | | tables, columns with a plain-word description and unit, days, symbols |
+| POST `/query` | plan | as above |
+| GET `/ask` | | `[{id, question, plan, note}]`: prepared questions, no language model behind it |
+| GET `/book?day&symbol&time&levels` | | `{ts, bids: [[price, qty, orders]], asks, trading, last_trade}` |
+| GET `/candles?day&symbol&bucket` | | `[{t, o, h, l, c, v}]` |
+| POST `/price` | `{type: "put"/"call", style: "american"/"european", spot, strike, rate, dividend, vol, years, steps?, paths?}` | `{methods: [{name, price, error, micros, delta, gamma, vega, theta, note}], reference}` |
+| POST `/implied-vol` | same with `price` instead of `vol` | `{vol, iterations: [{vol, price, step: "newton"/"bisect"}]}` |
+| POST `/backtest` | `{day, symbol, strategy: "maker"/"maker_ofi"/"avellaneda_stoikov", params, latency_us, fee_per_share, fill_rule: "queue"/"strict"}` | `{summary: {pnl_before, pnl_after, fills, shares, max_position, rejected}, curve: [{t, before, after, position, mid}], fills: [...first 200], hash, micros, caveat}` |
+| POST `/hedge` | `{source: "simulated"/"tape", rebalances: [..], cost_per_share, paths, ...}` | `{points: [{rebalances, error, cost, error_se}], caveat}` |
+| POST `/predict` | `{day, symbol, time}` | `{probs: {down, flat, up}, micros, caveat}` |
+
+Errors use `{"error": {"code", "message"}}` with status 400, 404 or 413. The server is read-only, limits body size (64 KB), threads and work per request.
+
+## 5. Model file `.qbm` (`qb/model/`, written by `python/qb_models/export.py`)
+
+`"QBM1"`, then `uint32` header length, then a JSON header, then zero bytes up to a multiple of 64, then the tensors as little-endian float32, each starting at a multiple of 64 from the start of the tensor area.
+Header: `{"arch": "mlplob", "version": 1, "config": {...}, "features": [...], "normalize": {"mean": [...], "std": [...]}, "tensors": [{"name", "shape", "offset"}], "trained_on": "...", "labels": ["up","flat","down"]}`.
+
+## 6. Results (`results/*.json`)
+
+Every score on the site and in the README comes from these files. A file is a list of:
+
+```json
+{
+  "id": "lsm-put-36-20-1",
+  "suite": "option-prices",
+  "name": "American put, stock 36, volatility 20%, 1 year",
+  "metric": "price", "unit": "dollars", "better": "match",
+  "published": {"value": 4.478, "error": null, "source": "Longstaff and Schwartz (2001), Table 1", "url": "https://..."},
+  "reproduced": {"value": 4.4779, "error": null, "note": "grid, 2,000 x 2,000"},
+  "own": null,
+  "status": "done",
+  "why": "",
+  "run": {"machine": "...", "data": "...", "code": "abc123", "settings": "...", "date": "2026-12-26"}
+}
+```
+
+- `reproduced`: the same test as the source, on the same data. `own`: the same method on data the source did not use. Never put one in the other's place.
+- `status`: `done` (within tolerance of the published number, or nothing to compare), `missed` (ran, but further off than allowed; `why` says how far and what was tried), `not_run` (`why` says why).
+- `error` is half of a 95% interval, in the same unit, or null when the number is exact.
+- `scripts/check_results.py` refuses a file that breaks these rules.

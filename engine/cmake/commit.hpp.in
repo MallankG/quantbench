@@ -1,0 +1,4 @@
+#pragma once
+namespace qb {
+inline constexpr const char* kCommit = "@QB_COMMIT@";
+}
