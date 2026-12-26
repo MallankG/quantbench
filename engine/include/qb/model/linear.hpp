@@ -47,10 +47,8 @@ struct Linear {
     void apply(const float* x, std::size_t rows, float* y) const noexcept {
         // A strip stays in the fast cache while all rows pass over it.
         for (std::size_t j = 0; j < out; j += kStrip) {
-            const std::size_t left = out - j;
-            const Tile& tile = kTiles[left > (V::kTileVectors - 1) * kLanes ? V::kTileVectors - 1
-                                                                            : (left - 1) / kLanes];
-            const std::size_t width = std::min(left, kStrip);
+            const std::size_t width = std::min(out - j, kStrip);
+            const Tile& tile = kTiles[(width - 1) / kLanes];  // as many registers as it needs
             for (std::size_t i = 0; i < rows; i += V::kTileRows) {
                 const std::size_t height = std::min(V::kTileRows, rows - i);
                 tile.of_height[height - 1](*this, x + i * in, j, width, y + i * out + j);

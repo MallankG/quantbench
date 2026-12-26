@@ -1,41 +1,12 @@
 // The whole network: against the plain version, in groups, and without memory.
-#include <atomic>
-#include <cstdlib>
+#include <filesystem>
 
 #include "model_testing.hpp"
 #include "qb/model/made_up.hpp"
+#include "qb/model/memory_counter.hpp"
+#include "qb/model/predictor.hpp"
 #include "qb/model/reference.hpp"
-#include "qb/model/runner.hpp"
-
-// Counts every request for memory in this program, also from inside the standard
-// library: operator new ends in malloc. The sanitizers bring their own malloc,
-// and offer a hook instead.
-namespace {
-std::atomic<std::uint64_t> g_requests{0};
-}
-#if defined(__SANITIZE_ADDRESS__) || defined(__SANITIZE_THREAD__)
-#define QB_TEST_SANITIZED 1
-#elif defined(__has_feature)
-#if __has_feature(address_sanitizer) || __has_feature(thread_sanitizer)
-#define QB_TEST_SANITIZED 1
-#endif
-#endif
-#if defined(QB_TEST_SANITIZED)
-#include <sanitizer/allocator_interface.h>
-static const int g_hook = __sanitizer_install_malloc_and_free_hooks(
-    [](const volatile void*, std::size_t) { ++g_requests; }, [](const volatile void*) {});
-#else
-extern "C" {
-void* __libc_malloc(std::size_t);
-void* __libc_calloc(std::size_t, std::size_t);
-void* __libc_realloc(void*, std::size_t);
-void* __libc_memalign(std::size_t, std::size_t);
-void* malloc(std::size_t n) { return ++g_requests, __libc_malloc(n); }
-void* calloc(std::size_t n, std::size_t size) { return ++g_requests, __libc_calloc(n, size); }
-void* realloc(void* p, std::size_t n) { return ++g_requests, __libc_realloc(p, n); }
-void* aligned_alloc(std::size_t a, std::size_t n) { return ++g_requests, __libc_memalign(a, n); }
-}
-#endif
+#include "qb/model/vectors.hpp"
 
 namespace {
 using namespace qb::model;
@@ -95,17 +66,17 @@ TYPED_TEST(ModelRunner, KeepsNothingBetweenCalls) {
 
 TYPED_TEST(ModelRunner, TakesNoMemoryWhileRunning) {
     const ModelFile file(make_model({100, 46, 40, 2}, 5).file());
-    const std::uint64_t before_setup = g_requests;
+    const std::uint64_t before_setup = g_memory_requests;
     Runner<TypeParam> r(file, 8);
-    EXPECT_GT(g_requests, before_setup) << "the counter does not count, so this test shows nothing";
+    EXPECT_GT(g_memory_requests, before_setup) << "the counter does not count, so this test shows nothing";
     const auto x = random_floats(8 * r.input_size(), 1);
     std::vector<Probabilities> out(8);
-    const std::uint64_t before = g_requests;
+    const std::uint64_t before = g_memory_requests;
     for (int i = 0; i < 100; ++i) {
         (void)r.predict(std::span(x).first(r.input_size()));
         r.predict(x, out);
     }
-    EXPECT_EQ(g_requests, before);
+    EXPECT_EQ(g_memory_requests, before);
 }
 
 TYPED_TEST(ModelRunner, RefusesTheWrongNumberOfValues) {
@@ -123,6 +94,31 @@ TYPED_TEST(ModelRunner, AFlatWindowGivesProbabilities) {
     Runner<TypeParam> r(file);
     const auto p = r.predict(std::vector<float>(r.input_size(), 0.25F));
     EXPECT_NEAR(p[0] + p[1] + p[2], 1.0F, 1e-6F);
+}
+
+// The model and the answers that the Python side exported. PyTorch adds in another
+// order, so its last digits differ, but every decision must be the same.
+TYPED_TEST(ModelRunner, DecidesLikePyTorch) {
+    const auto folder = std::filesystem::path(__FILE__).parent_path() / "../../models";
+    std::size_t files = 0;
+    for (const auto& entry : std::filesystem::directory_iterator(folder)) {
+        if (entry.path().extension() != ".qbv") continue;
+        ++files;
+        auto model = entry.path();
+        const ModelFile file = ModelFile::load(model.replace_extension(".qbm"));
+        const TestVectors answers = TestVectors::load(entry.path(), file.config());
+        Runner<TypeParam> r(file);
+        std::vector<float> x(r.input_size());
+        for (std::size_t i = 0; i < answers.size(); ++i) {
+            normalise(file, answers.window(i), x.data());
+            const Probabilities got = r.predict(x);
+            const auto want = answers.probabilities(i);
+            EXPECT_EQ(std::ranges::max_element(got) - got.begin(),
+                      std::ranges::max_element(want) - want.begin());
+            for (std::size_t k = 0; k < 3; ++k) EXPECT_NEAR(got[k], want[k], 1e-5) << entry.path();
+        }
+    }
+    EXPECT_GT(files, 0U);
 }
 
 #if defined(__AVX512F__)

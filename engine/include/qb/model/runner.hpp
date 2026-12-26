@@ -1,6 +1,7 @@
 #pragma once
 // Runs MLPLOB, the price-move model. All memory is taken in the constructor;
-// predict() takes none, asks the system for nothing and does not wait.
+// predict() takes none, asks the system for nothing and does not wait. It writes
+// into the runner's own working memory, so every thread needs its own runner.
 //
 //   window x features -> BiN -> embed -> [mix numbers, mix time] x blocks -> head -> 3
 //

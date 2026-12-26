@@ -39,9 +39,10 @@ struct Packed {
 
 TYPED_TEST(ModelLinear, SameBitsAsThePlainLoop) {
     // Around the tile sizes (6 and 10 rows, 16 and 32 columns), and the real layers.
-    for (const std::size_t out : {1, 3, 10, 15, 16, 17, 31, 32, 33, 40, 48, 60, 80, 96, 160})
-        for (const std::size_t in : {1, 2, 40, 60})
-            for (const std::size_t rows : {1, 2, 5, 6, 7, 9, 10, 11, 13, 21, 40}) {
+    using Sizes = std::vector<std::size_t>;
+    for (const auto out : Sizes{1, 3, 10, 15, 16, 17, 31, 32, 33, 40, 48, 60, 80, 96, 160})
+        for (const auto in : Sizes{1, 2, 40, 60})
+            for (const auto rows : Sizes{1, 2, 5, 6, 7, 9, 10, 11, 13, 21, 40}) {
                 const Layer l(in, out);
                 const Packed<TypeParam> fast(l);
                 const auto x = random_floats(rows * in, rows);

@@ -123,7 +123,8 @@ TEST(ModelFile, SurvivesRandomDamage) {
         for (std::uint64_t n = random() % 4 + 1; n > 0; --n) {
             // Half of the damage goes to the header, where the decisions are made.
             const std::size_t reach = random() % 2 ? 3'000 : bytes.size();
-            bytes[random() % reach] = "0123456789[]{},:\"-.\xFF"[random() % 20];
+            bytes[random() % reach] =
+                static_cast<std::uint8_t>("0123456789[]{},:\"-.\xFF"[random() % 20]);
         }
         refusal(bytes) == "accepted" ? ++accepted : ++refused;
     }
