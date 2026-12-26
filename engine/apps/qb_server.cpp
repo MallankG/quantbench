@@ -8,12 +8,13 @@
 
 int main(int argc, char** argv) try {
     const char* port = std::getenv("PORT");  // the hosting service chooses it
-    const qb::query::Options args(argc, argv, "Serves a tick database over HTTP, for the website.",
-                                  {{"db", {"demo-db", "folder of the database"}},
-                                   {"ask", {"", "JSON file with the prepared questions"}},
-                                   {"host", {"0.0.0.0", "address to listen on"}},
-                                   {"port", {port ? port : "8080", "port to listen on"}},
-                                   {"threads", {"", "threads per question (all cores, at most 4)"}}});
+    const qb::query::Options args(
+        argc, argv, "Serves a tick database over HTTP, for the website.",
+        {{"db", {"demo-db", "folder of the database"}},
+         {"ask", {"", "JSON file with the prepared questions"}},
+         {"host", {"0.0.0.0", "address to listen on"}},
+         {"port", {port ? port : "8080", "port to listen on"}},
+         {"threads", {"", "threads per question (all cores, at most 4)"}}});
     // The first program in a container ignores SIGTERM unless somebody waits for
     // it. Blocked here, so that every thread that starts later has it blocked too.
     sigset_t stop;
@@ -24,9 +25,11 @@ int main(int argc, char** argv) try {
     std::signal(SIGPIPE, SIG_IGN);  // a visitor who hangs up must not end the program
 
     const std::uint64_t cores = std::clamp(std::thread::hardware_concurrency(), 1U, 4U);
-    const std::uint64_t threads = args.on("threads") ? std::clamp<std::uint64_t>(args.number("threads"), 1, 64) : cores;
+    const std::uint64_t threads =
+        args.on("threads") ? std::clamp<std::uint64_t>(args.number("threads"), 1, 64) : cores;
     qb::server::Service service(args.text("db"), static_cast<unsigned>(threads));
-    if (args.on("ask")) service.questions = qb::server::load_questions(args.text("ask"), service.catalog);
+    if (args.on("ask"))
+        service.questions = qb::server::load_questions(args.text("ask"), service.catalog);
 
     httplib::Server server;
     qb::server::Api api(server, service);

@@ -1,8 +1,8 @@
 // The way in from JSON: what is accepted, what is refused, and with which words.
 #include <gtest/gtest.h>
 
-#include "query_util.hpp"
 #include "qb/query/describe.hpp"
+#include "query_util.hpp"
 
 namespace {
 using namespace qb;
@@ -10,11 +10,13 @@ using namespace qb::query;
 using nlohmann::json;
 
 const Catalog& catalog() {
-    static const Catalog c{{"2030-01-07", "2030-01-08"}, {{"2030-01-07", {"ACME", "BOLT"}}, {"2030-01-08", {"ACME"}}}};
+    static const Catalog c{{"2030-01-07", "2030-01-08"},
+                           {{"2030-01-07", {"ACME", "BOLT"}}, {"2030-01-08", {"ACME"}}}};
     return c;
 }
 json good() {
-    return json::parse(R"({"table": "quotes", "day": "2030-01-07", "symbol": "ACME", "from": "09:30", "to": "16:00",
+    return json::parse(
+        R"({"table": "quotes", "day": "2030-01-07", "symbol": "ACME", "from": "09:30", "to": "16:00",
         "where": [{"col": "spread", "op": ">", "value": 0.01}], "asof": {"table": "quotes", "cols": ["bid", "ask", "mid"]},
         "group_by": ["bucket:1m"], "select": [{"fn": "avg", "col": "spread", "as": "avg_spread"}],
         "order_by": [{"col": "avg_spread", "dir": "desc"}], "limit": 1})");
@@ -71,7 +73,8 @@ TEST(QueryPlan, UnknownNamesAreRefusedWithTheValidOnes) {
     EXPECT_EQ(with("group_by", {"minute"}), "unknown_column");
     EXPECT_EQ(with("order_by", {{{"col", "spread"}}}), "unknown_column");  // not an output column
     EXPECT_EQ(with("where", {{{"col", "spread"}, {"op", "like"}, {"value", 1}}}), "unknown_op");
-    EXPECT_EQ(with("where", {{{"col", "spread"}, {"op", ">"}, {"value", 1}, {"or", 2}}}), "unknown_key");
+    EXPECT_EQ(with("where", {{{"col", "spread"}, {"op", ">"}, {"value", 1}, {"or", 2}}}),
+              "unknown_key");
     EXPECT_EQ(with("asof", {{"table", "trades"}, {"cols", {"price"}}}), "unknown_table");
 }
 TEST(QueryPlan, WrongTypesAndValuesAreRefused) {
@@ -88,10 +91,11 @@ TEST(QueryPlan, WrongTypesAndValuesAreRefused) {
     EXPECT_EQ(with("limit", 1e300), "bad_value");
     EXPECT_EQ(with("where", {{{"col", "spread"}, {"op", ">"}, {"value", "wide"}}}), "bad_type");
     EXPECT_EQ(with("where", {{{"col", "spread"}, {"op", ">"}, {"value", 1e300}}}), "bad_value");
-    EXPECT_EQ(with("where", {{{"col", "bid_qty"}, {"op", ">"}, {"value", 18446744073709551615U}}}), "bad_value");
+    EXPECT_EQ(with("where", {{{"col", "bid_qty"}, {"op", ">"}, {"value", 18446744073709551615U}}}),
+              "bad_value");
     EXPECT_EQ(with("where", {{{"col", "symbol"}, {"op", "="}, {"value", "ACME"}}}), "bad_value");
-    for (const char* bucket : {"bucket:", "bucket:0s", "bucket:1", "bucket:1d", "bucket:-1s", "bucket:25h",
-                               "bucket:1.5s", "bucket:99999999999s", "bucket:1s "})
+    for (const char* bucket : {"bucket:", "bucket:0s", "bucket:1", "bucket:1d", "bucket:-1s",
+                               "bucket:25h", "bucket:1.5s", "bucket:99999999999s", "bucket:1s "})
         EXPECT_EQ(with("group_by", {bucket}), "bad_value") << bucket;
     json j = good();
     j["select"].push_back(j["select"][0]);
@@ -102,10 +106,14 @@ TEST(QueryPlan, WrongTypesAndValuesAreRefused) {
     EXPECT_EQ(outcome(j), "bad_value");
 }
 TEST(QueryPlan, FunctionsThatMeanNothingAreRefused) {
-    EXPECT_EQ(with("select", {{{"fn", "sum"}, {"col", "ts"}, {"as", "avg_spread"}}}), "bad_function");
-    EXPECT_EQ(with("select", {{{"fn", "vwap"}, {"as", "avg_spread"}}}), "bad_value");  // quotes have no trades
+    EXPECT_EQ(with("select", {{{"fn", "sum"}, {"col", "ts"}, {"as", "avg_spread"}}}),
+              "bad_function");
+    EXPECT_EQ(with("select", {{{"fn", "vwap"}, {"as", "avg_spread"}}}),
+              "bad_value");  // quotes have no trades
     EXPECT_EQ(with("select", {{{"fn", "sum"}, {"as", "avg_spread"}}}), "missing_key");
-    json trades{{"table", "trades"}, {"day", "2030-01-07"}, {"symbol", "ACME"},
+    json trades{{"table", "trades"},
+                {"day", "2030-01-07"},
+                {"symbol", "ACME"},
                 {"select", {{{"fn", "twavg"}, {"col", "price"}}}}};
     EXPECT_EQ(outcome(trades), "bad_value");
     trades["select"] = {"price", "quote.bid"};
@@ -120,7 +128,8 @@ TEST(QueryPlan, SizesHaveLimits) {
     j = good(), j["day"] = json(65, "2030-01-07");
     EXPECT_EQ(outcome(j), "too_many");
     EXPECT_THROW(parse_plan_text(std::string(64 * 1024 + 1, ' '), catalog()), Refusal);
-    EXPECT_THROW(parse_plan_text(std::string(60'000, '['), catalog()), Refusal);  // deep, but no crash
+    EXPECT_THROW(parse_plan_text(std::string(60'000, '['), catalog()),
+                 Refusal);  // deep, but no crash
     EXPECT_THROW(parse_plan_text("{\"table\": ", catalog()), Refusal);
     // A long name from outside is cut short in the message.
     try {

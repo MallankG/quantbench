@@ -64,8 +64,9 @@ inline constexpr std::int64_t kSessionClose = 16 * 3600 * std::int64_t{kNanos};
 inline std::vector<std::string> plan_notes(const Plan& p) {
     std::vector<std::string> notes;
     const auto filters = [&](std::string_view name) {
-        return std::any_of(p.where.begin(), p.where.end(),
-                           [&](const Filter& f) { return !f.column.joined && f.column.def->name == name; });
+        return std::any_of(p.where.begin(), p.where.end(), [&](const Filter& f) {
+            return !f.column.joined && f.column.def->name == name;
+        });
     };
     const auto selects = [&](std::string_view name, bool only_avg) {
         return std::any_of(p.select.begin(), p.select.end(), [&](const Select& s) {
@@ -73,17 +74,23 @@ inline std::vector<std::string> plan_notes(const Plan& p) {
         });
     };
     const auto groups = [&](std::string_view name) {
-        return std::any_of(p.group_by.begin(), p.group_by.end(), [&](const GroupKey& g) { return g.text == name; });
+        return std::any_of(p.group_by.begin(), p.group_by.end(),
+                           [&](const GroupKey& g) { return g.text == name; });
     };
-    if (p.table == TableId::Trades && !p.rows() && !filters("kind") && !filters("cross") && !groups("kind") &&
-        !groups("cross") && (selects("qty", false) || selects("notional", false) || p.uses(Fn::Vwap)))
-        notes.push_back("Auctions are included. To leave them out, add the condition kind != cross.");
+    if (p.table == TableId::Trades && !p.rows() && !filters("kind") && !filters("cross") &&
+        !groups("kind") && !groups("cross") &&
+        (selects("qty", false) || selects("notional", false) || p.uses(Fn::Vwap)))
+        notes.push_back(
+            "Auctions are included. To leave them out, add the condition kind != cross.");
     if (p.table == TableId::Quotes && (selects("spread", true) || selects("mid", true)))
-        notes.push_back("avg counts every quote once, however short it was. twavg weighs each quote by time.");
+        notes.push_back(
+            "avg counts every quote once, however short it was. twavg weighs each quote by time.");
     if (p.uses(Fn::Twavg) && p.to > static_cast<std::uint64_t>(kSessionClose))
         notes.push_back("The last quote of the day counts until " + format_time(p.to) + ".");
-    if (p.table == TableId::Events && (filters("side") || groups("side")) && !filters("type") && !groups("type"))
-        notes.push_back("Only add and hidden events know their side. Every other event is counted as buy.");
+    if (p.table == TableId::Events && (filters("side") || groups("side")) && !filters("type") &&
+        !groups("type"))
+        notes.push_back(
+            "Only add and hidden events know their side. Every other event is counted as buy.");
     return notes;
 }
 
@@ -103,7 +110,8 @@ inline nlohmann::json to_json(const Result& r, const Plan& p) {
         for (std::size_t c = 0; c < row.size(); ++c) {
             const Cell& cell = row[c];
             if (std::holds_alternative<std::monostate>(cell)) out.push_back(nullptr);
-            else if (r.columns[c].type == CellType::Time) out.push_back(time_text(std::get<std::int64_t>(cell)));
+            else if (r.columns[c].type == CellType::Time)
+                out.push_back(time_text(std::get<std::int64_t>(cell)));
             else if (const auto* i = std::get_if<std::int64_t>(&cell)) out.push_back(*i);
             else if (const auto* d = std::get_if<double>(&cell)) out.push_back(*d);
             else out.push_back(std::get<std::string>(cell));
@@ -113,9 +121,13 @@ inline nlohmann::json to_json(const Result& r, const Plan& p) {
     const Stats& s = r.stats;
     return {{"columns", std::move(columns)},
             {"rows", std::move(rows)},
-            {"stats", {{"rows_scanned", s.rows_scanned}, {"rows_matched", s.rows_matched},
-                       {"blocks_read", s.blocks_read}, {"blocks_skipped", s.blocks_skipped},
-                       {"micros", s.micros}, {"threads", s.threads}}},
+            {"stats",
+             {{"rows_scanned", s.rows_scanned},
+              {"rows_matched", s.rows_matched},
+              {"blocks_read", s.blocks_read},
+              {"blocks_skipped", s.blocks_skipped},
+              {"micros", s.micros},
+              {"threads", s.threads}}},
             {"plan", to_json(p)},
             {"notes", r.notes}};
 }
@@ -129,8 +141,10 @@ inline void print_table(std::ostream& out, const Result& r) {
         for (std::size_t c = 0; c < row.size(); ++c) {
             char number[64];
             if (std::holds_alternative<std::monostate>(row[c])) line.emplace_back("-");
-            else if (r.columns[c].type == CellType::Time) line.push_back(time_text(std::get<std::int64_t>(row[c])));
-            else if (const auto* i = std::get_if<std::int64_t>(&row[c])) line.push_back(std::to_string(*i));
+            else if (r.columns[c].type == CellType::Time)
+                line.push_back(time_text(std::get<std::int64_t>(row[c])));
+            else if (const auto* i = std::get_if<std::int64_t>(&row[c]))
+                line.push_back(std::to_string(*i));
             else if (const auto* d = std::get_if<double>(&row[c]))
                 std::snprintf(number, sizeof number, "%.10g", *d), line.emplace_back(number);
             else line.push_back(std::get<std::string>(row[c]));

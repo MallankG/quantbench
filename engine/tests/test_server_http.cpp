@@ -15,13 +15,17 @@ using namespace qb::server;
 class ServerTest : public ::testing::Test {
 protected:
     static void SetUpTestSuite() {
-        root_ = std::filesystem::temp_directory_path() / ("qb_server_test_" + std::to_string(::getpid()));
+        root_ = std::filesystem::temp_directory_path() /
+                ("qb_server_test_" + std::to_string(::getpid()));
         const auto bytes = le::demo::make_day(11, 3);
         DayWriter writer(root_, "2030-01-07");
         std::map<le::SymbolId, std::string> names;
-        ItchDecoder d([&](le::SymbolId s, const Event& e) {
-            writer.append(e.type == EventType::System ? std::string(kMarketSymbol) : names[s], e);
-        }, [&](le::SymbolId s, const std::string& name) { names[s] = name; });
+        ItchDecoder d(
+            [&](le::SymbolId s, const Event& e) {
+                writer.append(e.type == EventType::System ? std::string(kMarketSymbol) : names[s],
+                              e);
+            },
+            [&](le::SymbolId s, const std::string& name) { names[s] = name; });
         d.buffer(bytes.data(), bytes.size());
         writer.finish();
 
@@ -31,7 +35,8 @@ protected:
         api_ = std::make_unique<Api>(*http_, *service_);
         add_query_routes(*api_, "abc123");
         add_market_routes(*api_);
-        api_->get("/api/broken", [](const Params&) -> json { throw std::runtime_error("secret /path/to/file"); });
+        api_->get("/api/broken",
+                  [](const Params&) -> json { throw std::runtime_error("secret /path/to/file"); });
         api_->finish();
         port_ = http_->bind_to_any_port("127.0.0.1");
         thread_ = std::thread([] { http_->listen_after_bind(); });
@@ -82,11 +87,16 @@ TEST_F(ServerTest, HealthSchemaAndQuestions) {
     EXPECT_EQ(get("/api/ask").body[0]["id"], "one");
 }
 TEST_F(ServerTest, AnswersAQuery) {
-    const json plan{{"table", "trades"}, {"day", "2030-01-07"}, {"symbol", "all"}, {"group_by", {"symbol"}},
+    const json plan{{"table", "trades"},
+                    {"day", "2030-01-07"},
+                    {"symbol", "all"},
+                    {"group_by", {"symbol"}},
                     {"select", {{{"fn", "sum"}, {"col", "qty"}, {"as", "shares"}}}}};
     const Answer a = post("/api/query", plan.dump());
     ASSERT_EQ(a.status, 200) << a.body;
-    EXPECT_EQ(a.body["columns"], json::parse(R"([{"name": "symbol", "type": "text"}, {"name": "shares", "type": "int"}])"));
+    EXPECT_EQ(
+        a.body["columns"],
+        json::parse(R"([{"name": "symbol", "type": "text"}, {"name": "shares", "type": "int"}])"));
     const query::Plan p = query::parse_plan(plan, service_->catalog);
     const query::Result slow = query::run_reference(service_->db, p);
     ASSERT_EQ(a.body["rows"].size(), 3U);
@@ -109,7 +119,8 @@ TEST_F(ServerTest, RefusalsAreJsonAndSayWhy) {
     EXPECT_EQ(read(client().Put("/api/query", "{}", "application/json")).status, 405);
     EXPECT_EQ(code(get("/api/book?day=2030-01-07&symbol=ACME")), "missing_key");
     EXPECT_EQ(code(get("/api/book?day=2030-01-07&symbol=ACME&time=soon")), "bad_value");
-    EXPECT_EQ(code(get("/api/book?day=2030-01-07&symbol=ACME&time=09:31&levels=1000")), "bad_value");
+    EXPECT_EQ(code(get("/api/book?day=2030-01-07&symbol=ACME&time=09:31&levels=1000")),
+              "bad_value");
     EXPECT_EQ(code(get("/api/book?day=..&symbol=ACME&time=09:31")), "unknown_day");
     EXPECT_EQ(code(get("/api/candles?day=2030-01-07&symbol=%2e%2e%2f_MARKET")), "unknown_symbol");
     EXPECT_EQ(code(get("/api/candles?day=2030-01-07&symbol=ACME&bucket=soon")), "bad_value");
@@ -123,12 +134,15 @@ TEST_F(ServerTest, LargeBodiesAreRefusedHoweverTheyCome) {
     EXPECT_EQ(post("/api/query", std::string(64 * 1024, ' ')).status, 400);  // allowed, but no JSON
     EXPECT_EQ(post("/api/query", std::string(64 * 1024 + 1, ' ')).status, 413);
     std::size_t sent = 0;
-    const auto pieces = client().Post("/api/query", [&](std::size_t, httplib::DataSink& sink) {
-        const std::string piece(8'000, ' ');
-        sink.write(piece.data(), piece.size());
-        if ((sent += piece.size()) >= 80'000) sink.done();
-        return true;
-    }, "application/json");
+    const auto pieces = client().Post(
+        "/api/query",
+        [&](std::size_t, httplib::DataSink& sink) {
+            const std::string piece(8'000, ' ');
+            sink.write(piece.data(), piece.size());
+            if ((sent += piece.size()) >= 80'000) sink.done();
+            return true;
+        },
+        "application/json");
     EXPECT_EQ(read(pieces).status, 413);
     EXPECT_EQ(get("/api/health").status, 200);
 }
@@ -177,12 +191,15 @@ TEST_F(ServerTest, CandlesAddUpToTheDay) {
         EXPECT_GE(k["h"], k["c"]);
     }
     EXPECT_EQ(c[0]["t"], "09:30:00");
-    const json total = post("/api/query", R"({"table": "trades", "day": "2030-01-07", "symbol": "ACME",
-        "select": [{"fn": "sum", "col": "qty"}]})").body;
+    const json total =
+        post("/api/query", R"({"table": "trades", "day": "2030-01-07", "symbol": "ACME",
+        "select": [{"fn": "sum", "col": "qty"}]})")
+            .body;
     EXPECT_EQ(total["rows"][0][0], shares);
 }
 TEST_F(ServerTest, ManyVisitorsAtOnce) {
-    const std::string plan = R"({"table": "quotes", "day": "all", "symbol": "all", "group_by": ["bucket:1s", "symbol"],
+    const std::string plan =
+        R"({"table": "quotes", "day": "all", "symbol": "all", "group_by": ["bucket:1s", "symbol"],
         "select": [{"fn": "twavg", "col": "mid"}, {"fn": "count"}], "limit": 1000})";
     const json expected = post("/api/query", plan).body["rows"];
     std::vector<std::thread> visitors;
@@ -195,13 +212,15 @@ TEST_F(ServerTest, ManyVisitorsAtOnce) {
     EXPECT_EQ(right, 80);
 }
 TEST(Questions, EveryPlanIsCheckedAtTheStart) {
-    const std::string path = std::filesystem::temp_directory_path() / ("qb_ask_" + std::to_string(::getpid()) + ".json");
+    const std::string path =
+        std::filesystem::temp_directory_path() / ("qb_ask_" + std::to_string(::getpid()) + ".json");
     const query::Catalog c{{"2030-01-07"}, {{"2030-01-07", {"ACME"}}}};
     const auto load = [&](const std::string& text) {
         std::ofstream(path) << text;
         return load_questions(path, c);
     };
-    const std::string plan = R"({"table": "trades", "day": "2030-01-07", "symbol": "ACME", "select": [{"fn": "count"}]})";
+    const std::string plan =
+        R"({"table": "trades", "day": "2030-01-07", "symbol": "ACME", "select": [{"fn": "count"}]})";
     EXPECT_EQ(load(R"([{"id": "a", "question": "How many?", "plan": )" + plan + "}]").size(), 1U);
     EXPECT_THROW(load(R"([{"id": "a", "question": "How many?", "plan": {}}])"), std::runtime_error);
     EXPECT_THROW(load(R"([{"id": "a", "plan": )" + plan + "}]"), std::runtime_error);

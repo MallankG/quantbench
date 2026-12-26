@@ -24,7 +24,8 @@ class Pool {
 public:
     // `threads` counts the caller of run(), who works too.
     explicit Pool(unsigned threads) : ranges_(std::max(threads, 1U)) {
-        for (unsigned i = 1; i < ranges_.size(); ++i) workers_.emplace_back([this, i] { serve(i); });
+        for (unsigned i = 1; i < ranges_.size(); ++i)
+            workers_.emplace_back([this, i] { serve(i); });
     }
     Pool(const Pool&) = delete;
     Pool& operator=(const Pool&) = delete;
@@ -71,7 +72,8 @@ public:
         {
             const std::lock_guard lock(mutex_);
             for (unsigned t = 0; t < threads; ++t)
-                ranges_[t].left.store(pack(n * t / threads, n * (t + 1) / threads), std::memory_order_relaxed);
+                ranges_[t].left.store(pack(n * t / threads, n * (t + 1) / threads),
+                                      std::memory_order_relaxed);
             work_ = &work, helpers_ = threads - 1, running_ = threads - 1;
             ++round_;
         }
@@ -91,7 +93,9 @@ private:
     static std::uint64_t pack(std::size_t begin, std::size_t end) noexcept {
         return static_cast<std::uint64_t>(begin) << 32 | static_cast<std::uint32_t>(end);
     }
-    static std::uint32_t begin_of(std::uint64_t r) noexcept { return static_cast<std::uint32_t>(r >> 32); }
+    static std::uint32_t begin_of(std::uint64_t r) noexcept {
+        return static_cast<std::uint32_t>(r >> 32);
+    }
     static std::uint32_t end_of(std::uint64_t r) noexcept { return static_cast<std::uint32_t>(r); }
     static std::uint32_t size_of(std::uint64_t r) noexcept {
         return begin_of(r) < end_of(r) ? end_of(r) - begin_of(r) : 0;
@@ -105,7 +109,8 @@ private:
         for (;;) {
             std::uint64_t r = mine.load(std::memory_order_relaxed);
             while (size_of(r) > 0)
-                if (mine.compare_exchange_weak(r, pack(begin_of(r) + 1, end_of(r)), std::memory_order_relaxed)) {
+                if (mine.compare_exchange_weak(r, pack(begin_of(r) + 1, end_of(r)),
+                                               std::memory_order_relaxed)) {
                     job = begin_of(r);
                     return true;
                 }

@@ -34,7 +34,8 @@ public:
     std::uint32_t decode(int column, std::size_t block, std::int64_t* out) const {
         const auto v = part(column, block);
         std::copy(v.begin(), v.end(), out);
-        std::fill_n(out + v.size(), 64, std::int64_t{-7});  // like the real one, writes past the end
+        std::fill_n(out + v.size(), 64,
+                    std::int64_t{-7});  // like the real one, writes past the end
         return static_cast<std::uint32_t>(v.size());
     }
 
@@ -63,7 +64,8 @@ public:
         for (const auto& [symbol, tables] : days_.at(std::string(day))) out.push_back(symbol);
         return out;
     }
-    const MemoryTable& table(std::string_view day, std::string_view symbol, std::string_view table) const {
+    const MemoryTable& table(std::string_view day, std::string_view symbol,
+                             std::string_view table) const {
         return days_.at(std::string(day)).at(std::string(symbol)).at(std::string(table));
     }
     MemoryTable& make(const std::string& day, const std::string& symbol, const std::string& table) {
@@ -77,12 +79,16 @@ public:
             }
         return tables.at(table);
     }
-    void add_events(const std::string& day, const std::string& symbol, const std::vector<Event>& events) {
-        auto &e = make(day, symbol, "events"), &q = make(day, symbol, "quotes"), &t = make(day, symbol, "trades");
+    void add_events(const std::string& day, const std::string& symbol,
+                    const std::vector<Event>& events) {
+        auto &e = make(day, symbol, "events"), &q = make(day, symbol, "quotes"),
+             &t = make(day, symbol, "trades");
         BookBuilder book(1U << 16);
         for (const Event& event : events) {
             e.add(to_row(event));
-            book.apply(event, [&](const Quote& x) { q.add(to_row(x)); }, [&](const Trade& x) { t.add(to_row(x)); });
+            book.apply(
+                event, [&](const Quote& x) { q.add(to_row(x)); },
+                [&](const Trade& x) { t.add(to_row(x)); });
         }
     }
 
@@ -113,13 +119,14 @@ inline MemoryDb random_db(std::uint64_t seed) {
                 if (below(3) > 0) ts += below(200'000'000);
                 const std::int64_t seq = next_seq[s] += 3 * (1 + below(4));
                 const std::int64_t kind = below(10) + 1;
-                e.add(EventRow{seq, ts, below(50) + 1, below(3), below(500), price(), kind, below(2), below(2),
-                               "\0OCHTQP"[below(7)]});
-                if (below(2)) q.add(QuoteRow{seq, ts, price(), price(), 100 * below(9), 100 * below(9)});
+                e.add(EventRow{seq, ts, below(50) + 1, below(3), below(500), price(), kind,
+                               below(2), below(2), "\0OCHTQP"[below(7)]});
+                if (below(2))
+                    q.add(QuoteRow{seq, ts, price(), price(), 100 * below(9), 100 * below(9)});
                 if (below(3) == 0) {
                     const std::int64_t k = below(3);
-                    t.add(TradeRow{seq, ts, 1 + below(900), base + 100 * below(30), k ? 0 : 2 * below(2) - 1, k,
-                                   k == 2 ? "OCH"[below(3)] : 0});
+                    t.add(TradeRow{seq, ts, 1 + below(900), base + 100 * below(30),
+                                   k ? 0 : 2 * below(2) - 1, k, k == 2 ? "OCH"[below(3)] : 0});
                 }
             }
         }
@@ -131,7 +138,9 @@ inline MemoryDb random_db(std::uint64_t seed) {
 inline nlohmann::json random_plan(std::mt19937_64& rng, const Catalog& catalog) {
     using nlohmann::json;
     const auto below = [&](std::uint64_t n) { return static_cast<std::size_t>(rng() % n); };
-    const auto pick = [&](const auto& list) -> decltype(auto) { return list[below(std::size(list))]; };
+    const auto pick = [&](const auto& list) -> decltype(auto) {
+        return list[below(std::size(list))];
+    };
     const TableDef& table = kTables[below(3)];
     json p{{"table", table.name}};
     const auto some = [&](const std::vector<std::string>& names) {
@@ -143,9 +152,12 @@ inline nlohmann::json random_plan(std::mt19937_64& rng, const Catalog& catalog) 
         return list.empty() ? json(names[0]) : list;
     };
     p["day"] = below(3) ? json(catalog.days[0]) : some(catalog.days);
-    const bool only_second = p["day"] == catalog.days[1] || p["day"] == json::array({catalog.days[1]});
+    const bool only_second =
+        p["day"] == catalog.days[1] || p["day"] == json::array({catalog.days[1]});
     p["symbol"] = some(catalog.symbols.at(catalog.days[only_second]));
-    const auto time = [&](std::uint64_t base) { return format_time(base + rng() % (40 * kNanos), below(2) == 0); };
+    const auto time = [&](std::uint64_t base) {
+        return format_time(base + rng() % (40 * kNanos), below(2) == 0);
+    };
     if (below(2)) p["from"] = time(34'170 * kNanos);
     if (below(2)) p["to"] = time(34'211 * kNanos);
 
@@ -155,19 +167,22 @@ inline nlohmann::json random_plan(std::mt19937_64& rng, const Catalog& catalog) 
     if (below(3) == 0) {
         json cols = json::array();
         for (const ColumnDef& c : kQuoteColumns)
-            if (below(2)) cols.push_back(c.name), columns.emplace_back("quote." + std::string(c.name), &c);
+            if (below(2))
+                cols.push_back(c.name), columns.emplace_back("quote." + std::string(c.name), &c);
         if (!cols.empty()) p["asof"] = {{"table", "quotes"}, {"cols", cols}};
     }
     const auto number = [&](const ColumnDef& c) -> json {
         switch (c.kind) {
             case Kind::Money:
-                if (c.formula == Formula::Spread) return static_cast<double>(below(60)) / 100.0 - 0.3;
+                if (c.formula == Formula::Spread)
+                    return static_cast<double>(below(60)) / 100.0 - 0.3;
                 if (c.formula == Formula::Notional) return static_cast<double>(below(50'000));
                 return static_cast<double>(below(20'500)) / 100.0 + (below(3) ? 0 : 0.005);
             case Kind::Real: return static_cast<double>(below(21)) / 10.0 - 1.0;
             case Kind::Time: return time(34'180 * kNanos);
             case Kind::Choice: return pick(c.choices).name;
-            case Kind::Shares: return below(5) ? json(below(900)) : json(static_cast<double>(below(900)) + 0.5);
+            case Kind::Shares:
+                return below(5) ? json(below(900)) : json(static_cast<double>(below(900)) + 0.5);
             default: return below(400);
         }
     };
@@ -176,7 +191,9 @@ inline nlohmann::json random_plan(std::mt19937_64& rng, const Catalog& catalog) 
         const char* order[] = {"=", "<", "<=", ">", ">="};
         const char* names[] = {"=", "!=", "in"};
         const char* all[] = {"=", "!=", "<", "<=", ">", ">=", "in"};
-        const std::string op = c->kind == Kind::Real ? pick(order) : c->kind == Kind::Choice ? pick(names) : pick(all);
+        const std::string op = c->kind == Kind::Real     ? pick(order)
+                               : c->kind == Kind::Choice ? pick(names)
+                                                         : pick(all);
         json value = number(*c);
         if (op == "in") {
             value = json::array({value});
@@ -194,7 +211,8 @@ inline nlohmann::json random_plan(std::mt19937_64& rng, const Catalog& catalog) 
             if (select.empty() || below(3) == 0) select.push_back(name), outputs.push_back(name);
         p["select"] = select;
     } else {
-        const char* buckets[] = {"bucket:1s", "bucket:250ms", "bucket:3s", "bucket:1m", "bucket:2h"};
+        const char* buckets[] = {"bucket:1s", "bucket:250ms", "bucket:3s", "bucket:1m",
+                                 "bucket:2h"};
         if (below(2)) p["group_by"].push_back(pick(buckets)), outputs.push_back("bucket");
         if (below(3) == 0) p["group_by"].push_back("symbol"), outputs.push_back("symbol");
         if (below(3) == 0) p["group_by"].push_back("day"), outputs.push_back("day");
@@ -204,7 +222,8 @@ inline nlohmann::json random_plan(std::mt19937_64& rng, const Catalog& catalog) 
         for (std::size_t i = 1 + below(5); i > 0; --i) {
             const std::string as = "f" + std::to_string(i);
             const auto& [name, c] = pick(columns);
-            const bool adds = c->kind == Kind::Money || c->kind == Kind::Shares || c->kind == Kind::Real;
+            const bool adds =
+                c->kind == Kind::Money || c->kind == Kind::Shares || c->kind == Kind::Real;
             const char* always[] = {"count", "min", "max", "first", "last"};
             const char* sums[] = {"sum", "avg", "stddev", "min", "max", "first", "last", "count"};
             json s{{"fn", adds ? pick(sums) : pick(always)}, {"col", name}, {"as", as}};

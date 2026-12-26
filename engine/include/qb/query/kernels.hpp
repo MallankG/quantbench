@@ -56,7 +56,8 @@ inline std::uint32_t select_range_simd(const std::int64_t* v, std::uint32_t n, s
         const __m256i x = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(v + i));
         const __m256i out_of_range =
             _mm256_or_si256(_mm256_cmpgt_epi64(low, x), _mm256_cmpgt_epi64(x, high));
-        const auto keep = static_cast<unsigned>(_mm256_movemask_pd(_mm256_castsi256_pd(out_of_range))) ^ 15U;
+        const auto keep =
+            static_cast<unsigned>(_mm256_movemask_pd(_mm256_castsi256_pd(out_of_range))) ^ 15U;
         const __m128i move = _mm_load_si128(reinterpret_cast<const __m128i*>(kPack.move[keep]));
         _mm_storeu_si128(reinterpret_cast<__m128i*>(out + k), _mm_shuffle_epi8(places, move));
         k += static_cast<std::uint32_t>(_mm_popcnt_u32(keep));
@@ -70,8 +71,8 @@ inline std::uint32_t select_range_simd(const std::int64_t* v, std::uint32_t n, s
 }
 #endif
 
-inline std::uint32_t select_range(const std::int64_t* v, std::uint32_t n, std::int64_t lo, std::int64_t hi,
-                                  std::uint32_t* out) noexcept {
+inline std::uint32_t select_range(const std::int64_t* v, std::uint32_t n, std::int64_t lo,
+                                  std::int64_t hi, std::uint32_t* out) noexcept {
 #if defined(__AVX2__)
     return select_range_simd(v, n, lo, hi, out);
 #else
@@ -120,11 +121,13 @@ inline Int128 sum(const std::int64_t* v, const Selection& s, bool narrow) noexce
     return total;
 }
 // Sum of a[i] * b[i]. `narrow`: both fit in 31 bits and the products are narrow.
-inline Int128 sum_product(const std::int64_t* a, const std::int64_t* b, const Selection& s, bool narrow) noexcept {
+inline Int128 sum_product(const std::int64_t* a, const std::int64_t* b, const Selection& s,
+                          bool narrow) noexcept {
     if (narrow) {
         std::int64_t total = 0;
         each(s, [&](std::uint32_t i) {
-            total += std::int64_t{static_cast<std::int32_t>(a[i])} * static_cast<std::int32_t>(b[i]);
+            total +=
+                std::int64_t{static_cast<std::int32_t>(a[i])} * static_cast<std::int32_t>(b[i]);
         });
         return total;
     }

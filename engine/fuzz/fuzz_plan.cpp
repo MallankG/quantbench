@@ -14,7 +14,8 @@ extern "C" int LLVMFuzzerTestOneInput(const std::uint8_t* data, std::size_t size
         const Plan plan = parse_plan_text(text, catalog);
         const nlohmann::json echo = to_json(plan);
         if (to_json(parse_plan(echo, catalog)) != echo) std::abort();
-        const Result r = run(db, plan, pool, {.max_cells = 50'000, .max_time = std::chrono::milliseconds(500)});
+        const Result r =
+            run(db, plan, pool, {.max_cells = 50'000, .max_time = std::chrono::milliseconds(500)});
         if (r.rows.size() > plan.limit) std::abort();
         (void)to_json(r, plan).dump();
     } catch (const Refusal&) {

@@ -24,8 +24,9 @@ public:
         for (int i = 1; i < argc; ++i) {
             const std::string_view arg = argv[i];
             const std::size_t equals = arg.find('=');
-            const auto at = arg.starts_with("--") ? options_.find(std::string(arg.substr(2, equals - 2)))
-                                                  : options_.end();
+            const auto at = arg.starts_with("--")
+                                ? options_.find(std::string(arg.substr(2, equals - 2)))
+                                : options_.end();
             if (arg == "--help") usage(stdout, about, 0);
             if (at == options_.end()) wrong("unknown option " + std::string(arg), about);
             Option& o = at->second;
@@ -42,7 +43,8 @@ public:
         std::uint64_t v = 0;
         const auto [end, error] = std::from_chars(s.data(), s.data() + s.size(), v);
         if (error != std::errc{} || end != s.data() + s.size())
-            throw std::invalid_argument("--" + std::string(name) + " needs a whole number, not " + s);
+            throw std::invalid_argument("--" + std::string(name) + " needs a whole number, not " +
+                                        s);
         return v;
     }
 

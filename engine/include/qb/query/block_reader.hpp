@@ -23,16 +23,18 @@ public:
 
 private:
     struct Free {
-        void operator()(std::int64_t* p) const noexcept { ::operator delete[](p, std::align_val_t{64}); }
+        void operator()(std::int64_t* p) const noexcept {
+            ::operator delete[](p, std::align_val_t{64});
+        }
     };
     std::unique_ptr<std::int64_t[], Free> data_;
     std::size_t size_ = 0;
 };
-inline constexpr std::size_t kRawColumns = 10;   // the widest table
-inline constexpr std::size_t kAllColumns = 16;   // with the computed ones, rounded up
+inline constexpr std::size_t kRawColumns = 10;  // the widest table
+inline constexpr std::size_t kAllColumns = 16;  // with the computed ones, rounded up
 struct ReadBuffers {
-    Buffer raw[kRawColumns], quote_raw[kRawColumns];           // whole blocks
-    Buffer joined[kRawColumns], computed[2 * kAllColumns];     // one batch each
+    Buffer raw[kRawColumns], quote_raw[kRawColumns];        // whole blocks
+    Buffer joined[kRawColumns], computed[2 * kAllColumns];  // one batch each
 };
 
 // One column of one batch. Exactly one of `i` and `d` is set. With `missing`,
@@ -73,7 +75,8 @@ public:
         if (quotes_)
             for (const ColumnDef& c : kQuoteColumns)
                 if (c.formula == Formula::None)
-                    quote_index_[place_of(table_def(TableId::Quotes), &c)] = column_in(*quotes_, c.name);
+                    quote_index_[place_of(table_def(TableId::Quotes), &c)] =
+                        column_in(*quotes_, c.name);
     }
 
     void open(std::size_t block) {
@@ -195,25 +198,31 @@ private:
                 const std::int64_t sign = c.def->formula == Formula::Mid ? 1 : -1;
                 const bool all = complete(quote_at::bid) && complete(quote_at::ask);
                 if (all)
-                    for (std::uint32_t i = 0; i < n_; ++i) out[i] = sign < 0 ? ask[i] - bid[i] : ask[i] + bid[i];
+                    for (std::uint32_t i = 0; i < n_; ++i)
+                        out[i] = sign < 0 ? ask[i] - bid[i] : ask[i] + bid[i];
                 else
                     for (std::uint32_t i = 0; i < n_; ++i)
-                        out[i] = bid[i] <= 0 || ask[i] <= 0 ? kMissing : sign < 0 ? ask[i] - bid[i] : ask[i] + bid[i];
+                        out[i] = bid[i] <= 0 || ask[i] <= 0 ? kMissing
+                                 : sign < 0                 ? ask[i] - bid[i]
+                                                            : ask[i] + bid[i];
                 return {out, nullptr, !all};
             }
             case Formula::Notional: {
                 const std::int64_t *price = stored(trade_at::price), *qty = stored(trade_at::qty);
                 const bool all = complete(trade_at::price);
-                for (std::uint32_t i = 0; i < n_; ++i) out[i] = price[i] > 0 ? price[i] * qty[i] : kMissing;
+                for (std::uint32_t i = 0; i < n_; ++i)
+                    out[i] = price[i] > 0 ? price[i] * qty[i] : kMissing;
                 return {out, nullptr, !all};
             }
             default: {  // Imbalance
-                const std::int64_t *bid = stored(quote_at::bid_qty), *ask = stored(quote_at::ask_qty);
+                const std::int64_t *bid = stored(quote_at::bid_qty),
+                                   *ask = stored(quote_at::ask_qty);
                 auto* real = reinterpret_cast<double*>(out);
                 for (std::uint32_t i = 0; i < n_; ++i)
                     real[i] = bid[i] < 0 || ask[i] < 0
                                   ? std::numeric_limits<double>::quiet_NaN()  // no quote was found
-                                  : static_cast<double>(bid[i] - ask[i]) / static_cast<double>(bid[i] + ask[i]);
+                                  : static_cast<double>(bid[i] - ask[i]) /
+                                        static_cast<double>(bid[i] + ask[i]);
                 return {nullptr, real, true};  // 0 / 0 is NaN too: an empty book leans nowhere
             }
         }
@@ -228,7 +237,9 @@ private:
         }
         return out;
     }
-    std::int64_t first_seq(std::size_t block) const { return quotes_->stats(quote_index_[kSeq], block).min; }
+    std::int64_t first_seq(std::size_t block) const {
+        return quotes_->stats(quote_index_[kSeq], block).min;
+    }
     // Is the answer for `s` in the block that is open now?
     bool covers(std::int64_t s) const noexcept { return s >= covers_from_ && s <= covers_to_; }
     void seek(std::int64_t s) {
@@ -237,7 +248,8 @@ private:
             const std::size_t middle = (lo + hi) / 2;
             first_seq(middle) < s ? lo = middle + 1 : hi = middle;
         }
-        covers_to_ = lo < quotes_->blocks() ? first_seq(lo) : std::numeric_limits<std::int64_t>::max();
+        covers_to_ =
+            lo < quotes_->blocks() ? first_seq(lo) : std::numeric_limits<std::int64_t>::max();
         quote_row_ = 0;
         quote_decoded_ = 0;
         if (lo == 0) {  // no quote yet
@@ -260,7 +272,8 @@ private:
             if (lo + step < quote_rows_ && seq[lo + step] < s) lo += step;
         quote_row_ = lo;
     }
-    void gather(const kernel::Selection& rows, std::uint32_t begin, std::uint32_t end, std::uint32_t wanted) {
+    void gather(const kernel::Selection& rows, std::uint32_t begin, std::uint32_t end,
+                std::uint32_t wanted) {
         if (begin == end) return;
         for (std::uint32_t left = wanted; left != 0; left &= left - 1) {
             const auto place = static_cast<std::size_t>(std::countr_zero(left));

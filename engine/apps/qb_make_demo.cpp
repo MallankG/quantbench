@@ -25,7 +25,9 @@ constexpr uint64_t kCollect = 10 * qb::kNanos;    // the closing auction collect
 class DemoDay {
 public:
     DemoDay(uint64_t seed, std::array<le::Price, 3>& prices, qb::DayWriter& out)
-        : prices_(prices), engine_(kStocks.size(), 65'536), rng_(seed ^ 0xC0FFEE),
+        : prices_(prices),
+          engine_(kStocks.size(), 65'536),
+          rng_(seed ^ 0xC0FFEE),
           decoder_(Append{&out, &auction_}, NoNames{}) {
         for (std::size_t i = 0; i < kStocks.size(); ++i) {
             names_.push_back(le::pad_ticker(kStocks[i]));
@@ -37,7 +39,8 @@ public:
         system('O', kFirst);
         for (std::size_t i = 0; i < names_.size(); ++i) {
             std::uint8_t m[le::itch::kMaxMessage];
-            put(m, le::itch::encode_directory(m, le::locate_of(static_cast<le::SymbolId>(i)), names_[i].data(), kFirst));
+            put(m, le::itch::encode_directory(m, le::locate_of(static_cast<le::SymbolId>(i)),
+                                              names_[i].data(), kFirst));
         }
         all(le::CmdType::StartAuction, kFirst);
         trade(kFirst, kOpen, true);
@@ -60,7 +63,9 @@ private:
         void operator()(le::SymbolId s, const qb::Event& event) const {
             qb::Event e = event;
             if (e.type == qb::EventType::Cross) e.code = *auction;
-            out->append(e.type == qb::EventType::System ? qb::kMarketSymbol : std::string_view(kStocks[s - 1U]), e);
+            out->append(e.type == qb::EventType::System ? qb::kMarketSymbol
+                                                        : std::string_view(kStocks[s - 1U]),
+                        e);
         }
     };
     struct NoNames {
@@ -82,13 +87,15 @@ private:
                 seen.price += le::kPennyTick / 2;
             }
             for (Crowd& k : crowds_) k.on_event(seen);
-            le::encode_event(e, names_, match_, [&](const std::uint8_t* m, std::size_t n) { put(m, n); });
+            le::encode_event(e, names_, match_,
+                             [&](const std::uint8_t* m, std::size_t n) { put(m, n); });
         });
     }
     void all(le::CmdType type, uint64_t ts) {
         for (std::size_t i = 0; i < kStocks.size(); ++i) {
             le::Command c;
-            c.type = type, c.owner = le::kOperator, c.symbol = static_cast<le::SymbolId>(i), c.ts = ts;
+            c.type = type, c.owner = le::kOperator, c.symbol = static_cast<le::SymbolId>(i),
+            c.ts = ts;
             run(c);
         }
     }
@@ -96,7 +103,8 @@ private:
         for (uint64_t ts = from; ts < to;) {
             run(crowds_[rng_() % crowds_.size()].next(ts, auction));
             // Busy after the opening, then calmer: 4 to 12 ms between orders.
-            const uint64_t mean = auction ? 40 * kMs : 4 * kMs + std::min((ts - kOpen) / 60'000, 8 * kMs);
+            const uint64_t mean =
+                auction ? 40 * kMs : 4 * kMs + std::min((ts - kOpen) / 60'000, 8 * kMs);
             ts += 1 + rng_() % (2 * mean);
         }
     }
@@ -113,12 +121,14 @@ private:
 }  // namespace
 
 int main(int argc, char** argv) try {
-    const qb::query::Options args(argc, argv, "Builds a database of made-up days for tests and the public site.",
-                                  {{"out", {"demo-db", "folder to write; days in it are replaced"}},
-                                   {"seed", {"7", "another seed gives another market"}},
-                                   {"days", {"3", "how many days, from 2026-01-05 on, at most 5"}},
-                                   {"minutes", {"30", "trading time from 09:30; 390 is a full session"}}});
-    const uint64_t days = args.number("days"), minutes = args.number("minutes"), seed = args.number("seed");
+    const qb::query::Options args(
+        argc, argv, "Builds a database of made-up days for tests and the public site.",
+        {{"out", {"demo-db", "folder to write; days in it are replaced"}},
+         {"seed", {"7", "another seed gives another market"}},
+         {"days", {"3", "how many days, from 2026-01-05 on, at most 5"}},
+         {"minutes", {"30", "trading time from 09:30; 390 is a full session"}}});
+    const uint64_t days = args.number("days"), minutes = args.number("minutes"),
+                   seed = args.number("seed");
     if (days < 1 || days > 5 || minutes < 1 || minutes > 390)
         throw std::invalid_argument("--days must be 1 to 5 and --minutes 1 to 390");
     std::array<le::Price, 3> prices{1'874'200, 426'500, 95'800};
@@ -130,7 +140,8 @@ int main(int argc, char** argv) try {
         const qb::DayReport r = out.finish();
         if (!r.clean) throw std::logic_error("the made-up day does not fit its own order book");
         bytes += r.bytes;
-        std::cout << day << ": " << r.events << " events, " << r.quotes << " quotes, " << r.trades << " trades\n";
+        std::cout << day << ": " << r.events << " events, " << r.quotes << " quotes, " << r.trades
+                  << " trades\n";
     }
     std::cout << bytes / 1'000'000 << " MB in " << args.text("out") << '\n';
 } catch (const std::exception& e) {

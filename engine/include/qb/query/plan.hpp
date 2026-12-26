@@ -32,8 +32,7 @@ struct Catalog {
     }
     bool has(const std::string& day, const std::string& symbol) const {
         const auto d = symbols.find(day);
-        return d != symbols.end() &&
-               std::binary_search(d->second.begin(), d->second.end(), symbol);
+        return d != symbols.end() && std::binary_search(d->second.begin(), d->second.end(), symbol);
     }
 };
 template <class Db>
@@ -82,7 +81,7 @@ using Value = std::variant<std::int64_t, double, std::string>;  // as the plan w
 struct Test {
     enum class Is : std::uint8_t { Range, NotEqual, OneOf } is = Is::Range;
     std::int64_t lo = kMissing + 1, hi = std::numeric_limits<std::int64_t>::max();  // both included
-    std::vector<std::int64_t> set;  // OneOf, sorted
+    std::vector<std::int64_t> set;                                                  // OneOf, sorted
     double real_lo = -std::numeric_limits<double>::infinity();  // for Kind::Real
     double real_hi = std::numeric_limits<double>::infinity();
 
@@ -111,11 +110,9 @@ struct GroupKey {
     std::string name() const { return by == By::Bucket ? "bucket" : text; }
 };
 
-enum class Fn : std::uint8_t {
-    Plain, Count, Sum, Avg, Min, Max, First, Last, Stddev, Vwap, Twavg
-};
-inline constexpr std::string_view kFnNames[] = {"",    "count", "sum",    "avg",  "min",  "max",
-                                                "first", "last", "stddev", "vwap", "twavg"};
+enum class Fn : std::uint8_t { Plain, Count, Sum, Avg, Min, Max, First, Last, Stddev, Vwap, Twavg };
+inline constexpr std::string_view kFnNames[] = {"",      "count", "sum",    "avg",  "min",  "max",
+                                                "first", "last",  "stddev", "vwap", "twavg"};
 struct Select {
     Fn fn = Fn::Plain;
     Column column;     // def is nullptr for "count" of rows and for "vwap"
@@ -128,7 +125,7 @@ struct OrderBy {
 
 struct Plan {
     TableId table = TableId::Trades;
-    std::vector<std::string> days, symbols;     // sorted, no doubles
+    std::vector<std::string> days, symbols;           // sorted, no doubles
     std::uint64_t from = 0, to = 24 * 3600 * kNanos;  // from <= ts < to
     std::vector<Filter> where;
     std::vector<Column> asof;  // joined columns that were asked for; empty: no join
@@ -139,7 +136,8 @@ struct Plan {
 
     bool rows() const noexcept { return select.front().fn == Fn::Plain; }  // rows, not groups
     bool uses(Fn fn) const noexcept {
-        return std::any_of(select.begin(), select.end(), [&](const Select& s) { return s.fn == fn; });
+        return std::any_of(select.begin(), select.end(),
+                           [&](const Select& s) { return s.fn == fn; });
     }
     std::string output_name(std::size_t i) const {
         return i < group_by.size() ? group_by[i].name() : select[i - group_by.size()].name;
@@ -167,8 +165,10 @@ inline std::string list_text(const std::vector<std::string>& names) {
 }
 [[noreturn]] inline void unknown(const std::string& code, const std::string& what,
                                  std::string_view got, std::vector<std::string> choices) {
-    throw Refusal(code, "There is no " + what + " " + shown(got) +
-                              ". Choose from: " + list_text(choices) + ".", choices);
+    throw Refusal(
+        code,
+        "There is no " + what + " " + shown(got) + ". Choose from: " + list_text(choices) + ".",
+        choices);
 }
 [[noreturn]] inline void bad(const std::string& message, std::vector<std::string> choices = {}) {
     throw Refusal("bad_value", message, std::move(choices));
@@ -200,8 +200,9 @@ public:
     Parser(const Catalog& catalog, const Limits& limits) : catalog_(catalog), limits_(limits) {}
 
     Plan plan(const json& j) {
-        only_keys(j, "the plan", {"table", "day", "symbol", "from", "to", "where", "asof",
-                                  "group_by", "select", "order_by", "limit"});
+        only_keys(j, "the plan",
+                  {"table", "day", "symbol", "from", "to", "where", "asof", "group_by", "select",
+                   "order_by", "limit"});
         Plan p;
         table(need(j, "table"), p);
         p.days = names(need(j, "day"), "day", catalog_.days, limits_.days);
@@ -227,7 +228,8 @@ public:
             const json& l = j["limit"];
             if (!l.is_number_integer() || l.get<double>() < 1 ||
                 l.get<double>() > static_cast<double>(limits_.rows))
-                bad("\"limit\" must be a whole number from 1 to " + std::to_string(limits_.rows) + ".");
+                bad("\"limit\" must be a whole number from 1 to " + std::to_string(limits_.rows) +
+                    ".");
             p.limit = l.get<std::uint64_t>();
         }
         return p;
@@ -241,7 +243,8 @@ private:
                 unknown("unknown_key", "key in " + where + " called", key, keys);
     }
     static const json& need(const json& j, const char* key) {
-        if (!j.contains(key)) throw Refusal("missing_key", "The key \"" + std::string(key) + "\" is missing.");
+        if (!j.contains(key))
+            throw Refusal("missing_key", "The key \"" + std::string(key) + "\" is missing.");
         return j[key];
     }
     static const std::string& text(const json& j, const char* key) {
@@ -249,9 +252,11 @@ private:
         return j.get_ref<const std::string&>();
     }
     static const json& array(const json& j, const char* key, std::size_t most) {
-        if (!j.is_array()) throw Refusal("bad_type", "\"" + std::string(key) + "\" must be a list.");
+        if (!j.is_array())
+            throw Refusal("bad_type", "\"" + std::string(key) + "\" must be a list.");
         if (j.size() > most)
-            throw Refusal("too_many", "\"" + std::string(key) + "\" can have at most " + std::to_string(most) + " entries.");
+            throw Refusal("too_many", "\"" + std::string(key) + "\" can have at most " +
+                                          std::to_string(most) + " entries.");
         return j;
     }
     static std::uint64_t time_of(const std::string& s, const std::string& key) {
@@ -294,7 +299,8 @@ private:
         }
         if (out.empty()) bad("\"" + std::string(key) + "\" is empty.");
         if (out.size() > most)
-            throw Refusal("too_many", "At most " + std::to_string(most) + " of \"" + std::string(key) + "\" at once.");
+            throw Refusal("too_many", "At most " + std::to_string(most) + " of \"" +
+                                          std::string(key) + "\" at once.");
         std::sort(out.begin(), out.end());
         out.erase(std::unique(out.begin(), out.end()), out.end());
         return out;
@@ -305,8 +311,9 @@ private:
             for (const Column& c : p.asof)
                 if (c.name() == name) return c;
             if (p.asof.empty())
-                throw Refusal("unknown_column", "\"" + name.substr(0, 40) + "\" needs an \"asof\" join.",
-                                column_names(p.table));
+                throw Refusal("unknown_column",
+                              "\"" + name.substr(0, 40) + "\" needs an \"asof\" join.",
+                              column_names(p.table));
         } else if (const ColumnDef* d = find_column(table_def(p.table), name)) {
             return {d, false};
         }
@@ -322,7 +329,9 @@ private:
         for (const json& c : array(need(j, "cols"), "cols", std::size(kQuoteColumns))) {
             const std::string& name = text(c, "cols");
             const ColumnDef* d = find_column(table_def(TableId::Quotes), name);
-            if (!d) unknown("unknown_column", "column in quotes called", name, column_names(TableId::Quotes));
+            if (!d)
+                unknown("unknown_column", "column in quotes called", name,
+                        column_names(TableId::Quotes));
             if (std::find(p.asof.begin(), p.asof.end(), Column{d, true}) == p.asof.end())
                 p.asof.push_back({d, true});
         }
@@ -340,13 +349,15 @@ private:
             if (j.is_string())
                 for (const ChoiceName& n : d.choices)
                     if (n.name == j.get_ref<const std::string&>()) return n.value;
-            unknown("bad_value", "value of " + c.name(), j.is_string() ? text(j, "value") : j.dump(), ok);
+            unknown("bad_value", "value of " + c.name(),
+                    j.is_string() ? text(j, "value") : j.dump(), ok);
         }
         if (d.kind == Kind::Time && j.is_string())
             return static_cast<std::int64_t>(time_of(text(j, "value"), c.name()));
         if (!j.is_number())
-            throw Refusal("bad_type", c.name() + " is compared with a number" +
-                                            (d.kind == Kind::Time ? " or a time like \"10:00\"." : "."));
+            throw Refusal("bad_type",
+                          c.name() + " is compared with a number" +
+                              (d.kind == Kind::Time ? " or a time like \"10:00\"." : "."));
         if (j.is_number_integer() && d.scale == 1) {
             if (j.is_number_unsigned() && j.get<std::uint64_t>() > 9'000'000'000'000'000'000U)
                 bad("A number in \"where\" is too large.");
@@ -360,8 +371,10 @@ private:
             if (op == Op::Ne || op == Op::In)
                 bad(c.name() + " is a fraction, so it can only be compared with these.",
                     {"=", "<", "<=", ">", ">="});
-            if (!values[0]->is_number()) throw Refusal("bad_type", c.name() + " is compared with a number.");
-            const double v = values[0]->get<double>(), inf = std::numeric_limits<double>::infinity();
+            if (!values[0]->is_number())
+                throw Refusal("bad_type", c.name() + " is compared with a number.");
+            const double v = values[0]->get<double>(),
+                         inf = std::numeric_limits<double>::infinity();
             if (op == Op::Eq) t.real_lo = t.real_hi = v;
             if (op == Op::Ge) t.real_lo = v;
             if (op == Op::Gt) t.real_lo = std::nextafter(v, inf);
@@ -398,7 +411,8 @@ private:
         Filter f;
         const std::string& name = text(need(j, "col"), "col");
         if (name == "symbol" || name == "day")
-            bad("Choose the " + name + " with the key \"" + name + "\" of the plan, not in \"where\".");
+            bad("Choose the " + name + " with the key \"" + name +
+                "\" of the plan, not in \"where\".");
         f.column = column(name, p);
         const std::string& op = text(need(j, "op"), "op");
         const auto at = std::find(std::begin(kOpNames), std::end(kOpNames), op);
@@ -469,14 +483,18 @@ private:
             s = plain(text(need(j, "col"), "col"), p);
         } else {
             const std::string& fn = text(j["fn"], "fn");
-            const std::span<const std::string_view> all{std::begin(kFnNames) + 1, std::end(kFnNames)};
+            const std::span<const std::string_view> all{std::begin(kFnNames) + 1,
+                                                        std::end(kFnNames)};
             const auto at = std::find(all.begin(), all.end(), fn);
             if (at == all.end()) unknown("unknown_function", "function", fn, strings(all));
             s.fn = static_cast<Fn>(at - all.begin() + 1);
             s.name = fn;
             if (s.fn == Fn::Vwap) {
-                if (p.table != TableId::Trades) bad("vwap (average price weighted by shares) needs the table trades.", {"trades"});
-                if (!col.empty() && col != "price") bad("vwap always uses price and qty.", {"price"});
+                if (p.table != TableId::Trades)
+                    bad("vwap (average price weighted by shares) needs the table trades.",
+                        {"trades"});
+                if (!col.empty() && col != "price")
+                    bad("vwap always uses price and qty.", {"price"});
             } else if (!col.empty()) {
                 s.column = column(col, p);
                 s.name += "_" + s.column.name();
@@ -498,8 +516,10 @@ private:
     }
     static void check_kind(const Select& s, const Plan& p) {
         if (s.fn == Fn::Twavg && p.table != TableId::Quotes)
-            bad("twavg weighs a quote by how long it lasted, so it needs the table quotes.", {"quotes"});
-        const bool adds = s.fn == Fn::Sum || s.fn == Fn::Avg || s.fn == Fn::Stddev || s.fn == Fn::Twavg;
+            bad("twavg weighs a quote by how long it lasted, so it needs the table quotes.",
+                {"quotes"});
+        const bool adds =
+            s.fn == Fn::Sum || s.fn == Fn::Avg || s.fn == Fn::Stddev || s.fn == Fn::Twavg;
         if (!adds) return;
         const auto can_add = [](const ColumnDef& d) {
             return d.kind == Kind::Money || d.kind == Kind::Shares || d.kind == Kind::Real;
@@ -508,12 +528,15 @@ private:
         std::vector<std::string> ok;
         for (const ColumnDef& c : table_def(p.table).columns)
             if (can_add(c)) ok.emplace_back(c.name);
-        throw Refusal("bad_function", std::string(kFnNames[static_cast<int>(s.fn)]) + " of " +
-                            s.column.name() + " has no meaning. It works on: " + list_text(ok) + ".", ok);
+        throw Refusal("bad_function",
+                      std::string(kFnNames[static_cast<int>(s.fn)]) + " of " + s.column.name() +
+                          " has no meaning. It works on: " + list_text(ok) + ".",
+                      ok);
     }
     static std::string alias(const std::string& s) {
         const bool ok = !s.empty() && s.size() <= 64 && std::all_of(s.begin(), s.end(), [](char c) {
-            return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '.';
+            return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') ||
+                   c == '_' || c == '.';
         });
         if (!ok) bad("\"as\" may have up to 64 letters, digits, dots and underscores.");
         return s;
@@ -522,12 +545,15 @@ private:
         if (p.select.empty()) bad("\"select\" is empty.");
         for (const Select& s : p.select)
             if ((s.fn == Fn::Plain) != p.rows())
-                bad("\"select\" mixes functions and plain columns. Put the plain ones in \"group_by\".");
-        if (p.rows() && !p.group_by.empty()) bad("\"group_by\" needs functions in \"select\", such as count.");
+                bad("\"select\" mixes functions and plain columns. Put the plain ones in "
+                    "\"group_by\".");
+        if (p.rows() && !p.group_by.empty())
+            bad("\"group_by\" needs functions in \"select\", such as count.");
         for (std::size_t i = 0; i < p.outputs(); ++i)
             for (std::size_t k = 0; k < i; ++k)
                 if (p.output_name(i) == p.output_name(k))
-                    bad("Two output columns are called " + shown(p.output_name(i)) + ". Rename one with \"as\".");
+                    bad("Two output columns are called " + shown(p.output_name(i)) +
+                        ". Rename one with \"as\".");
     }
     static OrderBy order(const json& j, const Plan& p) {
         only_keys(j, "\"order_by\"", {"col", "dir"});
@@ -540,7 +566,8 @@ private:
         o.output = static_cast<std::size_t>(at - ok.begin());
         if (j.contains("dir")) {
             const std::string& dir = text(j["dir"], "dir");
-            if (dir != "asc" && dir != "desc") unknown("bad_value", "direction", dir, {"asc", "desc"});
+            if (dir != "asc" && dir != "desc")
+                unknown("bad_value", "direction", dir, {"asc", "desc"});
             o.descending = dir == "desc";
         }
         return o;
@@ -555,9 +582,11 @@ private:
 inline Plan parse_plan(const nlohmann::json& j, const Catalog& catalog, const Limits& limits = {}) {
     return detail::Parser(catalog, limits).plan(j);
 }
-inline Plan parse_plan_text(std::string_view text, const Catalog& catalog, const Limits& limits = {}) {
+inline Plan parse_plan_text(std::string_view text, const Catalog& catalog,
+                            const Limits& limits = {}) {
     if (text.size() > limits.bytes)
-        throw Refusal("too_large", "The plan is longer than " + std::to_string(limits.bytes) + " bytes.");
+        throw Refusal("too_large",
+                      "The plan is longer than " + std::to_string(limits.bytes) + " bytes.");
     const auto j = nlohmann::json::parse(text, nullptr, false);
     if (j.is_discarded()) throw Refusal("bad_json", "This is not valid JSON.");
     return parse_plan(j, catalog, limits);
@@ -566,15 +595,23 @@ inline Plan parse_plan_text(std::string_view text, const Catalog& catalog, const
 // The plan as it runs, with every default written out. parse_plan(to_json(p)) is p again.
 inline nlohmann::json to_json(const Plan& p) {
     using nlohmann::json;
-    const auto one_or_list = [](const std::vector<std::string>& v) { return v.size() == 1 ? json(v[0]) : json(v); };
+    const auto one_or_list = [](const std::vector<std::string>& v) {
+        return v.size() == 1 ? json(v[0]) : json(v);
+    };
     const auto time = [](std::uint64_t ns) {
         const bool whole = ns % kNanos == 0;
         return format_time(ns, !whole);
     };
-    json j{{"table", table_def(p.table).name}, {"day", one_or_list(p.days)},
-           {"symbol", one_or_list(p.symbols)}, {"from", time(p.from)}, {"to", time(p.to)},
-           {"where", json::array()}, {"group_by", json::array()}, {"select", json::array()},
-           {"order_by", json::array()}, {"limit", p.limit}};
+    json j{{"table", table_def(p.table).name},
+           {"day", one_or_list(p.days)},
+           {"symbol", one_or_list(p.symbols)},
+           {"from", time(p.from)},
+           {"to", time(p.to)},
+           {"where", json::array()},
+           {"group_by", json::array()},
+           {"select", json::array()},
+           {"order_by", json::array()},
+           {"limit", p.limit}};
     if (!p.asof.empty()) {
         json cols = json::array();
         for (const Column& c : p.asof) cols.push_back(c.def->name);
@@ -583,7 +620,8 @@ inline nlohmann::json to_json(const Plan& p) {
     for (const Filter& f : p.where) {
         json values = json::array();
         for (const Value& v : f.values) std::visit([&](const auto& x) { values.push_back(x); }, v);
-        j["where"].push_back({{"col", f.column.name()}, {"op", kOpNames[static_cast<int>(f.op)]},
+        j["where"].push_back({{"col", f.column.name()},
+                              {"op", kOpNames[static_cast<int>(f.op)]},
                               {"value", f.op == Op::In ? values : values[0]}});
     }
     for (const GroupKey& g : p.group_by) j["group_by"].push_back(g.text);
@@ -594,7 +632,8 @@ inline nlohmann::json to_json(const Plan& p) {
         j["select"].push_back(std::move(one));
     }
     for (const OrderBy& o : p.order_by)
-        j["order_by"].push_back({{"col", p.output_name(o.output)}, {"dir", o.descending ? "desc" : "asc"}});
+        j["order_by"].push_back(
+            {{"col", p.output_name(o.output)}, {"dir", o.descending ? "desc" : "asc"}});
     return j;
 }
 

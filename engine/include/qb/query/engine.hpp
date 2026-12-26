@@ -6,9 +6,8 @@
 // Inside a unit, 2,048 rows at a time go through the same steps: decode only
 // the columns that are needed, compute, keep the rows that match, add up.
 #include <chrono>
-#include <unordered_map>
 
-#include "qb/query/groups.hpp"
+#include "qb/query/collect.hpp"
 #include "qb/query/pool.hpp"
 
 namespace qb::query {
@@ -27,9 +26,11 @@ namespace detail {
 struct Scratch {
     ReadBuffers read;
     OpenGroups groups;
-    std::uint32_t selected[kBatch + 4], some[kBatch], present[kBatch], codes[kBatch], sorted[kBatch];
-    std::vector<std::uint32_t> rows_of;  // per code: how many rows of the run, then where its list ends
-    std::vector<std::uint32_t> seen;     // the codes of the run
+    std::uint32_t selected[kBatch + 4], some[kBatch], present[kBatch], codes[kBatch],
+        sorted[kBatch];
+    std::vector<std::uint32_t>
+        rows_of;  // per code: how many rows of the run, then where its list ends
+    std::vector<std::uint32_t> seen;  // the codes of the run
 };
 inline Scratch& scratch() {
     thread_local const std::unique_ptr<Scratch> mine = std::make_unique<Scratch>();
@@ -61,9 +62,13 @@ class Run {
 
 public:
     Run(const Db& db, const Plan& plan, const RunOptions& options)
-        : plan_(plan), options_(options), def_(table_def(plan.table)),
+        : plan_(plan),
+          options_(options),
+          def_(table_def(plan.table)),
+          picker_(plan),
           deadline_(std::chrono::steady_clock::now() + options.max_time) {
-        for (const Filter& f : plan_.where) (f.column.joined ? joined_filters_ : filters_).push_back(&f);
+        for (const Filter& f : plan_.where)
+            (f.column.joined ? joined_filters_ : filters_).push_back(&f);
         const auto want = [&](const Column& c) {
             if (c.def && c.joined) wanted_ |= inputs(*c.def);
         };
@@ -84,20 +89,33 @@ public:
         r.columns = output_columns(plan_);
         r.notes = notes_;
         outputs_.resize(units_.size());
-        r.stats.threads = pool.run(options_.threads, units_.size(), [&](std::size_t u) { work(u); }, options_.split);
+        r.stats.threads = pool.run(
+            options_.threads, units_.size(), [&](std::size_t u) { work(u); }, options_.split);
         for (const Output& o : outputs_) {
             r.stats.rows_scanned += o.scanned, r.stats.rows_matched += o.matched;
             r.stats.blocks_read += o.read;
         }
         r.stats.blocks_skipped = blocks_ - r.stats.blocks_read;
-        plan_.rows() ? collect_rows(r) : collect_groups(r);
+        if (plan_.rows()) {
+            std::vector<std::int64_t> all;
+            for (const Output& o : outputs_) all.insert(all.end(), o.cells.begin(), o.cells.end());
+            picker_.answer(all, r);
+        } else {
+            GroupCollector groups(plan_);
+            for (std::size_t u = 0; u < units_.size(); ++u) {
+                const Part& part = parts_[units_[u].part];
+                groups.add(part.day, part.symbol, outputs_[u].groups);
+            }
+            groups.answer(r);
+        }
         return r;
     }
 
 private:
     // --- before the threads start ---
 
-    static std::uint32_t inputs(const ColumnDef& c) {  // stored quote columns behind one column, as bits
+    static std::uint32_t inputs(
+        const ColumnDef& c) {  // stored quote columns behind one column, as bits
         switch (c.formula) {
             case Formula::Spread:
             case Formula::Mid: return 1U << quote_at::bid | 1U << quote_at::ask;
@@ -128,7 +146,8 @@ private:
     void find_units() {
         std::uint64_t rows = 0;
         bool outside = false;
-        const auto from = static_cast<std::int64_t>(plan_.from), to = static_cast<std::int64_t>(plan_.to);
+        const auto from = static_cast<std::int64_t>(plan_.from),
+                   to = static_cast<std::int64_t>(plan_.to);
         for (std::uint32_t p = 0; p < parts_.size(); ++p) {
             const Table& t = *parts_[p].table;
             blocks_ += t.blocks();
@@ -139,20 +158,24 @@ private:
                 const auto ts = t.stats(parts_[p].ts, b);
                 const bool carries = carry.carry != kNoRow && carry.block == b;
                 if (!carries && (ts.max < from || ts.min >= to)) continue;
-                outside |= std::max(ts.min, from) < kSessionOpen || std::min(ts.max, to - 1) >= kSessionClose;
+                outside |= std::max(ts.min, from) < kSessionOpen ||
+                           std::min(ts.max, to - 1) >= kSessionClose;
                 reader.open(b);
-                if (!std::all_of(filters_.begin(), filters_.end(),
-                                 [&](const Filter* f) { return can_match(reader.bounds(*f->column.def), f->test); }))
+                if (!std::all_of(filters_.begin(), filters_.end(), [&](const Filter* f) {
+                        return can_match(reader.bounds(*f->column.def), f->test);
+                    }))
                     continue;
                 units_.push_back({p, b, carries ? carry.carry : kNoRow});
                 rows += ts.rows;
             }
         }
-        if (outside) notes_.push_back("This includes time outside the regular session, 09:30 to 16:00.");
+        if (outside)
+            notes_.push_back("This includes time outside the regular session, 09:30 to 16:00.");
         if (rows > options_.max_rows_scanned)
-            throw Refusal("too_much_work", "This question reads " + std::to_string(rows) + " rows; the limit is " +
-                                               std::to_string(options_.max_rows_scanned) +
-                                               ". Ask about less time, fewer stocks or fewer days.");
+            throw Refusal("too_much_work",
+                          "This question reads " + std::to_string(rows) + " rows; the limit is " +
+                              std::to_string(options_.max_rows_scanned) +
+                              ". Ask about less time, fewer stocks or fewer days.");
     }
     // The last quote before `from` is still in force at `from`.
     Unit find_carry(std::uint32_t part) const {
@@ -180,9 +203,10 @@ private:
     void work(std::size_t u) {
         if (u > last_unit_.load(std::memory_order_relaxed)) return;  // enough rows without this one
         if (options_.max_time.count() > 0 && std::chrono::steady_clock::now() > deadline_)
-            throw Refusal("too_much_work", "This question took longer than " +
-                                               std::to_string(options_.max_time.count()) +
-                                               " ms. Ask about less time, fewer stocks or fewer days.");
+            throw Refusal("too_much_work",
+                          "This question took longer than " +
+                              std::to_string(options_.max_time.count()) +
+                              " ms. Ask about less time, fewer stocks or fewer days.");
         const Unit& unit = units_[u];
         const Part& part = parts_[unit.part];
         Output& out = outputs_[u];
@@ -192,7 +216,8 @@ private:
         out.read = true;
 
         std::uint32_t begin = 0, end = reader.rows();
-        const auto from = static_cast<std::int64_t>(plan_.from), to = static_cast<std::int64_t>(plan_.to);
+        const auto from = static_cast<std::int64_t>(plan_.from),
+                   to = static_cast<std::int64_t>(plan_.to);
         const auto time = reader.raw_stats(kTs);
         const auto first_at = [&](std::int64_t t) {
             const std::int64_t* ts = reader.raw(kTs);
@@ -201,7 +226,8 @@ private:
         if (time.min < from) begin = first_at(from);
         if (time.max >= to) end = first_at(to);
         out.scanned = end - begin;
-        if (weighs_time_) {  // a quote ends where the next one starts, which may be in the next block
+        if (weighs_time_) {  // a quote ends where the next one starts, which may be in the next
+                             // block
             const bool last = unit.block + 1 == part.table->blocks();
             reader.set_end(last ? to : part.table->stats(part.ts, unit.block + 1).min);
         }
@@ -214,7 +240,8 @@ private:
         if (!rows) s.groups.start(codes_, plan_.select.size(), out.groups);
         if (unit.carry != kNoRow) {
             reader.batch(unit.carry, 1);
-            if (const auto keep = select(reader, s, 1, tests); keep.n > 0) add_time(reader, s, keep, unit.carry);
+            if (const auto keep = select(reader, s, 1, tests); keep.n > 0)
+                add_time(reader, s, keep, unit.carry);
         }
         for (std::uint32_t at = begin; at < end; at += kBatch) {
             const std::uint32_t n = std::min(kBatch, end - at);
@@ -226,18 +253,24 @@ private:
                 add_groups(reader, s, part, unit, keep, at);
             } else {
                 add_rows(reader, part, keep, out.cells);
-                if (plan_.order_by.empty() && out.cells.size() >= plan_.limit * plan_.select.size()) break;
-                if (out.cells.size() > (4 * plan_.limit + 4096) * plan_.select.size()) keep_best(out.cells);
+                if (plan_.order_by.empty() && out.cells.size() >= plan_.limit * plan_.select.size())
+                    break;
+                if (out.cells.size() > (4 * plan_.limit + 4096) * plan_.select.size())
+                    picker_.keep_best(out.cells);
             }
         }
         if (!rows) {
             s.groups.close();
-            if (cells_.fetch_add(out.groups.tallies.size(), std::memory_order_relaxed) + out.groups.tallies.size() > options_.max_cells)
-                throw Refusal("too_many_groups", "This question makes too many groups. Use a wider bucket, or ask about less time.");
+            if (cells_.fetch_add(out.groups.tallies.size(), std::memory_order_relaxed) +
+                    out.groups.tallies.size() >
+                options_.max_cells)
+                throw Refusal("too_many_groups",
+                              "This question makes too many groups. Use a wider bucket, or ask "
+                              "about less time.");
         } else if (plan_.order_by.empty()) {
             count_rows(u);
         } else {
-            keep_best(out.cells);
+            picker_.keep_best(out.cells);
         }
     }
 
@@ -249,16 +282,19 @@ private:
             const Values v = reader.values(f->column);
             const Test& t = f->test;
             if (v.d) {
-                keep.n = kernel::keep_if(keep, s.selected, [&](std::uint32_t i) { return t.pass_real(v.d[i]); });
+                keep.n = kernel::keep_if(keep, s.selected,
+                                         [&](std::uint32_t i) { return t.pass_real(v.d[i]); });
             } else if (t.is == Test::Is::Range) {
-                keep.n = keep.at ? kernel::keep_if(keep, s.selected,
-                                                   [&](std::uint32_t i) {
-                                                       return static_cast<unsigned>(v.i[i] >= t.lo) &
-                                                              static_cast<unsigned>(v.i[i] <= t.hi);
-                                                   })
-                                 : kernel::select_range(v.i, n, t.lo, t.hi, s.selected);
+                keep.n = keep.at
+                             ? kernel::keep_if(keep, s.selected,
+                                               [&](std::uint32_t i) {
+                                                   return static_cast<unsigned>(v.i[i] >= t.lo) &
+                                                          static_cast<unsigned>(v.i[i] <= t.hi);
+                                               })
+                             : kernel::select_range(v.i, n, t.lo, t.hi, s.selected);
             } else {
-                keep.n = kernel::keep_if(keep, s.selected, [&](std::uint32_t i) { return t.pass(v.i[i]); });
+                keep.n = kernel::keep_if(keep, s.selected,
+                                         [&](std::uint32_t i) { return t.pass(v.i[i]); });
             }
             keep.at = s.selected;
             return keep.n > 0;
@@ -268,7 +304,8 @@ private:
         if (wanted_ != 0) reader.join(keep, wanted_);
         for (const Filter* f : joined_filters_)
             if (!apply(f)) return keep;
-        if (keep.n == n) keep.at = nullptr;  // everything passed: the loops without a list are faster
+        if (keep.n == n)
+            keep.at = nullptr;  // everything passed: the loops without a list are faster
         return keep;
     }
 
@@ -280,13 +317,15 @@ private:
                 const ColumnDef& c = *g.column.def;
                 const Bounds b = reader.bounds(c);
                 if (b.lo < c.first_code || b.hi >= c.first_code + c.codes)
-                    throw std::runtime_error("the column " + std::string(c.name) + " holds a value outside its list");
+                    throw std::runtime_error("the column " + std::string(c.name) +
+                                             " holds a value outside its list");
             }
         for (const Select& s : plan_.select) {
             const ColumnDef* c = s.column.def;
             if (!c || s.column.joined || c->kind == Kind::Symbol || c->kind == Kind::Day) continue;
             const Bounds b = reader.bounds(*c);  // refuses a notional that does not fit
-            if (s.fn == Fn::Stddev && c->kind != Kind::Real && b.hi / 2 - b.lo / 2 > std::int64_t{1} << 54)
+            if (s.fn == Fn::Stddev && c->kind != Kind::Real &&
+                b.hi / 2 - b.lo / 2 > std::int64_t{1} << 54)
                 throw Refusal("too_large", "stddev: the numbers are too far apart.");
         }
     }
@@ -296,7 +335,8 @@ private:
         if (codes_ > 1) fold_codes(reader, keep, s.codes);
         if (width_ == 0) return add_run(reader, s, part, unit, keep, at, 0);
         const std::int64_t* ts = reader.raw(kTs) + at;
-        for (std::uint32_t k = 0; k < keep.n;) {  // rows are in time order: cut where the bucket changes
+        for (std::uint32_t k = 0;
+             k < keep.n;) {  // rows are in time order: cut where the bucket changes
             const std::int64_t bucket = ts[keep[k]] / width_, end = (bucket + 1) * width_;
             std::uint32_t next = keep.n;
             if (ts[keep[keep.n - 1]] >= end) {
@@ -316,15 +356,22 @@ private:
         }
     }
     // group_by columns as one number, indexed like the batch.
-    void fold_codes(BlockReader<Table>& reader, const kernel::Selection& keep, std::uint32_t* out) const {
+    void fold_codes(BlockReader<Table>& reader, const kernel::Selection& keep,
+                    std::uint32_t* out) const {
         bool first = true;
         for (const GroupKey& g : plan_.group_by) {
             if (g.by != GroupKey::By::Column) continue;
             const std::int64_t* v = reader.values(g.column).i;
             const std::int64_t base = g.column.def->first_code;
             const std::uint32_t codes = g.column.def->codes;
-            if (first) kernel::each(keep, [&](std::uint32_t i) { out[i] = static_cast<std::uint32_t>(v[i] - base); });
-            else kernel::each(keep, [&](std::uint32_t i) { out[i] = out[i] * codes + static_cast<std::uint32_t>(v[i] - base); });
+            if (first)
+                kernel::each(keep, [&](std::uint32_t i) {
+                    out[i] = static_cast<std::uint32_t>(v[i] - base);
+                });
+            else
+                kernel::each(keep, [&](std::uint32_t i) {
+                    out[i] = out[i] * codes + static_cast<std::uint32_t>(v[i] - base);
+                });
             first = false;
         }
     }
@@ -349,7 +396,8 @@ private:
         });
         std::uint32_t begin = 0;
         for (const std::uint32_t code : s.seen) begin += std::exchange(rows_of[code], begin);
-        kernel::each(run, [&, sorted = s.sorted](std::uint32_t i) { sorted[rows_of[codes[i]]++] = i; });
+        kernel::each(run,
+                     [&, sorted = s.sorted](std::uint32_t i) { sorted[rows_of[codes[i]]++] = i; });
         begin = 0;
         for (const std::uint32_t code : s.seen) {
             const std::uint32_t end = std::exchange(rows_of[code], 0);
@@ -369,17 +417,22 @@ private:
                 tallies[f].n += rows.n;
                 continue;
             }
-            const Column column = what.fn == Fn::Vwap ? Column{&def_.columns[trade_at::price], false} : what.column;
+            const Column column =
+                what.fn == Fn::Vwap ? Column{&def_.columns[trade_at::price], false} : what.column;
             const Values v = reader.values(column);
             kernel::Selection there = rows;  // the ones that have a value
             if (v.missing) {
-                there.n = v.d ? kernel::keep_if(rows, s.present, [&](std::uint32_t i) { return v.d[i] == v.d[i]; })
-                              : kernel::keep_if(rows, s.present, [&](std::uint32_t i) { return v.i[i] != kMissing; });
+                there.n = v.d ? kernel::keep_if(rows, s.present,
+                                                [&](std::uint32_t i) { return v.d[i] == v.d[i]; })
+                              : kernel::keep_if(rows, s.present, [&](std::uint32_t i) {
+                                    return v.i[i] != kMissing;
+                                });
                 there.at = s.present;
             }
             if (there.n == 0) continue;
             const auto place = [&](std::uint32_t i) {  // for first and last
-                if (one_stock_per_group()) return static_cast<std::int64_t>(unit.block) * 65'536 + at + i;
+                if (one_stock_per_group())
+                    return static_cast<std::int64_t>(unit.block) * 65'536 + at + i;
                 return reader.raw(kSeq)[at + i];
             };
             add_all(what.fn, reader, tallies[f], column, v, there, part.day, place, at);
@@ -390,7 +443,8 @@ private:
     // One function over the rows of one group.
     template <class Place>
     void add_all(Fn fn, BlockReader<Table>& reader, Tally& t, const Column& column, const Values& v,
-                 const kernel::Selection& rows, std::uint32_t day, const Place& place, std::uint32_t at) const {
+                 const kernel::Selection& rows, std::uint32_t day, const Place& place,
+                 std::uint32_t at) const {
         const auto narrow = [&] {
             if (column.joined) return false;
             const Bounds b = reader.bounds(*column.def);
@@ -409,8 +463,12 @@ private:
                 Tally best{.n = rows.n};
                 const auto find = [&](const auto* x) {
                     auto value = x[rows[0]];
-                    if (fn == Fn::Min) kernel::each(rows, [&](std::uint32_t i) { value = x[i] < value ? x[i] : value; });
-                    else kernel::each(rows, [&](std::uint32_t i) { value = x[i] > value ? x[i] : value; });
+                    if (fn == Fn::Min)
+                        kernel::each(rows,
+                                     [&](std::uint32_t i) { value = x[i] < value ? x[i] : value; });
+                    else
+                        kernel::each(rows,
+                                     [&](std::uint32_t i) { value = x[i] > value ? x[i] : value; });
                     return value;
                 };
                 best.value = v.d ? bits(find(v.d)) : find(v.i);
@@ -420,7 +478,8 @@ private:
             case Fn::First:
             case Fn::Last: {
                 const std::uint32_t i = rows[fn == Fn::First ? 0 : rows.n - 1];
-                merge(fn, v.d != nullptr, t, {.n = 1, .value = v.d ? bits(v.d[i]) : v.i[i], .at = place(i), .day = day});
+                merge(fn, v.d != nullptr, t,
+                      {.n = 1, .value = v.d ? bits(v.d[i]) : v.i[i], .at = place(i), .day = day});
                 t.n += rows.n - 1;
                 break;
             }
@@ -430,7 +489,9 @@ private:
                 if (v.d) {
                     const double base = v.d[rows[0]];
                     double sum = 0, squares = 0;
-                    kernel::each(rows, [&](std::uint32_t i) { sum += v.d[i] - base, squares += (v.d[i] - base) * (v.d[i] - base); });
+                    kernel::each(rows, [&](std::uint32_t i) {
+                        sum += v.d[i] - base, squares += (v.d[i] - base) * (v.d[i] - base);
+                    });
                     add_spread(t, rows.n, base + sum / n, std::max(0.0, squares - sum * sum / n));
                 } else {
                     const std::int64_t base = v.i[rows[0]];
@@ -440,16 +501,19 @@ private:
                         sum += d, squares += Int128{d} * d;
                     });
                     const long double s = static_cast<long double>(sum), all = n;
-                    add_spread(t, rows.n, static_cast<double>(static_cast<long double>(base) + s / all),
-                               static_cast<double>(std::max(0.0L, static_cast<long double>(squares) - s * s / all)));
+                    add_spread(t, rows.n,
+                               static_cast<double>(static_cast<long double>(base) + s / all),
+                               static_cast<double>(std::max(
+                                   0.0L, static_cast<long double>(squares) - s * s / all)));
                 }
                 break;
             }
             case Fn::Vwap: {
                 const std::int64_t* qty = reader.raw(trade_at::qty) + at;
-                const auto p = reader.raw_stats(trade_at::price), q = reader.raw_stats(trade_at::qty);
-                const bool small = p.max < std::int64_t{1} << 31 && q.max < std::int64_t{1} << 31 && q.min >= 0 &&
-                                   p.max * q.max < kernel::kNarrow;
+                const auto p = reader.raw_stats(trade_at::price),
+                           q = reader.raw_stats(trade_at::qty);
+                const bool small = p.max < std::int64_t{1} << 31 && q.max < std::int64_t{1} << 31 &&
+                                   q.min >= 0 && p.max * q.max < kernel::kNarrow;
                 t.n += rows.n;
                 t.sum += kernel::sum_product(v.i, qty, rows, small);
                 t.weight += kernel::sum(qty, rows, small);
@@ -461,7 +525,8 @@ private:
     // twavg: each quote counts for as long as it lasted, cut to [from, to) and
     // shared out over the buckets it reaches into. The rows are of one bucket,
     // and that is where every quote but the last one also ends.
-    void add_time(BlockReader<Table>& reader, Scratch& s, const kernel::Selection& rows, std::uint32_t at) {
+    void add_time(BlockReader<Table>& reader, Scratch& s, const kernel::Selection& rows,
+                  std::uint32_t at) {
         const std::int64_t* ts = reader.raw(kTs) + at;
         for (std::size_t f = 0; f < plan_.select.size(); ++f) {
             if (plan_.select[f].fn != Fn::Twavg) continue;
@@ -480,7 +545,8 @@ private:
         }
         const std::uint32_t i = rows[rows.n - 1];
         const std::int64_t end = std::min(ts[i + 1], static_cast<std::int64_t>(plan_.to));
-        for (std::int64_t start = std::max(ts[i], static_cast<std::int64_t>(plan_.from)); start < end;) {
+        for (std::int64_t start = std::max(ts[i], static_cast<std::int64_t>(plan_.from));
+             start < end;) {
             const std::int64_t bucket = width_ == 0 ? 0 : start / width_;
             const std::int64_t stop = width_ == 0 ? end : std::min(end, (bucket + 1) * width_);
             s.groups.move_to(bucket);
@@ -508,9 +574,12 @@ private:
             const auto fill = [&](auto&& value) {
                 for (std::uint32_t k = 0; k < keep.n; ++k) out[k * columns] = value(keep[k]);
             };
-            if (column.def->kind == Kind::Symbol) fill([&](std::uint32_t) { return std::int64_t{part.symbol}; });
-            else if (column.def->kind == Kind::Day) fill([&](std::uint32_t) { return std::int64_t{part.day}; });
-            else if (const Values v = reader.values(column); v.d) fill([&](std::uint32_t i) { return bits(v.d[i]); });
+            if (column.def->kind == Kind::Symbol)
+                fill([&](std::uint32_t) { return std::int64_t{part.symbol}; });
+            else if (column.def->kind == Kind::Day)
+                fill([&](std::uint32_t) { return std::int64_t{part.day}; });
+            else if (const Values v = reader.values(column); v.d)
+                fill([&](std::uint32_t i) { return bits(v.d[i]); });
             else fill([&](std::uint32_t i) { return v.i[i]; });
         }
     }
@@ -523,189 +592,18 @@ private:
         while (next_done_ < units_.size() && rows_done_[next_done_] >= 0) {
             rows_ready_ += static_cast<std::uint64_t>(rows_done_[next_done_]);
             if (rows_ready_ >= plan_.limit) {
-                last_unit_.store(std::min(next_done_, last_unit_.load()), std::memory_order_relaxed);
+                last_unit_.store(std::min(next_done_, last_unit_.load()),
+                                 std::memory_order_relaxed);
                 return;
             }
             ++next_done_;
         }
     }
 
-    // --- ordering ---
-
-    // -1, 0 or 1. Missing values come last in both directions.
-    static int compare(const Column& c, std::int64_t a, std::int64_t b, bool descending) noexcept {
-        const bool fraction = c.def->kind == Kind::Real;
-        const bool no_a = fraction ? std::isnan(real(a)) : a == kMissing, no_b = fraction ? std::isnan(real(b)) : b == kMissing;
-        if (no_a || no_b) return no_a - no_b;
-        const int order = fraction ? (real(a) > real(b)) - (real(a) < real(b)) : (a > b) - (a < b);
-        return descending ? -order : order;
-    }
-    // Keeps the best `limit` rows, still in their original order.
-    void keep_best(std::vector<std::int64_t>& cells) const {
-        const std::size_t columns = plan_.select.size(), n = cells.size() / columns;
-        if (n <= plan_.limit) return;
-        std::vector<std::uint32_t> best = best_rows(cells);
-        std::sort(best.begin(), best.end());
-        for (std::size_t k = 0; k < best.size(); ++k)
-            std::copy_n(&cells[best[k] * columns], columns, &cells[k * columns]);
-        cells.resize(best.size() * columns);
-    }
-    std::vector<std::uint32_t> best_rows(const std::vector<std::int64_t>& cells) const {
-        const std::size_t columns = plan_.select.size();
-        std::vector<std::uint32_t> rows(cells.size() / columns);
-        for (std::uint32_t i = 0; i < rows.size(); ++i) rows[i] = i;
-        const std::size_t want = std::min<std::size_t>(rows.size(), plan_.limit);
-        if (!plan_.order_by.empty())
-            std::partial_sort(rows.begin(), rows.begin() + static_cast<std::ptrdiff_t>(want), rows.end(),
-                              [&](std::uint32_t a, std::uint32_t b) {
-                                  for (const OrderBy& o : plan_.order_by)
-                                      if (const int c = compare(plan_.select[o.output].column, cells[a * columns + o.output],
-                                                                cells[b * columns + o.output], o.descending))
-                                          return c < 0;
-                                  return a < b;  // equal rows stay in the order of day, symbol and seq
-                              });
-        rows.resize(want);
-        return rows;
-    }
-
-    // --- after the threads are done ---
-
-    void collect_rows(Result& r) const {
-        const std::size_t columns = plan_.select.size();
-        std::vector<std::int64_t> all;
-        for (const Output& o : outputs_) all.insert(all.end(), o.cells.begin(), o.cells.end());
-        for (const std::uint32_t row : best_rows(all)) {
-            auto& out = r.rows.emplace_back();
-            for (std::size_t c = 0; c < columns; ++c) out.push_back(cell(*plan_.select[c].column.def, all[row * columns + c]));
-        }
-        if (plan_.order_by.empty() && all.size() / columns >= plan_.limit)
-            r.notes.push_back("Stopped at the first " + std::to_string(plan_.limit) + " matching rows.");
-        else if (r.stats.rows_matched > r.rows.size())
-            r.notes.push_back("Showing " + std::to_string(r.rows.size()) + " of " + std::to_string(r.stats.rows_matched) + " matching rows.");
-    }
-    Cell cell(const ColumnDef& c, std::int64_t v) const {
-        if (c.kind == Kind::Real) return std::isnan(real(v)) ? Cell{} : Cell{real(v)};
-        if (v == kMissing) return {};
-        switch (c.kind) {
-            case Kind::Symbol: return plan_.symbols[static_cast<std::size_t>(v)];
-            case Kind::Day: return plan_.days[static_cast<std::size_t>(v)];
-            case Kind::Money: return static_cast<double>(v) / static_cast<double>(c.scale);
-            case Kind::Choice: return choice_name(c, v);
-            default: return v;
-        }
-    }
-
-    struct Group {
-        std::int64_t bucket = 0;
-        std::uint32_t day = 0, symbol = 0, code = 0;
-        bool operator==(const Group&) const = default;
-    };
-    struct GroupHash {
-        std::size_t operator()(const Group& g) const noexcept {
-            std::uint64_t h = static_cast<std::uint64_t>(g.bucket) * 0x9E3779B97F4A7C15U;
-            h ^= (std::uint64_t{g.day} << 40 ^ std::uint64_t{g.symbol} << 20 ^ g.code) * 0xC2B2AE3D27D4EB4FU;
-            return h ^ h >> 29;
-        }
-    };
-    void collect_groups(Result& r) {
-        const std::size_t functions = plan_.select.size();
-        const bool by_day = std::any_of(plan_.group_by.begin(), plan_.group_by.end(),
-                                        [](const GroupKey& g) { return g.by == GroupKey::By::Day; });
-        std::unordered_map<Group, std::size_t, GroupHash> places;
-        std::vector<Group> groups;
-        std::vector<Tally> tallies;
-        if (plan_.group_by.empty()) {  // one line, even when nothing matched
-            groups.emplace_back(), tallies.resize(functions);
-            places.emplace(Group{}, 0);
-        }
-        for (std::size_t u = 0; u < units_.size(); ++u) {
-            const Part& part = parts_[units_[u].part];
-            const GroupList& list = outputs_[u].groups;
-            for (std::size_t k = 0; k < list.keys.size(); ++k) {
-                const Group g{list.keys[k].bucket, by_day ? part.day : 0, by_symbol_ ? part.symbol : 0, list.keys[k].code};
-                const auto [at, fresh] = places.try_emplace(g, groups.size());
-                if (fresh) groups.push_back(g), tallies.resize(tallies.size() + functions);
-                for (std::size_t f = 0; f < functions; ++f) {
-                    const ColumnDef* d = plan_.select[f].column.def;
-                    merge(plan_.select[f].fn, d && d->kind == Kind::Real, tallies[at->second * functions + f],
-                          list.tallies[k * functions + f]);
-                }
-            }
-        }
-        std::vector<std::uint32_t> order(groups.size());
-        for (std::uint32_t i = 0; i < order.size(); ++i) order[i] = i;
-        std::sort(order.begin(), order.end(), [&](std::uint32_t a, std::uint32_t b) { return key_less(groups[a], groups[b]); });
-        const auto keys = plan_.group_by.size();
-        const std::size_t want = std::min<std::size_t>(order.size(), plan_.limit);
-        if (!plan_.order_by.empty()) {
-            // The numbers to sort by, once per group. Names are already in order.
-            std::vector<std::vector<Cell>> by(plan_.order_by.size());
-            std::vector<std::uint32_t> rank(groups.size());
-            for (std::uint32_t i = 0; i < order.size(); ++i) rank[order[i]] = i;
-            for (std::size_t o = 0; o < by.size(); ++o)
-                for (std::size_t g = 0; g < groups.size(); ++g) {
-                    const std::size_t out = plan_.order_by[o].output;
-                    if (out < keys) {
-                        by[o].emplace_back(key_value(groups[g], out));
-                        continue;
-                    }
-                    const Select& what = plan_.select[out - keys];
-                    const Tally& t = tallies[g * functions + out - keys];
-                    const bool name = what.fn != Fn::Count && what.column.def && what.column.def->kind == Kind::Choice;
-                    by[o].push_back(name ? (t.n > 0 ? Cell{t.value} : Cell{}) : finish(what, t));
-                }
-            std::partial_sort(order.begin(), order.begin() + static_cast<std::ptrdiff_t>(want), order.end(),
-                              [&](std::uint32_t a, std::uint32_t b) {
-                                  for (std::size_t o = 0; o < by.size(); ++o) {
-                                      const Cell &x = by[o][a], &y = by[o][b];
-                                      if (x == y) continue;
-                                      if (x.index() == 0 || y.index() == 0) return y.index() == 0;  // missing last
-                                      return plan_.order_by[o].descending ? y < x : x < y;
-                                  }
-                                  return rank[a] < rank[b];
-                              });
-        }
-        for (std::size_t i = 0; i < want; ++i) {
-            const Group& g = groups[order[i]];
-            auto& out = r.rows.emplace_back();
-            for (std::size_t k = 0; k < keys; ++k) out.push_back(key_cell(g, k));
-            for (std::size_t f = 0; f < functions; ++f) out.push_back(finish(plan_.select[f], tallies[order[i] * functions + f]));
-        }
-        if (groups.size() > want)
-            r.notes.push_back("Showing " + std::to_string(want) + " of " + std::to_string(groups.size()) + " groups.");
-    }
-    // The number behind group_by[k], in an order that people expect.
-    std::int64_t key_value(const Group& g, std::size_t k) const {
-        switch (plan_.group_by[k].by) {
-            case GroupKey::By::Bucket: return g.bucket;
-            case GroupKey::By::Symbol: return g.symbol;
-            case GroupKey::By::Day: return g.day;
-            default: break;
-        }
-        std::uint32_t code = g.code;  // unfold: the last column changes fastest
-        for (std::size_t i = plan_.group_by.size(); --i > k;)
-            if (plan_.group_by[i].by == GroupKey::By::Column) code /= plan_.group_by[i].column.def->codes;
-        const ColumnDef& c = *plan_.group_by[k].column.def;
-        return static_cast<std::int64_t>(code % c.codes) + c.first_code;
-    }
-    bool key_less(const Group& a, const Group& b) const {
-        for (std::size_t k = 0; k < plan_.group_by.size(); ++k)
-            if (const auto x = key_value(a, k), y = key_value(b, k); x != y) return x < y;
-        return false;
-    }
-    Cell key_cell(const Group& g, std::size_t k) const {
-        const std::int64_t v = key_value(g, k);
-        switch (plan_.group_by[k].by) {
-            case GroupKey::By::Bucket: return v * width_;
-            case GroupKey::By::Symbol: return plan_.symbols[static_cast<std::size_t>(v)];
-            case GroupKey::By::Day: return plan_.days[static_cast<std::size_t>(v)];
-            default: return choice_name(*plan_.group_by[k].column.def, v);
-        }
-    }
-
     const Plan& plan_;
     const RunOptions& options_;
     const TableDef& def_;
+    const RowPicker picker_;
     std::chrono::steady_clock::time_point deadline_;
     std::vector<const Filter*> filters_, joined_filters_;
     std::uint32_t wanted_ = 0;  // stored quote columns for the join, as bits
@@ -734,7 +632,8 @@ Result run(const Db& db, const Plan& plan, Pool& pool, const RunOptions& options
     detail::Run<Db> query(db, plan, options);
     Result r = query(pool);
     for (std::string& note : plan_notes(plan)) r.notes.push_back(std::move(note));
-    r.stats.micros = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - start).count();
+    r.stats.micros =
+        std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - start).count();
     return r;
 }
 

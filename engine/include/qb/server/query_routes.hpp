@@ -20,7 +20,8 @@ inline json load_questions(const std::string& path, const query::Catalog& catalo
                            {"note", q.value("note", "")}});
             query::parse_plan(q.at("plan"), catalog);
         } catch (const std::exception& e) {
-            throw std::runtime_error(path + ", question " + q.value("id", "without an id") + ": " + e.what());
+            throw std::runtime_error(path + ", question " + q.value("id", "without an id") + ": " +
+                                     e.what());
         }
     return out;
 }
