@@ -9,10 +9,13 @@ namespace qb::server {
 // the book. No snapshots are stored: a full day of one stock takes well under a second.
 inline json book_at(const Service& s, const std::string& day, const std::string& symbol,
                     std::uint64_t time, std::uint64_t levels) {
-    BookBuilder book(WriterOptions{}.max_orders);  // as large as the writer's, so everything fits
+    const Table& events = s.db.table(day, symbol, "events");
+    // There can never be more orders than events, and the writer had a limit too.
+    BookBuilder book(static_cast<std::uint32_t>(
+        std::min<std::uint64_t>(events.rows() + 1, WriterOptions{}.max_orders)));
     std::uint64_t last = 0;
     json trade;
-    for (TableCursor c(s.db.table(day, symbol, "events")); !c.done(); c.next()) {
+    for (TableCursor c(events); !c.done(); c.next()) {
         const Event e = event_at(c.columns(), c.row());
         if (e.ts >= time) break;
         last = e.ts;
@@ -82,7 +85,11 @@ inline void add_market_routes(Api& api) {
     const Service& s = api.service;
     api.get("/api/book", [&s](const Params& p) {
         const auto [day, symbol] = p.day_and_symbol();
-        return book_at(s, day, symbol, p.time("time"), p.number("levels", 10, 1, 50));
+        const std::uint64_t time = p.time("time"), levels = p.number("levels", 10, 1, 50);
+        // Playing a day needs some 25 MB of its own, so visitors take turns.
+        static std::mutex one_at_a_time;
+        const std::lock_guard turn(one_at_a_time);
+        return book_at(s, day, symbol, time, levels);
     });
     api.get("/api/candles", [&s](const Params& p) {
         const auto [day, symbol] = p.day_and_symbol();

@@ -100,6 +100,9 @@ private:
 class Api {
 public:
     static constexpr std::size_t kMaxBody = 64 * 1024;
+    // A little too much is read and thrown away: a visitor who is still sending
+    // would not see our answer. Of a lot too much, nothing more is read.
+    static constexpr std::size_t kMaxRead = 16 * kMaxBody;
 
     Api(httplib::Server& server, const Service& s) : service(s), server_(server) {
         // One request per connection. The server in front of us does the waiting
@@ -123,9 +126,7 @@ public:
                 refuse(response, 405, "bad_method", "Use GET or POST.");
                 return httplib::Server::HandlerResponse::Handled;
             }
-            // A little too much is read and thrown away, so that the visitor sees
-            // our answer. A lot too much is not even read.
-            if (request.get_header_value_u64("Content-Length") > 16 * kMaxBody) {
+            if (request.get_header_value_u64("Content-Length") > kMaxRead) {
                 too_large(response);
                 return httplib::Server::HandlerResponse::Handled;
             }
@@ -185,13 +186,13 @@ private:
             if (request.is_multipart_form_data())
                 return refuse(response, 400, "bad_json", "Send JSON, not a form.");
             std::string body;
-            bool fits = true;
+            std::size_t size = 0;
             const bool complete = read([&](const char* data, std::size_t n) {
-                fits = body.size() + n <= kMaxBody;
-                if (fits) body.append(data, n);
-                return fits;
+                size += n;
+                if (size <= kMaxBody) body.append(data, n);
+                return size <= kMaxRead;
             });
-            if (!fits || response.status == 413) return too_large(response);
+            if (size > kMaxBody || response.status == 413) return too_large(response);
             if (!complete)
                 return refuse(response, 400, "bad_request", "The body did not arrive completely.");
             answer(request, response, [&] { return handler(body); });
