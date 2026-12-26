@@ -65,7 +65,7 @@ inline std::uint64_t best_qty(const le::Bbo& b, Side s) noexcept {
 
 class QueueStudy {
 public:
-    explicit QueueStudy(const QueueStudyConfig& c, std::uint32_t max_orders = 1U << 20)
+    explicit QueueStudy(const QueueStudyConfig& c, std::uint32_t max_orders = 1U << 19)
         : config_(c), book_(max_orders), next_minute_(c.from) {
         std::mt19937_64 rng(c.seed);
         plan_.resize(c.orders);

@@ -21,7 +21,7 @@ struct SessionConfig {
     std::size_t curve_points = 500;
     FillRule rule = FillRule::Queue;
     DeskConfig desk;
-    std::uint32_t max_orders = 1U << 20;
+    std::uint32_t max_orders = 1U << 19;  // in the real book at once; the busiest day had 216,000
 };
 
 struct CurvePoint {
