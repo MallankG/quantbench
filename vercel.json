@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": { "part/*": false } },
   "services": {
     "web": { "root": "web/" },
     "engine": { "runtime": "container", "root": "engine/", "entrypoint": "Dockerfile" }
