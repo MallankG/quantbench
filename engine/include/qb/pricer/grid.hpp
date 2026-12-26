@@ -2,10 +2,13 @@
 // Finite differences: solve the Black-Scholes equation on a grid of stock prices
 // and times, walking back from the end date.
 //
-//   change of value with time left = vol^2/2 * S^2 * V_SS + (rate - dividend) * S * V_S - rate * V
+//   change of value with time left = vol^2/2 * V_xx + drift * V_x - rate * V
+//   where x = ln(stock) and drift = rate - dividend - vol^2/2
 //
-// - Prices: many nodes near the strike, where the payoff has its corner, few far
-//   away. One node sits exactly on the strike.
+// - Prices: evenly spread in ln(stock), because prices move by percentages. An
+//   earlier version spaced them in dollars and starved the low prices: at 200%
+//   volatility it was off by dollars. More nodes sit near the strike, where the
+//   payoff has its corner, and one sits exactly on it.
 // - Times: small steps near the end date, where the early-use boundary moves fast.
 //   Even steps would drop the method from second order to about 1.5.
 // - Crank-Nicolson averages "now" and "next" and is second order, but it lets the
@@ -13,8 +16,12 @@
 // - Early use: Brennan and Schwartz's direct solve. It eliminates from the side
 //   where the holder waits, then substitutes from the side where the option is
 //   used, taking the larger of "wait" and "use" at each node. This is exact when
-//   the use region is one range at the deep end, which holds for plain puts and
-//   calls with rates of zero or more.
+//   the use region is one range at the deep end, which holds for plain puts with
+//   rates of zero or more.
+// - Calls: only puts are ever solved. The right to buy a stock for cash is also the
+//   right to sell cash for stock, so a call is a put with the two swapped (McDonald
+//   and Schroder). A put's value stays below the strike, while a call's grows with
+//   the stock, and with it the errors made far away from today's price.
 #include <array>
 #include <vector>
 
@@ -32,7 +39,11 @@ struct GridSize {
 
 class PriceGrid {
 public:
-    PriceGrid(const OptionSpec& o, GridSize size) : o_(o) {
+    PriceGrid(const OptionSpec& o, GridSize size) : asked_(o), o_(o) {
+        if (o.type == OptionType::Call) {
+            o_.type = OptionType::Put;
+            std::swap(o_.rate, o_.dividend);
+        }
         size.prices = std::max(size.prices, 20);
         size.times = std::max(size.times, 4);
         place_nodes(size.prices);
@@ -41,84 +52,106 @@ public:
         else walk(size.times);
     }
 
-    // One solve holds every stock price at once. `spot` must be inside the grid.
+    // One solve holds every stock price at once.
     PricePoint at(double spot) const {
-        OptionSpec here = o_;
+        OptionSpec here = asked_;
         here.spot = spot;
-        const std::size_t n = stock_.size();
+        const double strike = o_.strike, use = here.payoff(spot);
+        PricePoint r;
+        if (asked_.type == OptionType::Put) {
+            r = put_at(spot);
+        } else {
+            // call(spot) = spot / strike * put(strike^2 / spot), and its slopes follow
+            // from the chain rule.
+            const double y = strike * strike / spot;
+            const PricePoint p = put_at(y);
+            r.price = p.price * spot / strike;
+            r.delta = (p.price - y * p.delta) / strike;
+            r.gamma = p.gamma * y * y / (strike * spot);
+        }
+        if (o_.american() && use > 0 && r.price <= use * (1 + 1e-12))
+            return {use, asked_.sign(), 0, 0};
+        r.theta = theta_from_equation(here, r.price, r.delta, r.gamma);
+        return r;
+    }
+
+private:
+    PricePoint put_at(double spot) const {
+        const double x0 = std::log(spot);
+        const std::size_t n = x_.size();
+        // Beyond the grid's ends nothing can surprise us any more.
+        if (x0 >= x_[n - 1]) return {};
+        if (x0 <= x_[0]) {
+            const double now = o_.payoff(spot), wait = sure_value(spot, o_.years);
+            if (o_.american() && now >= wait) return {now, -1, 0, 0};
+            return {wait, -std::exp(-o_.dividend * o_.years), 0, 0};
+        }
         std::size_t k = 0;  // the nearest node
         for (std::size_t i = 1; i < n; ++i)
-            if (std::abs(stock_[i] - spot) < std::abs(stock_[k] - spot)) k = i;
+            if (std::abs(x_[i] - x0) < std::abs(x_[k] - x0)) k = i;
         k = std::clamp<std::size_t>(k, 2, n - 3);
 
         // A curve of degree four through the five nearest nodes (Newton's form).
         std::array<double, 5> x, c;
         for (std::size_t i = 0; i < 5; ++i) {
-            x[i] = stock_[k - 2 + i];
+            x[i] = x_[k - 2 + i];
             c[i] = value_[k - 2 + i];
         }
         for (std::size_t round = 1; round < 5; ++round)
             for (std::size_t i = 4; i >= round; --i)
                 c[i] = (c[i] - c[i - 1]) / (x[i] - x[i - round]);
         PricePoint r;
-        double bend = 0;  // half the second derivative
+        double slope = 0, bend = 0;  // bend is half the second derivative
         for (std::size_t i = 5; i-- > 0;) {
-            const double t = spot - x[i];
-            bend = bend * t + r.delta;
-            r.delta = r.delta * t + r.price;
+            const double t = x0 - x[i];
+            bend = bend * t + slope;
+            slope = slope * t + r.price;
             r.price = r.price * t + c[i];
         }
-        r.gamma = 2 * bend;
-        const double use = o_.payoff(spot);
-        if (o_.american() && r.price <= use * (1 + 1e-12)) return {use, o_.sign(), 0, 0};
-        r.theta = theta_from_equation(here, r.price, r.delta, r.gamma);
+        r.delta = slope / spot;
+        r.gamma = (2 * bend - slope) / (spot * spot);
+        r.price = std::max(r.price, 0.0);  // the curve can dip a hair below
         return r;
     }
 
-    std::size_t nodes() const noexcept { return stock_.size(); }
-
-private:
-    // Node 0 is the deep end, where the option is surely used: low prices for a
-    // put, high prices for a call. So a put's grid goes up and a call's goes down,
-    // and one solver serves both.
+    // Node 0 is the deep end, where the stock is cheap and the put is surely used.
     void place_nodes(int count) {
         const double sd = o_.vol * std::sqrt(o_.years);
-        const double drift = (o_.rate - o_.dividend) * o_.years;
-        const double reach = 6.5 * sd + 0.5 * sd * sd + std::abs(drift);
-        const double low = std::min(o_.strike * std::exp(-reach), 0.9 * o_.spot);
-        const double high = std::max(o_.strike * std::exp(reach), 1.1 * o_.spot);
-        // stock = strike + width * sinh(x), with x evenly spaced. Near the strike
-        // sinh(x) is about x, so nodes are dense there. Far away they spread out.
-        const double width = o_.strike * std::min(0.5 * (sd + std::abs(drift)), 1.0);
-        const double first = std::asinh((low - o_.strike) / width);
-        const double last = std::asinh((high - o_.strike) / width);
-        const double gap = (last - first) / (count - 1);
-        const int below = static_cast<int>(-first / gap);  // whole steps, so one node is the strike
-        stock_.resize(static_cast<std::size_t>(count));
+        const double trend = std::abs(o_.rate - o_.dividend) * o_.years;
+        // From here the strike is 6.5 deviations away: a chance of about 1 in 10^10.
+        // A factor of exp(100) is as good as endless, and still fits a double.
+        const double reach = std::min(6.5 * sd + 0.5 * sd * sd + trend, 100.0);
+        // x = ln(strike) + width * sinh(t), with t evenly spaced. Near the strike
+        // sinh(t) is about t, so nodes are dense there. Far away they spread out.
+        const double width = 0.5 * (sd + trend), end = std::asinh(reach / width);
+        const double gap = 2 * end / (count - 1);
+        const int below = (count - 1) / 2;  // nodes before the one on the strike
         for (int i = 0; i < count; ++i)
-            stock_[static_cast<std::size_t>(i)] = o_.strike + width * std::sinh((i - below) * gap);
-        if (o_.type == OptionType::Call) std::reverse(stock_.begin(), stock_.end());
-        value_.resize(stock_.size());
-        for (std::size_t i = 0; i < stock_.size(); ++i) value_[i] = o_.payoff(stock_[i]);
-        use_ = value_;
-        rhs_.resize(stock_.size());
-        pivot_.resize(stock_.size());
+            x_.push_back(std::log(o_.strike) + width * std::sinh((i - below) * gap));
+        for (const double x : x_) use_.push_back(o_.payoff(std::exp(x)));
+        value_ = use_;
+        rhs_.resize(x_.size());
+        pivot_.resize(x_.size());
+    }
+
+    // What a surely used option is worth, `wait` years before it is used.
+    double sure_value(double stock, double wait) const {
+        return o_.strike * std::exp(-o_.rate * wait) - stock * std::exp(-o_.dividend * wait);
     }
 
     // The equation at node i becomes: in * V[i-1] - (in + out + rate) * V[i] + out * V[i+1].
     void link_neighbours() {
-        in_.resize(stock_.size());
-        out_.resize(stock_.size());
-        for (std::size_t i = 1; i + 1 < stock_.size(); ++i) {
-            // Both steps are negative in a call's grid. The signs cancel below.
-            const double s = stock_[i], hi = s - stock_[i - 1], ho = stock_[i + 1] - s;
-            const double spread = o_.vol * o_.vol * s * s / (hi + ho);
-            const double drift = (o_.rate - o_.dividend) * s;
-            in_[i] = spread / hi - drift / (hi + ho);
-            out_[i] = spread / ho + drift / (hi + ho);
-            // A negative weight makes the answer oscillate. It appears only where
-            // nodes are far apart next to the volatility, and there the value is
-            // nearly a straight line, so a one-sided slope is good enough.
+        in_.resize(x_.size());
+        out_.resize(x_.size());
+        const double drift = o_.rate - o_.dividend - 0.5 * o_.vol * o_.vol;
+        for (std::size_t i = 1; i + 1 < x_.size(); ++i) {
+            const double hi = x_[i] - x_[i - 1], ho = x_[i + 1] - x_[i], both = hi + ho;
+            const double spread = o_.vol * o_.vol / both;
+            in_[i] = spread / hi - drift / both;
+            out_[i] = spread / ho + drift / both;
+            // A negative weight makes the answer oscillate. It appears when the drift
+            // crosses a whole gap before volatility matters. A one-sided slope, taken
+            // from where the value comes from, is less exact but stays calm.
             if (in_[i] < 0) {
                 in_[i] = spread / hi;
                 out_[i] = spread / ho + drift / ho;
@@ -172,7 +205,7 @@ private:
     // is always.
     void step(double before, double after, double implicit, double used) {
         const double a = implicit * (after - before), e = (1 - implicit) * (after - before);
-        const std::size_t n = stock_.size();
+        const std::size_t n = x_.size();
         double* const v = value_.data();
         double* const b = rhs_.data();
         for (std::size_t i = 1; i + 1 < n; ++i)
@@ -181,14 +214,11 @@ private:
 
         // The far end is worth nothing. The deep end is a sure thing: the option
         // will be used, either at the next chance or on the end date.
-        const auto sure = [&](double wait) {
-            return o_.sign() * (stock_[0] * std::exp(-o_.dividend * wait) -
-                                o_.strike * std::exp(-o_.rate * wait));
-        };
-        v[0] = std::max(sure(after), sure(after - used));
+        const double deep = std::exp(x_[0]);
+        v[0] = std::max(sure_value(deep, after), sure_value(deep, after - used));
         v[n - 1] = 0;
-        double above = 0,
-               above_in = 0;  // the row just eliminated: 1 / diagonal, and its inner weight
+        // Of the row just eliminated: 1 / diagonal, and its weight towards the deep end.
+        double above = 0, above_in = 0;
         for (std::size_t i = n - 2; i > 0; --i) {
             const double w = a * out_[i] * above;
             const double inner = a * in_[i];
@@ -204,8 +234,8 @@ private:
         }
     }
 
-    OptionSpec o_;
-    std::vector<double> stock_, value_, use_, in_, out_, rhs_, pivot_;
+    OptionSpec asked_, o_;  // o_ is the put that is solved
+    std::vector<double> x_, value_, use_, in_, out_, rhs_, pivot_;
 };
 
 // Second order means that halving both steps cuts the error by four, so

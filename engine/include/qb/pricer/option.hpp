@@ -40,7 +40,7 @@ struct PricerError : std::invalid_argument {
     std::string code;
 };
 
-inline constexpr double kMinVol = 1e-3, kMaxVol = 5;
+inline constexpr double kMinVol = 1e-3, kMaxVol = 3;
 
 // Checks everything once, at the edge. The code behind may trust its input.
 inline void validate(const OptionSpec& o) {
@@ -51,14 +51,15 @@ inline void validate(const OptionSpec& o) {
           "spot must be between 0.0001 and 10,000,000");
     check(o.strike >= 1e-4 && o.strike <= 1e7, "bad_strike",
           "strike must be between 0.0001 and 10,000,000");
-    check(o.spot / o.strike >= 1e-3 && o.spot / o.strike <= 1e3, "bad_strike",
-          "spot and strike must be within a factor of 1,000 of each other");
-    check(o.years >= 1e-4 && o.years <= 30, "bad_years", "years must be between 0.0001 and 30");
-    check(o.vol >= kMinVol && o.vol <= kMaxVol, "bad_vol", "vol must be between 0.001 and 5");
+    check(o.spot / o.strike >= 0.01 && o.spot / o.strike <= 100, "bad_strike",
+          "spot and strike must be within a factor of 100 of each other");
+    check(o.years >= 1e-4 && o.years <= 10, "bad_years", "years must be between 0.0001 and 10");
+    check(o.vol >= kMinVol && o.vol <= kMaxVol, "bad_vol", "vol must be between 0.001 and 3");
     // Below zero, early use can make sense in two separate price ranges at once.
     // The grid's direct solver assumes one range, so such inputs are refused.
-    check(o.rate >= 0 && o.rate <= 1, "bad_rate", "rate must be between 0 and 1");
-    check(o.dividend >= 0 && o.dividend <= 1, "bad_dividend", "dividend must be between 0 and 1");
+    check(o.rate >= 0 && o.rate <= 0.5, "bad_rate", "rate must be between 0 and 0.5");
+    check(o.dividend >= 0 && o.dividend <= 0.5, "bad_dividend",
+          "dividend must be between 0 and 0.5");
 }
 
 }  // namespace qb
