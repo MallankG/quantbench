@@ -114,7 +114,7 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
             <dl className="grid grid-cols-3 gap-4 md:border-r md:pr-8">
               {(['done', 'missed', 'not_run'] as const).map((s) => {
                 const { icon: Icon, name, tone } = states[s]
-                return <div key={s} className="flex flex-col-reverse justify-end"><dt className={cn('mt-1 flex items-start gap-1.5 text-sm font-medium', tone)}><Icon className="mt-0.5 size-4 shrink-0" />{s === 'done' ? 'Reached or measured' : name}</dt><dd className="text-4xl font-semibold tracking-tight">{n[s]}</dd></div>
+                return <div key={s} className="flex flex-col-reverse justify-end"><dt className={cn('mt-1 flex items-start gap-1.5 text-sm font-medium', tone)}><Icon className="mt-0.5 size-4 shrink-0" />{s === 'done' ? 'Reached or measured' : name}</dt><dd className="text-4xl font-semibold tracking-tight">{all.length > 0 ? n[s] : <><span aria-hidden="true">–</span><span className="sr-only">not known yet</span></>}</dd></div>
               })}
             </dl>
             <dl className="grid gap-2 text-sm">
