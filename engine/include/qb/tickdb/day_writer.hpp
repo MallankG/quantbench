@@ -17,7 +17,7 @@ namespace qb {
 struct WriterOptions {
     // The most orders one stock may have resting at the same time. The book
     // reserves 64 bytes for each of them.
-    std::uint32_t max_orders = 1U << 18;
+    std::uint32_t max_orders = 1U << 19;
 };
 struct DayReport {
     std::uint64_t events = 0, quotes = 0, trades = 0;
