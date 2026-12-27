@@ -96,6 +96,16 @@ struct LsmPrice {
 
 inline LsmPrice longstaff_schwartz(const OptionSpec& o, std::uint64_t paths, int dates,
                                    std::uint64_t seed) {
+    if (o.type == OptionType::Call) {
+        // Solved as a put with stock and cash swapped, as in grid.hpp. The curves are flat
+        // where stock / strike is large, which is where calls pay. They would tell the
+        // holder to use a good call far too early.
+        const OptionSpec put{OptionType::Put, o.style, o.strike, o.spot,
+                             o.dividend,      o.rate,  o.vol,    o.years};
+        LsmPrice r = longstaff_schwartz(put, paths, dates, seed);
+        r.delta = (r.price - o.strike * r.delta) / o.spot;
+        return r;
+    }
     const std::size_t pairs = std::max<std::size_t>(paths / 2, 50);
     const double dt = o.years / dates, step_discount = std::exp(-o.rate * dt);
     const double drift = o.rate - o.dividend - 0.5 * o.vol * o.vol;
@@ -166,7 +176,7 @@ inline LsmPrice longstaff_schwartz(const OptionSpec& o, std::uint64_t paths, int
         vega.add(v);
     }
     LsmPrice r{price.mean(), price.std_error(), delta.mean(), vega.mean(), 2 * pairs, dates};
-    if (o.payoff(o.spot) >= r.price) {  // using it today beats every plan
+    if (o.payoff(o.spot) > 0 && o.payoff(o.spot) >= r.price) {  // using it today beats every plan
         r.price = o.payoff(o.spot);
         r.std_error = 0;
         r.delta = o.sign();

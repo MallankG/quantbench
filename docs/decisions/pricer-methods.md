@@ -28,6 +28,10 @@ Five methods, one call: `qb::price_all` in [price_all.hpp](../../engine/include/
 
 **Longstaff-Schwartz: paths drawn backwards.** The method walks back from the end date. Storing 100,000 paths over 50 dates needs 40 MB. We draw the end first and fill in earlier dates as we go (a **Brownian bridge**). The paths follow the same law, and memory no longer grows with the number of dates. The curve fit uses Householder reflections instead of the textbook normal equations, which lose about twice as many digits when the curves look alike.
 
+**Calls are simulated as puts where that matters.** The curves of Longstaff and Schwartz go flat where the stock is far above the strike, and that is where a call pays. For a call with a 10% dividend and 100% volatility, 30.4 came out instead of 34.5. So we price the put with stock and cash swapped, as the grid does. For European options over a long time at a very high volatility (more than 2.5 standard deviations), almost all of the stock's average value lies in paths that are never drawn. The simulation then said "0, error 0" for a call worth 100. There we simulate the put, which cannot pay more than the strike, and add the known difference. If no path pays at all, the answer shows no error.
+
+**The tree is the reference when the drift is huge.** If interest moves the stock more than 8 deviations (1% volatility and 30% interest over ten years), the grid smears the corner of the payoff and can be wrong by dollars. The tree moves along with the drift.
+
 **Greeks from a tape.** The code records each step of a calculation, then walks back once and gets the slope for every input. Nudging needs two more prices per input and a well-chosen nudge size. The tape cannot give a simulation's gamma, because the payoff's slope jumps at the strike. There we weight each path instead (the **likelihood ratio** method).
 
 **SIMD lists.** One AVX2 instruction works on four numbers. The standard `exp`, `log` and `erfc` take one, so `batch.hpp` has its own. `exp` and `log` are plain series, and the normal distribution is Hart's published formula.

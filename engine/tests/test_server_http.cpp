@@ -1,6 +1,7 @@
 // A real server on a real socket, with a real (small) database on disk.
 #include <gtest/gtest.h>
 
+#include <atomic>
 #include <filesystem>
 
 #include "le/demo/replay.hpp"
@@ -296,6 +297,35 @@ TEST(Candles, ATradeWithoutAPrice) {
     EXPECT_EQ(c[0]["v"], 5);
     std::filesystem::remove_all(root);
 }
+
+// Slow questions must not take all of the server's 8 threads just by waiting in line.
+TEST(Workshop, OnlyAFewWaitInLine) {
+    Workshop shop;
+    std::atomic<bool> stop{false};
+    std::atomic<int> served{0}, busy{0};
+    std::vector<std::jthread> visitors;
+    for (int i = 0; i < 8; ++i)
+        visitors.emplace_back([&] {
+            try {
+                shop.with_a_place([&] {
+                    while (!stop) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+                    return json();
+                });
+                ++served;
+            } catch (const ApiError& e) {
+                EXPECT_EQ(e.status, 503);
+                ++busy;
+            }
+        });
+    const auto start = std::chrono::steady_clock::now();
+    while (busy < 4 && std::chrono::steady_clock::now() - start < std::chrono::seconds(3))
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    EXPECT_EQ(busy, 4);
+    stop = true;
+    visitors.clear();
+    EXPECT_EQ(served, 4);
+}
+
 TEST(Questions, EveryPlanIsCheckedAtTheStart) {
     const std::string path =
         std::filesystem::temp_directory_path() / ("qb_ask_" + std::to_string(::getpid()) + ".json");

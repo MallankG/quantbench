@@ -45,9 +45,25 @@ private:
     double n_ = 0, y_mean_ = 0, x_mean_ = 0, yy_ = 0, xx_ = 0, xy_ = 0;
 };
 
+// Beyond this many deviations a few very rare paths carry most of the stock's average.
+// A simulation misses them and cannot know it, so its error would be a lie. A put is safe:
+// it never pays more than the strike.
+inline bool wild(const OptionSpec& o) noexcept { return o.vol * std::sqrt(o.years) > 2.5; }
+// call - put, an exact rule for European options.
+inline double call_minus_put(const OptionSpec& o) noexcept {
+    return o.spot * std::exp(-o.dividend * o.years) - o.strike * std::exp(-o.rate * o.years);
+}
+
 // A European option. The control is the stock itself: its average is known.
 inline McPrice mc_european(const OptionSpec& o, std::uint64_t paths, std::uint64_t seed,
                            bool control = true) {
+    if (control && wild(o)) {
+        OptionSpec put = o;
+        put.type = OptionType::Put;
+        McPrice p = mc_european(put, paths, seed, false);
+        if (o.type == OptionType::Call) p.price += call_minus_put(o);
+        return p;
+    }
     const std::uint64_t pairs = std::max<std::uint64_t>(paths / 2, 2);
     const double sd = o.vol * std::sqrt(o.years);
     const double mean = o.spot * std::exp((o.rate - o.dividend) * o.years);

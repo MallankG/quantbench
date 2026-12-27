@@ -205,6 +205,28 @@ TEST(Lattice, SurvivesExtremeInputs) {
                             }
 }
 
+TEST(Tree, GreeksOfACertainFate) {
+    for (const auto type : {OptionType::Put, OptionType::Call})
+        for (const auto style : {ExerciseStyle::European, ExerciseStyle::American})
+            for (const double strike : {80.0, 90.0, 110.0, 120.0}) {
+                const OptionSpec o{type, style, 100, strike, 0, 0, 0.01, 0.01};
+                const PricePoint p = tree_price(o, 501);
+                EXPECT_EQ(p.delta, o.payoff(100) > 0 ? o.sign() : 0) << strike;
+                EXPECT_EQ(p.gamma, 0) << strike;
+                EXPECT_EQ(p.theta, 0) << strike;
+            }
+}
+// Between "random" and "certain" the nodes come so close that rounding rules.
+TEST(Tree, DeltaStaysRightOnTheWayToCertainty) {
+    for (const auto type : {OptionType::Put, OptionType::Call})
+        for (double deviations = -30; deviations <= 30; deviations += 0.25) {
+            OptionSpec o{type, ExerciseStyle::European, 100, 100, 0.03, 0.08, 0.02, 0.5};
+            o.strike = 100 * std::exp((o.rate - o.dividend) * o.years +
+                                      deviations * o.vol * std::sqrt(o.years));
+            EXPECT_NEAR(tree_price(o, 501).delta, bs_delta(o), 0.005) << deviations;
+        }
+}
+
 TEST(Tree, CrrRefusesTooFewStepsInsteadOfBadChances) {
     const OptionSpec o{OptionType::Put, ExerciseStyle::European, 100, 100, 0.1, 0, 0.01, 1};
     EXPECT_THROW(tree_price(o, 50, TreeKind::Crr), PricerError);

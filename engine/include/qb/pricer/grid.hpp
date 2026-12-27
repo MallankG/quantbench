@@ -250,4 +250,11 @@ inline RefinedPrice refined_grid_price(const OptionSpec& o, GridSize fine) {
     return {f + (f - c) / 3, std::abs(f - c) / 3};
 }
 
+// Interest minus dividend moves the stock many deviations: 1% volatility and 30%
+// interest, for example. The grid stands still while the corner in the payoff drifts
+// across it, and smears it. The tree moves along, so it is the better choice there.
+inline bool drift_rules(const OptionSpec& o) noexcept {
+    return std::abs(o.rate - o.dividend) * o.years > 8 * o.vol * std::sqrt(o.years);
+}
+
 }  // namespace qb

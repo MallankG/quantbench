@@ -59,6 +59,18 @@ TEST(MonteCarlo, ErrorRangeIsHonestWithoutTheControl) {
     expect_honest_error(bs_price(kCall),
                         [](auto seed) { return mc_european(kCall, 4'000, seed, false); });
 }
+// At 300% volatility for a year nearly all of a stock's average value sits in paths that
+// are almost never drawn.
+TEST(MonteCarlo, ErrorRangeIsHonestWhenTheStockIsWild) {
+    for (const auto type : {OptionType::Put, OptionType::Call})
+        for (const double years : {1.0, 2.0}) {
+            OptionSpec o = kCall;
+            o.type = type;
+            o.vol = 3;
+            o.years = years;
+            expect_honest_error(bs_price(o), [&](auto s) { return mc_european(o, 20'000, s); });
+        }
+}
 TEST(MonteCarlo, GeometricAsianMatchesItsFormula) {
     for (const auto type : {OptionType::Put, OptionType::Call}) {
         OptionSpec o = kCall;
@@ -167,6 +179,15 @@ TEST(LongstaffSchwartz, DeltaAndVegaMatchTheGrid) {
     EXPECT_NEAR(p.delta, g.delta, 0.02);
     EXPECT_NEAR(p.vega, vega, 0.05 * vega);
 }
+TEST(LongstaffSchwartz, CallsAreAsCloseAsPuts) {
+    for (const double vol : {0.2, 0.6, 1.0, 2.0}) {
+        const OptionSpec o{OptionType::Call, ExerciseStyle::American, 100, 90, 0.05, 0.1, vol, 1};
+        const auto p = longstaff_schwartz(o, 50'000, 50, 1);
+        const PricePoint g = PriceGrid(o, {800, 400, 50}).at(o.spot);
+        EXPECT_NEAR(p.price, g.price, 0.005 * g.price + 4 * p.std_error) << vol;
+        EXPECT_NEAR(p.delta, g.delta, 0.02) << vol;
+    }
+}
 TEST(LongstaffSchwartz, UsesADeepOptionAtOnce) {
     OptionSpec o = kPaperPut;
     o.spot = 20;
@@ -178,6 +199,8 @@ TEST(LongstaffSchwartz, UsesADeepOptionAtOnce) {
 TEST(LongstaffSchwartz, WorthlessOptionIsWorthNothing) {
     OptionSpec o = kPaperPut;
     o.spot = 4'000;
-    EXPECT_EQ(longstaff_schwartz(o, 2'000, 50, 1).price, 0);
+    const auto p = longstaff_schwartz(o, 2'000, 50, 1);
+    EXPECT_EQ(p.price, 0);
+    EXPECT_EQ(p.delta, 0);
 }
 }  // namespace

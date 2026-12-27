@@ -101,7 +101,7 @@ TYPED_TEST(ModelRunner, AFlatWindowGivesProbabilities) {
 // The model and the answers that the Python side exported. PyTorch adds in another
 // order, so its last digits differ, but every decision must be the same.
 TYPED_TEST(ModelRunner, DecidesLikePyTorch) {
-    const auto folder = std::filesystem::path(__FILE__).parent_path() / "../../models";
+    const auto folder = std::filesystem::path(__FILE__).parent_path() / "../models";
     std::size_t files = 0;
     for (const auto& entry : std::filesystem::directory_iterator(folder)) {
         if (entry.path().extension() != ".qbv") continue;

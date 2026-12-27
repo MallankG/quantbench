@@ -29,7 +29,10 @@ struct Moments {  // Welford's method: mean and spread in one pass
         mean += d / static_cast<double>(n);
         m2 += d * (x - mean);
     }
-    double variance() const noexcept { return n > 1 ? m2 / static_cast<double>(n - 1) : 0; }
+    // Rounding can push m2 a hair below zero when all values are the same.
+    double variance() const noexcept {
+        return n > 1 ? std::fmax(m2, 0.0) / static_cast<double>(n - 1) : 0;
+    }
     double sd() const noexcept { return std::sqrt(variance()); }
     double half95() const {
         return n > 1 ? t95(n) * sd() / std::sqrt(static_cast<double>(n)) : INFINITY;

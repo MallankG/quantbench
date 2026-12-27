@@ -18,6 +18,7 @@ To add an address, write `add_..._routes(Api&)` in one header and call it in `qb
 | Threads | 8 for visitors, up to 4 for one question | One question at a time gets the extra threads; the others run on their own thread. So load never multiplies |
 | One question | 2 seconds, 50 million rows, 100,000 cells (groups times functions) | The rows are known from the block statistics before anything is read. The cells are counted while they are made: one quote that lasts for hours can make millions of them |
 | Address and headers | 8 KB a line, 100 lines | Without a limit, one visitor who never stops sending fills the memory. cpp-httplib has this from 0.23 on; we use 0.24 |
+| Pricer, backtester, labs | 2 at work, 2 waiting up to 8 seconds, the rest hear "busy" (503) | Each one waiting holds a thread. The quick addresses must stay reachable |
 | Connection | One request | An idle visitor would block one of 8 threads. And the rest of a refused body can never be read as the next request |
 
 ## Why
