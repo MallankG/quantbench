@@ -23,7 +23,7 @@ export default function Home() {
         Store the market. Replay the day.<br className="max-lg:hidden" /> Price the options.
       </h1>
       <p className="mt-6 max-w-[64ch] text-lg text-muted-foreground">
-        QuantBench is a workbench for trading ideas, written in C++. It keeps every event of a trading day, lets a strategy trade that day again to see how it would have done, and works out what <Term word="option">options</Term> are worth. Each part is checked against published numbers.
+        QuantBench is a workbench for trading ideas, written in C++. It keeps every event of a trading day, lets a strategy trade that day again to see how it would have done, and works out what <Term word="option">options</Term> are worth. Where somebody published a number for the same test, it stands next to ours.
       </p>
 
       <section aria-labelledby="map-title" className="mt-12 md:mt-16">

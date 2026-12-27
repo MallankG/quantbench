@@ -22,7 +22,7 @@ The made-up days are Nasdaq messages, so they run through the real parser, datab
 
 ## The rule, fixed before the first run
 
-"Helps" means: the average improvement is above zero on the explore days and on the check days, and the chance that the check result is real is at least 95% after counting the tries. A plain grid search follows this rule without any AI ([baseline.py](../../python/research/baseline.py)). It is what an assistant has to be compared with.
+"Helps" means: the average improvement is above zero on the explore days and on the check days, and the deflated Sharpe score of the check result is at least 95%: pure luck, with as many tries, would do worse at least 95 times in 100. A plain grid search follows this rule without any AI ([baseline.py](../../python/research/baseline.py)). It is what an assistant has to be compared with.
 
 ## Is the planted truth really the truth?
 

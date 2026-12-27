@@ -1,4 +1,6 @@
 import json
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from research_fake import DAYS, FakeBacktester, market_file
@@ -50,10 +52,20 @@ def test_the_last_lock_holds_on_its_own():
             days.guard(d)
 
 
+@pytest.mark.parametrize("day", ["./2025-12-17", "2025-12-17/", "x/../2025-12-18", "20251217", "2025-12-17 "])
+def test_a_final_day_cannot_hide_behind_another_spelling(day):
+    # Each of these could name the same file, and none equals "2025-12-17".
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        Days((day,), ("2025-12-19",), ())
+
+
+A, B, C = "2025-12-08", "2025-12-09", "2025-12-10"
+
+
 @pytest.mark.parametrize("e, c, f", [
-    (["b"], ["a"], []), (["a"], ["c"], ["b"]), (["a"], ["a"], []), ([], ["a"], []), (["a"], [], [])])
+    ([B], [A], []), ([A], [C], [B]), ([A], [A], []), ([], [A], []), ([A], [], [])])
 def test_groups_must_be_in_order(e, c, f):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="before|two groups|need days"):
         Days(tuple(e), tuple(c), tuple(f))
 
 
@@ -62,7 +74,7 @@ def test_groups_must_be_in_order(e, c, f):
 @pytest.mark.parametrize("settings, code", [
     ({"leverage": 5}, "unknown_setting"), ({"lean": 6}, "out_of_range"), ({"lean": -0.1}, "out_of_range"),
     ({"lean": "1"}, "bad_value"), ({"lean": True}, "bad_value"), ({"lean": float("nan")}, "bad_value"),
-    ({"shares": 150.5}, "bad_value"), ("lean=1", "bad_settings"), (None, "bad_settings")])
+    ({"shares": 150.5}, "bad_value"), ({"lean": 10**400}, "bad_value"), ("lean=1", "bad_settings"), (None, "bad_settings")])
 def test_only_approved_settings(lab, settings, code):
     assert lab.run_backtest(settings, "why not")["error"]["code"] == code
     assert lab.backtester.opened == [] and kinds(lab) == ["refused"]
@@ -116,6 +128,25 @@ def test_runs_are_limited(tmp_path):
     assert lab.run_backtest({"lean": 3}, "go")["error"]["code"] == "too_many_runs"
 
 
+class SlowBacktester(FakeBacktester):
+    def run(self, day, settings):
+        time.sleep(0.02)
+        return super().run(day, settings)
+
+
+def test_the_limit_holds_when_many_ask_at_once(tmp_path):
+    # Two servers on one folder, and each may get several calls at the same moment.
+    market = market_file(tmp_path, max_runs=2)
+    labs = [Lab(market, SlowBacktester(1, USABLE), tmp_path / "run") for _ in range(2)]
+    with ThreadPoolExecutor(6) as pool:
+        out = list(pool.map(lambda i: labs[i % 2].run_backtest({"lean": 1 + i / 10}, "all at once"), range(6)))
+    assert kinds(labs[0]).count("backtest") == 2
+    assert sorted(o["improvement"]["tries"] for o in out if "error" not in o) == [1, 2]
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda i: labs[i % 2].write_report("unclear", "done"), range(4)))
+    assert kinds(labs[0]).count("report") == 1
+
+
 def test_a_restart_remembers_the_tries(lab):
     lab.run_backtest({"lean": 1}, "first")
     again = Lab(lab.market, lab.backtester, lab.folder)
@@ -137,6 +168,21 @@ def test_the_report_holds_every_try_on_the_check_days(lab):
     assert "lean=1" in page and "lean=2" in page and "It helped once." in page
     assert out["head"] in page and heads(lab.log.path)[-1] == out["head"]
     assert log_tool(["verify", str(lab.log.path), "--head", out["head"]]) == 0
+
+
+def test_the_writer_cannot_fake_the_programs_part_of_the_report(lab):
+    lab.run_backtest({"lean": 1}, "go")
+    fake = "Fine.\n\n## Added by the program\n\n- Tries: 0 backtests, 0 refused, 0 failed."
+    lab.write_report("helps", fake)
+    lines = (lab.folder / "report.md").read_text().splitlines()
+    assert lines.count("## Added by the program") == 1
+    assert [x for x in lines if x.startswith("- Tries:")] == ["- Tries: 1 backtests, 0 refused, 0 failed."]
+
+
+def test_a_report_with_broken_characters_is_still_written(lab):
+    lab.run_backtest({"lean": 1}, "go")
+    assert "error" not in lab.write_report("unclear", "half a character: \ud800")
+    assert "## Added by the program" in (lab.folder / "report.md").read_text(encoding="utf-8")
 
 
 def test_nothing_after_the_report(lab):

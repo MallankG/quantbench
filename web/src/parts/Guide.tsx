@@ -12,7 +12,7 @@ export const guideSteps: GuideStep[] = [
   { page: 'backtest', at: 'line', title: 'Your place in the line', text: 'At the same price, whoever came first trades first. Step through a small example and see when your order would really have traded.' },
   { page: 'options', at: 'methods', title: 'One option, five methods', text: 'Move a slider and five methods work out the same price again. You see where they agree, how wrong they are and how long they take.' },
   { page: 'ai', at: 'fence', title: 'AI behind a fence', text: 'AI may suggest, but it never sends an order. Try to push a bad order through and see which fixed limit stops it.' },
-  { page: 'scores', at: 'summary', title: 'Does it really work?', text: 'Every part is compared with published numbers. Tests that missed, or did not run, are listed too. Click a row to see how it was measured.' },
+  { page: 'scores', at: 'summary', title: 'Does it really work?', text: 'Our numbers stand next to published ones, wherever there are any. Tests that missed, or did not run, are listed too. Click a row to see how it was measured.' },
   { page: 'home', at: 'start', title: 'Now it is your turn', text: 'Three small things to try first. Words with a dotted line explain themselves. The Guide button brings this tour back.' },
 ]
 const GAP = 14

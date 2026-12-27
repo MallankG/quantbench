@@ -20,6 +20,7 @@ An assistant that can run backtests will find something that looks good, because
 - **Days in three groups.** Explore days for looking around. Check days, which come later, to see if it still holds. Final days are closed. The real ones, 17 and 18 December 2025, are fixed in [days.py](../../python/research/days.py), so no settings file can open them. The check happens before any file is opened, and once more right before the engine is called.
 - **Every try is on the log,** also refusals and crashes, with settings, reason, data version, code version and result.
 - **The report gets its counts from the program.** The writer cannot leave out how many settings were tried.
+- **One request at a time.** Runs wait for each other, also when two servers share a folder, so asking ten times at once does not get past the limit of runs.
 - **After the report, nothing more runs.** No "one more try" once the answer is known.
 
 ### A log that shows edits

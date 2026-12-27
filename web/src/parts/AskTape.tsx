@@ -16,6 +16,8 @@ export function AskTape() {
   const [id, setId] = useState('')
   const questions = list.data ?? []
   const q = questions.find((x) => x.id === id) ?? questions[0]
+  // A recording answers one question only. Say so when another one is chosen.
+  const recorded = answer.from && answer.from !== 'live' ? questions.find((x) => JSON.stringify(x.plan) === JSON.stringify(answer.request?.body)) : undefined
   const run = (x: Question) => { setId(x.id); void ask({ path: '/query', body: x.plan }) }
   return (
     <Panel>
@@ -42,6 +44,7 @@ export function AskTape() {
             {q.note && <p className="mb-3 text-sm text-muted-foreground">{q.note}</p>}
             <PlanView plan={q.plan} />
             <h3 className="mt-6 mb-3 font-semibold">Answer</h3>
+            {recorded && recorded.id !== q.id && <p className="mb-3 font-medium text-miss">Careful with this recording. It answers another question: "{recorded.question}"</p>}
             {answer.data || answer.busy || answer.refused ? <Held answer={answer} empty="h-40"><AnswerView answer={answer.data!} /></Held> : <Button onClick={() => run(q)}><Play />Run this question</Button>}
           </div>
         )}

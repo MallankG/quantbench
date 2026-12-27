@@ -79,6 +79,35 @@ describe('when the server does not answer', () => {
     expect(screen.queryByText('Live answer')).toBeNull()
     expect(screen.getAllByText(/The server does not answer right now/).length).toBeGreaterThan(0)
   }, 20_000)
+
+  async function openWithoutServer(page: string) {
+    serve(false)
+    const client = await import('@/api/client')
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    await open(page)
+    await vi.advanceTimersByTimeAsync(client.LONGEST_WAIT_MS + 3000)
+    await waitFor(() => expect(screen.getAllByText('Recorded example').length).toBeGreaterThan(0), { timeout: 5000 })
+    vi.useRealTimers()
+  }
+  it('keeps the name of the recorded stock on the recorded prices', async () => {
+    await openWithoutServer('database')
+    fireEvent.change(screen.getAllByLabelText('Stock')[0], { target: { value: 'BOLT' } })
+    await act(() => new Promise((f) => setTimeout(f, 600)))
+    expect(screen.getAllByText('ACME, price through the day').length).toBeGreaterThan(0)
+    expect(screen.queryByText('BOLT, price through the day')).toBeNull()
+  }, 20_000)
+  it('explains the recorded option, not the settings next to it', async () => {
+    await openWithoutServer('options')
+    expect(await screen.findByText('−0.698', undefined, { timeout: 5000 })).toBeTruthy() // delta of the recorded American put
+    fireEvent.click(screen.getByRole('radio', { name: 'Last day' }))
+    await act(() => new Promise((f) => setTimeout(f, 600)))
+    expect(screen.getByText('−0.698')).toBeTruthy()
+  }, 20_000)
+  it('says which question a recorded answer belongs to', async () => {
+    await openWithoutServer('ai')
+    fireEvent.click(screen.getByRole('button', { name: /What did BOLT do/ }))
+    expect(await screen.findByText(/It answers another question: "In which minute was the ACME spread the widest\?"/)).toBeTruthy()
+  }, 20_000)
 })
 
 describe('the guide', () => {
@@ -114,7 +143,55 @@ describe('the guide', () => {
   })
 })
 
+it('opens the guide by itself on the home page only: a link to another page must lead there', async () => {
+  await open('scores', true)
+  expect(screen.queryByRole('dialog', { name: 'Guide' })).toBeNull()
+  expect(location.hash).toBe('#/scores')
+})
+
 describe('trying things', () => {
+  it('shows the hedging numbers in percent of the option price, as the server sends them', async () => {
+    await open('options')
+    await screen.findByText(/Risk that is left/, undefined, { timeout: 5000 })
+    const table = screen.getAllByRole('table', { hidden: true }).find((t) => /Rebalances/.test(t.textContent!) && /Expected/.test(t.textContent!))!
+    expect(table.textContent).toMatch(/%/)
+    expect(table.textContent).not.toMatch(/\$/)
+  }, 15_000)
+  it('hedges on the made-up day too', async () => {
+    await open('options')
+    fireEvent.click(await screen.findByRole('radio', { name: 'From the made-up day' }))
+    const asked = () => calls.filter((c) => c.path === '/api/hedge').at(-1)?.body
+    await waitFor(() => expect(asked()).toMatchObject({ source: 'tape' }), { timeout: 5000 })
+    await act(() => new Promise((f) => setTimeout(f, 300)))
+    expect(screen.queryByRole('alert')?.textContent).toBeUndefined()
+    expect(asked()).toMatchObject({ day: '2026-01-05', symbol: 'ACME' })
+  }, 15_000)
+  it('lets a condition be typed digit by digit', async () => {
+    await open('database')
+    fireEvent.click(await screen.findByRole('button', { name: 'A condition' }))
+    const box = screen.getByRole('spinbutton', { name: 'Value' }) as HTMLInputElement
+    for (const typed of ['0', '0.0', '0.05']) {
+      fireEvent.change(box, { target: { value: typed } })
+      expect(box.value).toBe(typed)
+    }
+  }, 15_000)
+  it('never mixes delays of an old setting into the new picture', async () => {
+    await open('backtest')
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Run the day' })).toHaveProperty('disabled', false))
+    const real = fetch
+    vi.stubGlobal('fetch', vi.fn(async (url: string, o: RequestInit) => { await new Promise((f) => setTimeout(f, 60)); return real(url, o) }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compare five delays' }))
+    await waitFor(() => expect(screen.getByText('100 µs', { selector: 'dt' })).toBeTruthy())
+    fireEvent.click(screen.getAllByRole('radio', { name: 'Strict' })[0])
+    await act(() => new Promise((f) => setTimeout(f, 500)))
+    expect(screen.queryByText('50 ms', { selector: 'dt' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Compare five delays' })).toHaveProperty('disabled', false)
+  }, 15_000)
+  it('names both ends of the time range for screen readers', async () => {
+    await open('database')
+    expect(screen.getByRole('slider', { name: 'From' }).getAttribute('aria-valuetext')).toBe('10:30')
+    expect(screen.getByRole('slider', { name: 'Until' }).getAttribute('aria-valuetext')).toBe('11:45')
+  })
   it('follows one message through the system', async () => {
     await open('')
     fireEvent.click(screen.getByRole('button', { name: 'Follow one message' }))

@@ -97,10 +97,10 @@ export function QueryBuilder({ market, times }: { market: Market; times: string[
           {draft.filter ? (
             <fieldset className="col-span-2">
               <legend className="mb-1.5 text-sm font-medium">Only rows where</legend>
-              <div className="flex gap-2">
-                <SelectField hidden className="flex-[2]" label="Column" value={draft.filter.col} choices={numbers.map((c) => ({ value: c.name, name: c.name }))} onChange={(col) => change({ filter: { ...draft.filter!, col } })} />
+              <div className="flex flex-wrap gap-2">
+                <SelectField hidden className="flex-[2] max-sm:basis-full" label="Column" value={draft.filter.col} choices={numbers.map((c) => ({ value: c.name, name: c.name }))} onChange={(col) => change({ filter: { ...draft.filter!, col } })} />
                 <SelectField hidden className="flex-1" label="Comparison" value={draft.filter.op} choices={(['>', '>=', '<', '<=', '='] as const).map((o) => ({ value: o, name: o }))} onChange={(op) => change({ filter: { ...draft.filter!, op } })} />
-                <input type="number" aria-label="Value" step="any" value={String(draft.filter.value)} onChange={(e) => change({ filter: { ...draft.filter!, value: Number(e.target.value) } })}
+                <input type="number" aria-label="Value" step="any" value={draft.filter.value as number /* as text, React would undo "0." while it is typed */} onChange={(e) => change({ filter: { ...draft.filter!, value: Number(e.target.value) } })}
                   className="num h-9 w-24 min-w-0 rounded-md border border-input bg-card px-3 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-sm:h-11 max-sm:text-base" />
                 <Button variant="ghost" size="icon" className="max-sm:size-11" aria-label="Remove the condition" onClick={() => change({ filter: null })}><X /></Button>
               </div>

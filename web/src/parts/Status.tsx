@@ -63,14 +63,17 @@ export function Source({ answer, children }: { answer: Answer<unknown>; children
 
 // Under a recorded answer: what it answers, since it ignores the settings above.
 export function RecordedNote({ answer }: { answer: Answer<unknown> }) {
+  const { phase } = useServer()
   if (!answer.from || answer.from === 'live') return null
+  // It can be awake and still have no place for this question.
+  const why = phase === 'live' ? 'The server had no answer to this right now.' : 'The server does not answer right now.'
   return (
     <p className="mb-5 flex gap-2.5 rounded-md border border-miss/40 bg-well px-4 py-3 text-sm">
       <History className="mt-0.5 size-4 shrink-0 text-miss" />
       <span>
         {answer.from === 'sample'
-          ? 'The server does not answer right now. These numbers only show what an answer looks like. They were not worked out by the engine.'
-          : 'The server does not answer right now. This is an answer it gave earlier. It does not follow the settings that you change here.'}
+          ? `${why} These numbers only show what an answer looks like. They were not worked out by the engine.`
+          : `${why} This is an answer it gave earlier. It does not follow the settings that you change here.`}
       </span>
     </p>
   )

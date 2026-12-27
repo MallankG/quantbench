@@ -189,7 +189,7 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
 
 export default function ScoresPage() {
   return (
-    <Page title="Scores" lead={<>Every number that QuantBench claims, next to the number that somebody else published. Click a test to see the machine, the data, the settings and the source. A test that missed its target stays here, with the reason.</>}>
+    <Page title="Scores" lead={<>Every number that QuantBench claims, next to the number that somebody else published, if there is one. Click a test to see the machine, the data, the settings and the source. A test that missed its target stays here, with the reason.</>}>
       <Scores all={results} charts={curves} />
     </Page>
   )

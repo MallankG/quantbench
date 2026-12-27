@@ -20,7 +20,7 @@ export default function AboutPage() {
         <div className="grid max-w-[70ch] gap-4 text-[17px]">
           <p>Trading firms run two kinds of software. One kind reacts to a single market event as fast as possible. The other kind looks back at millions of them and asks: what would have worked, and what is this worth? The two need opposite designs.</p>
           <p>The first kind is {out(SISTER, 'LatencyEngine')}, a small stock exchange. QuantBench is the second kind. It takes the events that such an exchange sends out, stores them, and builds the tools of a research desk on top: a database, a backtester, an options pricer and careful AI helpers.</p>
-          <p>It is easy to write such tools and hard to know that they are right. So every part is compared with a paper or a well-known tool, and the {anchor('scores', '', 'scores')} show all results, also the ones that missed.</p>
+          <p>It is easy to write such tools and hard to know that they are right. So the parts are compared with papers and well-known tools wherever that is possible, and the {anchor('scores', '', 'scores')} show all results, also the ones that missed.</p>
         </div>
       </Section>
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section id="data" title="The data" text={<>The live part uses a made-up market with invented companies. LatencyEngine creates it, in the same format that Nasdaq uses. The scores marked "own data" come from real Nasdaq days in December 2025. Nasdaq offers these files as samples, but no terms were found that allow publishing them again. So neither the files nor any rows from them are on this site or in the repository. Only summary numbers are.</>} />
+      <Section id="data" title="The data" text={<>The live part uses a made-up market with invented companies. LatencyEngine creates it, in the same format that Nasdaq uses. The scores about markets come from real Nasdaq days in December 2025, except where a row says "made-up". Click a row to see its data. Nasdaq offers these files as samples, but no terms were found that allow publishing them again. So neither the files nor any rows from them are on this site or in the repository. Only summary numbers are.</>} />
 
       <Section title="What it cannot do">
         <ul className="grid max-w-[70ch] list-disc gap-2.5 pl-5">

@@ -17,7 +17,7 @@ const views: Record<PageId, ReturnType<typeof lazy>> = {
 
 export function App() {
   const { page, section } = usePlace()
-  const [guiding, setGuiding] = useState(() => recall('guide') !== 'seen')
+  const [guiding, setGuiding] = useState(() => page === 'home' && !section && recall('guide') !== 'seen') // a link to another page must lead there
   const main = useRef<HTMLElement>(null)
   const before = useRef(page)
   const guide = useRef(guiding)

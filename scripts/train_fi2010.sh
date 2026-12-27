@@ -19,4 +19,4 @@ for part in Train_Dst_NoAuction_ZScore_CF_7 Test_Dst_NoAuction_ZScore_CF_{7,8,9}
 done
 "$python" -m qb_models.fi2010 --data "$data" --out "$out" --threads "${THREADS:-3}" "${runs[@]}"
 "$python" -m qb_models.fi2010_results --data "$data" --out "$out"
-"$python" -m qb_models.export --run "$out/mlplob-small-h10" --data "$data" --out models
+"$python" -m qb_models.export --run "$out/mlplob-small-h10" --data "$data" --out engine/models

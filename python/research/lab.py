@@ -1,6 +1,9 @@
 """The rules around the backtester: approved settings, allowed days, every try on the log."""
 from __future__ import annotations
 
+import contextlib
+import fcntl
+import functools
 import json
 import math
 import os
@@ -41,6 +44,8 @@ class Setting:
     whole: bool = False  # only whole numbers
 
     def check(self, name: str, value: object) -> float:
+        if isinstance(value, int) and abs(value) > 10**15:  # may be too large for a float, or to print
+            raise Refused("bad_value", f"{name} is far too large.")
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise Refused("bad_value", f"{name} must be a number.")
         if not self.low <= value <= self.high:
@@ -87,6 +92,18 @@ def code_version() -> str:
     return commit + ("+changes" if changed else "")
 
 
+def one_at_a_time(tool):
+    """Makes requests wait for each other, also across servers that share the folder. Otherwise
+    ten calls at once would all see a log with room for one more run, and none of the others."""
+    @functools.wraps(tool)
+    def wait_and_run(self, *args):
+        self.folder.mkdir(parents=True, exist_ok=True)
+        with contextlib.closing(open(self.folder / "lab.lock", "w")) as f:
+            fcntl.flock(f, fcntl.LOCK_EX)  # let go when the file closes
+            return tool(self, *args)
+    return wait_and_run
+
+
 class Lab:
     def __init__(self, market: Market, backtester: Backtester, folder: str | os.PathLike):
         self.market, self.backtester = market, backtester
@@ -120,6 +137,7 @@ class Lab:
                                 "deflated Sharpe ratio: it goes down as you try more settings.",
         }
 
+    @one_at_a_time
     def run_backtest(self, settings: object, hypothesis: object) -> dict:
         """Runs one try. Whatever happens, one line is added to the log."""
         asked = {"settings": _loggable(settings), "hypothesis": _loggable(hypothesis)}
@@ -146,6 +164,7 @@ class Lab:
         return {"entries": [{k: v for k, v in e.items() if k not in hidden} for e in entries],
                 "count": _counts(entries), "head": head}
 
+    @one_at_a_time
     def write_report(self, verdict: object, text: object) -> dict:
         """The end of the study. The counts are added by this program, not by the writer."""
         entries, _ = self.log.read()
@@ -165,7 +184,8 @@ class Lab:
         entry = self._add("report", verdict=verdict, text=text, facts=facts)
         _, head = self.log.read()
         path = self.folder / "report.md"
-        path.write_text(_page(self.market, verdict, text, facts, self.versions, entry, head))
+        path.write_text(_page(self.market, verdict, text, facts, self.versions, entry, head),
+                        encoding="utf-8", errors="replace")
         return {"saved": path.name, "verdict": verdict, **facts, "head": head}
 
     # --- behind the scenes ---
@@ -232,8 +252,11 @@ def _loggable(value: object) -> object:
     """What was asked, short enough to log, whatever it was."""
     try:
         text = json.dumps(value, allow_nan=False)
-    except (TypeError, ValueError):
-        return repr(value)[:1_000]
+    except (TypeError, ValueError, RecursionError):
+        try:
+            return repr(value)[:1_000]
+        except (ValueError, RecursionError):  # a number with thousands of digits, or lists in lists in lists
+            return f"a {type(value).__name__} that cannot be printed"
     return value if len(text) <= 2_000 else text[:1_000]
 
 
@@ -259,7 +282,9 @@ def _page(m: Market, verdict: str, text: str, facts: dict, versions: dict, entry
     c = facts["tries"]
     lines = [
         f"# Report: {m.name}", "", f"**Verdict: {verdict.replace('_', ' ')}**", "",
-        f"Idea: {m.idea}", "", text.strip(), "",
+        f"Idea: {m.idea}", "",
+        # As a quote, so that the writer cannot copy the program's part below.
+        *(f"> {line}" for line in text.strip().splitlines()), "",
         "## Added by the program", "",
         f"- Tries: {c['backtest']} backtests, {c['refused']} refused, {c['failed']} failed.",
         f"- Data {versions['data']}, code {versions['code']}, engine {versions['engine']}.",
@@ -271,6 +296,8 @@ def _page(m: Market, verdict: str, text: str, facts: dict, versions: dict, entry
         i = t["improvement"]
         settings = ", ".join(f"{k}={v:g}" for k, v in t["settings"].items())
         lines.append(f"  - Line {t['try']} ({settings}): improvement {i['mean']:.4g} dollars a minute, "
-                     f"{100 * i['chance_above_zero_after_tries']:.1f}% chance that it is real "
-                     f"after {i['tries']} settings tried.")
+                     f"deflated Sharpe score {100 * i['chance_above_zero_after_tries']:.1f}%, "
+                     f"{i['tries']} settings tried.")
+    lines += ["", "The deflated Sharpe score says how often pure luck, with as many settings tried, would "
+                  "look worse than this. It is not the chance that the idea is good."]
     return "\n".join(lines) + "\n"

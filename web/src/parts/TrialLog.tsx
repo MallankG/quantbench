@@ -18,14 +18,14 @@ const title = (t: Trial) => t.hypothesis ?? t.text ?? t.error?.message ?? ''
 export function TrialLog() {
   const [changed, setChanged] = useState(false)
   const [n, setN] = useState(1)
-  const [broken, setBroken] = useState<number | null>(null)
+  const [broken, setBroken] = useState<number | null | undefined>(undefined) // undefined: not checked yet
   // Someone polishes the first bad result. The next line then no longer fits.
   const victim = useMemo(() => recording.lines.findIndex((l) => ((JSON.parse(l) as Trial).result?.improvement.mean ?? 0) < 0), [])
   const lines = useMemo(() => recording.lines.map((l, i) => (changed && i === victim ? flatter(l) : l)), [changed, victim])
   const trials = useMemo(() => lines.map((l) => JSON.parse(l) as Trial), [lines])
   useEffect(() => {
     let current = true
-    void firstBreak(lines).then((b) => { if (current) setBroken(b) })
+    void firstBreak(lines).then((b) => { if (current) setBroken(b) }, () => undefined)
     return () => { current = false }
   }, [lines])
   const t = trials.find((x) => x.n === n) ?? trials[0]
@@ -42,7 +42,7 @@ export function TrialLog() {
           {trials.map((x) => {
             const { icon: Icon, name } = kinds[x.kind]
             const gain = x.result?.improvement.mean
-            const off = broken !== null && x.n >= broken
+            const off = typeof broken === 'number' && x.n >= broken
             return (
               <li key={x.n} className="border-b last:border-0">
                 <button type="button" aria-pressed={x.n === t.n} onClick={() => setN(x.n)}
@@ -67,7 +67,7 @@ export function TrialLog() {
             <>
               <h5 className="mt-5 mb-2 text-sm font-semibold">Better or worse than the normal settings, day by day</h5>
               <Bars label="Improvement for each day" bars={t.result!.by_day.map((d) => ({ key: d.day, name: <span className="num whitespace-nowrap">{d.day}</span>, value: d.improvement, text: signed(d.improvement) }))} />
-              {score.mean === 0 ? <p className="mt-4 text-sm">These are the normal settings. All other tries are compared with them.</p> : <p className="mt-4 text-sm"><strong className="font-semibold">{percent(score.chance_above_zero_after_tries, 1)}</strong> chance that this is real, after {score.tries} {score.tries === 1 ? 'setting' : 'settings'} tried. Without counting the tries it would say {percent(score.chance_above_zero, 1)}. This is the deflated <Term word="sharpe">Sharpe ratio</Term>.</p>}
+              {score.mean === 0 ? <p className="mt-4 text-sm">These are the normal settings. All other tries are compared with them.</p> : <p className="mt-4 text-sm"><strong className="font-semibold">{percent(score.chance_above_zero_after_tries, 1)}</strong> is the score, after {score.tries} {score.tries === 1 ? 'setting' : 'settings'} tried: pure luck would look worse than this that often. It is not the chance that the idea is good. Without counting the tries it would say {percent(score.chance_above_zero, 1)}. This is the deflated <Term word="sharpe">Sharpe ratio</Term>.</p>}
             </>
           )}
           <p className="num mt-5 border-t pt-3 text-xs break-all text-muted-foreground">Fingerprint of the line before: <span className="font-mono">{t.previous.slice(0, 24)}</span></p>
@@ -75,7 +75,7 @@ export function TrialLog() {
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-md bg-well px-4 py-3 text-sm">
         <p className="flex min-w-0 flex-1 basis-72 gap-2.5" role="status">
-          {broken === null ? <><Link2 className="mt-0.5 size-4 shrink-0 text-good" /><span><strong className="font-semibold">The chain holds.</strong> Your browser has just checked the fingerprint of all {lines.length} lines.</span></>
+          {broken === undefined ? 'Checking the chain in your browser.' : broken === null ? <><Link2 className="mt-0.5 size-4 shrink-0 text-good" /><span><strong className="font-semibold">The chain holds.</strong> Your browser has just checked the fingerprint of all {lines.length} lines.</span></>
             : <><Link2Off className="mt-0.5 size-4 shrink-0 text-miss" /><span><strong className="font-semibold">The chain breaks at line {broken}.</strong> Line {victim + 1} was changed after it was written, and that shows.</span></>}
         </p>
         {victim >= 0 && <Button variant="outline" size="sm" className="max-sm:h-10" onClick={() => { setChanged(!changed); setN(victim + 1) }}>{changed ? 'Put it back' : 'Try to polish a bad result'}</Button>}

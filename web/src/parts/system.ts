@@ -50,7 +50,7 @@ export const parts: Record<PartId, Part> = {
   },
   options: {
     name: 'Options pricer', tag: 'five methods', icon: Sigma,
-    simple: 'Works out what an option is worth, in five different ways. When five methods agree, you can trust the number. It also says how much stock you need to hold to be safe.',
+    simple: 'Works out what an option is worth, in five different ways. When they agree, the sums are right. The model behind them can still be wrong. It also says how much stock cancels out small moves of the option.',
     engineer: 'Black-Scholes, binomial tree, finite differences, Monte Carlo and Longstaff-Schwartz, with Greeks by automatic differentiation and implied volatility by Newton with bisection as a fallback.',
     goesIn: 'Stock price, strike, time, volatility.', comesOut: 'A price, its error, and the hedge size.',
     link: { page: 'options', text: 'Price an option' },

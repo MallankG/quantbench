@@ -94,7 +94,7 @@ function Implied({ inputs, fair }: { inputs: OptionInputs; fair: number }) {
         {answer.data && (
           <div className="grid gap-x-10 gap-y-6 md:grid-cols-[1fr_1.4fr]">
             <div>
-              <p className="text-sm text-muted-foreground">So the market expects a volatility of</p>
+              <p className="text-sm text-muted-foreground">This price fits a volatility of</p>
               <p className="mt-1 text-5xl font-semibold tracking-tight">{percent(answer.data.vol, 2)}</p>
               <p className="mt-4 text-[15px] text-muted-foreground">Newton's method follows the slope of the price and is there after a few guesses. When the slope is too flat to trust, the engine halves the range that is left. That is slower but cannot get lost.</p>
             </div>
@@ -104,7 +104,7 @@ function Implied({ inputs, fair }: { inputs: OptionInputs; fair: number }) {
                 {steps.map((s, i) => (
                   <TableRow key={i} className="num">
                     <TableCell>{i + 1}</TableCell><TableCell className="text-right font-semibold">{percent(s.vol, 3)}</TableCell><TableCell className="text-right max-sm:hidden">{dollars(s.price, 5)}</TableCell>
-                    <TableCell className="text-right">{dollars(Math.abs(s.price - (answer.from === 'live' ? market : steps[steps.length - 1].price)), 5)}</TableCell>
+                    <TableCell className="text-right">{dollars(Math.abs(s.price - (answer.request!.body as { price: number }).price), 5)}</TableCell>
                     <TableCell className="text-muted-foreground">{s.step === 'bisect' ? 'halving' : s.step === 'start' ? 'first guess' : 'slope'}</TableCell>
                   </TableRow>
                 ))}
@@ -156,7 +156,7 @@ export default function OptionsPage() {
         </div>
       </Section>
       <Section title="What if something changes?" text={<>Prices never stand still, so traders watch four numbers. They are called the <Term word="greeks">Greeks</Term>.</>}>
-        <Held answer={answer} quiet empty="h-40">{answer.data && <Greeks data={answer.data} inputs={o} />}</Held>
+        <Held answer={answer} quiet empty="h-40">{answer.data && <Greeks data={answer.data} inputs={answer.request!.body as OptionInputs} />}</Held>
       </Section>
       <Section id="vol" title="Turn it around" text={<>In the market the price is known, and the volatility is not. Which volatility makes the model give exactly this price? That number is the <Term word="implied-vol">implied volatility</Term>.</>}>
         <Implied inputs={o} fair={fair} />
