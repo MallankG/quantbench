@@ -52,7 +52,7 @@ export function QueryBuilder({ market, times }: { market: Market; times: string[
   const columns = tables[draft.table].columns
   const numbers = columns.filter((c) => !c.group)
   const groups: Choice[] = [
-    { value: '', name: 'All in one' }, { value: 'bucket:1m', name: 'Per minute' }, { value: 'bucket:5m', name: 'Per 5 minutes' },
+    { value: '', name: 'All in one' }, { value: 'bucket:1m', name: 'Per minute' }, { value: 'bucket:5m', name: 'Per 5 min' },
     ...columns.filter((c) => c.group).map((c) => ({ value: c.name, name: `By ${c.name}` })),
   ]
   const fns = Object.keys(functions).filter((f) => (f === 'vwap' ? draft.table === 'trades' : f === 'twavg' ? draft.table === 'quotes' : true))
