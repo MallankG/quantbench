@@ -11,7 +11,7 @@ async function open(p, w = W, h = H) {
   f.errors = []; f.contentWindow.addEventListener('error', (e) => f.errors.push(e.message))
   f.contentWindow.addEventListener('securitypolicyviolation', (e) => f.errors.push('policy ' + e.blockedURI))
   f.d = f.contentDocument
-  await until(() => f.d.querySelector('h1') || f.d.querySelector('[role=dialog]'), 'title of ' + p)
+  await until(() => f.d.querySelector('h1') || f.d.querySelector('dialog[open]'), 'title of ' + p)
   await until(() => !f.d.body.textContent.includes('Waiting for the server'), 'server ' + p, 45000)
   await wait(700); return f
 }
@@ -48,13 +48,13 @@ async function guideSteps() { // one frame for each step of the guide, stopped a
 async function check(name, f) { try { const r = await f(); say(`ok    ${name}${r ? ' ' + r : ''}`) } catch (e) { say(`FAIL  ${name}: ${e.message}`) } document.querySelectorAll('iframe').forEach((x) => x.remove()) }
 async function fit() {
   for (const p of (q.get('p') ?? ',database,backtest,options,ai,scores,about,database/query,backtest/run,backtest/line').split(',')) await check(`${p || 'home'} fits ${W}`, async () => { set('seen', 'light'); const f = await open(p); const r = fits(f); if (r.page || r.wide.length || f.errors.length) throw Error(JSON.stringify([r, f.errors])); return JSON.stringify(r) })
-  say('DONE')
+  say('ALL FINISHED')
 }
 async function axe() {
   for (const t of ['light', 'dark']) for (const p of ['', 'database', 'backtest', 'options', 'ai', 'scores', 'about']) await check(`axe ${p || 'home'} ${t}`, async () => {
     set('seen', t); const f = await open(p); const s = f.d.createElement('script'); s.src = '/axe.min.js'; f.d.head.append(s); await new Promise((r) => { s.onload = r }); await wait(1200)
     const { violations: v } = await f.contentWindow.axe.run(f.d, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'], iframes: false }); if (v.length) throw Error(v.map((x) => x.id + ': ' + x.nodes.slice(0, 3).map((m) => m.html.slice(0, 140)).join(' | ')).join('\n')) })
-  say('DONE')
+  say('ALL FINISHED')
 }
 async function flows() {
   const go = async (p) => { set('seen', 'light'); return open(p) }
@@ -64,14 +64,14 @@ async function flows() {
       await until(() => { const b = f.d.querySelector('.guide-card').getBoundingClientRect(); return b.left >= 0 && b.top >= 0 && b.right <= W && b.bottom <= H }, 'card inside at ' + i, 8000)
       await until(() => f.d.querySelector('.guide-hole').getBoundingClientRect().width > 40, 'light at ' + i, 8000)
       await until(() => f.d.querySelector('.guide-card').contains(f.d.activeElement), 'focus at ' + i, 4000); f.d.activeElement.click() }
-    await until(() => !f.d.querySelector('[role=dialog]'), 'guide closed'); f = await open(''); await wait(600); if (f.d.querySelector('[role=dialog]')) throw Error('opened again')
-    btn(f, 'Guide').click(); await until(() => f.d.querySelector('[role=dialog]'), 'replay') })
-  await check('guide can be skipped', async () => { const f = await go(''); btn(f, 'Guide').click(); (await until(() => btn(f, 'Show me around'), 'w')).click(); (await until(() => btn(f, 'Skip'), 'skip')).click(); await until(() => !f.d.querySelector('[role=dialog]'), 'closed') })
+    await until(() => !f.d.querySelector('dialog[open]'), 'guide closed'); f = await open(''); await wait(600); if (f.d.querySelector('dialog[open]')) throw Error('opened again')
+    btn(f, 'Guide').click(); await until(() => f.d.querySelector('dialog[open]'), 'replay') })
+  await check('guide can be skipped', async () => { const f = await go(''); btn(f, 'Guide').click(); (await until(() => btn(f, 'Show me around'), 'w')).click(); (await until(() => btn(f, 'Skip'), 'skip')).click(); await until(() => !f.d.querySelector('dialog[open]'), 'closed') })
   await check('diagram moves and one message can be followed', async () => { const f = await go(''); const m = f.d.querySelector('#map animateMotion').parentElement, x = m.getBoundingClientRect(); await until(() => { const b = m.getBoundingClientRect(); return b.x !== x.x || b.y !== x.y }, 'moving'); btn(f, 'Follow one message').click(); await until(() => has(f, 'Stop 1 of 8'), 's1'); btn(f, 'Next stop').click(); await until(() => has(f, 'Stop 2 of 8'), 's2') })
   await check('a question gives an answer', async () => { const f = await go('database/query'); btn(f, 'Shares per minute').click(); await until(() => has(f, 'Rows read'), 'rows'); btn(f, 'Run').click(); await until(() => has(f, 'Time in the engine'), 'time'); await wait(800); return JSON.stringify(fits(f)) })
   await check('a backtest runs and shows its warning', async () => { const f = await go('backtest/run'); btn(f, 'Run the day').click(); await until(() => has(f, 'Profit after costs'), 'profit', 45000); if (!has(f, 'Not a promise and not advice.')) throw Error('no warning'); await wait(800); return JSON.stringify(fits(f)) })
   await check('slider keys change the price', async () => { const f = await go('options'); const t = () => f.d.body.textContent.match(/Best answer we have:.{0,20}/)[0], a = t(); const s = [...f.d.querySelectorAll('[role=slider],input[type=range]')].find((e) => /Strike/.test(e.getAttribute('aria-label') || f.d.getElementById(e.getAttribute('aria-labelledby'))?.textContent || '')); s.focus(); s.dispatchEvent(new f.contentWindow.KeyboardEvent('keydown', { key: 'PageUp', bubbles: true })); await until(() => t() !== a, 'new price') })
   await check('a tap explains a term', async () => { const f = await go('backtest'); btn(f, 'queue rule').click(); await until(() => has(f, 'Your place in the line. At the same price'), 'text') })
-  say('DONE')
+  say('ALL FINISHED')
 }
 ({ fit, flows, axe, guide: guideSteps })[q.get('do')]?.() ?? view()
