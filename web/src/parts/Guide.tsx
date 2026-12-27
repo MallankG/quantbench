@@ -6,7 +6,7 @@ import { goTo, type PageId } from '@/lib/pages'
 export interface GuideStep { page: PageId; at: string; title: string; text: string }
 export const guideSteps: GuideStep[] = [
   { page: 'home', at: '', title: 'New here? Take a two minute tour', text: 'QuantBench is a workbench for trading ideas. You need no knowledge of trading. Eight short stops show you what each part does. You can leave at any time.' },
-  { page: 'home', at: 'map', title: 'The whole system', text: 'Market events flow in on the left. The database keeps them, and everything else reads from it. Click any box to read what it does.' },
+  { page: 'home', at: 'map', title: 'The whole system', text: 'Market events flow in from the market feed. The database keeps them, and everything else reads from it. Click any box to read what it does.' },
   { page: 'home', at: 'status', title: 'Live or recorded?', text: 'Behind this page runs a C++ program. It sleeps when nobody visits and needs a moment to wake up. A label on every result says whether it is live.' },
   { page: 'database', at: 'builder', title: 'Ask the database', text: 'Choose from the menus and run your question. You see the answer, and also how much data was read and how much could be skipped.' },
   { page: 'backtest', at: 'line', title: 'Your place in the line', text: 'At the same price, whoever came first trades first. Step through a small example and see when your order would really have traded.' },
@@ -74,7 +74,7 @@ export function Guide({ onEnd }: { onEnd: () => void }) {
       h.top = `${spot?.top ?? innerHeight / 2}px`
       h.width = `${spot ? spot.right - spot.left : 0}px`
       h.height = `${spot ? spot.bottom - spot.top : 0}px`
-      h.opacity = spot ? '1' : '0.99'
+      h.outlineColor = spot ? '' : 'transparent'
       const c = card.current!
       const p = place(spot, c.offsetWidth, c.offsetHeight, vw, innerHeight)
       c.style.left = `${p.left}px`

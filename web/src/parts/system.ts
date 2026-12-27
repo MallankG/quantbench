@@ -29,7 +29,7 @@ export const parts: Record<PartId, Part> = {
   },
   database: {
     name: 'Tick database', tag: 'every event, packed', icon: Database,
-    simple: 'Keeps every single event of the day, squeezed into little space, and finds any of them quickly. Everything to the right of it reads from here.',
+    simple: 'Keeps every single event of the day, squeezed into little space, and finds any of them quickly. Every part after it reads from here.',
     engineer: 'Columnar files per day and stock, in blocks of 65,536 rows. Delta coding and SIMD bit-packing, min and max per block for skipping, a checksum per block, memory-mapped reads.',
     goesIn: 'Events, quotes and trades.', comesOut: 'Any part of the day, in order.',
     link: { page: 'database', text: 'Explore a day' },
