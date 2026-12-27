@@ -19,9 +19,15 @@ PIECE = 32 * 1024 * 1024
 
 
 def size_of(url: str) -> int:
-    out = subprocess.run(["curl", "-sfI", "-m", "60", url], check=True, capture_output=True, text=True).stdout
-    sizes = [int(l.split(":")[1]) for l in out.splitlines() if l.lower().startswith("content-length")]
-    return sizes[-1]
+    # One byte is enough to learn the size, and works where HEAD hangs.
+    for attempt in range(8):
+        out = subprocess.run(["curl", "-sf", "-m", "60", "-r", "0-0", "-D", "-", "-o", "/dev/null", url],
+                             capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            if line.lower().startswith("content-range"):
+                return int(line.rsplit("/", 1)[1])
+        time.sleep(2 * (attempt + 1))
+    raise SystemExit(f"cannot learn the size of {url}")
 
 
 def piece(url: str, start: int, end: int) -> bytes:
