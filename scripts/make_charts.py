@@ -69,22 +69,28 @@ def queue(d):
     }
 
 
+# Half of a 95% interval in standard errors, by the number of days that it was guessed from
+# (Student's t, the same numbers as in engine/include/qb/backtest/stats.hpp).
+T95 = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776, 6: 2.571, 7: 2.447, 8: 2.365}
+
+
 def hedging(d):
     # The files hold standard errors; a chart shows half of a 95% interval.
-    line = lambda rows, y, e=None: [[r["rebalances"], r[y]] + ([1.96 * r[e]] if e else []) for r in rows]
+    line = lambda rows, y, e=None, wide=1.96: [[r["rebalances"], r[y]] + ([round(wide * r[e], 6)] if e else []) for r in rows]
+    few_days = T95[len(d["tape_days"])]
     axes = {"x": {"label": "Trades to stay balanced", "log": True}, "y": {"label": "Error", "unit": "% of the option's price", "log": True}}
     yield {
-        "id": "hedging-error", "suite": "hedging", "title": "Four times the trades, half the error", **axes,
+        "id": "hedging-error", "suite": "hedging", "title": "The rule: four times the trades, half the error", **axes,
         "series": [
             {"name": "Simulated prices", "points": line(d["simulated"], "error", "error_se")},
             {"name": "The rule", "points": line(d["simulated"], "rule")},
-            {"name": "Real prices", "points": line(d["tape"], "error", "error_se")},
-            {"name": "Real prices, volatility known ahead", "points": line(d["tape_right_volatility"], "error", "error_se")},
+            {"name": "Real prices", "points": line(d["tape"], "error", "error_se", few_days)},
+            {"name": "Real prices, volatility known ahead", "points": line(d["tape_right_volatility"], "error", "error_se", few_days)},
         ],
         "note": "Nobody knows the volatility ahead: that line only explains the gap.",
     }
     yield {
-        "id": "hedging-cost", "suite": "hedging", "title": "With trading costs there is a best number of trades",
+        "id": "hedging-cost", "suite": "hedging", "title": "Trading costs take back part of what more trades gain",
         "x": axes["x"], "y": {"label": "Typical miss after costs", "unit": "% of the option's price", "log": True},
         "series": [{"name": "Without costs", "points": line(d["simulated"], "error")},
                    {"name": "With costs", "points": line(d["simulated_with_costs"], "total")}],
