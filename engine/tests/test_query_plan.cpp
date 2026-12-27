@@ -1,5 +1,8 @@
 // The way in from JSON: what is accepted, what is refused, and with which words.
 #include <gtest/gtest.h>
+#include <pthread.h>
+
+#include <functional>
 
 #include "qb/query/describe.hpp"
 #include "query_util.hpp"
@@ -95,7 +98,9 @@ TEST(QueryPlan, WrongTypesAndValuesAreRefused) {
               "bad_value");
     EXPECT_EQ(with("where", {{{"col", "symbol"}, {"op", "="}, {"value", "ACME"}}}), "bad_value");
     for (const char* bucket : {"bucket:", "bucket:0s", "bucket:1", "bucket:1d", "bucket:-1s",
-                               "bucket:25h", "bucket:1.5s", "bucket:99999999999s", "bucket:1s "})
+                               "bucket:25h", "bucket:1.5s", "bucket:99999999999s", "bucket:1s ",
+                               // hours whose nanoseconds are just past 2^64
+                               "bucket:5124096h"})
         EXPECT_EQ(with("group_by", {bucket}), "bad_value") << bucket;
     json j = good();
     j["select"].push_back(j["select"][0]);
@@ -131,6 +136,29 @@ TEST(QueryPlan, SizesHaveLimits) {
     EXPECT_THROW(parse_plan_text(std::string(60'000, '['), catalog()),
                  Refusal);  // deep, but no crash
     EXPECT_THROW(parse_plan_text("{\"table\": ", catalog()), Refusal);
+    // A list in a list in a list ..., where a name belongs. On a small stack, as threads can have.
+    const std::string deep = std::string(32'000, '[') + std::string(32'000, ']');
+    std::string code;
+    pthread_attr_t small;
+    pthread_attr_init(&small);
+    pthread_attr_setstacksize(&small, 1U << 20);
+    pthread_t thread;
+    const std::function<void()> ask = [&] {
+        try {
+            parse_plan_text(R"({"table": "events", "day": "2030-01-07", "symbol": "ACME",
+                "select": ["seq"], "where": [{"col": "type", "op": "=", "value": )" + deep + "}]}",
+                            catalog());
+        } catch (const Refusal& e) {
+            code = e.code;
+        }
+    };
+    ASSERT_EQ(pthread_create(&thread, &small, [](void* f) -> void* {
+        (*static_cast<const std::function<void()>*>(f))();
+        return nullptr;
+    }, const_cast<std::function<void()>*>(&ask)), 0);
+    pthread_join(thread, nullptr);
+    pthread_attr_destroy(&small);
+    EXPECT_EQ(code, "bad_value");
     // A long name from outside is cut short in the message.
     try {
         json k = good();

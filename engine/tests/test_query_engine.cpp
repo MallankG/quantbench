@@ -1,5 +1,6 @@
 // The fast engine against answers worked out by hand, and against the slow one.
 #include <gtest/gtest.h>
+#include <sys/resource.h>
 
 #include "qb/query/engine.hpp"
 #include "qb/query/reference.hpp"
@@ -222,6 +223,23 @@ TEST(QueryEngine, LimitsAreKept) {
     EXPECT_EQ(code({.max_cells = 100'000}), "too_many_groups");
     EXPECT_EQ(code({.max_rows_scanned = 3}), "too_much_work");
     EXPECT_EQ(code({}), "none");
+}
+
+// One quote can last for hours, so a single block can make millions of groups. They
+// must be refused while they are made, not after they have filled the memory.
+TEST(QueryEngine, TooManyGroupsNeverFillTheMemory) {
+    const auto db = small_db(100);  // all quotes in one block
+    const json plan{{"table", "quotes"},          {"day", "2030-01-07"},
+                    {"symbol", "ACME"},           {"to", "09:50"},
+                    {"group_by", {"bucket:1ms"}}, {"select", {{{"fn", "twavg"}, {"col", "mid"}}}}};
+    const auto peak = [] {  // in KB
+        rusage r{};
+        getrusage(RUSAGE_SELF, &r);
+        return r.ru_maxrss;
+    };
+    const long before = peak();
+    EXPECT_THROW(ask(db, plan, {.max_cells = 1'000}), Refusal);
+    EXPECT_LT(peak() - before, 40'000);
 }
 
 void expect_same(const Result& a, const Result& b, bool exact, const std::string& what) {

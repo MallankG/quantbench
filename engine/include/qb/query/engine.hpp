@@ -237,7 +237,7 @@ private:
             if (!always_matches(reader.bounds(*f->column.def), f->test)) tests.push_back(f);
         check_bounds(reader);
         const bool rows = plan_.rows();
-        if (!rows) s.groups.start(codes_, plan_.select.size(), out.groups);
+        if (!rows) s.groups.start(codes_, plan_.select.size(), options_.max_cells, out.groups);
         if (unit.carry != kNoRow) {
             reader.batch(unit.carry, 1);
             if (const auto keep = select(reader, s, 1, tests); keep.n > 0)
@@ -264,9 +264,7 @@ private:
             if (cells_.fetch_add(out.groups.tallies.size(), std::memory_order_relaxed) +
                     out.groups.tallies.size() >
                 options_.max_cells)
-                throw Refusal("too_many_groups",
-                              "This question makes too many groups. Use a wider bucket, or ask "
-                              "about less time.");
+                refuse_groups();
         } else if (plan_.order_by.empty()) {
             count_rows(u);
         } else {

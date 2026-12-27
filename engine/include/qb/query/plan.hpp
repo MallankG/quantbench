@@ -349,8 +349,12 @@ private:
             if (j.is_string())
                 for (const ChoiceName& n : d.choices)
                     if (n.name == j.get_ref<const std::string&>()) return n.value;
+            // Never dump() a list: it goes as deep into the stack as the list is nested.
             unknown("bad_value", "value of " + c.name(),
-                    j.is_string() ? text(j, "value") : j.dump(), ok);
+                    j.is_string()       ? text(j, "value")
+                    : j.is_structured() ? "[...]"
+                                        : j.dump(),
+                    ok);
         }
         if (d.kind == Kind::Time && j.is_string())
             return static_cast<std::int64_t>(time_of(text(j, "value"), c.name()));
@@ -468,7 +472,7 @@ private:
         if (error == std::errc{} && n > 0)
             for (const auto& [unit, ns] : units)
                 if (std::string_view(rest, static_cast<std::size_t>(end - rest)) == unit &&
-                    n * ns <= 24 * 3600 * kNanos)
+                    n <= 24 * 3600 * kNanos / ns)
                     return n * ns;
         bad("A bucket is a whole number and a unit, up to one day.",
             {"bucket:100ms", "bucket:1s", "bucket:1m", "bucket:1h"});

@@ -99,13 +99,20 @@ struct GroupList {
     std::vector<Tally> tallies;  // functions() for each key
 };
 
+[[noreturn]] inline void refuse_groups() {
+    throw Refusal("too_many_groups",
+                  "This question makes too many groups. Use a wider bucket, or ask about less time.");
+}
+
 // The groups that are open at one moment: all of one time bucket. Rows come in
 // time order, so when the bucket changes, the old groups are complete (for this
 // block) and move to the list. No hash table is needed.
 class OpenGroups {
 public:
-    void start(std::uint32_t codes, std::size_t functions, GroupList& out) {
-        functions_ = functions, out_ = &out;
+    // `most`: tallies that this block may put on its list. One quote can last for hours,
+    // so a single row can already make millions of groups.
+    void start(std::uint32_t codes, std::size_t functions, std::uint64_t most, GroupList& out) {
+        functions_ = functions, most_ = most, out_ = &out;
         used_.assign(codes, 0);
         tallies_.assign(codes * functions, Tally{});
         touched_.clear();
@@ -123,6 +130,7 @@ public:
     }
     Tally* tallies(std::uint32_t code) noexcept { return &tallies_[code * functions_]; }
     void close() {
+        if (out_->tallies.size() + touched_.size() * functions_ > most_) refuse_groups();
         std::sort(touched_.begin(), touched_.end());
         for (const std::uint32_t code : touched_) {
             Tally* t = tallies(code);
@@ -136,6 +144,7 @@ public:
 
 private:
     std::size_t functions_ = 0;
+    std::uint64_t most_ = 0;
     std::int64_t bucket_ = 0;
     std::vector<std::uint8_t> used_;
     std::vector<std::uint32_t> touched_;
