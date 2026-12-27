@@ -112,7 +112,7 @@ Prices: `error` and each Greek can be `null` where a method does not give it. Ve
 `/backtest`: `from`, `to` (default `"09:31"`, `"15:55"`) and `taker_fee_per_share` (for closing the position at the end) are optional. `params`: `quote_qty max_position half_spread skew_per_100 signal_move signal_half_life gamma sigma k`, money in dollars. The answer also holds `events` and `request` (as run).
 `/hedge`: all numbers in `points` are in percent of the option's price at the start (`unit` says so), because on the tape options of many sizes are mixed. `error` is the standard deviation of the profit before costs, `rule` is Derman and Kamal's value for it. For `tape`, `minutes` is the life of one option. The caller looks up `day` and `symbol` and passes the prices in.
 
-Errors use `{"error": {"code", "message"}}` with status 400, 404 or 413. The server is read-only, limits body size (64 KB), threads and work per request.
+Errors use `{"error": {"code", "message"}}` with status 400, 404, 405 or 413; 500 without details when it was our fault. To add addresses, write a function `add_..._routes(Api&)` in one header in `qb/server/` and call it in `apps/qb_server.cpp`. The server is read-only, limits body size (64 KB), threads and work per request.
 
 ## 5. Model file `.qbm` (`qb/model/`, written by `python/qb_models/export.py`)
 
