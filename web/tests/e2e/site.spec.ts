@@ -103,6 +103,13 @@ test('a question gives an answer', async ({ page }) => {
   await expect(page.getByText('Time in the engine')).toBeVisible()
 })
 
+test('a prepared question brings its answer into view', async ({ page }) => {
+  await open(page, 'ai')
+  await page.getByRole('button', { name: 'What did BOLT do in its first ten minutes?' }).click()
+  await expect(page.getByRole('heading', { name: 'Answer', exact: true })).toBeInViewport()
+  await expect(page.getByText('Rows read')).toBeVisible({ timeout: 45_000 })
+})
+
 test('a backtest runs and shows its warning', async ({ page }) => {
   await open(page, 'backtest/run')
   await page.getByRole('button', { name: 'Run the day' }).click()

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Play } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { Question, QueryAnswer } from '@/api/types'
@@ -14,11 +14,17 @@ export function AskTape() {
   const [list] = useLive<Question[]>({ path: '/ask' }, () => import('../recorded/ask.json'))
   const [answer, ask] = useAnswer<QueryAnswer>(() => import('../recorded/ask-answer.json'))
   const [id, setId] = useState('')
+  const place = useRef<HTMLDivElement>(null)
   const questions = list.data ?? []
   const q = questions.find((x) => x.id === id) ?? questions[0]
   // A recording answers one question only. Say so when another one is chosen.
   const recorded = answer.from && answer.from !== 'live' ? questions.find((x) => JSON.stringify(x.plan) === JSON.stringify(answer.request?.body)) : undefined
-  const run = (x: Question) => { setId(x.id); void ask({ path: '/query', body: x.plan }) }
+  const run = (x: Question) => {
+    setId(x.id)
+    void ask({ path: '/query', body: x.plan })
+    // On a small screen the answer is far below the list. Go there, or a tap seems to do nothing.
+    if (innerWidth < 1024) requestAnimationFrame(() => place.current?.scrollIntoView({ block: 'start' }))
+  }
   return (
     <Panel>
       <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
@@ -43,7 +49,7 @@ export function AskTape() {
             <p className="mb-3">{inWords(q.plan)}</p>
             {q.note && <p className="mb-3 text-sm text-muted-foreground">{q.note}</p>}
             <PlanView plan={q.plan} />
-            <h3 className="mt-6 mb-3 font-semibold">Answer</h3>
+            <div ref={place} className="mt-6 mb-3 scroll-mt-20"><h3 className="font-semibold">Answer</h3><p className="mt-1 text-sm text-muted-foreground lg:hidden">{q.question}</p></div>
             {recorded && recorded.id !== q.id && <p className="mb-3 font-medium text-miss">Careful with this recording. It answers another question: "{recorded.question}"</p>}
             {answer.data || answer.busy || answer.refused ? <Held answer={answer} empty="h-40"><AnswerView answer={answer.data!} /></Held> : <Button onClick={() => run(q)}><Play />Run this question</Button>}
           </div>
