@@ -157,6 +157,15 @@ describe('trying things', () => {
     expect(table.textContent).toMatch(/%/)
     expect(table.textContent).not.toMatch(/\$/)
   }, 15_000)
+  it('hedges on the made-up day too', async () => {
+    await open('options')
+    fireEvent.click(await screen.findByRole('radio', { name: 'From the made-up day' }))
+    const asked = () => calls.filter((c) => c.path === '/api/hedge').at(-1)?.body
+    await waitFor(() => expect(asked()).toMatchObject({ source: 'tape' }), { timeout: 5000 })
+    await act(() => new Promise((f) => setTimeout(f, 300)))
+    expect(screen.queryByRole('alert')?.textContent).toBeUndefined()
+    expect(asked()).toMatchObject({ day: '2026-01-05', symbol: 'ACME' })
+  }, 15_000)
   it('lets a condition be typed digit by digit', async () => {
     await open('database')
     fireEvent.click(await screen.findByRole('button', { name: 'A condition' }))

@@ -237,6 +237,13 @@ function backtest(b: BacktestInputs) {
   }
 }
 function hedge(h: HedgeInputs) {
+  // The same demands as hedge_answer and hedge_tape in the C++ server: a day, a stock, and
+  // options so short that at least three fit into the made-up half hour.
+  if (h.source === 'tape') {
+    if (!h.day || !h.symbol) throw new Refusal(400, 'missing_key', 'The body needs "day" as text.')
+    known(h.symbol)
+    if (29 / (h.minutes ?? 60) < 4) throw new Refusal(400, 'too_short', 'the day is too short for options of this length: at least 3 are needed after a first stretch for volatility')
+  }
   const r = dice(11)
   const percent = 40 // all numbers are in percent of an option's price of 2.50 dollars
   const points = h.rebalances.map((n) => {

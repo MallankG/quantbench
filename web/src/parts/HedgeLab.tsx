@@ -3,6 +3,7 @@ import type { HedgeAnswer, HedgeInputs } from '@/api/types'
 import { useLive } from '@/api/useAnswer'
 import { Plot } from '@/charts/Plot'
 import { dollars, fixed } from '@/lib/format'
+import { useMarket } from '@/lib/useMarket'
 import { PickField, SliderField } from './fields'
 import { Panel } from './Page'
 import { Held, Source } from './Status'
@@ -15,7 +16,11 @@ const REBALANCES = [5, 10, 21, 42, 84, 168]
 export function HedgeLab() {
   const [source, setSource] = useState<HedgeInputs['source']>('simulated')
   const [cost, setCost] = useState(0.005)
-  const [answer] = useLive<HedgeAnswer>({ path: '/hedge', body: { source, rebalances: REBALANCES, cost_per_share: cost, paths: 2000 } satisfies HedgeInputs }, () => import('../recorded/hedge.json'), 400)
+  const { day, symbol } = useMarket()
+  // The made-up day is only half an hour long, so its options live for two minutes each.
+  const tape = source === 'tape' ? { day, symbol, minutes: 2 } : {}
+  const body: HedgeInputs = { source, rebalances: REBALANCES, cost_per_share: cost, paths: 2000, ...tape }
+  const [answer] = useLive<HedgeAnswer>(source === 'tape' && !day ? null : { path: '/hedge', body }, () => import('../recorded/hedge.json'), 400)
   const points = answer.data?.points ?? []
   const x = points.map((p) => p.rebalances)
   return (
@@ -39,6 +44,7 @@ export function HedgeLab() {
         )}
         {answer.data?.caveat && <p className="mt-5 text-sm text-muted-foreground">{answer.data.caveat}</p>}
       </Held>
+      {source === 'tape' && <p className="mt-5 text-sm text-muted-foreground">One option after another on {symbol}, each with a life of two minutes. That is only about a dozen, so expect a crooked line.</p>}
       <p className="mt-5 max-w-[70ch] text-[15px]">The two pictures pull in opposite directions. <Term word="rebalance">Rebalancing</Term> often keeps the risk small, but every trade costs money. Traders have to choose a point between the two.</p>
     </Panel>
   )
