@@ -127,7 +127,7 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
 
   return (
     <>
-      <div id="summary" className="mt-10 scroll-mt-20">
+      <div id="summary" className="mt-10">
         <Panel>
           <div className="grid gap-x-10 gap-y-6 md:grid-cols-[1fr_1.4fr]">
             <dl className="grid grid-cols-3 gap-4 md:border-r md:pr-8">
@@ -146,7 +146,7 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
       </div>
 
       {main.length > 1 && (
-        <section id="main-numbers" className="mt-12 scroll-mt-20">
+        <section id="main-numbers" className="mt-12">
           <h2 className="text-2xl font-semibold">The main number of each group</h2>
           <p className="mt-1.5 max-w-[70ch] text-muted-foreground">All {all.length} tests follow below, group by group.</p>
           <Panel className="mt-5"><Rows list={main} onOpen={setOpen} groups /></Panel>
@@ -161,7 +161,7 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
       )}
 
       {shown.map((s) => (
-        <section key={s.id} id={s.id} className="mt-12 scroll-mt-20">
+        <section key={s.id} id={s.id} className="mt-12">
           <h2 className="text-2xl font-semibold">{s.name}</h2>
           <p className="mt-1.5 max-w-[70ch] text-muted-foreground">{s.question}{s.unit && <> The unit is the <Term word={s.unit}>{glossary[s.unit][0]}</Term>.</>}</p>
           <p className="mt-1.5 max-w-[70ch] font-medium">{summary(s.all)}</p>
@@ -179,7 +179,7 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
           <h2 className="text-2xl font-semibold">Being measured</h2>
           <p className="mt-1.5 max-w-[70ch] text-muted-foreground">These tests have no number yet. They appear above as soon as they do, whatever the result is.</p>
           <ul className="mt-5 grid overflow-hidden rounded-lg border bg-card sm:grid-cols-2 lg:grid-cols-3">
-            {waiting.map((s) => <li key={s.id} id={s.id} className="scroll-mt-20 p-5 shadow-[0_0_0_0.5px_var(--border)]"><h3 className="font-semibold">{s.name}</h3><p className="mt-1 text-sm text-muted-foreground">{s.question}</p></li>)}
+            {waiting.map((s) => <li key={s.id} id={s.id} className="p-5 shadow-[0_0_0_0.5px_var(--border)]"><h3 className="font-semibold">{s.name}</h3><p className="mt-1 text-sm text-muted-foreground">{s.question}</p></li>)}
           </ul>
         </section>
       )}

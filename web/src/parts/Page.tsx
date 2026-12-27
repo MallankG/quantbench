@@ -46,7 +46,7 @@ export function Page({ title, lead, here, children }: { title: string; lead: Rea
 
 export function Section({ id, title, text, children, className }: { id?: string; title: string; text?: ReactNode; children?: ReactNode; className?: string }) {
   return (
-    <section id={id} className={cn('mt-16 scroll-mt-20 md:mt-20', className)}>
+    <section id={id} className={cn('mt-16 md:mt-20', className)}>
       <h2 className="text-2xl font-semibold sm:text-3xl">{title}</h2>
       {text && <div className="mt-2.5 max-w-[66ch] text-muted-foreground">{text}</div>}
       {children && <div className="mt-6">{children}</div>}
@@ -55,6 +55,6 @@ export function Section({ id, title, text, children, className }: { id?: string;
 }
 
 export function Panel({ id, className, children }: { id?: string; className?: string; children: ReactNode }) {
-  return <div id={id} className={cn('min-w-0 scroll-mt-20 rounded-lg border bg-card p-4 text-card-foreground sm:p-6', className)}>{children}</div>
+  return <div id={id} className={cn('min-w-0 rounded-lg border bg-card p-4 text-card-foreground sm:p-6', className)}>{children}</div>
 }
 export const anchor = (page: PageId, section: string, text: string) => <a href={linkTo(page, section)} className="font-medium text-primary underline underline-offset-4">{text}</a>
