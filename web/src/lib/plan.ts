@@ -38,7 +38,7 @@ export const functions: Record<string, string> = {
   avg: 'average', max: 'highest', min: 'lowest', sum: 'total', count: 'number of rows', last: 'last', first: 'first', stddev: 'typical swing of the', vwap: 'average price by shares', twavg: 'average over time of the',
 }
 export const wordsFor = (table: string, column: string) => tables[table]?.columns.find((c) => c.name === column)?.words ?? column
-export const isMoney = (table: string, column: string) => tables[table]?.columns.find((c) => c.name === column.replace('quote.', ''))?.money ?? false
+export const isMoney = (table: string, column: string) => tables[column.startsWith('quote.') ? 'quotes' : table]?.columns.find((c) => c.name === column.replace('quote.', ''))?.money ?? false
 export const nameOf = (m: Measure) => m.as ?? (m.col ? `${m.fn}_${m.col}` : m.fn)
 
 const some = (x: string | string[]) => (Array.isArray(x) ? x.join(' and ') : x)

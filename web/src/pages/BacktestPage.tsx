@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Play, TimerReset } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { BacktestAnswer, BacktestInputs, FillRule, Strategy } from '@/api/types'
-import { call } from '@/api/client'
+import { call, Refused } from '@/api/client'
 import { useAnswer, useServer } from '@/api/useAnswer'
 import { Bars } from '@/charts/Bars'
 import { Plot } from '@/charts/Plot'
@@ -70,18 +70,27 @@ function Delays({ inputs }: { inputs: BacktestInputs }) {
   const { phase } = useServer()
   const [rows, setRows] = useState<{ us: number; profit: number }[]>([])
   const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle')
+  const [refused, setRefused] = useState('')
+  const running = useRef<AbortController>(undefined)
   const text = JSON.stringify({ ...inputs, latency_us: 0 })
-  useEffect(() => { setRows([]); setState('idle') }, [text])
+  // Other settings, or another page: the rest of an old comparison must not arrive.
+  useEffect(() => { setRows([]); setRefused(''); setState('idle'); return () => running.current?.abort() }, [text])
   const run = async () => {
+    const mine = (running.current = new AbortController())
     setState('busy')
+    setRefused('')
     setRows([])
     try {
       for (const us of COMPARED) {
-        const a = await call<BacktestAnswer>({ path: '/backtest', body: { ...inputs, latency_us: us } })
+        const a = await call<BacktestAnswer>({ path: '/backtest', body: { ...inputs, latency_us: us } }, mine.signal)
+        if (mine.signal.aborted) return
         setRows((r) => [...r, { us, profit: a.summary.pnl_after }])
       }
       setState('idle')
-    } catch { setState('failed') }
+    } catch (e) {
+      if (mine.signal.aborted) return
+      if (e instanceof Refused) { setRefused(e.message); setState('idle') } else setState('failed')
+    }
   }
   return (
     <Panel>
@@ -90,6 +99,7 @@ function Delays({ inputs }: { inputs: BacktestInputs }) {
         <Button variant="outline" className="max-sm:h-11" disabled={state === 'busy' || phase === 'down'} onClick={() => void run()}><TimerReset />{state === 'busy' ? 'Running' : 'Compare five delays'}</Button>
       </div>
       {rows.length > 0 && <div className="mt-6"><Bars label="Profit after costs for each delay" bars={rows.map((r) => ({ key: String(r.us), name: delayText(r.us), value: r.profit, text: signed(r.profit) }))} /></div>}
+      {refused && <p className="mt-4 text-sm text-miss" role="alert">The engine refused this: {refused}</p>}
       {(state === 'failed' || phase === 'down') && <p className="mt-4 text-sm text-miss" role="status">This needs the live server, which does not answer right now.</p>}
     </Panel>
   )

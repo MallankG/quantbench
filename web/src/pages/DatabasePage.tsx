@@ -20,6 +20,8 @@ function Day({ market }: { market: Market }) {
   const query = `day=${market.day}&symbol=${market.symbol}`
   const [candles] = useLive<Candle[]>(market.day ? { path: `/candles?${query}&bucket=${bucket}` } : null, () => import('../recorded/candles.json'))
   const list = candles.data ?? []
+  // A recording is about its own stock, whatever is chosen in the menu.
+  const shown = new URLSearchParams(candles.request?.path.split('?')[1]).get('symbol') ?? market.symbol
   const times = list.map((c) => seconds(c.t))
   const at = picked !== null && picked >= times[0] && picked <= times[times.length - 1] ? picked : (times[Math.floor(times.length / 3)] ?? 0)
   const [book] = useLive<Book>(at ? { path: `/book?${query}&time=${clock(at, true)}&levels=6` } : null, () => import('../recorded/book.json'))
@@ -32,7 +34,7 @@ function Day({ market }: { market: Market }) {
         <div className="ml-auto max-sm:ml-0 max-sm:w-full"><Source answer={candles} /></div>
       </div>
       <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <Held answer={candles} empty="h-[430px]"><Candles title={`${market.symbol}, price through the day`} candles={list} at={at} onPick={setPicked} /></Held>
+        <Held answer={candles} empty="h-[430px]"><Candles title={`${shown}, price through the day`} candles={list} at={at} onPick={setPicked} /></Held>
         <Held answer={book} quiet empty="h-[430px]">{book.data && <Ladder book={book.data} />}</Held>
       </div>
     </Panel>

@@ -48,6 +48,31 @@ it('does not take the page of a static host for an answer', async () => {
   expect(await e).toBeInstanceOf(client.Unavailable)
 })
 
+it('does not call a server that is only busy asleep or dead', async () => {
+  const seen: string[] = []
+  client.onServerState(() => seen.push(client.serverState().phase))
+  vi.stubGlobal('fetch', vi.fn(async () => json({ error: { code: 'busy', message: 'Many visitors at once.' } }, 503)))
+  const e = client.call({ path: '/price', body: {} }).catch((x) => x)
+  await vi.runAllTimersAsync()
+  expect(await e).toBeInstanceOf(client.Unavailable)
+  expect(seen).toEqual(['live'])
+})
+
+it('does not call the server asleep because a slow answer was dropped', async () => {
+  const seen: string[] = []
+  client.onServerState(() => seen.push(client.serverState().phase))
+  // The first lines of the answer are there, and the rest is still on its way.
+  vi.stubGlobal('fetch', vi.fn(async (_: string, o: RequestInit) => new Response(
+    new ReadableStream({ start: (c) => o.signal!.addEventListener('abort', () => c.error(o.signal!.reason)) }), { headers: { 'content-type': 'application/json' } })))
+  const stop = new AbortController()
+  const e = client.call({ path: '/health' }, stop.signal).catch((x) => x)
+  await vi.advanceTimersByTimeAsync(10)
+  stop.abort()
+  await vi.runAllTimersAsync()
+  expect(await e).toMatchObject({ name: 'AbortError' })
+  expect(seen).toEqual([])
+})
+
 it('stops at once when nobody needs the answer any more', async () => {
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('no network')))
   const stop = new AbortController()

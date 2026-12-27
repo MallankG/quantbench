@@ -61,7 +61,8 @@ export interface BacktestAnswer {
 
 export interface HedgeInputs { source: 'simulated' | 'tape'; rebalances: number[]; cost_per_share: number; paths: number }
 export interface HedgePoint { rebalances: number; error: number; cost: number; error_se: number | null }
-export interface HedgeAnswer { points: HedgePoint[]; caveat: string }
+// `error` and `cost` are in percent of the option's price at the start.
+export interface HedgeAnswer { points: HedgePoint[]; unit?: string; caveat: string }
 export interface PredictInputs { day: string; symbol: string; time: string }
 export interface PredictAnswer { probs: { down: number; flat: number; up: number }; micros: number; caveat: string }
 

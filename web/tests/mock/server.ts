@@ -238,11 +238,12 @@ function backtest(b: BacktestInputs) {
 }
 function hedge(h: HedgeInputs) {
   const r = dice(11)
+  const percent = 40 // all numbers are in percent of an option's price of 2.50 dollars
   const points = h.rebalances.map((n) => {
     const error = (h.source === 'tape' ? 1.35 : 1) * (1.9 / Math.sqrt(n)) * (1 + (r() - 0.5) * 0.05) + (h.source === 'tape' ? 0.06 : 0)
-    return { rebalances: n, error: small(error), cost: small(h.cost_per_share * (0.9 + 0.34 * Math.sqrt(n))), error_se: small(error / Math.sqrt(2 * h.paths)) }
+    return { rebalances: n, error: small(percent * error), cost: small(percent * h.cost_per_share * (0.9 + 0.34 * Math.sqrt(n))), error_se: small(percent * error / Math.sqrt(2 * h.paths)) }
   })
-  return { points, caveat: h.source === 'tape' ? 'The stock moves as in the made-up day, repeated in random order.' : 'The simulated stock follows the same model as the pricer, so the rule should hold here.' }
+  return { points, unit: "percent of the option's price", caveat: h.source === 'tape' ? 'The stock moves as in the made-up day, repeated in random order.' : 'The simulated stock follows the same model as the pricer, so the rule should hold here.' }
 }
 function predict(p: PredictInputs) {
   const { quotes } = day(known(p.symbol))

@@ -36,8 +36,10 @@ export function useAnswer<T>(recording: Load) {
       if (mine.signal.aborted) return
       if (e instanceof Refused) return setAnswer((a) => ({ ...a, busy: false, refused: e }))
       if (!(e instanceof Unavailable)) throw e
-      const r = (await load.current()).default as Recording<T>
-      if (!mine.signal.aborted) setAnswer({ data: r.answer, from: r.sample ? 'sample' : 'recorded', request: r.request, busy: false, refused: null })
+      const r = await load.current().then((m) => m.default as Recording<T>, () => null) // offline, even this can be missing
+      if (mine.signal.aborted) return
+      if (!r) return setAnswer((a) => ({ ...a, busy: false }))
+      setAnswer({ data: r.answer, from: r.sample ? 'sample' : 'recorded', request: r.request, busy: false, refused: null })
     }
   }, [])
 
@@ -58,9 +60,12 @@ export function useLive<T>(request: Call | null, recording: Load, wait = 250) {
     return () => clearTimeout(t)
   }, [text, ask, wait])
   const phase = useServer().phase
-  // The server woke up while a recording was on show: ask again.
+  // The server woke up while a recording was on show, or nothing at all: ask again.
+  const before = useRef(phase)
   useEffect(() => {
-    if (text && phase === 'live' && answer.from && answer.from !== 'live' && !answer.busy) void ask(JSON.parse(text))
+    const woke = before.current !== phase && phase === 'live'
+    before.current = phase
+    if (text && woke && answer.from !== 'live' && !answer.busy && !answer.refused) void ask(JSON.parse(text))
   }, [phase]) // on purpose only when the server's state changes
   return [answer, ask] as const
 }

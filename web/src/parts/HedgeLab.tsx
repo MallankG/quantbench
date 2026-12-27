@@ -2,12 +2,14 @@ import { useState } from 'react'
 import type { HedgeAnswer, HedgeInputs } from '@/api/types'
 import { useLive } from '@/api/useAnswer'
 import { Plot } from '@/charts/Plot'
-import { dollars } from '@/lib/format'
+import { dollars, fixed } from '@/lib/format'
 import { PickField, SliderField } from './fields'
 import { Panel } from './Page'
 import { Held, Source } from './Status'
 import { Term } from './Term'
 
+// The server answers in percent of the option's price at the start.
+const share = (digits: number) => (v: number) => `${fixed(v, digits)}%`
 const REBALANCES = [5, 10, 21, 42, 84, 168]
 
 export function HedgeLab() {
@@ -26,12 +28,12 @@ export function HedgeLab() {
       <Held answer={answer} empty="h-72">
         {points.length > 0 && (
           <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
-            <Plot title="Risk that is left" note="4 times the trades should halve it" label="Rebalances" logX logY x={x} xText={(v) => String(v)} yText={(v) => dollars(v, 3)} yTick={(v) => dollars(v, v < 0.1 ? 3 : 2)}
+            <Plot title="Risk that is left" note="in percent of the option's price. 4 times the trades should halve it" label="Rebalances" logX logY x={x} xText={(v) => String(v)} yText={share(1)} yTick={share(0)}
               series={[
                 { name: 'Measured', color: 'var(--s1)', dots: true, values: points.map((p) => p.error), errors: points.map((p) => 1.96 * (p.error_se ?? 0)) },
                 { name: 'Expected', color: 'var(--muted-foreground)', dash: true, values: x.map((n) => points[0].error * Math.sqrt(x[0] / n)) },
               ]} />
-            <Plot title="Cost of trading" note="grows with every trade" label="Rebalances" logX zero x={x} xText={(v) => String(v)} yText={(v) => dollars(v, 3)} yTick={(v) => dollars(v, 2)}
+            <Plot title="Cost of trading" note="in percent of the option's price. Grows with every trade" label="Rebalances" logX zero x={x} xText={(v) => String(v)} yText={share(2)} yTick={share(1)}
               series={[{ name: 'Cost', color: 'var(--s2)', dots: true, values: points.map((p) => p.cost) }]} />
           </div>
         )}

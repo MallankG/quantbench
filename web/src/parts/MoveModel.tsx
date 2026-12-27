@@ -15,7 +15,7 @@ const layers: { name: string; look: Look; text: string }[] = [
   { name: 'The last moments', look: 'grid', text: 'The order book at many moments in a row. Each row is one moment. Each column is one fact about it: a price or a number of shares.' },
   { name: 'Same scale', look: 'even', text: 'Prices are large and changes are small. This layer puts everything on the same scale, once along time and once along the facts, so that no column shouts louder than the others.' },
   { name: 'Mix the facts', look: 'row', text: 'Look at one moment and combine its facts. Many buyers and few sellers means something else than many of both.' },
-  { name: 'Mix the times', look: 'column', text: 'Look at one fact and combine its moments. Is the number of buyers growing or shrinking? These two mixing layers take turns three times.' },
+  { name: 'Mix the times', look: 'column', text: 'Look at one fact and combine its moments. Is the number of buyers growing or shrinking? These two mixing layers take turns two times in the small model below, and three times in the paper.' },
   { name: 'Narrow it down', look: 'less', text: 'Fewer and fewer numbers, until only the ones that matter for the answer are left.' },
   { name: 'Three chances', look: 'three', text: 'How likely is it that the price goes down, stays, or goes up? The three add up to 100%.' },
 ]

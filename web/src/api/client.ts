@@ -5,7 +5,9 @@
 export class Refused extends Error {
   constructor(message: string, readonly code: string, readonly choices: string[] = []) { super(message) }
 }
-export class Unavailable extends Error {}
+export class Unavailable extends Error {
+  constructor(message: string, readonly busy = false) { super(message) } // busy: awake, but too many visitors at once
+}
 
 export type Phase = 'checking' | 'waking' | 'live' | 'down'
 export interface ServerState { phase: Phase; since: number; tries: number }
@@ -29,6 +31,7 @@ function become(phase: Phase, tries = 0) {
 
 const sleep = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((done, stop) => {
+    if (signal?.aborted) return stop(signal.reason)
     const t = setTimeout(done, ms)
     signal?.addEventListener('abort', () => { clearTimeout(t); stop(signal.reason) }, { once: true })
   })
@@ -52,10 +55,11 @@ async function once<T>({ path, body }: Call, signal?: AbortSignal): Promise<T> {
     throw new Unavailable('No answer from the server')
   }
   const json = res.headers.get('content-type')?.includes('json') ? await res.json().catch(() => null) : null
+  signal?.throwIfAborted() // dropped halfway through the answer: that says nothing about the server
   if (res.ok && json !== null) return json as T
   if (json?.error?.message && res.status < 500 && res.status !== 429)
     throw new Refused(String(json.error.message), String(json.error.code ?? 'refused'), (json.error.choices ?? []).map(String))
-  throw new Unavailable(`The server answered with status ${res.status}`)
+  throw new Unavailable(`The server answered with status ${res.status}`, json?.error?.code === 'busy')
 }
 
 export async function call<T>(request: Call, signal?: AbortSignal): Promise<T> {
@@ -70,8 +74,9 @@ export async function call<T>(request: Call, signal?: AbortSignal): Promise<T> {
     } catch (e) {
       if (e instanceof Refused) become('live')
       if (!(e instanceof Unavailable)) throw e
-      if (i >= pauses.length) { become('down'); throw e }
-      become('waking', i + 1)
+      if (e.busy) become('live')
+      if (i >= pauses.length) { if (!e.busy) become('down'); throw e }
+      if (!e.busy) become('waking', i + 1)
       await sleep(pauses[i], signal)
     }
   }

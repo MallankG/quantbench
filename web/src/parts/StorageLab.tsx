@@ -37,7 +37,7 @@ export function SkipLab() {
         </div>
         <div>
           <div className="flex justify-between text-sm"><span className="font-medium">Between</span><output className="num font-semibold">{clock(range[0])} and {clock(range[1])}</output></div>
-          <Slider aria-label="Time range" min={OPEN} max={CLOSE} step={300} value={range} minStepsBetweenThumbs={1} onValueChange={setRange} />
+          <Slider thumbs={[{ label: 'From', text: clock(range[0]) }, { label: 'Until', text: clock(range[1]) }]} min={OPEN} max={CLOSE} step={300} value={range} minStepsBetweenThumbs={1} onValueChange={setRange} />
         </div>
       </div>
       <div className="mt-5 grid grid-cols-[auto_repeat(7,minmax(0,1fr))] gap-x-1 gap-y-[3px] text-xs" role="img" aria-label={`${reads * needs.length} of ${total} blocks are read`}>
