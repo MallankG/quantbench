@@ -1,9 +1,11 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronRight, CircleCheck, CircleDashed, CircleX, type LucideIcon } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { Sheet } from '@/components/ui/sheet'
 import type { Result } from '@/api/types'
 import { Compare, WHERE } from '@/charts/Compare'
 import { CurveChart } from '@/charts/Curves'
+import { DotRows } from '@/charts/DotRows'
 import { curves, reached, results, suites, summary, tally, type Status } from '@/lib/results'
 import { figures } from '@/lib/format'
 import { valueText } from '@/lib/values'
@@ -87,11 +89,26 @@ function Detail({ r }: { r: Result }) {
   )
 }
 
-// Rows that measure the same thing can share one scale.
+// Rows that measure the same thing, and have a published number, can share one scale.
 function sameMeasure(list: Result[]) {
   const groups = new Map<string, Result[]>()
-  for (const r of list) if (r.published || r.reproduced || r.own) groups.set(`${r.metric}|${r.unit}`, [...(groups.get(`${r.metric}|${r.unit}`) ?? []), r])
+  for (const r of list) if (r.published && (r.reproduced || r.own)) groups.set(`${r.metric}|${r.unit}`, [...(groups.get(`${r.metric}|${r.unit}`) ?? []), r])
   return [...groups.values()].filter((g) => g.length > 1 && g.length <= 24)
+}
+
+// The tests that say the most come first. A long list opens on demand.
+function Tests({ list, top, onOpen }: { list: Result[]; top: string[]; onOpen: (r: Result) => void }) {
+  const [every, setEvery] = useState(false)
+  const first = top.flatMap((id) => list.filter((r) => r.id === id))
+  const ordered = [...first, ...list.filter((r) => !first.includes(r))]
+  const few = Math.max(first.length, 5)
+  const long = list.length > few + 3
+  return (
+    <div>
+      <Rows list={long && !every ? ordered.slice(0, few) : ordered} onOpen={onOpen} />
+      {long && <Button variant="outline" className="mt-4" aria-expanded={every} onClick={() => setEvery(!every)}>{every ? 'Show only the main tests' : `Show all ${list.length} tests`}</Button>}
+    </div>
+  )
 }
 
 export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }) {
@@ -101,6 +118,7 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
   const n = tally(all)
   const measured = suites.filter((s) => all.some((r) => r.suite === s.id))
   const waiting = suites.filter((s) => !measured.includes(s))
+  const main = suites.flatMap((s) => all.filter((r) => r.id === s.top?.[0]))
   const shown = useMemo(() => measured.filter((s) => !suite || s.id === suite)
     .map((s) => ({ ...s, all: all.filter((r) => r.suite === s.id) }))
     .map((s) => ({ ...s, list: s.all.filter((r) => status === 'all' || r.status === status) }))
@@ -126,8 +144,16 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
         </Panel>
       </div>
 
+      {main.length > 1 && (
+        <section id="main-numbers" className="mt-12 scroll-mt-20">
+          <h2 className="text-2xl font-semibold">The main number of each group</h2>
+          <p className="mt-1.5 max-w-[70ch] text-muted-foreground">All {all.length} tests follow below, group by group.</p>
+          <Panel className="mt-5"><Rows list={main} onOpen={setOpen} /></Panel>
+        </section>
+      )}
+
       {all.length > 0 && (
-        <div className="mt-6 flex flex-wrap items-end gap-4">
+        <div className="mt-12 flex flex-wrap items-end gap-4">
           <SelectField className="w-64 max-sm:w-full" label="Group of tests" value={suite} choices={[{ value: '', name: 'All groups' }, ...measured.map((s) => ({ value: s.id, name: s.name }))]} onChange={setSuite} />
           <PickField label="Show" name="Show" value={status} onChange={setStatus} choices={[{ value: 'all', name: 'All' }, { value: 'done', name: 'Done' }, { value: 'missed', name: 'Missed' }, { value: 'not_run', name: 'Not run' }]} />
         </div>
@@ -139,9 +165,9 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
           <p className="mt-1.5 max-w-[70ch] text-muted-foreground">{s.question}{s.unit && <> The unit is the <Term word={s.unit}>{glossary[s.unit][0]}</Term>.</>}</p>
           <p className="mt-1.5 max-w-[70ch] font-medium">{summary(s.all)}</p>
           <Panel className="mt-5 grid gap-10">
-            {charts.filter((c) => c.suite === s.id).map((c) => <CurveChart key={c.id} curve={c} />)}
+            {charts.filter((c) => c.suite === s.id).map((c) => ('kind' in c ? <DotRows key={c.id} chart={c} /> : <CurveChart key={c.id} curve={c} />))}
             {sameMeasure(s.list).map((g) => <Compare key={g[0].metric + g[0].unit} rows={g} onOpen={setOpen} />)}
-            <Rows list={s.list} onOpen={setOpen} />
+            <Tests list={s.list} top={s.top ?? []} onOpen={setOpen} />
           </Panel>
         </section>
       ))}

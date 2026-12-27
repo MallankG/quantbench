@@ -7,7 +7,9 @@ import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { Logo } from './Logo'
 
-export const REPO = 'https://github.com/MallankG/QuantBench'
+// Empty while the repository is private, because a visitor would only see an error.
+// Once it is public: 'https://github.com/MallankG/quantbench'.
+export const REPO: string = ''
 export const SISTER = 'https://latencyengine.vercel.app'
 export const SISTER_REPO = 'https://github.com/MallankG/LatencyEngine'
 
@@ -28,7 +30,7 @@ export function Header({ page, onGuide }: { page: PageId; onGuide: () => void })
         </nav>
         <div className="ml-auto flex items-center gap-1">
           <Button id="guide-button" variant="outline" size="sm" className="max-sm:h-10" onClick={onGuide}><Compass />Guide</Button>
-          <Button asChild variant="ghost" size="icon" className="max-sm:hidden"><a href={REPO} aria-label="The code on GitHub"><Code /></a></Button>
+          {REPO && <Button asChild variant="ghost" size="icon" className="max-sm:hidden"><a href={REPO} aria-label="The code on GitHub"><Code /></a></Button>}
           <Button variant="ghost" size="icon" className="max-sm:size-10" aria-label={dark ? 'Use light colours' : 'Use dark colours'} onClick={flip}>{dark ? <Sun /> : <Moon />}</Button>
           <Button variant="ghost" size="icon" className="max-sm:size-10 lg:hidden" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(true)}><Menu /></Button>
         </div>
@@ -39,7 +41,7 @@ export function Header({ page, onGuide }: { page: PageId; onGuide: () => void })
             <a key={p.id} href={linkTo(p.id)} onClick={() => setMenu(false)} aria-current={p.id === page ? 'page' : undefined}
               className={cn('rounded-md px-3 py-3 text-lg hover:bg-accent', p.id === page && 'bg-accent font-semibold')}>{p.name}</a>
           ))}
-          <a href={REPO} className="mt-3 border-t px-3 py-4 text-muted-foreground">The code on GitHub</a>
+          {REPO && <a href={REPO} className="mt-3 border-t px-3 py-4 text-muted-foreground">The code on GitHub</a>}
         </nav>
       </Sheet>
     </header>
@@ -53,7 +55,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[78rem] gap-x-10 gap-y-4 px-4 py-10 text-sm text-muted-foreground sm:px-8 md:grid-cols-[1fr_auto]">
         <p className="max-w-[60ch]">A personal project by Mallank Gogri. The market on this site is made up, nothing here is investment advice, and no order ever leaves the page.</p>
         <p className="flex flex-wrap gap-x-6 gap-y-2">
-          <a className={link} href={REPO}>Code</a>
+          {REPO && <a className={link} href={REPO}>Code</a>}
           <a className={link} href={SISTER}>LatencyEngine</a>
           <a className={link} href={linkTo('about', 'glossary')}>All terms explained</a>
         </p>

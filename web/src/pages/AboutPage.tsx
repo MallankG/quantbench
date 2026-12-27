@@ -66,7 +66,7 @@ export default function AboutPage() {
 
       <Section id="sister" title="Code and sister project">
         <div className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-2">
-          <div className="bg-card p-6"><h3 className="font-semibold">QuantBench</h3><p className="mt-2 text-muted-foreground">C++20 for the engine, Python for training and for the language model, React for this site. MIT licence: use it as you like.</p><p className="mt-4">{out(REPO, 'Code on GitHub')}</p></div>
+          <div className="bg-card p-6"><h3 className="font-semibold">QuantBench</h3><p className="mt-2 text-muted-foreground">C++20 for the engine, Python for training and for the language model, React for this site. </p>{REPO && <p className="mt-4">{out(REPO, 'Code on GitHub')}</p>}</div>
           <div className="bg-card p-6"><h3 className="font-semibold">LatencyEngine</h3><p className="mt-2 text-muted-foreground">A stock exchange in C++ that runs in your browser. Trade on it, lose its packets, crash it and watch it recover. QuantBench uses its message reader, order book and risk gate.</p><p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">{out(SISTER, 'Open the exchange')}{out(SISTER_REPO, 'Code on GitHub')}</p></div>
         </div>
       </Section>

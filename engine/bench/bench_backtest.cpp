@@ -1,6 +1,9 @@
 // How fast is a backtest? Per event, and for many runs on several threads.
 //   bench_backtest --out=results [day.itch]
 // Without a file it uses a made-up day. Run it on a quiet machine.
+#include <map>
+#include <string>
+
 #include "le/demo/replay.hpp"
 #include "qb/backtest/day_file.hpp"
 #include "qb/backtest/options.hpp"
@@ -75,9 +78,13 @@ void run(const Options& args) {
         QueueBook book;
         scan([&](const Event& e) { book.apply(e); });
     });
+    const std::map<std::string, std::string> names{
+        {"maker", "Backtest, simple maker"},
+        {"maker_ofi", "Backtest, maker with order flow"},
+        {"avellaneda_stoikov", "Backtest, Avellaneda and Stoikov"}};
     for (const char* s : {"maker", "maker_ofi", "avellaneda_stoikov"}) {
         request.strategy = s;
-        per_event(s, std::string("Backtest, ") + s, [&] { run_backtest(scan, request); });
+        per_event(s, names.at(s), [&] { run_backtest(scan, request); });
     }
     per_event("queue-study", "10,000 pairs of test orders in one pass", [&] {
         QueueStudy study(study_config);

@@ -7,6 +7,13 @@
 #include "qb/backtest/run.hpp"
 
 namespace {
+
+std::string plain_name(const std::string& strategy) {
+    if (strategy == "maker") return "Simple maker";
+    if (strategy == "maker_ofi") return "Maker with order flow";
+    if (strategy == "avellaneda_stoikov") return "Avellaneda and Stoikov";
+    return strategy;
+}
 using namespace qb;
 using namespace qb::backtest;
 
@@ -176,8 +183,8 @@ void real_days(std::vector<ResultRow>& rows, const std::vector<std::string>& fil
             ResultRow r;
             r.id = "maker-real-" + setup.strategy + "-" + rule + (costs ? "-after" : "-before");
             r.suite = "market-maker";
-            r.name = setup.strategy + " on real days, " + (costs ? "after" : "before") +
-                     " costs, " + rule + " fill rule, 100 microseconds of delay";
+            r.name = plain_name(setup.strategy) + " on real days, " + (costs ? "after" : "before") +
+                     " costs" + (rule == "strict" ? ", filled only when the price goes past" : "");
             r.metric = "average profit per stock and day";
             r.unit = "dollars";
             r.better = "higher";

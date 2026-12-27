@@ -1,4 +1,4 @@
-// Copies ../results/*.json and ../results/curves/*.json into src/data/results.json,
+// Copies ../results/*.json and ../results/charts/*.json into src/data/results.json,
 // because the host builds this folder alone. With --check it only compares.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -13,11 +13,12 @@ const read = (file) => {
   return Array.isArray(found) ? found : [found]
 }
 
-const drawable = (c) => c.id && c.suite && c.title && c.x?.label && c.y?.label && Array.isArray(c.series) && c.series.every((s) => s.name && Array.isArray(s.points) && s.points.length > 0)
+const drawable = (c) => c.id && c.suite && c.title && c.x?.label && Array.isArray(c.series) && c.series.length > 0
+  && (c.kind === 'dots' ? c.rows?.length > 0 && c.series.every((s) => s.name && s.values?.length === c.rows.length) : c.y?.label && c.series.every((s) => s.name && s.points?.length > 0))
 
 export function collect(folder = from) {
   const results = files(folder).flatMap(read)
-  const curves = files(join(folder, 'curves')).flatMap((file) => {
+  const curves = files(join(folder, 'charts')).flatMap((file) => {
     const found = read(file)
     const good = found.filter(drawable)
     if (good.length < found.length) console.warn(`${file}: in another shape than docs/CONTRACTS.md describes, so the site does not draw it`)

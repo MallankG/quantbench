@@ -35,7 +35,12 @@ int main(int argc, char** argv) try {
 
     httplib::Server server;
     qb::server::Api api(server, service);
-    qb::server::add_query_routes(api, qb::kCommit);
+    // Where there is no git folder to ask during the build, the host says it at run time.
+    const char* told = std::getenv("VERCEL_GIT_COMMIT_SHA");
+    const std::string commit = std::string_view(qb::kCommit) == "unknown" && told != nullptr
+                                   ? std::string(told).substr(0, 12)
+                                   : std::string(qb::kCommit);
+    qb::server::add_query_routes(api, commit);
     qb::server::add_market_routes(api);
     std::optional<qb::model::ModelFile> model;
     if (args.on("model")) model = qb::model::ModelFile::load(args.text("model"));
