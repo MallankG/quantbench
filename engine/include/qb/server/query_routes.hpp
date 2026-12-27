@@ -6,8 +6,9 @@ namespace qb::server {
 
 inline constexpr const char* kVersion = "1.0";
 
-// The prepared questions: [{id, question, plan, note}]. Every plan is checked
-// now, so that a visitor never finds a broken one.
+// The prepared questions: [{id, question, plan, note, refused}]. Every plan is checked
+// now, so that a visitor never finds a broken one. `refused` marks a question that the
+// data cannot answer: its plan must be refused, to show what a refusal looks like.
 inline json load_questions(const std::string& path, const query::Catalog& catalog) {
     std::ifstream file(path);
     const json all = json::parse(file, nullptr, false);
@@ -17,8 +18,17 @@ inline json load_questions(const std::string& path, const query::Catalog& catalo
             out.push_back({{"id", q.at("id").get<std::string>()},
                            {"question", q.at("question").get<std::string>()},
                            {"plan", q.at("plan")},
-                           {"note", q.value("note", "")}});
-            query::parse_plan(q.at("plan"), catalog);
+                           {"note", q.value("note", "")},
+                           {"refused", q.value("refused", false)}});
+            bool refused = false;
+            try {
+                query::parse_plan(q.at("plan"), catalog);
+            } catch (const query::Refusal&) {
+                if (!q.value("refused", false)) throw;
+                refused = true;
+            }
+            if (refused != q.value("refused", false))
+                throw std::runtime_error("marked as refused, but the engine can run it");
         } catch (const std::exception& e) {
             throw std::runtime_error(path + ", question " + q.value("id", "without an id") + ": " +
                                      e.what());

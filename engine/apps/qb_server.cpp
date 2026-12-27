@@ -3,6 +3,7 @@
 
 #include "qb/commit.hpp"
 #include "qb/query/options.hpp"
+#include "qb/server/lab_routes.hpp"
 #include "qb/server/market_routes.hpp"
 #include "qb/server/query_routes.hpp"
 
@@ -12,6 +13,7 @@ int main(int argc, char** argv) try {
         argc, argv, "Serves a tick database over HTTP, for the website.",
         {{"db", {"demo-db", "folder of the database"}},
          {"ask", {"", "JSON file with the prepared questions"}},
+         {"model", {"", "price-move model (.qbm) for /predict"}},
          {"host", {"0.0.0.0", "address to listen on"}},
          {"port", {port ? port : "8080", "port to listen on"}},
          {"threads", {"", "threads per question (all cores, at most 4)"}}});
@@ -35,6 +37,10 @@ int main(int argc, char** argv) try {
     qb::server::Api api(server, service);
     qb::server::add_query_routes(api, qb::kCommit);
     qb::server::add_market_routes(api);
+    std::optional<qb::model::ModelFile> model;
+    if (args.on("model")) model = qb::model::ModelFile::load(args.text("model"));
+    qb::server::Workshop workshop;
+    qb::server::add_lab_routes(api, workshop, model ? &*model : nullptr);
     api.finish();
 
     if (!server.bind_to_port(args.text("host"), static_cast<int>(args.number("port"))))

@@ -145,7 +145,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--run", type=pathlib.Path, default="/data/models/fi2010/mlplob-small-h10")
     p.add_argument("--data", type=pathlib.Path, default="/data/fi2010")
-    p.add_argument("--out", type=pathlib.Path, default="models")
+    p.add_argument("--out", type=pathlib.Path, default="engine/models")
     a = p.parse_args()
     fi2010(a.run, a.data, a.out)
 

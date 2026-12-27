@@ -14,8 +14,9 @@ FROM ubuntu:24.04
 RUN useradd --system quant
 COPY --from=build /src/build/apps/qb_server /usr/local/bin/
 COPY --from=build /demo-db /srv/demo-db
-COPY demo/ask.json /srv/ask.json
+COPY ask/prepared.json /srv/ask.json
+COPY models/demo.qbm /srv/demo.qbm
 USER quant
 ENV PORT=8080
 EXPOSE 8080
-CMD ["qb_server", "--db", "/srv/demo-db", "--ask", "/srv/ask.json"]
+CMD ["qb_server", "--db", "/srv/demo-db", "--ask", "/srv/ask.json", "--model", "/srv/demo.qbm"]

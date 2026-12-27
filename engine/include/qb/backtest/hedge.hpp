@@ -235,7 +235,9 @@ inline HedgeResult hedge_tape(const HedgeRequest& r, const std::vector<PriceDay>
         // At the money, vega * volatility is very nearly the option's price, so in
         // percent the rule is the same for every stock.
         const double rule = 100 * std::sqrt(std::numbers::pi / 4) / std::sqrt(n);
-        result.points.push_back({n, all.sd(), std::sqrt(spread * (g - 1) / g), cost.mean,
+        // One group alone cannot say how much days differ.
+        const double se = g > 1 ? std::sqrt(spread * (g - 1) / g) : std::nan("");
+        result.points.push_back({n, all.sd(), se, cost.mean,
                                  all.x / all.n, std::sqrt(square.mean), rule});
     }
     return result;
@@ -302,7 +304,7 @@ inline json HedgeResult::to_json() const {
     for (const HedgePoint& p : points)
         list.push_back({{"rebalances", p.rebalances},
                         {"error", round(p.error)},
-                        {"error_se", round(p.error_se)},
+                        {"error_se", std::isnan(p.error_se) ? json() : json(round(p.error_se))},
                         {"cost", round(p.cost)},
                         {"mean", round(p.mean)},
                         {"total", round(p.total)},

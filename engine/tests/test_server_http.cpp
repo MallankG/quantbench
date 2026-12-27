@@ -5,6 +5,7 @@
 
 #include "le/demo/replay.hpp"
 #include "qb/query/reference.hpp"
+#include "qb/server/lab_routes.hpp"
 #include "qb/server/market_routes.hpp"
 #include "qb/server/query_routes.hpp"
 
@@ -35,6 +36,7 @@ protected:
         api_ = std::make_unique<Api>(*http_, *service_);
         add_query_routes(*api_, "abc123");
         add_market_routes(*api_);
+        add_lab_routes(*api_, workshop_, nullptr);
         api_->get("/api/broken",
                   [](const Params&) -> json { throw std::runtime_error("secret /path/to/file"); });
         api_->finish();
@@ -69,6 +71,7 @@ protected:
     }
     static std::string code(const Answer& a) { return a.body["error"]["code"]; }
 
+    static inline Workshop workshop_;
     static inline std::string root_;
     static inline std::unique_ptr<Service> service_;
     static inline std::unique_ptr<httplib::Server> http_;
@@ -211,6 +214,40 @@ TEST_F(ServerTest, ManyVisitorsAtOnce) {
     for (auto& v : visitors) v.join();
     EXPECT_EQ(right, 80);
 }
+TEST_F(ServerTest, LabsAnswer) {
+    const Answer price = post("/api/price", R"({"type":"put","style":"american","spot":36,
+        "strike":40,"rate":0.06,"vol":0.2,"years":1,"dividend":0})");
+    ASSERT_EQ(price.status, 200) << price.body;
+    EXPECT_NEAR(price.body["reference"].get<double>(), 4.48, 0.02) << price.body;
+
+    const Answer vol = post("/api/implied-vol", R"({"type":"call","style":"european","spot":100,
+        "strike":100,"rate":0.03,"price":7.485087593912603,"years":1,"dividend":0})");
+    ASSERT_EQ(vol.status, 200) << vol.body;
+    EXPECT_NEAR(vol.body["vol"].get<double>(), 0.15, 1e-6);
+
+    const json run{{"day", "2030-01-07"}, {"symbol", "ACME"}, {"strategy", "maker"},
+                   {"from", "09:30"},     {"to", "09:32"}};
+    const Answer test = post("/api/backtest", run.dump());
+    ASSERT_EQ(test.status, 200) << test.body;
+    EXPECT_GT(test.body["events"].get<int>(), 1000);
+    EXPECT_EQ(test.body["hash"], post("/api/backtest", run.dump()).body["hash"]);
+
+    const Answer hedge = post("/api/hedge", R"({"source":"simulated","rebalances":[21,84],"paths":2000})");
+    ASSERT_EQ(hedge.status, 200) << hedge.body;
+    EXPECT_EQ(hedge.body["points"].size(), 2U);
+}
+TEST_F(ServerTest, LabsRefuseNonsense) {
+    EXPECT_EQ(post("/api/price", R"({"type":"put"})").status, 400);
+    EXPECT_EQ(post("/api/price", "[]").status, 400);
+    EXPECT_EQ(post("/api/implied-vol", R"({"price":"x"})").status, 400);
+    EXPECT_EQ(code(post("/api/backtest", R"({"day":"../../etc","symbol":"ACME"})")), "unknown_day");
+    EXPECT_EQ(code(post("/api/backtest", R"({"strategy":"rich"})")), "unknown_strategy");
+    EXPECT_EQ(post("/api/hedge", R"({"source":"tape"})").status, 400);
+    EXPECT_EQ(code(post("/api/hedge", R"({"source":"tape","day":"2030-01-07","symbol":"NOPE"})")),
+              "unknown_symbol");
+    EXPECT_EQ(code(post("/api/predict", "{}")), "no_model");
+}
+
 TEST(Questions, EveryPlanIsCheckedAtTheStart) {
     const std::string path =
         std::filesystem::temp_directory_path() / ("qb_ask_" + std::to_string(::getpid()) + ".json");
@@ -225,6 +262,12 @@ TEST(Questions, EveryPlanIsCheckedAtTheStart) {
     EXPECT_THROW(load(R"([{"id": "a", "question": "How many?", "plan": {}}])"), std::runtime_error);
     EXPECT_THROW(load(R"([{"id": "a", "plan": )" + plan + "}]"), std::runtime_error);
     EXPECT_THROW(load("{}"), std::runtime_error);
+    // A question that the data cannot answer: only when it says so itself.
+    const std::string no = R"([{"id": "a", "question": "Profit?", "plan": {"table": "earnings"})";
+    EXPECT_THROW(load(no + "}]"), std::runtime_error);
+    EXPECT_EQ(load(no + R"(, "refused": true}])")[0]["refused"], true);
+    EXPECT_THROW(load(R"([{"id": "a", "question": "?", "refused": true, "plan": )" + plan + "}]"),
+                 std::runtime_error);
     std::filesystem::remove(path);
 }
 }  // namespace

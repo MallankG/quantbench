@@ -28,7 +28,7 @@ export function HedgeLab() {
           <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
             <Plot title="Risk that is left" note="4 times the trades should halve it" label="Rebalances" logX logY x={x} xText={(v) => String(v)} yText={(v) => dollars(v, 3)} yTick={(v) => dollars(v, v < 0.1 ? 3 : 2)}
               series={[
-                { name: 'Measured', color: 'var(--s1)', dots: true, values: points.map((p) => p.error), errors: points.map((p) => 1.96 * p.error_se) },
+                { name: 'Measured', color: 'var(--s1)', dots: true, values: points.map((p) => p.error), errors: points.map((p) => 1.96 * (p.error_se ?? 0)) },
                 { name: 'Expected', color: 'var(--muted-foreground)', dash: true, values: x.map((n) => points[0].error * Math.sqrt(x[0] / n)) },
               ]} />
             <Plot title="Cost of trading" note="grows with every trade" label="Rebalances" logX zero x={x} xText={(v) => String(v)} yText={(v) => dollars(v, 3)} yTick={(v) => dollars(v, 2)}

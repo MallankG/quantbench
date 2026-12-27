@@ -378,7 +378,7 @@ def main() -> None:
     p.add_argument("command", choices=("tune", "final", "demo"))
     p.add_argument("--data", type=pathlib.Path, default="/data/own-days/rows")
     p.add_argument("--out", type=pathlib.Path, default="/data/models/own-days")
-    p.add_argument("--models", type=pathlib.Path, default="models")
+    p.add_argument("--models", type=pathlib.Path, default="engine/models")
     p.add_argument("--stocks", default=",".join(STOCKS))
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--claim", action="store_true", help="only write the marker of the final run, then stop")

@@ -20,7 +20,7 @@ from qb_models import export, results
 from qb_models.mlplob import MLPLOB
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-MODEL, ANSWERS = ROOT / "models/fi2010.qbm", ROOT / "models/fi2010.qbv"
+MODEL, ANSWERS = ROOT / "engine/models/fi2010.qbm", ROOT / "engine/models/fi2010.qbv"
 PAPER = {"window": 384, "features": 144, "hidden": 40, "blocks": 3}  # the size that the paper used
 
 
@@ -116,7 +116,7 @@ def entries(found: dict, source: str, small: dict, paper: dict, settings: str) -
                         100 * found["torch_same_bits_in_groups"] / n,
                         f"{found['torch_same_bits_in_groups']} of {n} windows; same decision in "
                         f"{found['torch_same_decision_in_groups']}", "higher"))
-    small_data = "windows of FI-2010 rows from models/fi2010.qbv; the trained model, window 128"
+    small_data = "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128"
     paper_data = "the same rows; the paper's size (window 384), random weights"
     for size, table, data in (("small", small, small_data), ("paper", paper, paper_data)):
         for engine, t in table.items():

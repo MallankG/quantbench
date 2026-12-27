@@ -1,6 +1,6 @@
 #!/bin/bash
 # FI-2010: unpack, train (goes on where it stopped), score the full test set, write
-# results/fi-2010.json and export models/fi2010.qbm.
+# results/fi-2010.json and export engine/models/fi2010.qbm.
 # usage: scripts/train_fi2010.sh [model:horizon[:start from this horizon] ...]
 #   ZIPS   folder with the four zip files of https://github.com/LeonardoBerti00/TLOB (data/FI_2010)
 #   DATA   where to unpack them    (default /data/fi2010)
