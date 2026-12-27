@@ -83,6 +83,8 @@ jobs:
     timeout-minutes: 45
     env:
       QB_BUILD: ${{ github.workspace }}/engine/build
+      # PyTorch's last digits depend on the number of threads, and one test trains to a fixed score.
+      OMP_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v4
         with:

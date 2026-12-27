@@ -105,10 +105,10 @@ The clock is the tape. There is no other time: an event at time `t` arrives, and
 
 ```mermaid
 flowchart TB
-  E[Next event at time t] --> A[1. Our requests that landed before t<br/>change our orders]
-  A --> B[2. The event may fill our orders,<br/>judged by the book before it]
-  B --> C[3. The real book takes in the event]
-  C --> D[4. The strategy sees it and may<br/>ask for new quotes]
+  E[Next event at time t] --> A[First: our requests that landed before t<br/>change our orders]
+  A --> B[Second: the event may fill our orders,<br/>judged by the book before it]
+  B --> C[Third: the real book takes in the event]
+  C --> D[Fourth: the strategy sees it and may<br/>ask for new quotes]
   D --> R{{RiskGate}} -- yes --> S[On its way.<br/>Lands at t + delay]
   R -- no --> N[Counted, not sent]
   S -.-> A

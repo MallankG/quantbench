@@ -51,11 +51,11 @@ cmake --build engine/build-fuzz --target fuzz_block fuzz_plan fuzz_qbm fuzz_reco
 engine/build-fuzz/fuzz_plan -max_total_time=60
 ```
 
-**Python.** Some tests call the C++ programs `qb_query`, `qb_make_demo` and `qb_dataset` in `engine/build`. Without them they are skipped, and the output says so.
+**Python.** Some tests call the C++ programs `qb_query`, `qb_make_demo` and `qb_dataset` in `engine/build`. Without them they are skipped, and the output says so. One test trains a small network to a fixed score. PyTorch's last digits depend on the number of threads, so use one.
 
 ```bash
 python3 -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r python/requirements.txt -r python/requirements-ai.txt
-QB_BUILD=$PWD/engine/build python3 -m pytest python/tests -ra
+QB_BUILD=$PWD/engine/build OMP_NUM_THREADS=1 python3 -m pytest python/tests -ra
 ```
 
 **Website.** The browser tests use a stand-in for the C++ server.
@@ -71,7 +71,7 @@ npx playwright install chromium && npm run e2e
 engine/scripts/record_demo.sh engine/build
 ```
 
-The [CI](../.github/workflows/ci.yml) runs the C++ tests with gcc, clang and all three checkers, the Python tests, the website and the check of the results. It does not run the fuzzers, the timings or anything that needs real market data.
+The [CI](../.github/workflows/ci.yml) runs the C++ tests with gcc, clang and all three checkers, the Python tests, the website and the check of the results. It does not run the fuzzers, the timings or anything that needs real market data. It builds for AVX2, so the AVX-512 code of the model runner is tested only by a normal build on a CPU that has it.
 
 ## Repeat the results
 
@@ -93,6 +93,8 @@ Every number on the site and in the README comes from `results/*.json`, and each
 | `research-assistant` | [research/RUN.md](../python/research/RUN.md) | A language model from outside. The grid search needs none |
 
 Nasdaq days come from `scripts/fetch_nasdaq.sh OUT_DIR LE_BIN_DIR`, and `qb_ingest` makes a database of them. Keep them out of the repository. Run timings on a quiet machine: the scripts for the recorder and the model runner write the load of the machine next to the numbers.
+
+The scripts look for a finished build in different places. `BUILD=$PWD/engine/build` (`QB_BUILD=` for the two `run_backtest` scripts) names it for all but `bench_tickdb.sh`, which makes its own, and `bench_recorder.sh`, which takes it as an argument.
 
 Then three checks:
 
