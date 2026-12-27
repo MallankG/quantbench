@@ -16,7 +16,7 @@ flowchart LR
   D --> B
   P[Options pricer] --> H[Hedging lab]
   DB --> H
-  M[Price-move model<br/>in C++] -. signal .-> B
+  M[Price-move model<br/>in C++] -. can move quotes .-> B
   B --> G{{Risk gate}}
   A[Language model<br/>from outside] -- typed plan --> Q
   A -- approved settings --> B
