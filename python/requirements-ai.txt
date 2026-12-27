@@ -1,0 +1,6 @@
+# For qb_mcp, ask_eval and research. Python 3.11 or newer.
+mcp==2.4.1
+httpx==0.29.0
+numpy==2.5.5
+scipy==1.18.1
+pytest==9.2.0

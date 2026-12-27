@@ -96,7 +96,7 @@ Answer: `{"columns": [{"name","type"}], "rows": [[...]], "stats": {"rows_scanned
 | GET `/health` | | `{ok, version, commit, data: "made-up", days, symbols, uptime_s}` |
 | GET `/schema` | | tables, columns with a plain-word description and unit, days, symbols |
 | POST `/query` | plan | as above |
-| GET `/ask` | | `[{id, question, plan, note}]`: prepared questions, no language model behind it |
+| GET `/ask` | | `[{id, question, plan, note, refused?}]`: prepared questions (`engine/ask/prepared.json`), no language model behind it. `refused: true`: the engine must refuse this plan, and the note says why |
 | GET `/book?day&symbol&time&levels` | | `{ts, bids: [[price, qty, orders]], asks, trading, last_trade}` |
 | GET `/candles?day&symbol&bucket` | | `[{t, o, h, l, c, v}]` |
 | POST `/price` | `{type: "put"/"call", style: "american"/"european", spot, strike, rate, dividend, vol, years, steps?, paths?}` | `{methods: [{name, price, error, micros, delta, gamma, vega, theta, note}], reference}` |

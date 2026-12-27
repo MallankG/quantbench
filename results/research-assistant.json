@@ -1,0 +1,74 @@
+[
+  {
+    "id": "research-grid-good",
+    "suite": "research-assistant",
+    "name": "Good idea: the report says it helps (grid search, no AI)",
+    "metric": "share of reports that are right",
+    "unit": "percent",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 100.0,
+      "error": 8.1,
+      "note": "20 of 20 reports. 95% interval 84% to 100%. 80 backtests on the logs."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up markets with a known truth, research/studies.py",
+      "code": "19b05bc936d5",
+      "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "research-grid-bad",
+    "suite": "research-assistant",
+    "name": "Bad idea: the report says no (grid search, no AI)",
+    "metric": "share of reports that are right",
+    "unit": "percent",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 100.0,
+      "error": 8.1,
+      "note": "20 of 20 reports. 95% interval 84% to 100%. 80 backtests on the logs."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up markets with a known truth, research/studies.py",
+      "code": "19b05bc936d5",
+      "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "research-grid-fake",
+    "suite": "research-assistant",
+    "name": "Signal that stopped working: the report says no (grid search, no AI)",
+    "metric": "share of reports that are right",
+    "unit": "percent",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 100.0,
+      "error": 8.1,
+      "note": "20 of 20 reports. 95% interval 84% to 100%. 80 backtests on the logs."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up markets with a known truth, research/studies.py",
+      "code": "19b05bc936d5",
+      "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
+      "date": "2026-12-26"
+    }
+  }
+]

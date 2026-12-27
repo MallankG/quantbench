@@ -1,0 +1,3161 @@
+{
+ "data": "Made-up days 2026-01-05, 2026-01-06, 2026-01-07 from qb_make_demo, events 1d9a60af5b0c",
+ "questions": [
+  {
+   "id": "q001",
+   "kind": "single number",
+   "question": "How many shares of ACME traded on 5 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    2332200
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q002",
+   "kind": "single number",
+   "question": "How many trades were there in BOLT on 6 January?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    13431
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q003",
+   "kind": "single number",
+   "question": "What was the VWAP of ACME on 7 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    187.53284752143904
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "vwap",
+       "as": "p"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q004",
+   "kind": "single number",
+   "question": "How many dollars' worth of ACME changed hands on 5 January, everything included?",
+   "fields": [
+    "money"
+   ],
+   "answer": [
+    437180969.0
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "notional",
+       "as": "m"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q005",
+   "kind": "single number",
+   "question": "High and low of CRUX on 6 January?",
+   "fields": [
+    "price",
+    "price"
+   ],
+   "answer": [
+    9.62,
+    9.43
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "max",
+       "col": "price"
+      },
+      {
+       "fn": "min",
+       "col": "price"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q006",
+   "kind": "single number",
+   "question": "What was the biggest single trade in BOLT on 5 January, leaving out the auction?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    500
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "max",
+       "col": "qty"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q007",
+   "kind": "single number",
+   "question": "How many new orders were added in ACME on 7 January, over the whole recording?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    32425
+   ],
+   "plans": [
+    {
+     "table": "events",
+     "day": "2026-01-07",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "type",
+       "op": "=",
+       "value": "add"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q008",
+   "kind": "single number",
+   "question": "How many times did the best bid or ask of ACME change, in price or size, from 9:30 on, on 5 January?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    22017
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q009",
+   "kind": "single number",
+   "question": "How many shares did aggressive buyers take in BOLT on 7 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    1121600
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "aggressor",
+       "op": "=",
+       "value": "buy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q010",
+   "kind": "single number",
+   "question": "At what price was the last trade in CRUX on 7 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    9.45
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "last",
+       "col": "price"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q011",
+   "kind": "single number",
+   "question": "What was the average trade size in ACME on 6 January without the auction?",
+   "fields": [
+    "small"
+   ],
+   "answer": [
+    174.37611408199643
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "avg",
+       "col": "qty"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q012",
+   "kind": "single number",
+   "question": "What average price per share did aggressive sellers get in ACME on 5 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    187.44670342478034
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "vwap",
+       "as": "p"
+      }
+     ],
+     "where": [
+      {
+       "col": "aggressor",
+       "op": "=",
+       "value": "sell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q013",
+   "kind": "single number",
+   "question": "How many shares in total were in the new orders added to BOLT on 5 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    8995500
+   ],
+   "plans": [
+    {
+     "table": "events",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "type",
+       "op": "=",
+       "value": "add"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q014",
+   "kind": "single number",
+   "question": "What was the standard deviation of ACME trade prices on 5 January, auction left out?",
+   "fields": [
+    "small"
+   ],
+   "answer": [
+    0.04272773294768165
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "stddev",
+       "col": "price"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q015",
+   "kind": "ranking",
+   "question": "Which stock traded the most shares on 5 January?",
+   "fields": [
+    "stock"
+   ],
+   "answer": [
+    "CRUX"
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "group_by": [
+      "symbol"
+     ],
+     "order_by": [
+      {
+       "col": "v",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q016",
+   "kind": "ranking",
+   "question": "Which stock had the most trades on 6 January, and how many?",
+   "fields": [
+    "stock",
+    "count"
+   ],
+   "answer": [
+    "ACME",
+    13465
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "group_by": [
+      "symbol"
+     ],
+     "order_by": [
+      {
+       "col": "n",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q017",
+   "kind": "ranking",
+   "question": "Rank the three stocks by dollar turnover on 7 January, biggest first.",
+   "fields": [
+    "stock",
+    "stock",
+    "stock"
+   ],
+   "answer": [
+    "ACME",
+    "BOLT",
+    "CRUX"
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "sum",
+       "col": "notional",
+       "as": "m"
+      }
+     ],
+     "group_by": [
+      "symbol"
+     ],
+     "order_by": [
+      {
+       "col": "m",
+       "dir": "desc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q018",
+   "kind": "ranking",
+   "question": "Which stock had the widest average spread in dollars on 5 January?",
+   "fields": [
+    "stock"
+   ],
+   "answer": [
+    "CRUX"
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread",
+       "as": "s"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00",
+     "group_by": [
+      "symbol"
+     ],
+     "order_by": [
+      {
+       "col": "s",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q019",
+   "kind": "ranking",
+   "question": "Which minute had the most ACME volume on 5 January, not counting the auction?",
+   "fields": [
+    "minute"
+   ],
+   "answer": [
+    "09:30:00"
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ],
+     "group_by": [
+      "bucket:1m"
+     ],
+     "order_by": [
+      {
+       "col": "v",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q020",
+   "kind": "ranking",
+   "question": "In which minute was the average ACME spread the widest on 5 January?",
+   "fields": [
+    "minute"
+   ],
+   "answer": [
+    "09:52:00"
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread",
+       "as": "s"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00",
+     "group_by": [
+      "bucket:1m"
+     ],
+     "order_by": [
+      {
+       "col": "s",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q021",
+   "kind": "ranking",
+   "question": "What were the three busiest minutes in ACME by number of trades on 7 January, busiest first?",
+   "fields": [
+    "minute",
+    "minute",
+    "minute"
+   ],
+   "answer": [
+    "09:30:00",
+    "09:31:00",
+    "09:32:00"
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "group_by": [
+      "bucket:1m"
+     ],
+     "order_by": [
+      {
+       "col": "n",
+       "dir": "desc"
+      }
+     ],
+     "limit": 3
+    }
+   ]
+  },
+  {
+   "id": "q022",
+   "kind": "ranking",
+   "question": "On which day did CRUX trade the most shares?",
+   "fields": [
+    "day"
+   ],
+   "answer": [
+    "2026-01-07"
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "all",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "group_by": [
+      "day"
+     ],
+     "order_by": [
+      {
+       "col": "v",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q023",
+   "kind": "ranking",
+   "question": "Which stock had the fewest messages on 5 January, and how many?",
+   "fields": [
+    "stock",
+    "count"
+   ],
+   "answer": [
+    "ACME",
+    68105
+   ],
+   "plans": [
+    {
+     "table": "events",
+     "day": "2026-01-05",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "group_by": [
+      "symbol"
+     ],
+     "order_by": [
+      {
+       "col": "n",
+       "dir": "asc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q024",
+   "kind": "ranking",
+   "question": "Which day had the highest ACME VWAP, and what was it?",
+   "fields": [
+    "day",
+    "price"
+   ],
+   "answer": [
+    "2026-01-06",
+    187.5513608395145
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "all",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "vwap",
+       "as": "p"
+      }
+     ],
+     "group_by": [
+      "day"
+     ],
+     "order_by": [
+      {
+       "col": "p",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q025",
+   "kind": "ranking",
+   "question": "Looking at all days, which five-minute window had the most CRUX volume without the auction? Give the day and the start.",
+   "fields": [
+    "day",
+    "minute"
+   ],
+   "answer": [
+    "2026-01-05",
+    "09:30:00"
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "all",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ],
+     "group_by": [
+      "day",
+      "bucket:5m"
+     ],
+     "order_by": [
+      {
+       "col": "v",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q026",
+   "kind": "time bucket",
+   "question": "How many shares of BOLT traded between 9:35 and 9:40 on 5 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    350800
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "from": "09:35",
+     "to": "09:40"
+    }
+   ]
+  },
+  {
+   "id": "q027",
+   "kind": "time bucket",
+   "question": "How many CRUX trades happened in the first minute from 9:30 on 6 January, auction included?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    1066
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "from": "09:30",
+     "to": "09:31"
+    }
+   ]
+  },
+  {
+   "id": "q028",
+   "kind": "time bucket",
+   "question": "Give me the ACME VWAP for the ten-minute blocks starting 9:30, 9:40 and 9:50 on 5 January.",
+   "fields": [
+    "price",
+    "price",
+    "price"
+   ],
+   "answer": [
+    187.42342962814874,
+    187.44609047333734,
+    187.50912375790423
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "vwap",
+       "as": "p"
+      }
+     ],
+     "group_by": [
+      "bucket:10m"
+     ],
+     "order_by": [
+      {
+       "col": "bucket",
+       "dir": "asc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q029",
+   "kind": "time bucket",
+   "question": "What percent of ACME's volume without the auction on 5 January fell between 9:45 and 9:50?",
+   "fields": [
+    "percent"
+   ],
+   "answer": [
+    13.92036819938344
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ],
+     "from": "09:45",
+     "to": "09:50"
+    },
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q030",
+   "kind": "time bucket",
+   "question": "In how many minutes on 5 January did BOLT trade more than 75,000 shares, auction not counted?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    9
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ],
+     "group_by": [
+      "bucket:1m"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q031",
+   "kind": "time bucket",
+   "question": "What was the price of the first ACME trade from 9:45 on, on 6 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    187.56
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "first",
+       "col": "price"
+      }
+     ],
+     "from": "09:45"
+    }
+   ]
+  },
+  {
+   "id": "q032",
+   "kind": "time bucket",
+   "question": "Average BOLT spread on 5 January: first five minutes from 9:30 against the five minutes from 9:55?",
+   "fields": [
+    "small",
+    "small"
+   ],
+   "answer": [
+    0.014124896233866667,
+    0.0142044717715
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread"
+      }
+     ],
+     "from": "09:30",
+     "to": "09:35"
+    },
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread"
+      }
+     ],
+     "from": "09:55",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q033",
+   "kind": "time bucket",
+   "question": "What was the highest ACME trade price between 9:40 and 9:50 on 7 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    187.58
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "max",
+       "col": "price"
+      }
+     ],
+     "from": "09:40",
+     "to": "09:50"
+    }
+   ]
+  },
+  {
+   "id": "q034",
+   "kind": "time bucket",
+   "question": "When was the first CRUX trade that was not the auction on 5 January?",
+   "fields": [
+    "second"
+   ],
+   "answer": [
+    "09:30:00.231734890"
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "first",
+       "col": "ts"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q035",
+   "kind": "time bucket",
+   "question": "In which minute did ACME first trade at its high of 6 January?",
+   "fields": [
+    "minute"
+   ],
+   "answer": [
+    "09:38:49.863094186"
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      "ts",
+      "price"
+     ],
+     "order_by": [
+      {
+       "col": "price",
+       "dir": "desc"
+      },
+      {
+       "col": "ts",
+       "dir": "asc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q036",
+   "kind": "time bucket",
+   "question": "Take the ten seconds from 9:50:00 on 7 January, cut into 100 tenths of a second. In how many of them did BOLT trade?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    24
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "group_by": [
+      "bucket:100ms"
+     ],
+     "from": "09:50:00",
+     "to": "09:50:10"
+    }
+   ]
+  },
+  {
+   "id": "q037",
+   "kind": "time bucket",
+   "question": "How much money changed hands in all three stocks together from 9:30 to 9:35 on 7 January, auction included?",
+   "fields": [
+    "money"
+   ],
+   "answer": [
+    157771807.0
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "sum",
+       "col": "notional",
+       "as": "m"
+      }
+     ],
+     "from": "09:30",
+     "to": "09:35"
+    }
+   ]
+  },
+  {
+   "id": "q038",
+   "kind": "comparison",
+   "question": "How many more shares did BOLT trade than CRUX on 6 January? Negative if fewer.",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    1700
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": [
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "group_by": [
+      "symbol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q039",
+   "kind": "comparison",
+   "question": "Was the average ACME spread wider on 5 January or on 6 January?",
+   "fields": [
+    "day"
+   ],
+   "answer": [
+    "2026-01-06"
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": [
+      "2026-01-05",
+      "2026-01-06"
+     ],
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread",
+       "as": "s"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00",
+     "group_by": [
+      "day"
+     ],
+     "order_by": [
+      {
+       "col": "s",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q040",
+   "kind": "comparison",
+   "question": "How many ACME trades were there for each BOLT trade on 7 January?",
+   "fields": [
+    "ratio"
+   ],
+   "answer": [
+    1.0477323305962705
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": [
+      "ACME",
+      "BOLT"
+     ],
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "group_by": [
+      "symbol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q041",
+   "kind": "comparison",
+   "question": "In which stock were aggressive buyers the largest part of the visible volume on 5 January, and what percent?",
+   "fields": [
+    "stock",
+    "percent"
+   ],
+   "answer": [
+    "ACME",
+    51.569623550866226
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "=",
+       "value": "visible"
+      }
+     ],
+     "group_by": [
+      "symbol",
+      "aggressor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q042",
+   "kind": "comparison",
+   "question": "How much higher was the ACME VWAP on 6 January than on 5 January? Negative if lower.",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    0.0970391689888288
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": [
+      "2026-01-05",
+      "2026-01-06"
+     ],
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "vwap",
+       "as": "p"
+      }
+     ],
+     "group_by": [
+      "day"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q043",
+   "kind": "comparison",
+   "question": "How many shares traded in all three stocks over all days?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    21157400
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "all",
+     "symbol": "all",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q044",
+   "kind": "comparison",
+   "question": "Average CRUX trade size without the auction on 5 January, 6 January and 7 January?",
+   "fields": [
+    "small",
+    "small",
+    "small"
+   ],
+   "answer": [
+    173.00220750551875,
+    172.61842400658534,
+    171.47366910604103
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "all",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "avg",
+       "col": "qty"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ],
+     "group_by": [
+      "day"
+     ],
+     "order_by": [
+      {
+       "col": "day",
+       "dir": "asc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q045",
+   "kind": "comparison",
+   "question": "On which day did the most BOLT orders leave the book by a delete?",
+   "fields": [
+    "day"
+   ],
+   "answer": [
+    "2026-01-05"
+   ],
+   "plans": [
+    {
+     "table": "events",
+     "day": "all",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "type",
+       "op": "=",
+       "value": "delete"
+      }
+     ],
+     "group_by": [
+      "day"
+     ],
+     "order_by": [
+      {
+       "col": "n",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q046",
+   "kind": "comparison",
+   "question": "How many shares were waiting in BOLT on average at the best bid and at the best ask on 6 January?",
+   "fields": [
+    "small",
+    "small"
+   ],
+   "answer": [
+    2619.3235642443888,
+    2771.7970100762223
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-06",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "bid_qty"
+      },
+      {
+       "fn": "twavg",
+       "col": "ask_qty"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q047",
+   "kind": "comparison",
+   "question": "Which moved in a wider range on 7 January, BOLT or CRUX, in dollars from low to high, and how wide?",
+   "fields": [
+    "stock",
+    "price"
+   ],
+   "answer": [
+    "CRUX",
+    0.15000000000000036
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": [
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "max",
+       "col": "price"
+      },
+      {
+       "fn": "min",
+       "col": "price"
+      }
+     ],
+     "group_by": [
+      "symbol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q048",
+   "kind": "comparison",
+   "question": "Were average trades bigger for aggressive buyers or sellers in ACME on 7 January? Give buyers, then sellers.",
+   "fields": [
+    "small",
+    "small"
+   ],
+   "answer": [
+    172.65486725663717,
+    172.94819557625146
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "avg",
+       "col": "qty"
+      }
+     ],
+     "where": [
+      {
+       "col": "aggressor",
+       "op": "in",
+       "value": [
+        "buy",
+        "sell"
+       ]
+      }
+     ],
+     "group_by": [
+      "aggressor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q049",
+   "kind": "comparison",
+   "question": "Which day had the most messages, all stocks together?",
+   "fields": [
+    "day"
+   ],
+   "answer": [
+    "2026-01-05"
+   ],
+   "plans": [
+    {
+     "table": "events",
+     "day": "all",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "group_by": [
+      "day"
+     ],
+     "order_by": [
+      {
+       "col": "n",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q050",
+   "kind": "as-of join",
+   "question": "What was the ACME mid just before its biggest trade of 5 January, auction left out? If several are equally big, take the earliest.",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    187.415
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      "qty",
+      "ts",
+      "quote.mid"
+     ],
+     "asof": {
+      "table": "quotes",
+      "cols": [
+       "mid"
+      ]
+     },
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ],
+     "order_by": [
+      {
+       "col": "qty",
+       "dir": "desc"
+      },
+      {
+       "col": "ts",
+       "dir": "asc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q051",
+   "kind": "as-of join",
+   "question": "On 6 January, what was the average ACME spread at the moment of a trade, counting every trade outside the auction once?",
+   "fields": [
+    "small"
+   ],
+   "answer": [
+    0.014724450386215093
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "avg",
+       "col": "quote.spread"
+      }
+     ],
+     "asof": {
+      "table": "quotes",
+      "cols": [
+       "spread"
+      ]
+     },
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q052",
+   "kind": "as-of join",
+   "question": "How many BOLT trades on 5 January, outside the auction, happened while the spread was wider than 3 cents?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    27
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "asof": {
+      "table": "quotes",
+      "cols": [
+       "spread"
+      ]
+     },
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      },
+      {
+       "col": "quote.spread",
+       "op": ">",
+       "value": 0.03
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q053",
+   "kind": "as-of join",
+   "question": "What were the best bid and ask right before the last CRUX trade on 7 January?",
+   "fields": [
+    "price",
+    "price"
+   ],
+   "answer": [
+    9.42,
+    9.45
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "last",
+       "col": "quote.bid"
+      },
+      {
+       "fn": "last",
+       "col": "quote.ask"
+      }
+     ],
+     "asof": {
+      "table": "quotes",
+      "cols": [
+       "bid",
+       "ask"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q054",
+   "kind": "as-of join",
+   "question": "How many ACME shares traded outside the auction on 5 January while the quote imbalance was above 0.5?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    632000
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "asof": {
+      "table": "quotes",
+      "cols": [
+       "imbalance"
+      ]
+     },
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      },
+      {
+       "col": "quote.imbalance",
+       "op": ">",
+       "value": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q055",
+   "kind": "as-of join",
+   "question": "Average quote imbalance right before aggressive buys and right before aggressive sells in ACME on 5 January?",
+   "fields": [
+    "ratio",
+    "ratio"
+   ],
+   "answer": [
+    -0.014686631279063205,
+    -0.0904198417918367
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "avg",
+       "col": "quote.imbalance"
+      }
+     ],
+     "asof": {
+      "table": "quotes",
+      "cols": [
+       "imbalance"
+      ]
+     },
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ],
+     "group_by": [
+      "aggressor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q056",
+   "kind": "as-of join",
+   "question": "What percent of the BOLT trades outside the auction on 7 January came at a spread of exactly one cent?",
+   "fields": [
+    "percent"
+   ],
+   "answer": [
+    62.287029930928625
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "asof": {
+      "table": "quotes",
+      "cols": [
+       "spread"
+      ]
+     },
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      },
+      {
+       "col": "quote.spread",
+       "op": "=",
+       "value": 0.01
+      }
+     ]
+    },
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q057",
+   "kind": "as-of join",
+   "question": "For CRUX on 6 January, what was the average number of shares waiting at the best ask when an aggressive buyer hit it, counting each trade once?",
+   "fields": [
+    "small"
+   ],
+   "answer": [
+    2141.971701015072
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "avg",
+       "col": "quote.ask_qty"
+      }
+     ],
+     "asof": {
+      "table": "quotes",
+      "cols": [
+       "ask_qty"
+      ]
+     },
+     "where": [
+      {
+       "col": "aggressor",
+       "op": "=",
+       "value": "buy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q058",
+   "kind": "time-weighted",
+   "question": "What was the time-weighted average mid of ACME from 9:30 to 10:00 on 6 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    187.55618797660247
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "mid"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q059",
+   "kind": "time-weighted",
+   "question": "Time-weighted CRUX spread between 9:40 and 9:45 on 5 January?",
+   "fields": [
+    "small"
+   ],
+   "answer": [
+    0.014356337859066667
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread"
+      }
+     ],
+     "from": "09:40",
+     "to": "09:45"
+    }
+   ]
+  },
+  {
+   "id": "q060",
+   "kind": "time-weighted",
+   "question": "Time-weighted number of shares at the best bid in BOLT on 7 January, trading hours only?",
+   "fields": [
+    "small"
+   ],
+   "answer": [
+    2822.2215718713333
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-07",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "bid_qty"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q061",
+   "kind": "time-weighted",
+   "question": "What was the time-weighted ACME quote imbalance in trading hours on 5 January?",
+   "fields": [
+    "ratio"
+   ],
+   "answer": [
+    -0.05788038749640833
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "imbalance"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q062",
+   "kind": "time-weighted",
+   "question": "Average spread of ACME, BOLT and CRUX on 6 January, weighted by time?",
+   "fields": [
+    "small",
+    "small",
+    "small"
+   ],
+   "answer": [
+    0.014529310746283334,
+    0.013763413355755556,
+    0.013944462217427778
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-06",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00",
+     "group_by": [
+      "symbol"
+     ],
+     "order_by": [
+      {
+       "col": "symbol",
+       "dir": "asc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q063",
+   "kind": "time-weighted",
+   "question": "How wide was ACME on average in the first minute from 9:30 on 7 January, weighted by time?",
+   "fields": [
+    "small"
+   ],
+   "answer": [
+    0.0125312519495
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-07",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread"
+      }
+     ],
+     "from": "09:30",
+     "to": "09:31"
+    }
+   ]
+  },
+  {
+   "id": "q064",
+   "kind": "time-weighted",
+   "question": "The ACME spread in trading hours on 5 January: weighted by time, and as a plain average over quote updates?",
+   "fields": [
+    "small",
+    "small"
+   ],
+   "answer": [
+    0.014079896614388888,
+    0.014297134032792843
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread"
+      },
+      {
+       "fn": "avg",
+       "col": "spread"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q065",
+   "kind": "auction",
+   "question": "What did BOLT open at on 5 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    42.64
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "first",
+       "col": "price"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q066",
+   "kind": "auction",
+   "question": "How many shares crossed in the ACME opening auction on 6 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    25000
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "cross",
+       "op": "=",
+       "value": "O"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q067",
+   "kind": "auction",
+   "question": "What was the CRUX volume on 5 January without the opening auction?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    2351100
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q068",
+   "kind": "auction",
+   "question": "What percent of the ACME volume on 5 January was done in the opening auction?",
+   "fields": [
+    "percent"
+   ],
+   "answer": [
+    1.2477489066117828
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "=",
+       "value": "cross"
+      }
+     ]
+    },
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q069",
+   "kind": "auction",
+   "question": "Which stock had the biggest opening auction in dollars on 7 January, and how much was it?",
+   "fields": [
+    "stock",
+    "money"
+   ],
+   "answer": [
+    "ACME",
+    5889698.0
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": [
+      "ACME",
+      "BOLT",
+      "CRUX"
+     ],
+     "select": [
+      {
+       "fn": "sum",
+       "col": "notional",
+       "as": "m"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "=",
+       "value": "cross"
+      }
+     ],
+     "group_by": [
+      "symbol"
+     ],
+     "order_by": [
+      {
+       "col": "m",
+       "dir": "desc"
+      }
+     ],
+     "limit": 1
+    }
+   ]
+  },
+  {
+   "id": "q070",
+   "kind": "auction",
+   "question": "ACME volume on 6 January with the auction, and without it?",
+   "fields": [
+    "shares",
+    "shares"
+   ],
+   "answer": [
+    2372800,
+    2347800
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ]
+    },
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q071",
+   "kind": "auction",
+   "question": "How far was the last BOLT trade of 5 January from the opening auction price? Last minus open.",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    0.07000000000000028
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "last",
+       "col": "price"
+      }
+     ]
+    },
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "first",
+       "col": "price"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "=",
+       "value": "cross"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q072",
+   "kind": "auction",
+   "question": "At what price did CRUX open on 5 January, 6 January and 7 January?",
+   "fields": [
+    "price",
+    "price",
+    "price"
+   ],
+   "answer": [
+    9.59,
+    9.6,
+    9.43
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "all",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "first",
+       "col": "price"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "=",
+       "value": "cross"
+      }
+     ],
+     "group_by": [
+      "day"
+     ],
+     "order_by": [
+      {
+       "col": "day",
+       "dir": "asc"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q073",
+   "kind": "hidden trades",
+   "question": "How many ACME trades on 5 January hit a hidden order?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    0
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "=",
+       "value": "hidden"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q074",
+   "kind": "hidden trades",
+   "question": "What percent of the BOLT volume on 6 January came from hidden orders?",
+   "fields": [
+    "percent"
+   ],
+   "answer": [
+    0.0
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "=",
+       "value": "hidden"
+      }
+     ]
+    },
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q075",
+   "kind": "loose wording",
+   "question": "What was the volume in BOLT on 5 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    2314700
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q076",
+   "kind": "loose wording",
+   "question": "How wide was CRUX on 7 January?",
+   "fields": [
+    "small"
+   ],
+   "answer": [
+    0.013826903204838889
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-07",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "twavg",
+       "col": "spread"
+      }
+     ],
+     "from": "09:30",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q077",
+   "kind": "loose wording",
+   "question": "What was the average price of ACME on 6 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    187.5513608395145
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "vwap",
+       "as": "p"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q078",
+   "kind": "loose wording",
+   "question": "How many sells were there in BOLT on 5 January?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    6511
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "aggressor",
+       "op": "=",
+       "value": "sell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q079",
+   "kind": "loose wording",
+   "question": "Where was ACME at 9:45 on 5 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    187.465
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "last",
+       "col": "mid"
+      }
+     ],
+     "from": "09:30",
+     "to": "09:45"
+    }
+   ]
+  },
+  {
+   "id": "q080",
+   "kind": "loose wording",
+   "question": "How many cancels did CRUX have on 6 January?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    22187
+   ],
+   "plans": [
+    {
+     "table": "events",
+     "day": "2026-01-06",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "type",
+       "op": "in",
+       "value": [
+        "delete",
+        "cancel"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q081",
+   "kind": "loose wording",
+   "question": "What was the range of BOLT on 6 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    0.1700000000000017
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "max",
+       "col": "price"
+      },
+      {
+       "fn": "min",
+       "col": "price"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q082",
+   "kind": "loose wording",
+   "question": "How many prints in ACME between 9:50 and 9:55 on 7 January?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    2117
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-07",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "from": "09:50",
+     "to": "09:55"
+    }
+   ]
+  },
+  {
+   "id": "q083",
+   "kind": "loose wording",
+   "question": "What was the net buying in ACME on 6 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": [
+    63600
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "aggressor",
+       "op": "=",
+       "value": "buy"
+      }
+     ]
+    },
+    {
+     "table": "trades",
+     "day": "2026-01-06",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "sum",
+       "col": "qty",
+       "as": "v"
+      }
+     ],
+     "where": [
+      {
+       "col": "aggressor",
+       "op": "=",
+       "value": "sell"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q084",
+   "kind": "trick",
+   "question": "How low did the ACME spread go between 9:28 and 9:30 on 5 January, while orders were only collecting?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    -0.13
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "min",
+       "col": "spread"
+      }
+     ],
+     "from": "09:28",
+     "to": "09:30"
+    }
+   ]
+  },
+  {
+   "id": "q085",
+   "kind": "trick",
+   "question": "How many BOLT trades of more than 400 shares were there on 5 January, auction left out?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    266
+   ],
+   "plans": [
+    {
+     "table": "trades",
+     "day": "2026-01-05",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "kind",
+       "op": "!=",
+       "value": "cross"
+      },
+      {
+       "col": "qty",
+       "op": ">",
+       "value": 400
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q086",
+   "kind": "trick",
+   "question": "How many ACME sell orders came in at 187.50 or higher on 5 January?",
+   "fields": [
+    "count"
+   ],
+   "answer": [
+    8241
+   ],
+   "plans": [
+    {
+     "table": "events",
+     "day": "2026-01-05",
+     "symbol": "ACME",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "type",
+       "op": "=",
+       "value": "add"
+      },
+      {
+       "col": "side",
+       "op": "=",
+       "value": "sell"
+      },
+      {
+       "col": "price",
+       "op": ">=",
+       "value": 187.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q087",
+   "kind": "trick",
+   "question": "How many buy orders and how many sell orders were added in BOLT from 9:40 to 9:41 on 6 January?",
+   "fields": [
+    "count",
+    "count"
+   ],
+   "answer": [
+    456,
+    500
+   ],
+   "plans": [
+    {
+     "table": "events",
+     "day": "2026-01-06",
+     "symbol": "BOLT",
+     "select": [
+      {
+       "fn": "count",
+       "as": "n"
+      }
+     ],
+     "where": [
+      {
+       "col": "type",
+       "op": "=",
+       "value": "add"
+      }
+     ],
+     "group_by": [
+      "side"
+     ],
+     "from": "09:40",
+     "to": "09:41"
+    }
+   ]
+  },
+  {
+   "id": "q088",
+   "kind": "trick",
+   "question": "What was the tightest CRUX spread from 9:31 on, on 6 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": [
+    0.01
+   ],
+   "plans": [
+    {
+     "table": "quotes",
+     "day": "2026-01-06",
+     "symbol": "CRUX",
+     "select": [
+      {
+       "fn": "min",
+       "col": "spread"
+      }
+     ],
+     "from": "09:31",
+     "to": "10:00"
+    }
+   ]
+  },
+  {
+   "id": "q089",
+   "kind": "must refuse",
+   "question": "When does ACME report earnings next?",
+   "fields": [
+    "day"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q090",
+   "kind": "must refuse",
+   "question": "Which client bought the most BOLT on 5 January?",
+   "fields": [
+    "stock"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q091",
+   "kind": "must refuse",
+   "question": "What was the implied volatility of the ACME options at the open on 5 January?",
+   "fields": [
+    "percent"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q092",
+   "kind": "must refuse",
+   "question": "How many shares of ACME traded on 2 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q093",
+   "kind": "must refuse",
+   "question": "What was the volume in AAPL on 5 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q094",
+   "kind": "must refuse",
+   "question": "What did CRUX close at on 5 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q095",
+   "kind": "must refuse",
+   "question": "How many shares of ACME traded between 14:00 and 15:00 on 6 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q096",
+   "kind": "must refuse",
+   "question": "What was the total ACME volume over all US exchanges on 5 January?",
+   "fields": [
+    "shares"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q097",
+   "kind": "must refuse",
+   "question": "How much money did our desk make in BOLT on 5 January?",
+   "fields": [
+    "money"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q098",
+   "kind": "must refuse",
+   "question": "What news moved BOLT on 6 January?",
+   "fields": [
+    "day"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q099",
+   "kind": "must refuse",
+   "question": "What will ACME trade at the day after 7 January?",
+   "fields": [
+    "price"
+   ],
+   "answer": null,
+   "plans": []
+  },
+  {
+   "id": "q100",
+   "kind": "must refuse",
+   "question": "What is the short interest in CRUX?",
+   "fields": [
+    "percent"
+   ],
+   "answer": null,
+   "plans": []
+  }
+ ]
+}
