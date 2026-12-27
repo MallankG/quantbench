@@ -15,7 +15,7 @@ export function Term({ word, children }: { word: Word; children?: ReactNode }) {
   }
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className="cursor-help rounded-sm underline decoration-primary decoration-dotted decoration-2 underline-offset-4 outline-none hover:decoration-solid focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      <PopoverTrigger className="relative cursor-help rounded-sm after:absolute after:-inset-1.5 underline decoration-primary decoration-dotted decoration-2 underline-offset-4 outline-none hover:decoration-solid focus-visible:ring-[3px] focus-visible:ring-ring/50"
         onPointerEnter={mouse(true)} onPointerLeave={mouse(false)}
         // The mouse has already opened it: a click must not close it again.
         onClick={(e) => { if (open && (e.nativeEvent as globalThis.PointerEvent).pointerType === 'mouse') e.preventDefault() }}>

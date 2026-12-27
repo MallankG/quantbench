@@ -19,7 +19,7 @@ import { Term } from '../parts/Term'
 
 const strategies: { value: Strategy; name: string; text: string }[] = [
   { value: 'maker', name: 'Simple market maker', text: 'Offers to buy a little below the fair price and to sell a little above it. Moves its prices when it holds too much.' },
-  { value: 'maker_ofi', name: 'Market maker that watches order flow', text: 'The same, but it leans up when more buyers arrive and down when more sellers arrive.' },
+  { value: 'maker_ofi', name: 'Market maker with order flow', text: 'The same, but it leans up when more buyers arrive and down when more sellers arrive.' },
   { value: 'avellaneda_stoikov', name: 'Avellaneda and Stoikov (2008)', text: 'A market maker from a well-known paper. Its prices follow from a formula with the risk of holding stock in it.' },
 ]
 const DELAYS = [0, 50, 100, 250, 500, 1000, 2500, 5000, 10_000, 50_000]

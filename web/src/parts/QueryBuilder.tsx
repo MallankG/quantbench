@@ -52,7 +52,7 @@ export function QueryBuilder({ market, times }: { market: Market; times: string[
   const columns = tables[draft.table].columns
   const numbers = columns.filter((c) => !c.group)
   const groups: Choice[] = [
-    { value: '', name: 'All in one' }, { value: 'bucket:1m', name: 'Every minute' }, { value: 'bucket:5m', name: 'Every 5 minutes' },
+    { value: '', name: 'All in one' }, { value: 'bucket:1m', name: 'Every minute' }, { value: 'bucket:5m', name: 'Every 5 min' },
     ...columns.filter((c) => c.group).map((c) => ({ value: c.name, name: `By ${c.name}` })),
   ]
   const fns = Object.keys(functions).filter((f) => (f === 'vwap' ? draft.table === 'trades' : f === 'twavg' ? draft.table === 'quotes' : true))
@@ -84,8 +84,8 @@ export function QueryBuilder({ market, times }: { market: Market; times: string[
           <fieldset className="grid gap-2 col-span-2">
             <legend className="mb-1.5 text-sm font-medium">Work out</legend>
             {draft.measures.map((m, i) => (
-              <div key={i} className="flex gap-2">
-                <SelectField hidden className="flex-1" label="What to work out" value={m.fn} choices={fns.map((f) => ({ value: f, name: functions[f] }))} onChange={(fn) => setMeasure(i, { ...m, fn })} />
+              <div key={i} className="flex gap-2 max-sm:flex-wrap">
+                <SelectField hidden className="flex-1 max-sm:basis-full" label="What to work out" value={m.fn} choices={fns.map((f) => ({ value: f, name: functions[f] }))} onChange={(fn) => setMeasure(i, { ...m, fn })} />
                 {m.col && <SelectField hidden className="flex-1" label="Of which column" value={m.col} choices={numbers.map((c) => ({ value: c.name, name: c.name }))} onChange={(col) => setMeasure(i, { ...m, col })} />}
                 {draft.measures.length > 1 && <Button variant="ghost" size="icon" className="max-sm:size-11" aria-label="Remove this line" onClick={() => change({ measures: draft.measures.filter((_, j) => j !== i) })}><X /></Button>}
               </div>

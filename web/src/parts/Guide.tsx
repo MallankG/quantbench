@@ -6,13 +6,13 @@ import { goTo, type PageId } from '@/lib/pages'
 export interface GuideStep { page: PageId; at: string; title: string; text: string }
 export const guideSteps: GuideStep[] = [
   { page: 'home', at: '', title: 'New here? Take a two minute tour', text: 'QuantBench is a workbench for trading ideas. You need no knowledge of trading. Eight short stops show you what each part does. You can leave at any time.' },
-  { page: 'home', at: 'map', title: 'The whole system', text: 'Market events flow in from the market feed. The database keeps them, and everything else reads from it. Click any box to read what it does.' },
+  { page: 'home', at: 'map', title: 'The whole system', text: 'Market events flow in from the market feed. The database keeps them, and everything else reads from it. Pick any box to read what it does.' },
   { page: 'home', at: 'status', title: 'Live or recorded?', text: 'Behind this page runs a C++ program. It sleeps when nobody visits and needs a moment to wake up. A label on every result says whether it is live.' },
   { page: 'database', at: 'builder', title: 'Ask the database', text: 'Choose from the menus and run your question. You see the answer, and also how much data was read and how much could be skipped.' },
   { page: 'backtest', at: 'line', title: 'Your place in the line', text: 'At the same price, whoever came first trades first. Step through a small example and see when your order would really have traded.' },
   { page: 'options', at: 'methods', title: 'One option, five methods', text: 'Move a slider and five methods work out the same price again. You see where they agree, how wrong they are and how long they take.' },
   { page: 'ai', at: 'fence', title: 'AI behind a fence', text: 'AI may suggest, but it never sends an order. Try to push a bad order through and see which fixed limit stops it.' },
-  { page: 'scores', at: 'summary', title: 'Does it really work?', text: 'Our numbers stand next to published ones, wherever there are any. Tests that missed, or did not run, are listed too. Click a row to see how it was measured.' },
+  { page: 'scores', at: 'summary', title: 'Does it really work?', text: 'Our numbers stand next to published ones, wherever there are any. Tests that missed, or did not run, are listed too. Open a row to see how it was measured.' },
   { page: 'home', at: 'start', title: 'Now it is your turn', text: 'Three small things to try first. Words with a dotted line explain themselves. The Guide button brings this tour back.' },
 ]
 const GAP = 14

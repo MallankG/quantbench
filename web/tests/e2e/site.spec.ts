@@ -26,9 +26,17 @@ for (const id of pages) {
       const limit = document.documentElement.clientWidth
       const scrolls = (el: Element | null): boolean => !!el && (/auto|scroll|hidden/.test(getComputedStyle(el).overflowX) || scrolls(el.parentElement))
       const out = [...document.querySelectorAll('main *, header *, footer *')].filter((el) => el.getBoundingClientRect().right > limit + 1 && !scrolls(el.parentElement))
-      return { page: document.documentElement.scrollWidth - limit, out: out.slice(0, 3).map((el) => el.outerHTML.slice(0, 120)) }
+      // A menu cuts a long choice without a trace: measure the words instead.
+      const pen = document.createElement('canvas').getContext('2d')!
+      const cut = [...document.querySelectorAll('select')].flatMap((el) => {
+        const style = getComputedStyle(el)
+        pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+        const room = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+        return [...el.options].filter((o) => pen.measureText(o.text).width > room + 1).map((o) => o.text)
+      })
+      return { page: document.documentElement.scrollWidth - limit, out: out.slice(0, 3).map((el) => el.outerHTML.slice(0, 120)), cut }
     })
-    expect(wide).toEqual({ page: 0, out: [] })
+    expect(wide).toEqual({ page: 0, out: [], cut: [] })
     expect(errors).toEqual([])
   })
   for (const theme of ['light', 'dark'])
