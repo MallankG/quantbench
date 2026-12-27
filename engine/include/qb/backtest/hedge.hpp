@@ -89,6 +89,11 @@ inline HedgeResult hedge_simulated(const HedgeRequest& r) {
     o.spot = r.spot, o.strike = r.strike, o.rate = r.rate, o.vol = r.vol, o.years = r.years;
     HedgeResult result;
     result.option_price = bs_price(o);
+    // Percentages of next to nothing are huge, random numbers.
+    if (result.option_price < 1e-4 * r.spot)
+        throw BadRequest("too_cheap",
+                         "this option is worth less than 0.01% of the stock, so percentages of its "
+                         "price say nothing. Take a strike closer to spot, more years or more vol");
     result.options = static_cast<std::size_t>(r.paths);
     const double percent = 100 / result.option_price;
     for (const int n : r.rebalances) {

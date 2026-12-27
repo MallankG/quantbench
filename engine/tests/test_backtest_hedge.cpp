@@ -63,6 +63,29 @@ PriceDay random_day(double vol, std::uint64_t seed) {
     }
     return day;
 }
+// Results are in percent of the option's price. Of nothing there is no percentage.
+TEST(Hedge, RefusesAnOptionThatIsWorthNothing) {
+    HedgeRequest r;
+    r.paths = 100;
+    r.strike = 150;
+    for (const double vol : {0.01, 0.2}) {
+        r.vol = vol;
+        EXPECT_THROW(run_hedge(r), BadRequest) << vol;
+    }
+}
+// Interest makes this call certain to be used, so there is no risk and nothing to miss.
+TEST(Hedge, WithoutRiskTheErrorIsZeroAndNotMissing) {
+    HedgeRequest r;
+    r.vol = 0.01;
+    r.rate = 0.5;
+    r.years = 0.1;
+    r.paths = 100;
+    r.rebalances = {2, 1'000};
+    for (const HedgePoint& p : run_hedge(r).points) {
+        EXPECT_NEAR(p.error, 0, 1e-9) << p.rebalances;  // also fails for "not a number"
+        EXPECT_NEAR(p.total, 0, 1e-9) << p.rebalances;
+    }
+}
 TEST(HedgeTape, FollowsTheRuleWhenPricesAreAsTheFormulaAssumes) {
     std::vector<PriceDay> days;
     std::vector<std::size_t> groups;
