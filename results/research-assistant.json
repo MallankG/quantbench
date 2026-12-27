@@ -70,5 +70,77 @@
       "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
       "date": "2026-12-26"
     }
+  },
+  {
+    "id": "research-assistant-good",
+    "suite": "research-assistant",
+    "name": "Good idea: the report says it helps (assistant)",
+    "metric": "share of reports that are right",
+    "unit": "percent",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 100.0,
+      "error": 32.9,
+      "note": "2 of 2 reports. 95% interval 34% to 100%. 51 backtests on the logs."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up markets with a known truth, research/studies.py",
+      "code": "00165f9c0cbc",
+      "settings": "a language model working through a command line, 27 Dec 2026",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "id": "research-assistant-bad",
+    "suite": "research-assistant",
+    "name": "Bad idea: the report says no (assistant)",
+    "metric": "share of reports that are right",
+    "unit": "percent",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 50.0,
+      "error": 40.5,
+      "note": "1 of 2 reports. 95% interval 9% to 91%. 42 backtests on the logs."
+    },
+    "status": "missed",
+    "why": "The target is 100% right. Wrong: study-a said unclear.",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up markets with a known truth, research/studies.py",
+      "code": "00165f9c0cbc",
+      "settings": "a language model working through a command line, 27 Dec 2026",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "id": "research-assistant-fake",
+    "suite": "research-assistant",
+    "name": "Signal that stopped working: the report says no (assistant)",
+    "metric": "share of reports that are right",
+    "unit": "percent",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 100.0,
+      "error": 32.9,
+      "note": "2 of 2 reports. 95% interval 34% to 100%. 39 backtests on the logs."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up markets with a known truth, research/studies.py",
+      "code": "00165f9c0cbc",
+      "settings": "a language model working through a command line, 27 Dec 2026",
+      "date": "2026-12-27"
+    }
   }
 ]

@@ -27,7 +27,7 @@ function State({ r }: { r: Result }) {
 const Value = ({ r, where }: { r: Result; where: (typeof WHERE)[number]['id'] }) =>
   r[where] ? <span className="num font-medium">{valueText(r[where], r.unit)}</span> : <span className="text-muted-foreground"><span aria-hidden="true">–</span><span className="sr-only">none</span></span>
 
-function Rows({ list, onOpen }: { list: Result[]; onOpen: (r: Result) => void }) {
+function Rows({ list, onOpen, groups }: { list: Result[]; onOpen: (r: Result) => void; groups?: boolean }) {
   const grid = 'md:grid-cols-[minmax(0,1fr)_8.5rem_8.5rem_8.5rem_6.5rem_1rem]'
   return (
     <div role="table" aria-label="Results">
@@ -37,6 +37,7 @@ function Rows({ list, onOpen }: { list: Result[]; onOpen: (r: Result) => void })
       {list.map((r) => (
         <div role="row" key={r.id} className={cn('relative grid grid-cols-3 gap-x-4 gap-y-2.5 border-b px-3 py-3 last:border-0 hover:bg-accent/50 md:items-center', grid)}>
           <span role="cell" className="max-md:col-span-2">
+            {groups && <span className="block text-xs font-medium text-primary">{suites.find((s) => s.id === r.suite)?.name}</span>}
             <button type="button" onClick={() => onOpen(r)} className="text-left font-medium outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50">{r.name}</button>
             <span className="block text-xs text-muted-foreground">{r.metric}</span>
           </span>
@@ -148,7 +149,7 @@ export function Scores({ all, charts }: { all: Result[]; charts: typeof curves }
         <section id="main-numbers" className="mt-12 scroll-mt-20">
           <h2 className="text-2xl font-semibold">The main number of each group</h2>
           <p className="mt-1.5 max-w-[70ch] text-muted-foreground">All {all.length} tests follow below, group by group.</p>
-          <Panel className="mt-5"><Rows list={main} onOpen={setOpen} /></Panel>
+          <Panel className="mt-5"><Rows list={main} onOpen={setOpen} groups /></Panel>
         </section>
       )}
 

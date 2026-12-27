@@ -127,9 +127,9 @@ The second market is simulated: LatencyEngine's matching engine and its crowd of
 
 | Study | What it asks | What came out |
 |---|---|---|
-| Queue position | Is the front of the queue worth more than the back? | Yes, for each of the five stocks. On average 0.037 ± 0.011 ticks, against 0.126 in 2013. For CSCO and INTC even the front came out below zero, though zero is inside the error bars. [Page](decisions/backtest-queue-position.md) |
-| Market maker | Does the strategy of Avellaneda and Stoikov match its paper? | In their simulation yes. On real days the result is too close to zero to tell, and the two plain makers lose money. [Page](decisions/backtest-hedging-and-market-making.md) |
-| Hedging lab | Do four times as many hedges halve the error? | On simulated prices nearly (1.948 ± 0.018 times). On real prices only 1.196 times, because the volatility of the next hour is not known |
+| Queue position | Is the front of the queue worth more than the back? | Yes, for each of the five stocks. On average 0.0361 ± 0.0072 ticks, against 0.126 in 2013. For CSCO and INTC even the front came out below zero, though zero is inside the error bars. [Page](decisions/backtest-queue-position.md) |
+| Market maker | Does the strategy of Avellaneda and Stoikov match its paper? | In their simulation yes. On real days the result is just below zero, close enough that a few days cannot tell, and the two plain makers lose money. [Page](decisions/backtest-hedging-and-market-making.md) |
+| Hedging lab | Do four times as many hedges halve the error? | On simulated prices nearly (1.948 ± 0.018 times). On real prices only 1.204 times, because the volatility of the next hour is not known |
 | Order flow | How much of a price move does it explain? | Most of the same minute, nothing of the next |
 
 The hedging lab trades at the mid price of the tape plus a fixed cost per share. Its stock orders do not wait in the queue.
@@ -186,7 +186,7 @@ The receive thread only copies, so a slow disk cannot make it miss packets. A me
 |---|---|
 | Body of a request | 64 KB |
 | Visitors served at once | 8, and 64 more may wait |
-| One query | 2 seconds, 50 million rows, 500,000 cells, 1,000 rows back |
+| One query | 2 seconds, 50 million rows, 100,000 cells, 1,000 rows back |
 | Threads for one query | at most 4, and only one query at a time gets the extra ones |
 | Prices, backtests, hedges, predictions | 2 at a time. The others wait up to 8 seconds, then get "busy" (503) |
 | One option price | 2,000 steps, 1 million paths, 5 million path dates |

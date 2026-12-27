@@ -109,6 +109,9 @@ def cell(row: dict, column: str) -> str:
     unit = SHORT.get(row["unit"], " " + row["unit"])
     if row["unit"] == "yes or no":
         return "the network wins" if v["value"] == 1 else "the network does not win"
+    few = re.match(r"\d[\d,]* of \d[\d,]*\b", v.get("note") or "")
+    if row["unit"] == "percent" and few:  # "2 of 2" says more than "100%"
+        return few[0]
     if column == "published":  # as printed in the source
         sign, unit_text = f"{exact(v['value']):,f}", unit
         error = f" ± {exact(v['error']):f}" if v.get("error") else ""

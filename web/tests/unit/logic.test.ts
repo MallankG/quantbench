@@ -45,7 +45,9 @@ describe('numbers and times as text', () => {
   it('puts the unit in the right place', () => {
     expect(valueText({ value: 4.478, error: null }, 'dollars')).toBe('$4.478')
     expect(valueText({ value: -0.0001 }, 'dollars', 2)).toBe('−$0.0001')
-    expect(valueText({ value: 64.64, error: 1.2 }, 'percent')).toBe('64.64% ± 1.2')
+    expect(valueText({ value: 64.64, error: 1.2 }, 'percent')).toBe('64.6% ± 1.2')
+    expect(valueText({ value: 100, error: 33, note: '2 of 2 reports. More.' }, 'percent')).toBe('2 of 2')
+    expect(valueText({ value: 0.037022, error: 0.0103 }, 'ticks')).toBe('0.037 ± 0.010 ticks')
     expect(valueText({ value: 18 }, 'x')).toBe('18×')
   })
 })

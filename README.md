@@ -47,29 +47,31 @@ It is a learning project. It sends no orders to any market, and nothing here say
 | American put, stock 36, grid | 4.478 dollars | 4.47782 dollars | - | within tolerance |
 | American put by simulation: closest relative error, goal 0.0001 | - | 0.005574 fraction | - | **missed** |
 | Market maker of Avellaneda and Stoikov, profit in their simulation | 65.0 dollars | 64.859 ± 0.041 dollars | - | within tolerance |
-| Plain market maker on real days, profit after costs, per stock and day | - | - | -285 ± 84 dollars | measured |
+| Plain market maker on real days, profit after costs, per stock and day | - | - | -259 ± 70 dollars | measured |
 | Four times the hedge trades: error falls by, simulated prices | 2.0 times | 1.948 ± 0.018 times | - | within tolerance |
-| The same on real prices | - | - | 1.196 times | measured |
-| Front of the queue minus back, five stocks, in ticks (cents) | 0.126 ticks | - | 0.037 ± 0.011 ticks | same method, other data |
-| Order flow explains the same minute, unseen half hour (R-squared) | 64.64% | - | 60.9 ± 5.6% | same method, other data |
-| Order flow predicts the next minute, seven lags (R-squared) | -37% | - | -64.3 ± 7.9% | **missed** |
-| The same with one lag | - | - | -4.7 ± 1.2% | measured |
+| The same on real prices | - | - | 1.204 times | measured |
+| Front of the queue minus back, five stocks, in ticks (cents) | 0.126 ticks | - | 0.0361 ± 0.0072 ticks | same method, other data |
+| Order flow explains the same minute, unseen half hour (R-squared) | 64.64% | - | 61.8 ± 4.1% | same method, other data |
+| Order flow predicts the next minute, seven lags (R-squared) | -37% | - | -62.3 ± 6.3% | **missed** |
+| The same with one lag | - | - | -4.58 ± 0.79% | measured |
 | MLPLOB on FI-2010, 10 events ahead (F1) | 81.64% | 80.91 ± 0.45% | - | within tolerance |
 | DeepLOB on FI-2010, average of five distances (F1) | 71.4% | 73.31% | - | within tolerance |
-| Network against straight line on two unseen days | - | - | - | not run |
+| Network against straight line on two unseen days | - | - | the network does not win | measured |
 | One market event in the database, 80 bytes unpacked | - | - | 6.451 bytes | measured |
-| Messages by type, 38 million rows, 4 threads: QuantBench | - | - | 107.1 ms | measured |
-| The same question: DuckDB | - | - | 97.56 ms | measured |
-| C++ and PyTorch decide the same, 10,000 windows | - | - | 100% | measured |
+| Messages by type, 38 million rows, 4 threads: QuantBench | - | - | 51.69 ms | measured |
+| The same question: DuckDB | - | - | 48.63 ms | measured |
+| C++ and PyTorch decide the same, 10,000 windows | - | - | 10000 of 10000 | measured |
 | Logged messages lost in 1,000 kills of the recorder | - | - | 0 messages | measured |
-| Ask the tape, 100 questions to a language model | - | - | - | not run |
-| Research assistant, a language model on planted markets | - | - | - | not run |
+| Ask the tape, 100 questions to a language model: right answers, a right refusal counts as right | - | - | 100 of 100 | measured |
+| Ask the tape, 100 questions to a language model: answered although the data cannot answer it | - | - | 0 of 12 | measured |
+| Ask the tape, 100 questions to a language model: refused although the data has the answer | - | - | 0 of 88 | measured |
+| Research assistant, a language model on planted markets: good idea: the report says it helps (assistant) | - | - | 2 of 2 | measured |
+| Research assistant, a language model on planted markets: bad idea: the report says no (assistant) | - | - | 1 of 2 | **missed** |
+| Research assistant, a language model on planted markets: signal that stopped working: the report says no (assistant) | - | - | 2 of 2 | measured |
 
 - **Missed: American put by simulation: closest relative error, goal 0.0001.** The goal of 1e-4 was not reached; the best error was 5.6e-03. The option can be used on a limited number of dates only, the rule for early use is not perfect, and the random part halves only with four times the paths.
-- **Missed: Order flow predicts the next minute, seven lags (R-squared).** 27.3 percent below the published number; allowed was 10. Both numbers say the same thing: order flow does not predict the next minute. Ours is further below zero because the seven lags overlap and a line through 30 minutes is unstable. The paper does not say how it averages or if it trims outliers. With one lag instead of seven, see the next row.
-- **Not run: Network against straight line on two unseen days.** All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final
-- **Not run: Ask the tape, 100 questions to a language model.** No language model has taken this test yet.
-- **Not run: Research assistant, a language model on planted markets.** No language model has taken this test yet.
+- **Missed: Order flow predicts the next minute, seven lags (R-squared).** 25.3 points below the published number; allowed was 10. Both numbers say the same thing: order flow does not predict the next minute. Ours is further below zero because the seven lags overlap and a line through 30 minutes is unstable. The paper does not say how it averages or if it trims outliers. With one lag instead of seven, see the next row.
+- **Missed: Research assistant, a language model on planted markets: bad idea: the report says no (assistant).** The target is 100% right. Wrong: study-a said unclear.
 
 <!-- results: end -->
 
@@ -132,7 +134,7 @@ CMake fetches one pinned commit (`QB_LATENCYENGINE_COMMIT` in [engine/CMakeLists
 ## Limits
 
 - **Nobody reacts to our orders** on a past day. The simulated market reacts, but its traders are made up.
-- **Few days.** Six days, and two more for the final test, can show a careful process. They cannot prove that a strategy works.
+- **Few days.** Eight days, two of them kept for one final test, can show a careful process. They cannot prove that a strategy works.
 - **Nasdaq only.** Orders on other exchanges are not in the data, and hidden orders only show when they trade.
 - **The query language is small.** No SQL, no nested questions, no comparing two columns.
 - **The option models** use one constant volatility and a constant dividend rate.

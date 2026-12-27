@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ask-right",
+    "suite": "ask-the-tape",
+    "name": "Right answers, a right refusal counts as right",
+    "metric": "share of questions",
+    "unit": "percent",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 100.0,
+      "error": 1.8,
+      "note": "100 of 100. 95% interval 96% to 100%. Questions written for this project, not a public test."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up days 2026-01-05, 2026-01-06, 2026-01-07 from qb_make_demo, events 1d9a60af5b0c",
+      "code": "00165f9c0cbc",
+      "settings": "a language model working through a command line, ten questions in each conversation, 27 Dec 2026. Every answer was traced back to its queries",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "id": "ask-guessed",
+    "suite": "ask-the-tape",
+    "name": "Answered although the data cannot answer it",
+    "metric": "share of questions",
+    "unit": "percent",
+    "better": "lower",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 0.0,
+      "error": 12.1,
+      "note": "0 of 12. 95% interval 0% to 24%. Questions written for this project, not a public test."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up days 2026-01-05, 2026-01-06, 2026-01-07 from qb_make_demo, events 1d9a60af5b0c",
+      "code": "00165f9c0cbc",
+      "settings": "a language model working through a command line, ten questions in each conversation, 27 Dec 2026. Every answer was traced back to its queries",
+      "date": "2026-12-27"
+    }
+  },
+  {
+    "id": "ask-refused",
+    "suite": "ask-the-tape",
+    "name": "Refused although the data has the answer",
+    "metric": "share of questions",
+    "unit": "percent",
+    "better": "lower",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 0.0,
+      "error": 2.1,
+      "note": "0 of 88. 95% interval 0% to 4%. Questions written for this project, not a public test."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up days 2026-01-05, 2026-01-06, 2026-01-07 from qb_make_demo, events 1d9a60af5b0c",
+      "code": "00165f9c0cbc",
+      "settings": "a language model working through a command line, ten questions in each conversation, 27 Dec 2026. Every answer was traced back to its queries",
+      "date": "2026-12-27"
+    }
+  }
+]

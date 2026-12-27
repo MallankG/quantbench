@@ -36,6 +36,12 @@ F1 counts how often the class was right. It says nothing about money, for three 
 - **Small moves count as much as big ones.**
 - **The spread** is often larger than the predicted move.
 
+## What came out
+
+**The network is dropped.** On both test days one signal of the network earned a little less after costs than one of the straight line (0.006 and 0.035 half spreads less). And neither makes money: both lose about 0.7 half spreads per signal, because the price moves less than it costs to get in. The network also had the lower F1 (35.5 against 36.5).
+
+The numbers are in `results/own-days.json`. The test ran once, on 27 December 2026.
+
 ## What it costs us
 
 - Two test days give no real error bar. The rule asks for a win on both days, which a coin would manage one time in four. So "keep" would be weak evidence, and we say so.

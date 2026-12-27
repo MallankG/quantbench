@@ -36,6 +36,8 @@ The made-up days are Nasdaq messages, so they run through the real parser, datab
 
 20 of 20 still leaves room: the 95% interval goes down to 84%.
 
+**A language model then took the six studies**, each in a fresh conversation, with the four tools only. It judged 5 of 6 right. The miss was a bad idea: it wrote "unclear", because one of three check days carried 89% of the gain. The fixed rule said "does not help" on the same log. Six studies are few. They show that the fences work and that a careful report is possible, not how good the model is.
+
 **What went wrong first.** Two early versions of these markets had the wrong truth, and this check is what showed it.
 
 1. With 12 price moves a minute the good idea earned almost nothing. The strategy lost more by giving up its place in the queue. We went to 30 moves a minute.

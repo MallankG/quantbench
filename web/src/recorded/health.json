@@ -1,1 +1,1 @@
-{"sample":false,"recorded":"2026-12-27","commit":"a03bbe9bb297","request":{"path":"/health"},"answer":{"commit":"a03bbe9bb297","data":"made-up","days":["2026-01-05","2026-01-06","2026-01-07"],"ok":true,"symbols":["ACME","BOLT","CRUX"],"uptime_s":16,"version":"1.0"}}
+{"sample":false,"recorded":"2026-12-27","commit":"a44079422e4d","request":{"path":"/health"},"answer":{"commit":"a44079422e4d","data":"made-up","days":["2026-01-05","2026-01-06","2026-01-07"],"ok":true,"symbols":["ACME","BOLT","CRUX"],"uptime_s":2,"version":"1.0"}}

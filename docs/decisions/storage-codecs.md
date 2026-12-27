@@ -42,7 +42,7 @@ AVX2 instructions work on eight 32-bit numbers at once, so eight neighbours are 
 
 On six real columns of 9 December ([race_fastpfor.cpp](../../engine/race/race_fastpfor.cpp)):
 
-- **Same 32-bit numbers for both:** ours is about 10% smaller than FastPFor's best patched codec, and about a quarter slower to unpack to 64 bits. Its loops for each width and its patches are better tuned than ours. Its simplest codec, SIMD-BP128, unpacks faster than both and is 30% larger than ours.
+- **Same 32-bit numbers for both:** ours is about 10% smaller than FastPFor's best patched codec, and a quarter to 30% slower to unpack to 64 bits. Its loops for each width and its patches are better tuned than ours. Its simplest codec, SIMD-BP128, unpacks faster than both and is 30% larger than ours.
 - **Whole job, from disk to a 64-bit column:** ours is 41% smaller, because it knows cents, zeros and order ids. It is about half as fast, almost only because of order ids.
 - **zstd on our columns:** 37 to 45% larger than ours, and more than 5 times slower to unpack.
 

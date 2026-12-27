@@ -11,7 +11,7 @@ Only `GET`, `HEAD` and `POST`, on the addresses in [CONTRACTS.md](CONTRACTS.md#4
 | A huge body | At most 64 KB, also when it comes in pieces and does not say how long it is |
 | Strange names | Days and stocks are looked up in the list of what exists. Text from outside never becomes a path. Unknown columns, settings and fields are refused |
 | Strange numbers | Each has a range. "Not a number" and infinity are refused |
-| A question that reads everything | 50 million rows, 500,000 cells, 2 seconds and 1,000 rows of answer. The rows are counted before anything is read |
+| A question that reads everything | 50 million rows, 100,000 cells, 2 seconds and 1,000 rows of answer. The rows are counted before anything is read |
 | An expensive price, backtest or hedge | Limits on steps, paths and dates, and only two such jobs at a time. Others wait up to 8 seconds and then get "busy" |
 | Many visitors | 8 are served at once and 64 may wait. One query at a time gets extra threads, so load does not multiply |
 | Slow or idle visitors | 5 seconds to send or to read. One request per connection |
@@ -44,7 +44,7 @@ It is only files. It has no login, no cookies and no tracking. The browser keeps
 | Never hide a try | Every try is added to a log in which each line holds the fingerprint of the line before. The report gets its counts from the program |
 | Never pass the risk limits | `RiskGate` checks each simulated order after the strategy, with plain numbers |
 
-These rules do not depend on how the model was asked, because they are not in its instructions. Two limits are worth knowing. The log shows edits, but somebody who can rewrite both the log and the report can still cheat. And the C++ programs `qb_backtest`, `qb_queue_study`, `qb_market_maker_sim` and `qb_hedge` open any day file that a person names, also the final days. Only `qb_flow` and `qb_dataset` ask for `--final`.
+These rules do not depend on how the model was asked, because they are not in its instructions. Two limits are worth knowing. The log shows edits, but somebody who can rewrite both the log and the report can still cheat. And a person at the keyboard can open the final days with one word, `--final`. That word stops accidents, not intent.
 
 ## Market data
 
