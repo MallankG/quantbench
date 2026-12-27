@@ -98,6 +98,47 @@ TEST(RecorderLive, IgnoresBrokenPackets) {
     expect_whole_day(r.folder(), truth);
 }
 
+// The session's name becomes the name of a folder, and anybody can send a packet.
+TEST(RecorderLive, ASessionCannotLeaveTheLogFolder) {
+    const rig::TempFolder tmp("escape");
+    const rig::Truth truth(4, 1);
+    const rig::Addresses at;
+    Recorder<> r(rig::config_for(at, tmp / "log"));
+    const auto wire = le::net::udp_sender(at.a);
+    std::uint64_t sent = 0;
+    for (const char* name : {"../outside", "/../../../", "..\0\0\0\0\0\0\0\0", "a/b/c/d/e/", ".........."}) {
+        std::uint8_t p[le::net::kMoldHeader];
+        le::net::write_mold_header(p, {rig::session_name(name), 1, 0});
+        le::net::udp_send(wire, p, sizeof p);
+        ++sent;
+    }
+    ASSERT_TRUE(until([&] { return r.stats().packets == sent; }, [&] { r.poll(); }));
+    EXPECT_EQ(r.stats().malformed, sent);
+    EXPECT_TRUE(r.folder().empty());
+    EXPECT_FALSE(std::filesystem::exists(tmp / "outside"));
+    rig::FeedServer feed(truth, at);
+    ASSERT_TRUE(until_over(r, feed));
+    r.finish();
+    expect_whole_day(r.folder(), truth);
+}
+// Somebody moved a log into another one's place. That is an outcome with a reason,
+// like a disk error, and not the end of the program.
+TEST(RecorderLive, TheWrongLogIsReported) {
+    const rig::TempFolder tmp("wronglog");
+    const rig::Truth truth(4, 1);
+    {
+        LogWriter w(tmp / "log/0000000001", rig::session_name("0000000002"));
+        w.message(truth[1].data(), truth[1].size());
+        w.sync();
+    }
+    const rig::Addresses at;
+    rig::FeedServer feed(truth, at);
+    Recorder<> r(rig::config_for(at, tmp / "log"));
+    ASSERT_TRUE(until_over(r, feed));
+    EXPECT_EQ(r.outcome(), RecorderOutcome::DiskError);
+    EXPECT_NE(r.error().find("another run"), std::string::npos) << r.error();
+}
+
 // A queue of 64 messages and a flush for every message: the writer cannot keep
 // up. The receive thread must not wait for it, must count, and must repair.
 TEST(RecorderLive, FullQueueIsCountedAndRepaired) {

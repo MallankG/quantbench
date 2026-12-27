@@ -23,7 +23,7 @@ Folders: `<root>/<YYYY-MM-DD>/<SYMBOL>/<table>.qbt`. Market-wide system events u
 | `quotes` | seq, ts, bid, ask, bid_qty, ask_qty |
 | `trades` | seq, ts, qty, price, aggressor, kind, cross |
 
-The recorder adds one system event of its own, code `G` in `_MARKET`: `qty` messages are missing here, and the exchange could not send them again. The events behind it with lower seq numbers than the next real message bring the books up to date from a snapshot.
+The recorder adds one system event of its own, code `G` in `_MARKET`: `qty` messages are missing here, and the exchange could not send them again. The events behind it with lower seq numbers than the next real message bring the books up to date from a snapshot. The first of them has the same seq as the `G` event; no other two events share one.
 
 Blocks of 65,536 rows. Each block of each column keeps min, max and a checksum.
 

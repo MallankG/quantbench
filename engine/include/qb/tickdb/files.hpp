@@ -8,6 +8,7 @@
 #include <cerrno>
 #include <cstdint>
 #include <cstdio>
+#include <filesystem>
 #include <span>
 #include <string>
 #include <system_error>
@@ -57,6 +58,21 @@ inline void sync_file(const Fd& f) {
 }
 inline void sync_folder(const std::string& path) {
     sync_file(Fd::open(path, O_RDONLY | O_DIRECTORY));
+}
+
+// "logs/today/" and "logs/today" both live in "logs".
+inline std::string parent_folder(const std::string& folder) {
+    auto p = std::filesystem::absolute(folder).lexically_normal();
+    if (!p.has_filename()) p = p.parent_path();
+    return p.parent_path().string();
+}
+// Creates a folder, and the missing ones above it, each with its name on the disk.
+inline void create_folders(const std::string& folder) {
+    if (std::filesystem::exists(folder)) return;
+    const std::string parent = parent_folder(folder);
+    create_folders(parent);
+    std::filesystem::create_directory(folder);
+    sync_folder(parent);
 }
 
 }  // namespace qb

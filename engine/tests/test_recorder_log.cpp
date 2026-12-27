@@ -1,6 +1,7 @@
 // The log on disk: its format, what damage does to it, and what a power failure
 // leaves behind.
 #include <gtest/gtest.h>
+#include <sys/syscall.h>
 
 #include <fstream>
 #include <map>
@@ -17,7 +18,13 @@ struct Disk {
     std::set<std::string> names;                 // files that their folder knows about
 };
 Disk* g_disk = nullptr;
+bool g_broken = false;  // writes go wrong: the kernel says so once, and forgets
 int note_flush(int fd) {
+    if (std::exchange(g_broken, false)) {
+        (void)::syscall(SYS_fdatasync, fd);
+        errno = EIO;
+        return -1;
+    }
     if (g_disk == nullptr) return 0;
     const auto path = std::filesystem::read_symlink("/proc/self/fd/" + std::to_string(fd));
     if (!std::filesystem::is_directory(path)) {
@@ -27,6 +34,14 @@ int note_flush(int fd) {
     std::erase_if(g_disk->names, [&](const auto& n) { return n.starts_with(path.string() + "/"); });
     for (const auto& f : std::filesystem::directory_iterator(path)) g_disk->names.insert(f.path());
     return 0;
+}
+// How much of a file the kernel would show us from memory, without a look at the disk.
+std::size_t pages_in_memory(const std::string& path) {
+    const qb::MappedFile file(path);
+    std::vector<unsigned char> in((file.size() + 4095) / 4096);
+    EXPECT_EQ(::mincore(const_cast<std::uint8_t*>(file.data()), file.size(), in.data()), 0);
+    return static_cast<std::size_t>(
+        std::count_if(in.begin(), in.end(), [](unsigned char c) { return c & 1; }));
 }
 }  // namespace
 extern "C" int fdatasync(int fd) { return note_flush(fd); }
@@ -290,5 +305,42 @@ TEST(RecorderLog, PowerFailureLosesNothingLogged) {
     }
     EXPECT_EQ(failures, 300U);
     EXPECT_GT(lost_unlogged, 1000U);  // otherwise this tested nothing
+}
+// After a failed flush the kernel keeps showing the bytes that never reached the
+// disk, and the next flush succeeds. So the next start must not read them from memory.
+TEST(RecorderLog, AFailedFlushIsNotReadBackFromMemory) {
+    const rig::TempFolder tmp("eio");
+    const std::string log = tmp / "log", file = log + "/" + wal::segment_name(1);
+    {
+        LogWriter w(log, kSession);
+        add(w, truth(), 1000);
+        w.sync();
+        add(w, truth(), 1000);
+        g_broken = true;
+        EXPECT_THROW(w.sync(), std::system_error);
+        EXPECT_EQ(w.durable(), 1001U);
+    }
+    EXPECT_EQ(pages_in_memory(file), 0U);
+    // The same when it goes wrong while a log is opened again.
+    g_broken = true;
+    EXPECT_THROW(LogWriter(log, kSession), std::system_error);
+    EXPECT_EQ(pages_in_memory(file), 0U);
+}
+// The names of all new folders must reach the disk, not only the last one.
+TEST(RecorderLog, NewFoldersSurviveAPowerFailure) {
+    const rig::TempFolder tmp("folders");
+    Disk disk;
+    g_disk = &disk;
+    { const LogWriter w(tmp / "a/b/log/", kSession); }
+    g_disk = nullptr;
+    for (const char* name : {"a", "a/b", "a/b/log"}) EXPECT_TRUE(disk.names.contains(tmp / name));
+}
+// However small the segments are, each holds at least one message.
+TEST(RecorderLog, SegmentsOfNoSize) {
+    const rig::TempFolder tmp("nosize");
+    LogWriter w(tmp / "log", kSession, 0);
+    add(w, truth(), 5);
+    w.sync();
+    expect_first(tmp / "log", 5);
 }
 }  // namespace

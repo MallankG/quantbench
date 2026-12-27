@@ -46,7 +46,7 @@ public:
     DayWriter(std::string root, std::string day, WriterOptions options = {})
         : root_(std::move(root)), day_(std::move(day)), options_(options) {
         if (!valid_day(day_)) throw std::invalid_argument("a day looks like 2025-12-08: " + day_);
-        std::filesystem::create_directories(root_);
+        create_folders(root_);
         // One writer per day. The kernel lets go of the lock when we die, so a
         // crash never leaves a day locked.
         lock_ = Fd::open(root_ + "/." + day_ + ".lock", O_RDWR | O_CREAT);

@@ -165,6 +165,15 @@ private:
         return at == n && h.sequence != 0;
     }
 
+    // MoldUDP64 allows letters, digits and spaces. It becomes the name of a folder,
+    // so "../.." must not get through.
+    static bool is_name(const le::net::MoldSession& session) noexcept {
+        return std::all_of(session.begin(), session.end(), [](char c) {
+            return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+                   c == ' ';
+        });
+    }
+
     bool receive(const le::net::Fd& fd) {
         std::uint8_t buf[2048];
         const std::size_t n = le::net::udp_recv(fd, buf, sizeof buf);
@@ -175,7 +184,14 @@ private:
             ++stats_.malformed;
             return true;
         }
-        if (LE_UNLIKELY(!log_ && !open_log(le::net::read_mold_header(buf).session))) return true;
+        if (LE_UNLIKELY(!log_)) {
+            const auto session = le::net::read_mold_header(buf).session;
+            if (!is_name(session)) {
+                ++stats_.malformed;
+                return true;
+            }
+            if (!open_log(session)) return true;
+        }
         const auto status = rx_.on_packet(
             buf, n, [this](const std::uint8_t* m, std::size_t len) { enqueue(m, len); });
         if (LE_LIKELY(status == le::net::MoldStatus::Delivered))
@@ -269,7 +285,7 @@ private:
         folder_ = cfg_.log + "/" + std::string(session.data(), session.size());
         try {
             log_ = std::make_unique<LogWriter>(folder_, session, cfg_.segment_bytes);
-        } catch (const std::system_error& e) {
+        } catch (const std::exception& e) {
             error_ = e.what();
             outcome_ = RecorderOutcome::DiskError;
             return false;

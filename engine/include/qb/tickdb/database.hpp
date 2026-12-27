@@ -133,10 +133,10 @@ private:
                     }
                 }
             }
-            if (!gone && identity() == before) {
-                days_.emplace(day, std::move(opened));
-                return;
-            }
+            if (identity() != before) continue;
+            if (gone) throw std::filesystem::filesystem_error("cannot read", folder, gone);
+            days_.emplace(day, std::move(opened));
+            return;
         }
     }
 

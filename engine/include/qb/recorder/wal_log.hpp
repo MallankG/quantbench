@@ -78,13 +78,6 @@ private:
     Fd fd_;
 };
 
-// "logs/today/" and "logs/today" both live in "logs".
-inline std::string parent_folder(const std::string& folder) {
-    auto p = std::filesystem::absolute(folder).lexically_normal();
-    if (!p.has_filename()) p = p.parent_path();
-    return p.parent_path().string();
-}
-
 struct LogRecovery {
     std::uint64_t cut_bytes = 0;  // damaged or behind the damage, moved to a .cut file
     std::uint64_t cut_files = 0;
@@ -139,8 +132,11 @@ public:
     // Creates the folder, or repairs the log in it and goes on behind it.
     LogWriter(const std::string& folder, const le::net::MoldSession& session,
               std::uint64_t segment_bytes = 256 << 20)
-        : folder_(folder), session_(session), segment_bytes_(segment_bytes) {
-        if (std::filesystem::create_directories(folder)) sync_folder(parent_folder(folder));
+        : folder_(folder),
+          session_(session),
+          // Room for at least one message: a new file has the name of its first one.
+          segment_bytes_(std::max<std::uint64_t>(segment_bytes, wal::kSegmentHeader + 1)) {
+        create_folders(folder);
         lock_.emplace(folder);
         const LogExtent found = read_log(folder);
         // Someone else's log, not a damaged one: do not touch it.
@@ -205,7 +201,15 @@ public:
 
 private:
     void flush() {
-        if (::fdatasync(fd_.get()) != 0) throw_errno("log: cannot flush");
+        if (::fdatasync(fd_.get()) != 0) {
+            const int why = errno;
+            // Linux still has the bytes in memory, where they look as if they were on
+            // the disk, and the next flush would succeed. Without them, whoever opens
+            // the log again reads what the disk really holds.
+            (void)::posix_fadvise(fd_.get(), 0, 0, POSIX_FADV_DONTNEED);
+            errno = why;
+            throw_errno("log: cannot flush");
+        }
         ++syncs_;
         durable_ = at_.next;
     }

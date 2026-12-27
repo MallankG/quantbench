@@ -33,7 +33,7 @@ Two details matter.
 
 - The trades inside the hole are lost. Volume and trade counts for that time are too low.
 - If the exchange is only slow and not silent for good, we take a snapshot although the messages might still have come. One second is a guess. It is 200 repeated questions.
-- The events after a hole use the numbers of the missing messages. This works because each LatencyEngine message changes at most one order. Nasdaq's real feed has a message that replaces one order with another. In a very short hole full of those, the numbers could run out. The conversion then stops with an error instead of guessing.
+- The events after a hole use the numbers of the missing messages. This works because each LatencyEngine message changes at most one order. The note about the hole (`G`) shares the number of the first change, so there are always enough. Nasdaq's real feed has a message that replaces one order with another. In a very short hole full of those, the numbers could run out. The conversion then stops with an error instead of guessing.
 - Without the snapshot service the recorder keeps asking and records nothing new until somebody answers.
 
 ## How to check it

@@ -321,6 +321,32 @@ TEST(TickDb, ReadersNeverSeeAMixWhileADayIsReplaced) {
     EXPECT_GT(opened, 0);
 }
 
+// A day folder that cannot be read is an error. Only one that was replaced is
+// worth another look.
+TEST(TickDb, AFolderThatCannotBeReadIsAnErrorAndNotAnEndlessLoop) {
+    TempDir dir;
+    write_day(dir.path(), "2025-01-02", read_day(le::demo::make_day(1, 1)));
+    using std::filesystem::perms;
+    std::filesystem::permissions(dir.path(), perms{0755});
+    std::filesystem::permissions(dir.path() + "/2025-01-02", perms::none);
+    const pid_t child = fork();
+    if (child == 0) {
+        alarm(10);
+        if (geteuid() == 0 && setuid(65'534) != 0) _exit(2);  // root may read everything
+        try {
+            const Database db(dir.path());
+        } catch (const std::exception&) {
+            _exit(0);
+        }
+        _exit(1);
+    }
+    int status = 0;
+    waitpid(child, &status, 0);
+    EXPECT_TRUE(WIFEXITED(status)) << "killed by signal " << WTERMSIG(status);
+    EXPECT_EQ(WEXITSTATUS(status), 0);
+    std::filesystem::permissions(dir.path() + "/2025-01-02", perms{0755});
+}
+
 TEST(TickDb, ManyThreadsReadOneTable) {
     TempDir dir;
     const Day day = read_day(le::demo::make_day(10, 5));

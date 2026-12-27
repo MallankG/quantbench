@@ -47,10 +47,11 @@ public:
             bad_ += decoder.counts().bad;
             skipped_ += decoder.counts().skipped;
         } else if (r.kind == wal::Kind::Hole) {
-            if (hole_) close_hole(last_ts_, on_event);
+            // Two in a row are one hole, and only the newer snapshot counts.
+            if (!hole_) hole_first_ = wal::load<std::uint64_t>(r.data);
             hole_ = true;
-            hole_first_ = wal::load<std::uint64_t>(r.data);
             hole_next_ = r.seq;
+            snapshot_.clear();
         } else if (r.kind == wal::Kind::State) {
             ItchDecoder decoder(
                 [&](le::SymbolId s, const Event& e) { snapshot_.emplace_back(s, e); },
@@ -123,6 +124,9 @@ private:
         note.code = kHoleCode;
         note.qty = hole_next_ - hole_first_;
         emit(0, note);
+        // The first change gets the same number, in the table of its stock. Otherwise a
+        // hole in which every message was a new order would have one number too few.
+        seq = hole_first_ - 1;
 
         std::map<OrderId, const Event*> now;
         for (const auto& [s, e] : snapshot_)

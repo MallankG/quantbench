@@ -167,6 +167,98 @@ void check_hole(const std::string& name, std::uint64_t from, std::uint64_t to) {
     }
     EXPECT_NO_THROW(delete_log(folder, tmp / "db", kDay));
 }
+
+// A log written by hand: names, holes, snapshots and messages in any order.
+class HandMade {
+public:
+    explicit HandMade(const std::string& folder) : folder_(folder) {
+        const auto h = wal::segment_header(kSession, 1);
+        bytes_.assign(h.begin(), h.end());
+    }
+    using Bytes = std::vector<std::uint8_t>;
+    static Bytes name(std::uint64_t ts) {
+        Bytes m(le::itch::kMaxMessage);
+        m.resize(le::itch::encode_directory(m.data(), 1, "ACME    ", ts));
+        return m;
+    }
+    static Bytes add(OrderId id, std::uint64_t ts) {
+        Bytes m(le::itch::kMaxMessage);
+        m.resize(le::itch::encode_add(m.data(), 1, id, Side::Buy, 100, "ACME    ", 10'000, ts));
+        return m;
+    }
+    void message(const Bytes& m) {
+        wal::append_record(bytes_, wal::Kind::Message, next_++, m.data(), m.size());
+    }
+    void hole(std::uint64_t missing, const std::vector<Bytes>& snapshot) {
+        wal::append_hole(bytes_, next_, next_ + missing, snapshot.size());
+        next_ += missing;
+        for (const Bytes& m : snapshot)
+            wal::append_record(bytes_, wal::Kind::State, next_, m.data(), m.size());
+    }
+    void close() {
+        wal::append_record(bytes_, wal::Kind::End, next_, nullptr, 0);
+        std::filesystem::create_directories(folder_);
+        const Fd f = Fd::open(folder_ + "/" + wal::segment_name(1), O_WRONLY | O_CREAT);
+        write_all(f, bytes_);
+    }
+
+private:
+    std::string folder_;
+    std::uint64_t next_ = 1;
+    Bytes bytes_;
+};
+std::vector<Event> stored(const std::string& db, std::string_view symbol) {
+    std::vector<Event> out;
+    Database(db).scan_events(kDay, symbol, [&](const Event& e) { out.push_back(e); });
+    return out;
+}
+// Each of the missing messages was a new order, so the hole has as many changes as
+// messages, and the note about it needs a place too.
+TEST(RecorderDay, AHoleFullOfNewOrders) {
+    const rig::TempFolder tmp("fullhole");
+    HandMade log(tmp / "log");
+    log.message(HandMade::name(5));
+    log.hole(2, {HandMade::name(5), HandMade::add(1, 6), HandMade::add(2, 7)});
+    log.message(HandMade::add(3, 9));
+    log.close();
+    const EndOfDay r = end_day(tmp / "log", tmp / "db", kDay);
+    EXPECT_EQ(r.log.missing, 2U);
+    EXPECT_TRUE(r.may_delete());
+    const auto notes = stored(tmp / "db", kMarketSymbol), acme = stored(tmp / "db", "ACME");
+    ASSERT_EQ(notes.size(), 1U);
+    EXPECT_EQ(notes[0].qty, 2U);
+    ASSERT_EQ(acme.size(), 3U);
+    for (std::uint64_t i = 0; i < 3; ++i) {
+        EXPECT_EQ(acme[i].order_id, i + 1);
+        EXPECT_EQ(acme[i].seq, i + 1);
+        EXPECT_EQ(acme[i].ts, 9U);
+    }
+}
+// No message came between two holes. What the first snapshot says was not known
+// before the message behind the second one.
+TEST(RecorderDay, TwoHolesInARowAreOne) {
+    const rig::TempFolder tmp("twoholes");
+    HandMade log(tmp / "log");
+    log.message(HandMade::name(5));
+    log.message(HandMade::add(1, 6));
+    log.hole(5, {HandMade::name(5), HandMade::add(1, 6), HandMade::add(2, 7)});
+    log.hole(5, {HandMade::name(5), HandMade::add(2, 7), HandMade::add(3, 8)});
+    log.message(HandMade::add(4, 20));
+    log.close();
+    (void)end_day(tmp / "log", tmp / "db", kDay);
+    const auto notes = stored(tmp / "db", kMarketSymbol), acme = stored(tmp / "db", "ACME");
+    std::uint64_t missing = 0;
+    for (const Event& e : notes) {
+        missing += e.qty;
+        EXPECT_EQ(e.ts, 20U);
+    }
+    EXPECT_EQ(missing, 10U);
+    for (std::size_t i = 1; i < acme.size(); ++i) EXPECT_EQ(acme[i].ts, 20U) << i;
+    BookBuilder book(16);
+    for (const Event& e : acme) book.apply(e);
+    EXPECT_TRUE(book.clean());
+    EXPECT_EQ(book.bbo().bid_qty, 300U);  // orders 2, 3 and 4
+}
 TEST(RecorderDay, HoleInTheMiddle) { check_hole("hole", 2000, 8000); }
 TEST(RecorderDay, HoleAtTheStart) { check_hole("start", 1, 6000); }
 }  // namespace

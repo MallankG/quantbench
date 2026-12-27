@@ -37,7 +37,7 @@ If the queue is full, the receive thread drops the message, counts it and rememb
 
 ## After a disk error
 
-We do not try the flush again. When `fdatasync` fails, Linux may already have thrown the unwritten pages away, and a second call can report success. So the recorder stops writing, opens the log again, sees what is really there, and fetches the rest.
+We do not try the flush again. When `fdatasync` fails, Linux may already have thrown the unwritten pages away, and a second call can report success. They still look fine to a reader, because Linux keeps showing them from memory. So the recorder stops writing, tells Linux to forget the file's pages, opens the log again, sees what is really on the disk, and fetches the rest.
 
 ## End of the day
 
