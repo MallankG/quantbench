@@ -1,5 +1,6 @@
 #pragma once
 // /price, /implied-vol, /backtest, /hedge and /predict: everything that computes.
+#include <atomic>
 #include <semaphore>
 
 #include "qb/backtest/hedge.hpp"
@@ -10,13 +11,18 @@
 namespace qb::server {
 
 // These answers cost up to about a second of one core, so only a few are worked on
-// at a time. A visitor waits a little for a place, and then gets an honest "busy".
+// at a time. A visitor waits a little for a place, and then gets an honest "busy". Only
+// a few may wait, because each of them holds one of the server's 8 threads, and the
+// quick addresses need some too.
 class Workshop {
 public:
     template <class Work>
     json with_a_place(Work&& work) {
-        if (!places_.try_acquire_for(std::chrono::seconds(8)))
-            throw ApiError(503, "busy", "Many visitors at once. Please try again in a moment.");
+        if (!places_.try_acquire()) {
+            const InLine me{waiting_};
+            if (me.ahead >= 2 || !places_.try_acquire_for(std::chrono::seconds(8)))
+                throw ApiError(503, "busy", "Many visitors at once. Please try again in a moment.");
+        }
         const Leave leave{places_};
         try {
             return work();
@@ -33,7 +39,14 @@ private:
         Places& places;
         ~Leave() { places.release(); }
     };
+    struct InLine {
+        explicit InLine(std::atomic<int>& w) : waiting(w), ahead(w++) {}
+        ~InLine() { --waiting; }
+        std::atomic<int>& waiting;
+        int ahead;
+    };
     Places places_{2};
+    std::atomic<int> waiting_{0};
 };
 
 namespace detail {
