@@ -17,9 +17,9 @@
    "value": 1.49177
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -46,9 +46,9 @@
    "value": 64.85928
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -75,9 +75,9 @@
    "value": 6.532759
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -104,9 +104,9 @@
    "value": -0.01341
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -133,9 +133,9 @@
    "value": 2.924424
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -162,9 +162,9 @@
    "value": 1.49177
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -191,9 +191,9 @@
    "value": 68.180136
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -220,9 +220,9 @@
    "value": 13.42286
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -249,9 +249,9 @@
    "value": -0.011
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -278,9 +278,9 @@
    "value": 8.39464
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -307,9 +307,9 @@
    "value": 1.349009
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -336,9 +336,9 @@
    "value": 68.347246
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -365,9 +365,9 @@
    "value": 8.949387
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -394,9 +394,9 @@
    "value": -0.0134
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -423,9 +423,9 @@
    "value": 5.20618
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -452,9 +452,9 @@
    "value": 1.349009
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -481,9 +481,9 @@
    "value": 68.639374
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -510,9 +510,9 @@
    "value": 13.622207
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -539,9 +539,9 @@
    "value": -0.01634
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -568,9 +568,9 @@
    "value": 8.704754
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -597,9 +597,9 @@
    "value": 3.031651
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -626,9 +626,9 @@
    "value": 31.425318
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -655,9 +655,9 @@
    "value": 4.8275
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -684,9 +684,9 @@
    "value": -0.00115
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -713,9 +713,9 @@
    "value": 1.643404
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -742,9 +742,9 @@
    "value": 3.031651
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -771,9 +771,9 @@
    "value": 43.652862
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -800,9 +800,9 @@
    "value": 10.736932
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -829,9 +829,9 @@
    "value": -0.01496
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -858,9 +858,9 @@
    "value": 5.154856
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
   },
@@ -873,18 +873,18 @@
   "better": "higher",
   "id": "maker-real-avellaneda_stoikov-queue-before",
   "metric": "average profit per stock and day",
-  "name": "avellaneda_stoikov on real days, before costs, queue fill rule, 100 microseconds of delay",
+  "name": "Avellaneda and Stoikov on real days, before costs",
   "own": {
-   "error": 35.474706,
+   "error": 24.240471,
    "note": "cannot be told apart from zero",
-   "value": 0.311
+   "value": 2.08675
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -897,18 +897,18 @@
   "better": "higher",
   "id": "maker-real-avellaneda_stoikov-queue-after",
   "metric": "average profit per stock and day",
-  "name": "avellaneda_stoikov on real days, after costs, queue fill rule, 100 microseconds of delay",
+  "name": "Avellaneda and Stoikov on real days, after costs",
   "own": {
-   "error": 30.628268,
-   "note": "cannot be told apart from zero",
-   "value": -22.7705
+   "error": 20.847534,
+   "note": "loses money",
+   "value": -21.0349
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -921,18 +921,18 @@
   "better": "higher",
   "id": "maker-real-avellaneda_stoikov-strict-before",
   "metric": "average profit per stock and day",
-  "name": "avellaneda_stoikov on real days, before costs, strict fill rule, 100 microseconds of delay",
+  "name": "Avellaneda and Stoikov on real days, before costs, filled only when the price goes past",
   "own": {
-   "error": 7.81669,
+   "error": 5.332186,
    "note": "cannot be told apart from zero",
-   "value": -1.580333
+   "value": -1.25025
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -945,18 +945,18 @@
   "better": "higher",
   "id": "maker-real-avellaneda_stoikov-strict-after",
   "metric": "average profit per stock and day",
-  "name": "avellaneda_stoikov on real days, after costs, strict fill rule, 100 microseconds of delay",
+  "name": "Avellaneda and Stoikov on real days, after costs, filled only when the price goes past",
   "own": {
-   "error": 7.72618,
+   "error": 5.287609,
    "note": "cannot be told apart from zero",
-   "value": -2.800667
+   "value": -2.343
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -969,18 +969,18 @@
   "better": "higher",
   "id": "maker-real-maker-queue-before",
   "metric": "average profit per stock and day",
-  "name": "maker on real days, before costs, queue fill rule, 100 microseconds of delay",
+  "name": "Simple maker on real days, before costs",
   "own": {
-   "error": 74.057894,
+   "error": 61.340839,
    "note": "loses money",
-   "value": -154.627
+   "value": -131.553
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -993,18 +993,18 @@
   "better": "higher",
   "id": "maker-real-maker-queue-after",
   "metric": "average profit per stock and day",
-  "name": "maker on real days, after costs, queue fill rule, 100 microseconds of delay",
+  "name": "Simple maker on real days, after costs",
   "own": {
-   "error": 83.630588,
+   "error": 69.594855,
    "note": "loses money",
-   "value": -284.611467
+   "value": -258.265725
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -1017,18 +1017,18 @@
   "better": "higher",
   "id": "maker-real-maker-strict-before",
   "metric": "average profit per stock and day",
-  "name": "maker on real days, before costs, strict fill rule, 100 microseconds of delay",
+  "name": "Simple maker on real days, before costs, filled only when the price goes past",
   "own": {
-   "error": 29.974352,
+   "error": 29.395445,
    "note": "loses money",
-   "value": -69.149
+   "value": -62.0895
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -1041,18 +1041,18 @@
   "better": "higher",
   "id": "maker-real-maker-strict-after",
   "metric": "average profit per stock and day",
-  "name": "maker on real days, after costs, strict fill rule, 100 microseconds of delay",
+  "name": "Simple maker on real days, after costs, filled only when the price goes past",
   "own": {
-   "error": 30.470417,
+   "error": 29.750532,
    "note": "loses money",
-   "value": -74.653967
+   "value": -67.296525
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -1065,18 +1065,18 @@
   "better": "higher",
   "id": "maker-real-maker_ofi-queue-before",
   "metric": "average profit per stock and day",
-  "name": "maker_ofi on real days, before costs, queue fill rule, 100 microseconds of delay",
+  "name": "Maker with order flow on real days, before costs",
   "own": {
-   "error": 195.224354,
+   "error": 147.241483,
    "note": "loses money",
-   "value": -483.900667
+   "value": -448.34575
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -1089,18 +1089,18 @@
   "better": "higher",
   "id": "maker-real-maker_ofi-queue-after",
   "metric": "average profit per stock and day",
-  "name": "maker_ofi on real days, after costs, queue fill rule, 100 microseconds of delay",
+  "name": "Maker with order flow on real days, after costs",
   "own": {
-   "error": 244.903398,
+   "error": 181.667868,
    "note": "loses money",
-   "value": -707.719267
+   "value": -668.232575
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -1113,18 +1113,18 @@
   "better": "higher",
   "id": "maker-real-maker_ofi-strict-before",
   "metric": "average profit per stock and day",
-  "name": "maker_ofi on real days, before costs, strict fill rule, 100 microseconds of delay",
+  "name": "Maker with order flow on real days, before costs, filled only when the price goes past",
   "own": {
-   "error": 73.421806,
+   "error": 75.460797,
    "note": "loses money",
-   "value": -114.443667
+   "value": -87.378
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },
@@ -1137,18 +1137,18 @@
   "better": "higher",
   "id": "maker-real-maker_ofi-strict-after",
   "metric": "average profit per stock and day",
-  "name": "maker_ofi on real days, after costs, strict fill rule, 100 microseconds of delay",
+  "name": "Maker with order flow on real days, after costs, filled only when the price goes past",
   "own": {
-   "error": 73.949494,
+   "error": 76.250964,
    "note": "loses money",
-   "value": -125.487433
+   "value": -97.858425
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
   },

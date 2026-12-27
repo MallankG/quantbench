@@ -17,9 +17,9 @@
    "value": 0.428124
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one sold call, one month, stock and strike 100, volatility 20%, interest 5%, no costs, 50,000 paths. Counts as a match within 5%, because the rule itself is an approximation"
   },
@@ -46,9 +46,9 @@
    "value": 0.219669
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one sold call, one month, stock and strike 100, volatility 20%, interest 5%, no costs, 50,000 paths. Counts as a match within 5%, because the rule itself is an approximation"
   },
@@ -75,9 +75,9 @@
    "value": 1.948945
   },
   "run": {
-   "code": "b3034da5bd6e",
+   "code": "b273fb4b9110",
    "data": "simulated prices",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one sold call, one month, stock and strike 100, volatility 20%, interest 5%, no costs, 50,000 paths. Counts as a match within 5%, because the rule itself is an approximation"
   },
@@ -92,18 +92,18 @@
   "metric": "standard deviation of the profit",
   "name": "Real prices, hedging error with 15 trades",
   "own": {
-   "error": 18.677238,
-   "note": "the rule says 22.9. With the volatility that really came it is 22.8",
-   "value": 45.144651
+   "error": 15.361033,
+   "note": "the rule says 22.9. With the volatility that really came it is 22.1",
+   "value": 41.214071
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 800 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
   },
   "status": "done",
   "suite": "hedging",
@@ -118,16 +118,16 @@
   "own": {
    "error": null,
    "note": "a setting, not a measurement",
-   "value": 17.049698
+   "value": 16.936616
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 800 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
   },
   "status": "done",
   "suite": "hedging",
@@ -140,18 +140,18 @@
   "metric": "standard deviation of the profit",
   "name": "Real prices, hedging error with 60 trades",
   "own": {
-   "error": 23.251975,
-   "note": "the rule says 11.4. With the volatility that really came it is 11.2",
-   "value": 37.732051
+   "error": 18.346078,
+   "note": "the rule says 11.4. With the volatility that really came it is 11.0",
+   "value": 34.218004
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 800 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
   },
   "status": "done",
   "suite": "hedging",
@@ -166,16 +166,16 @@
   "own": {
    "error": null,
    "note": "a setting, not a measurement",
-   "value": 24.415295
+   "value": 24.434186
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 800 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
   },
   "status": "done",
   "suite": "hedging",
@@ -190,16 +190,16 @@
   "own": {
    "error": null,
    "note": "the rule says 2",
-   "value": 1.196454
+   "value": 1.204456
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "b3034da5bd6e",
-   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
-   "date": "2026-12-26",
+   "code": "b273fb4b9110",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 800 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
   },
   "status": "done",
   "suite": "hedging",

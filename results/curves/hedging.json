@@ -167,67 +167,67 @@
  ],
  "tape": [
   {
-   "cost": 8.5601,
-   "error": 110.7038,
-   "error_se": 38.8438,
-   "mean": 18.0766,
+   "cost": 8.5081,
+   "error": 102.9899,
+   "error_se": 30.3602,
+   "mean": 14.5608,
    "rebalances": 1,
    "rule": 88.6227,
-   "total": 111.7308
+   "total": 103.6701
   },
   {
-   "cost": 10.3699,
-   "error": 76.0428,
-   "error_se": 22.6481,
-   "mean": 18.1231,
+   "cost": 10.3592,
+   "error": 71.5912,
+   "error_se": 17.5089,
+   "mean": 15.788,
    "rebalances": 2,
    "rule": 62.6657,
-   "total": 78.3904
+   "total": 73.6547
   },
   {
-   "cost": 12.5075,
-   "error": 67.8135,
-   "error_se": 19.1577,
-   "mean": 15.695,
+   "cost": 12.3233,
+   "error": 62.4599,
+   "error_se": 15.5815,
+   "mean": 14.5506,
    "rebalances": 4,
    "rule": 44.3113,
-   "total": 71.1691
+   "total": 65.4827
   },
   {
-   "cost": 14.5765,
-   "error": 60.8122,
-   "error_se": 18.9971,
-   "mean": 15.0682,
+   "cost": 14.3901,
+   "error": 54.8945,
+   "error_se": 16.0163,
+   "mean": 15.2891,
    "rebalances": 8,
    "rule": 31.3329,
-   "total": 65.7392
+   "total": 59.9147
   },
   {
-   "cost": 17.0497,
-   "error": 45.1447,
-   "error_se": 7.2646,
-   "mean": 15.0489,
+   "cost": 16.9366,
+   "error": 41.2141,
+   "error_se": 6.4952,
+   "mean": 15.315,
    "rebalances": 15,
    "rule": 22.8823,
-   "total": 52.9577
+   "total": 49.076
   },
   {
-   "cost": 20.4926,
-   "error": 39.1863,
-   "error_se": 11.518,
-   "mean": 14.8073,
+   "cost": 20.363,
+   "error": 35.784,
+   "error_se": 9.4868,
+   "mean": 15.0375,
    "rebalances": 30,
    "rule": 16.1802,
-   "total": 52.6012
+   "total": 49.1846
   },
   {
-   "cost": 24.4153,
-   "error": 37.7321,
-   "error_se": 9.0439,
-   "mean": 15.2364,
+   "cost": 24.4342,
+   "error": 34.218,
+   "error_se": 7.7573,
+   "mean": 15.5307,
    "rebalances": 60,
    "rule": 11.4411,
-   "total": 55.4717
+   "total": 52.7633
   }
  ],
  "tape_days": [
@@ -236,72 +236,74 @@
   "2025-12-10",
   "2025-12-11",
   "2025-12-12",
-  "2025-12-16"
+  "2025-12-16",
+  "2025-12-17",
+  "2025-12-18"
  ],
- "tape_options": 600,
+ "tape_options": 800,
  "tape_right_volatility": [
   {
-   "cost": 9.8602,
-   "error": 68.2851,
-   "error_se": 3.6452,
-   "mean": 10.9021,
+   "cost": 9.8345,
+   "error": 72.5129,
+   "error_se": 3.9425,
+   "mean": 4.9272,
    "rebalances": 1,
    "rule": 88.6227,
-   "total": 68.7287
+   "total": 72.9003
   },
   {
-   "cost": 12.1616,
-   "error": 51.4834,
-   "error_se": 1.8031,
-   "mean": 6.2886,
+   "cost": 12.1603,
+   "error": 53.4857,
+   "error_se": 1.8153,
+   "mean": 3.2916,
    "rebalances": 2,
    "rule": 62.6657,
-   "total": 54.2942
+   "total": 56.0639
   },
   {
-   "cost": 14.7351,
-   "error": 40.6333,
-   "error_se": 1.2939,
-   "mean": 3.4418,
+   "cost": 14.5249,
+   "error": 41.2251,
+   "error_se": 1.2222,
+   "mean": 1.2959,
    "rebalances": 4,
    "rule": 44.3113,
-   "total": 46.4829
+   "total": 46.3528
   },
   {
-   "cost": 17.3792,
-   "error": 29.492,
-   "error_se": 1.2002,
-   "mean": 2.3874,
+   "cost": 17.1397,
+   "error": 29.1229,
+   "error_se": 1.097,
+   "mean": 1.9133,
    "rebalances": 8,
    "rule": 31.3329,
-   "total": 40.2716
+   "total": 39.1892
   },
   {
-   "cost": 20.3335,
-   "error": 22.7776,
-   "error_se": 0.5351,
-   "mean": 1.5498,
+   "cost": 20.2264,
+   "error": 22.15,
+   "error_se": 0.5688,
+   "mean": 1.5849,
    "rebalances": 15,
    "rule": 22.8823,
-   "total": 38.2878
+   "total": 37.4322
   },
   {
-   "cost": 24.5325,
-   "error": 15.862,
-   "error_se": 0.5951,
-   "mean": 1.4623,
+   "cost": 24.3874,
+   "error": 15.7389,
+   "error_se": 0.4654,
+   "mean": 1.2957,
    "rebalances": 30,
    "rule": 16.1802,
-   "total": 41.2167
+   "total": 40.7153
   },
   {
-   "cost": 29.43,
-   "error": 11.2459,
-   "error_se": 0.3223,
-   "mean": 2.0732,
+   "cost": 29.4473,
+   "error": 10.966,
+   "error_se": 0.304,
+   "mean": 1.9833,
    "rebalances": 60,
    "rule": 11.4411,
-   "total": 45.646
+   "total": 46.0923
   }
  ],
  "unit": "percent of the option's price"
