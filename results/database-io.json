@@ -6,14 +6,14 @@
   "name": "Reading a day from disk: memory-mapped",
   "own": {
    "error": null,
-   "value": 1.343220632331381
+   "value": 0.4371803884269544
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "5fe4fe0799c6",
+   "code": "a44079422e4d",
    "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 0.0% stayed), the disk's host may still cache"
   },
@@ -29,14 +29,14 @@
   "name": "Reading a day from memory: memory-mapped",
   "own": {
    "error": null,
-   "value": 2.853761232659038
+   "value": 4.035114188912868
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "5fe4fe0799c6",
+   "code": "a44079422e4d",
    "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 0.0% stayed), the disk's host may still cache"
   },
@@ -52,14 +52,14 @@
   "name": "Reading a day from disk: memory-mapped, telling the kernel to fetch the file ahead",
   "own": {
    "error": null,
-   "value": 1.2938311071981823
+   "value": 0.4388686266693337
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "5fe4fe0799c6",
+   "code": "a44079422e4d",
    "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 0.0% stayed), the disk's host may still cache"
   },
@@ -75,14 +75,14 @@
   "name": "Reading a day from memory: memory-mapped, telling the kernel to fetch the file ahead",
   "own": {
    "error": null,
-   "value": 2.3386923222367098
+   "value": 3.4618811948998416
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "5fe4fe0799c6",
+   "code": "a44079422e4d",
    "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 0.0% stayed), the disk's host may still cache"
   },
@@ -98,14 +98,14 @@
   "name": "Reading a day from disk: ordinary reads of 256 KB",
   "own": {
    "error": null,
-   "value": 1.2989542804805696
+   "value": 0.46829982052931385
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "5fe4fe0799c6",
+   "code": "a44079422e4d",
    "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 0.0% stayed), the disk's host may still cache"
   },
@@ -121,14 +121,14 @@
   "name": "Reading a day from memory: ordinary reads of 256 KB",
   "own": {
    "error": null,
-   "value": 2.418653584348351
+   "value": 3.448316742841269
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "5fe4fe0799c6",
+   "code": "a44079422e4d",
    "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 0.0% stayed), the disk's host may still cache"
   },
@@ -144,14 +144,14 @@
   "name": "Reading a day from disk: io_uring, 32 reads of 256 KB at a time",
   "own": {
    "error": null,
-   "value": 1.4188928300073993
+   "value": 0.5731218507472833
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "5fe4fe0799c6",
+   "code": "a44079422e4d",
    "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 0.0% stayed), the disk's host may still cache"
   },
@@ -167,14 +167,14 @@
   "name": "Reading a day from memory: io_uring, 32 reads of 256 KB at a time",
   "own": {
    "error": null,
-   "value": 1.770726236438891
+   "value": 3.0102058924512534
   },
   "published": null,
   "reproduced": null,
   "run": {
-   "code": "5fe4fe0799c6",
+   "code": "a44079422e4d",
    "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "one thread, checksum of every byte, median of 7 runs in turns; cold: our files dropped from memory first (at most 0.0% stayed), the disk's host may still cache"
   },

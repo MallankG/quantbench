@@ -17,9 +17,9 @@
    "value": 4.477820086291456
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -46,9 +46,9 @@
    "value": 4.4732141338356906
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 1"
   },
@@ -75,9 +75,9 @@
    "value": 4.840232703177551
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -104,9 +104,9 @@
    "value": 4.829232155152694
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 2"
   },
@@ -133,9 +133,9 @@
    "value": 7.101281505686962
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -162,9 +162,9 @@
    "value": 7.101764020276344
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 3"
   },
@@ -191,9 +191,9 @@
    "value": 8.506795286043253
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -220,9 +220,9 @@
    "value": 8.49798621671528
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 4"
   },
@@ -249,9 +249,9 @@
    "value": 3.250133290089133
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -278,9 +278,9 @@
    "value": 3.240438567497007
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 5"
   },
@@ -307,9 +307,9 @@
    "value": 3.7447661694916037
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -336,9 +336,9 @@
    "value": 3.7386727939807027
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 6"
   },
@@ -365,9 +365,9 @@
    "value": 6.147601878644264
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -394,9 +394,9 @@
    "value": 6.129636423017095
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 7"
   },
@@ -423,9 +423,9 @@
    "value": 7.66803953061901
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -452,9 +452,9 @@
    "value": 7.66543685330783
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 8"
   },
@@ -481,9 +481,9 @@
    "value": 2.3140774868491927
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -510,9 +510,9 @@
    "value": 2.3075429601360287
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 9"
   },
@@ -539,9 +539,9 @@
    "value": 2.884565641537531
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -568,9 +568,9 @@
    "value": 2.8866991868306795
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 10"
   },
@@ -597,9 +597,9 @@
    "value": 5.311982128833141
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -626,9 +626,9 @@
    "value": 5.3145467640500375
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 11"
   },
@@ -655,9 +655,9 @@
    "value": 6.917083011769541
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -684,9 +684,9 @@
    "value": 6.903854058191065
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 12"
   },
@@ -713,9 +713,9 @@
    "value": 1.616984447940552
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -742,9 +742,9 @@
    "value": 1.619062173701595
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 13"
   },
@@ -771,9 +771,9 @@
    "value": 2.2123688517134332
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -800,9 +800,9 @@
    "value": 2.214788210981928
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 14"
   },
@@ -829,9 +829,9 @@
    "value": 4.5824844704103285
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -858,9 +858,9 @@
    "value": 4.577380696981072
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 15"
   },
@@ -887,9 +887,9 @@
    "value": 6.244322129197068
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -916,9 +916,9 @@
    "value": 6.231770102536867
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 16"
   },
@@ -945,9 +945,9 @@
    "value": 1.109874076404086
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -974,9 +974,9 @@
    "value": 1.1159187513449331
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 17"
   },
@@ -1003,9 +1003,9 @@
    "value": 1.6898327197008982
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -1032,9 +1032,9 @@
    "value": 1.6878539888934647
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 18"
   },
@@ -1061,9 +1061,9 @@
    "value": 3.9477015945428864
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -1090,9 +1090,9 @@
    "value": 3.935678892740274
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 19"
   },
@@ -1119,9 +1119,9 @@
    "value": 5.641247956433347
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
   },
@@ -1148,9 +1148,9 @@
    "value": 5.62343456997501
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 20"
   },
@@ -1177,9 +1177,9 @@
    "value": 2.7584438561460733
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1206,9 +1206,9 @@
    "value": 0.3345427519698856
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1235,9 +1235,9 @@
    "value": 0.026971755100039643
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1264,9 +1264,9 @@
    "value": 32.770682446548165
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1293,9 +1293,9 @@
    "value": 7.485087593912615
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1322,9 +1322,9 @@
    "value": 0.6083418808463948
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1351,9 +1351,9 @@
    "value": 0.025609261020380313
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1380,9 +1380,9 @@
    "value": 38.413891530570474
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1409,9 +1409,9 @@
    "value": 14.702019669720778
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1438,9 +1438,9 @@
    "value": 0.8186945170945148
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1467,9 +1467,9 @@
    "value": 0.01597525869028934
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1496,9 +1496,9 @@
    "value": 28.995094522875153
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year"
   },
@@ -1525,9 +1525,9 @@
    "value": 10.726541706067184
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -1554,9 +1554,9 @@
    "value": 4.820643846400288
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -1583,9 +1583,9 @@
    "value": 1.8282251289292464
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 3%, volatility 15%, 1 year, grid of 1,600 prices by 800 times, Richardson step"
   },
@@ -1612,9 +1612,9 @@
    "value": 0.033913177006142575
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
   },
@@ -1641,9 +1641,9 @@
    "value": 3.0
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
   },
@@ -1670,9 +1670,9 @@
    "value": 0.5129781892326088
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
   },
@@ -1699,9 +1699,9 @@
    "value": 2.0
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
   },
@@ -1728,9 +1728,9 @@
    "value": 1.4692033425533313
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
   },
@@ -1757,9 +1757,9 @@
    "value": 1.0
   },
   "run": {
-   "code": "fea3ad2a173b",
+   "code": "a44079422e4d",
    "data": "none: the test defines the option",
-   "date": "2026-12-26",
+   "date": "2026-12-27",
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
   },
