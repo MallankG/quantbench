@@ -18,9 +18,9 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "20 days, 50 kills each; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "20 days, 50 kills each; load average before: 2.21",
+      "date": "2026-12-27"
     }
   },
   {
@@ -42,9 +42,9 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "20 days, 50 kills each; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "20 days, 50 kills each; load average before: 2.21",
+      "date": "2026-12-27"
     }
   },
   {
@@ -57,7 +57,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 1000000.0,
+      "value": 4000000.0,
       "error": null,
       "note": "Highest tested rate at which three runs in a row fetched nothing again. At the next rate some messages had to be fetched again. Preliminary: other programs kept the machine busy."
     },
@@ -66,9 +66,9 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 2.21",
+      "date": "2026-12-27"
     }
   },
   {
@@ -81,7 +81,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 8063967.0,
+      "value": 16027332.0,
       "error": null,
       "note": "One thread, no network, a flush for every 100,000 messages. Middle of 5 runs. Preliminary: other programs kept the machine busy."
     },
@@ -90,9 +90,9 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "2,000,000 messages a run; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "2,000,000 messages a run; load average before: 2.21",
+      "date": "2026-12-27"
     }
   },
   {
@@ -105,7 +105,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 20616613.0,
+      "value": 61701578.0,
       "error": null,
       "note": "Every checksum is checked. The log was still in memory. Middle of 5 runs. Preliminary: other programs kept the machine busy."
     },
@@ -114,9 +114,9 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "2,000,000 messages a run; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "2,000,000 messages a run; load average before: 2.21",
+      "date": "2026-12-27"
     }
   },
   {
@@ -129,7 +129,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 887.0,
+      "value": 1424.0,
       "error": null,
       "note": "At most this long for half of the packets. Preliminary: other programs kept the machine busy."
     },
@@ -138,9 +138,9 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 2.21",
+      "date": "2026-12-27"
     }
   },
   {
@@ -153,7 +153,7 @@
     "published": null,
     "reproduced": null,
     "own": {
-      "value": 2118.0,
+      "value": 3306.0,
       "error": null,
       "note": "At most this long for 99 of 100 packets. Preliminary: other programs kept the machine busy."
     },
@@ -162,9 +162,9 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 2.21",
+      "date": "2026-12-27"
     }
   },
   {
@@ -178,13 +178,13 @@
     "reproduced": null,
     "own": null,
     "status": "not_run",
-    "why": "Other programs kept the machine busy (load 12.31), so an answer took 56 ms even without a recorder. Only a quiet machine can show the difference.",
+    "why": "Other programs kept the machine busy (load 2.21), so an answer took 0 ms even without a recorder. Only a quiet machine can show the difference.",
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 2.21",
+      "date": "2026-12-27"
     }
   },
   {
@@ -198,13 +198,13 @@
     "reproduced": null,
     "own": null,
     "status": "not_run",
-    "why": "Other programs kept the machine busy (load 12.31), so an answer took 106 ms even without a recorder. Only a quiet machine can show the difference.",
+    "why": "Other programs kept the machine busy (load 2.21), so an answer took 0 ms even without a recorder. Only a quiet machine can show the difference.",
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up orders on the machine's own network",
-      "code": "7357a46a3447",
-      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 12.31",
-      "date": "2026-12-26"
+      "code": "3db7b393bc80",
+      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 2.21",
+      "date": "2026-12-27"
     }
   }
 ]
