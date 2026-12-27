@@ -1,0 +1,674 @@
+[
+ {
+  "query": "q01",
+  "title": "All AAPL quotes before 8:00",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 0.6613
+ },
+ {
+  "query": "q01",
+  "title": "All AAPL quotes before 8:00",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 0.6269
+ },
+ {
+  "query": "q01",
+  "title": "All AAPL quotes before 8:00",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 2.2593
+ },
+ {
+  "query": "q01",
+  "title": "All AAPL quotes before 8:00",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 4.7145
+ },
+ {
+  "query": "q01",
+  "title": "All AAPL quotes before 8:00",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 15.9347
+ },
+ {
+  "query": "q01",
+  "title": "All AAPL quotes before 8:00",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 12.086
+ },
+ {
+  "query": "q01",
+  "title": "All AAPL quotes before 8:00",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 14.5219
+ },
+ {
+  "query": "q01",
+  "title": "All AAPL quotes before 8:00",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 11.7397
+ },
+ {
+  "query": "q02",
+  "title": "Largest trade of each stock",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 2.8532
+ },
+ {
+  "query": "q02",
+  "title": "Largest trade of each stock",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 1.7411
+ },
+ {
+  "query": "q02",
+  "title": "Largest trade of each stock",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 10.9997
+ },
+ {
+  "query": "q02",
+  "title": "Largest trade of each stock",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 6.7748
+ },
+ {
+  "query": "q02",
+  "title": "Largest trade of each stock",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 24.4556
+ },
+ {
+  "query": "q02",
+  "title": "Largest trade of each stock",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 13.3657
+ },
+ {
+  "query": "q02",
+  "title": "Largest trade of each stock",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 14.8723
+ },
+ {
+  "query": "q02",
+  "title": "Largest trade of each stock",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 11.8424
+ },
+ {
+  "query": "q03",
+  "title": "Average mid per 10 minutes and stock",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 42.2679
+ },
+ {
+  "query": "q03",
+  "title": "Average mid per 10 minutes and stock",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 22.1203
+ },
+ {
+  "query": "q03",
+  "title": "Average mid per 10 minutes and stock",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 267.0922
+ },
+ {
+  "query": "q03",
+  "title": "Average mid per 10 minutes and stock",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 159.3773
+ },
+ {
+  "query": "q03",
+  "title": "Average mid per 10 minutes and stock",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 609.2872
+ },
+ {
+  "query": "q03",
+  "title": "Average mid per 10 minutes and stock",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 365.4162
+ },
+ {
+  "query": "q03",
+  "title": "Average mid per 10 minutes and stock",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 208.5125
+ },
+ {
+  "query": "q03",
+  "title": "Average mid per 10 minutes and stock",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 129.6157
+ },
+ {
+  "query": "q04",
+  "title": "Average spread at the moment of a KO trade",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 0.805
+ },
+ {
+  "query": "q04",
+  "title": "Average spread at the moment of a KO trade",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 0.8428
+ },
+ {
+  "query": "q04",
+  "title": "Average spread at the moment of a KO trade",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 14.6655
+ },
+ {
+  "query": "q04",
+  "title": "Average spread at the moment of a KO trade",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 15.0276
+ },
+ {
+  "query": "q04",
+  "title": "Average spread at the moment of a KO trade",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 23.4118
+ },
+ {
+  "query": "q04",
+  "title": "Average spread at the moment of a KO trade",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 24.6762
+ },
+ {
+  "query": "q04",
+  "title": "Average spread at the moment of a KO trade",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 8.9709
+ },
+ {
+  "query": "q04",
+  "title": "Average spread at the moment of a KO trade",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 8.3246
+ },
+ {
+  "query": "q05",
+  "title": "Trades of the last ten minutes, each with its quote",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 9.0108
+ },
+ {
+  "query": "q05",
+  "title": "Trades of the last ten minutes, each with its quote",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 9.4757
+ },
+ {
+  "query": "q05",
+  "title": "Trades of the last ten minutes, each with its quote",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 980.433
+ },
+ {
+  "query": "q05",
+  "title": "Trades of the last ten minutes, each with its quote",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 675.1004
+ },
+ {
+  "query": "q05",
+  "title": "Trades of the last ten minutes, each with its quote",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 2169.6516
+ },
+ {
+  "query": "q05",
+  "title": "Trades of the last ten minutes, each with its quote",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 1368.9704
+ },
+ {
+  "query": "q05",
+  "title": "Trades of the last ten minutes, each with its quote",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 218.8029
+ },
+ {
+  "query": "q05",
+  "title": "Trades of the last ten minutes, each with its quote",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 168.3689
+ },
+ {
+  "query": "q06",
+  "title": "Price statistics of NVDA per hour",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 1.7805
+ },
+ {
+  "query": "q06",
+  "title": "Price statistics of NVDA per hour",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 1.8777
+ },
+ {
+  "query": "q06",
+  "title": "Price statistics of NVDA per hour",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 16.4288
+ },
+ {
+  "query": "q06",
+  "title": "Price statistics of NVDA per hour",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 14.3038
+ },
+ {
+  "query": "q06",
+  "title": "Price statistics of NVDA per hour",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 25.9695
+ },
+ {
+  "query": "q06",
+  "title": "Price statistics of NVDA per hour",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 20.1869
+ },
+ {
+  "query": "q06",
+  "title": "Price statistics of NVDA per hour",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 11.4997
+ },
+ {
+  "query": "q06",
+  "title": "Price statistics of NVDA per hour",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 10.8002
+ },
+ {
+  "query": "q07",
+  "title": "Average price weighted by shares (VWAP), per stock",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 8.5919
+ },
+ {
+  "query": "q07",
+  "title": "Average price weighted by shares (VWAP), per stock",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 6.4677
+ },
+ {
+  "query": "q07",
+  "title": "Average price weighted by shares (VWAP), per stock",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 19.9699
+ },
+ {
+  "query": "q07",
+  "title": "Average price weighted by shares (VWAP), per stock",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 17.4625
+ },
+ {
+  "query": "q07",
+  "title": "Average price weighted by shares (VWAP), per stock",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 68.0375
+ },
+ {
+  "query": "q07",
+  "title": "Average price weighted by shares (VWAP), per stock",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 47.8756
+ },
+ {
+  "query": "q07",
+  "title": "Average price weighted by shares (VWAP), per stock",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 20.7715
+ },
+ {
+  "query": "q07",
+  "title": "Average price weighted by shares (VWAP), per stock",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 12.6052
+ },
+ {
+  "query": "q08",
+  "title": "One-minute candles of all stocks",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 12.8807
+ },
+ {
+  "query": "q08",
+  "title": "One-minute candles of all stocks",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 13.4927
+ },
+ {
+  "query": "q08",
+  "title": "One-minute candles of all stocks",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 53.9085
+ },
+ {
+  "query": "q08",
+  "title": "One-minute candles of all stocks",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 43.4758
+ },
+ {
+  "query": "q08",
+  "title": "One-minute candles of all stocks",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 129.9513
+ },
+ {
+  "query": "q08",
+  "title": "One-minute candles of all stocks",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 86.5309
+ },
+ {
+  "query": "q08",
+  "title": "One-minute candles of all stocks",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 39.4413
+ },
+ {
+  "query": "q08",
+  "title": "One-minute candles of all stocks",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 26.8939
+ },
+ {
+  "query": "q09",
+  "title": "Spread weighted by time, per stock",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 52.5859
+ },
+ {
+  "query": "q09",
+  "title": "Spread weighted by time, per stock",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 37.2822
+ },
+ {
+  "query": "q09",
+  "title": "Spread weighted by time, per stock",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 2042.1155
+ },
+ {
+  "query": "q09",
+  "title": "Spread weighted by time, per stock",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 1284.9208
+ },
+ {
+  "query": "q09",
+  "title": "Spread weighted by time, per stock",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 3477.7937
+ },
+ {
+  "query": "q09",
+  "title": "Spread weighted by time, per stock",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 2059.9178
+ },
+ {
+  "query": "q09",
+  "title": "Spread weighted by time, per stock",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 764.7683
+ },
+ {
+  "query": "q09",
+  "title": "Spread weighted by time, per stock",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 524.0738
+ },
+ {
+  "query": "q10",
+  "title": "How many quotes were at least 5 cents wide",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 26.9952
+ },
+ {
+  "query": "q10",
+  "title": "How many quotes were at least 5 cents wide",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 20.6817
+ },
+ {
+  "query": "q10",
+  "title": "How many quotes were at least 5 cents wide",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 99.6613
+ },
+ {
+  "query": "q10",
+  "title": "How many quotes were at least 5 cents wide",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 63.1525
+ },
+ {
+  "query": "q10",
+  "title": "How many quotes were at least 5 cents wide",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 416.4402
+ },
+ {
+  "query": "q10",
+  "title": "How many quotes were at least 5 cents wide",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 256.2851
+ },
+ {
+  "query": "q10",
+  "title": "How many quotes were at least 5 cents wide",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 40.2115
+ },
+ {
+  "query": "q10",
+  "title": "How many quotes were at least 5 cents wide",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 28.6474
+ },
+ {
+  "query": "q11",
+  "title": "Messages by type, all stocks",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 189.8438
+ },
+ {
+  "query": "q11",
+  "title": "Messages by type, all stocks",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 107.0409
+ },
+ {
+  "query": "q11",
+  "title": "Messages by type, all stocks",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 158.4587
+ },
+ {
+  "query": "q11",
+  "title": "Messages by type, all stocks",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 97.5667
+ },
+ {
+  "query": "q11",
+  "title": "Messages by type, all stocks",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 376.8568
+ },
+ {
+  "query": "q11",
+  "title": "Messages by type, all stocks",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 243.0867
+ },
+ {
+  "query": "q11",
+  "title": "Messages by type, all stocks",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 339.4621
+ },
+ {
+  "query": "q11",
+  "title": "Messages by type, all stocks",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 205.4591
+ },
+ {
+  "query": "q12",
+  "title": "Every TSLA message of one second",
+  "engine": "QuantBench",
+  "threads": 1,
+  "ms": 0.6514
+ },
+ {
+  "query": "q12",
+  "title": "Every TSLA message of one second",
+  "engine": "QuantBench",
+  "threads": 4,
+  "ms": 0.6261
+ },
+ {
+  "query": "q12",
+  "title": "Every TSLA message of one second",
+  "engine": "DuckDB, own tables",
+  "threads": 1,
+  "ms": 2.0252
+ },
+ {
+  "query": "q12",
+  "title": "Every TSLA message of one second",
+  "engine": "DuckDB, own tables",
+  "threads": 4,
+  "ms": 2.1523
+ },
+ {
+  "query": "q12",
+  "title": "Every TSLA message of one second",
+  "engine": "DuckDB, Parquet files",
+  "threads": 1,
+  "ms": 28.5424
+ },
+ {
+  "query": "q12",
+  "title": "Every TSLA message of one second",
+  "engine": "DuckDB, Parquet files",
+  "threads": 4,
+  "ms": 29.2896
+ },
+ {
+  "query": "q12",
+  "title": "Every TSLA message of one second",
+  "engine": "Polars, in memory",
+  "threads": 1,
+  "ms": 48.0019
+ },
+ {
+  "query": "q12",
+  "title": "Every TSLA message of one second",
+  "engine": "Polars, in memory",
+  "threads": 4,
+  "ms": 29.7272
+ }
+]

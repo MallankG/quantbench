@@ -74,13 +74,16 @@ A plan is JSON. The engine checks every name before it runs, and refuses with a 
 }
 ```
 
-- `day`, `symbol`: one name or a list. `from` is included, `to` is not.
+- `day`, `symbol`: one name, a list, or `"all"`. Both are required. `from` is included, `to` is not; without them the whole day counts.
 - `where` ops: `= != < <= > >= in`. All conditions must hold.
-- `asof`: for each row (normally a trade), the latest quote before it. Joined columns are named `quote.bid`, `quote.ask`, `quote.mid`...
-- `group_by`: `bucket:<n>(ms|s|m|h)`, `symbol`, `day`, or a column with few values (`type`, `side`, `kind`, `aggressor`, `cross`, `code`).
-- `select` functions: `count sum avg min max first last stddev`, `vwap` (trades), `twavg` (time-weighted average; quotes). Without functions, `select` lists plain columns and rows come back.
+- Missing values (no buyer, so no `bid` and no `spread`) never match a condition, are never counted, and come back as null.
+- `asof`: for each row (normally a trade), the latest quote before it, by `seq`: never the quote that the trade itself caused. Joined columns are named `quote.bid`, `quote.ask`, `quote.mid`...
+- `group_by`: `bucket:<n>(ms|s|m|h)` (its output column is called `bucket`), `symbol`, `day`, or a column with few values (`type`, `side`, `kind`, `aggressor`, `cross`, `code`).
+- `select` functions: `count sum avg min max first last stddev`, `vwap` (trades), `twavg` (time-weighted average; quotes). Default names: `count`, `avg_spread`, `last_quote.mid`; choose your own with `as`. `twavg` also gives a line for a bucket in which no quote changed. Without functions, `select` lists plain columns and rows come back.
 - Computed columns: quotes `spread mid imbalance`; trades `notional`.
+- `order_by` names output columns. Without it, groups come in the order of `group_by` and rows in the order of day, symbol and seq.
 - `limit` is at most 1,000 rows.
+- `type` of an output column: `int`, `real`, `money` (dollars), `time` ("09:30:00", with nanoseconds when there are any), `text`.
 
 Answer: `{"columns": [{"name","type"}], "rows": [[...]], "stats": {"rows_scanned","rows_matched","blocks_read","blocks_skipped","micros","threads"}, "plan": {...as run...}, "notes": ["..."]}`. Refusal: `{"error": {"code": "unknown_column", "message": "...", "choices": [...]}}`.
 
@@ -102,7 +105,9 @@ Answer: `{"columns": [{"name","type"}], "rows": [[...]], "stats": {"rows_scanned
 
 Prices: `error` and each Greek can be `null` where a method does not give it. Vega is per 1.00 of volatility, theta per year. `qb::answer_price(body)` and `qb::answer_implied_vol(body)` in `qb/pricer/price_all.hpp` take the JSON body and return the answer. They throw `qb::PricerError` (`code`, `what()`) for a 400. One `/price` call can take about half a second of one core, so limit how many run at once.
 
-Errors use `{"error": {"code", "message"}}` with status 400, 404 or 413. The server is read-only, limits body size (64 KB), threads and work per request.
+`ts` and `t` are texts like "09:30:00". `last_trade` is `{price, qty, time}` or null. `/book` shows the moment just before `time`.
+
+Errors use `{"error": {"code", "message"}}` with status 400, 404, 405 or 413; 500 without details when it was our fault. To add addresses, write a function `add_..._routes(Api&)` in one header in `qb/server/` and call it in `apps/qb_server.cpp`. The server is read-only, limits body size (64 KB), threads and work per request.
 
 ## 5. Model file `.qbm` (`qb/model/`, written by `python/qb_models/export.py`)
 
