@@ -9,6 +9,7 @@ import { Bars } from '@/charts/Bars'
 import { Plot } from '@/charts/Plot'
 import { clockTicks } from '@/charts/scale'
 import { clock, count, dollars, seconds, signed, took } from '@/lib/format'
+import { linkTo } from '@/lib/pages'
 import { useMarket } from '@/lib/useMarket'
 import { PickField, SelectField, SliderField, Stat } from '../parts/fields'
 import { anchor, Page, Panel, Section } from '../parts/Page'
@@ -31,7 +32,7 @@ function Result({ data }: { data: BacktestAnswer }) {
   const shared = { x, label: 'Time', xText: (t: number) => clock(t), xTicks: clockTicks }
   return (
     <div className="grid gap-7">
-      <p className="rounded-md bg-well px-4 py-3 text-sm text-muted-foreground"><strong className="font-semibold text-foreground">Not a promise and not advice.</strong> The market is made up, and past orders do not react to yours. This shows how the machine works and says nothing about real profit.</p>
+      <p className="rounded-md bg-well px-4 py-3 text-sm text-muted-foreground"><strong className="font-semibold text-foreground">Not a promise and not advice.</strong> The market is made up, and past orders do not react to yours. This shows how the machine works and says nothing about real profit. On real Nasdaq days, with normal costs, none of these strategies showed a profit: <a className="underline underline-offset-4" href={linkTo('scores', 'market-maker')}>see the scores</a>.</p>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
         <Stat label="Profit before costs" value={signed(s.pnl_before)} />
         <Stat label="Profit after costs" value={signed(s.pnl_after)} tone={s.pnl_after < 0 ? 'miss' : undefined} />
@@ -95,7 +96,7 @@ function Delays({ inputs }: { inputs: BacktestInputs }) {
   return (
     <Panel>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="max-w-[58ch]"><h3 className="text-lg font-semibold">What does being slow cost?</h3><p className="mt-1 text-muted-foreground">The same test with five delays. A late order stands further back in the line, and it still offers a price that is already old.</p></div>
+        <div className="max-w-[58ch]"><h3 className="text-lg font-semibold">What does being slow cost?</h3><p className="mt-1 text-muted-foreground">The same test with five delays. A late order stands further back in the line, and it still offers a price that is already old. This made-up day is calm, so the difference is small. On <a className="underline underline-offset-4" href={linkTo('scores', 'market-maker')}>real days</a> it is large.</p></div>
         <Button variant="outline" className="max-sm:h-11" disabled={state === 'busy' || phase === 'down'} onClick={() => void run()}><TimerReset />{state === 'busy' ? 'Running' : 'Compare five delays'}</Button>
       </div>
       {rows.length > 0 && <div className="mt-6"><Bars label="Profit after costs for each delay" bars={rows.map((r) => ({ key: String(r.us), name: delayText(r.us), value: r.profit, text: signed(r.profit) }))} /></div>}

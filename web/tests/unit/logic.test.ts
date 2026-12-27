@@ -6,7 +6,7 @@ import { bitsFor, bitsOf, blockTimes, CLOSE, eventTimes, OPEN, pack, touches, un
 import { readHash } from '@/lib/pages'
 import { inWords } from '@/lib/plan'
 import { happen, emptyLine, lineAfter, sharesAhead, story, YOU } from '@/lib/queue'
-import { summary, suites, tally } from '@/lib/results'
+import { answerIn, summary, suites, tally } from '@/lib/results'
 import { refusedBy, type Order } from '@/lib/risk'
 import { fingerprint, firstBreak, flatter } from '@/lib/trials'
 import { valueText } from '@/lib/values'
@@ -229,6 +229,12 @@ describe('the trial log', () => {
 
 describe('scores', () => {
   const of = (suite: string) => summary(fakeResults.filter((r) => r.suite === suite))
+  it('answers the questions of the AI page from the numbers', () => {
+    expect(answerIn('ask-the-tape')).toMatch(/^\d+ of 100 answers were right\./)
+    expect(answerIn('own-days')).toMatch(/^(Yes|No)\./)
+    expect(answerIn('research-assistant')).toMatch(/^It judged \d of 6 /)
+    expect(answerIn('ask-the-tape', [])).toContain('Being measured')
+  })
   it('says plainly what was missed and what was not run', () => {
     expect(of('option-prices')).toBe('1 result within the allowed distance of the published number, 1 result missed.')
     expect(of('queue-position')).toBe('2 results measured on our own data, 1 not run.')

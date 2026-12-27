@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { linkTo } from '@/lib/pages'
-import { results, summary } from '@/lib/results'
+import { answerIn } from '@/lib/results'
 import { useMarket } from '@/lib/useMarket'
 import { AskTape } from '../parts/AskTape'
 import { FenceLab } from '../parts/FenceLab'
@@ -14,7 +14,7 @@ import { TrialLog } from '../parts/TrialLog'
 function Score({ suite, children }: { suite: string; children: ReactNode }) {
   return (
     <p className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-l-2 border-primary pl-4 text-[15px]">
-      <span className="max-w-[75ch]">{children} <strong className="font-semibold">{summary(results.filter((r) => r.suite === suite))}</strong></span>
+      <span className="max-w-[75ch]">{children} <strong className="font-semibold">{answerIn(suite)}</strong></span>
       <a href={linkTo('scores', suite)} className="inline-flex min-h-8 items-center gap-1 font-medium text-primary underline underline-offset-4">The scores<ArrowRight className="size-4" /></a>
     </p>
   )
@@ -32,7 +32,7 @@ export default function AiPage() {
           { who: 'code', name: 'The engine runs it', text: 'You get the answer, the plan and the rows used.' },
         ]} />
         <div className="mt-6"><AskTape /></div>
-        <Score suite="ask-the-tape">How often does the model find the right plan?</Score>
+        <Score suite="ask-the-tape">How often does a language model find the right answer?</Score>
       </Section>
       <Section id="model" title="Price-move model" text={<>A small neural network looks at the <Term word="order-book">order book</Term> and guesses whether the price will tick up or down next. A market maker can lean a little in that direction.</>}>
         <MoveModel market={market} />

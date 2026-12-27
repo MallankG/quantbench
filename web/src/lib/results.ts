@@ -68,3 +68,27 @@ export function summary(list: Result[]) {
   ].filter(Boolean).join(', ')
   return `${text[0].toUpperCase()}${text.slice(1)}.`
 }
+
+// The answer to the question of a suite in plain words, for the AI page. The words
+// follow the numbers, so a new run cannot leave an old claim behind.
+export function answerIn(suite: string, list: Result[] = results): string {
+  const find = (id: string) => list.find((r) => r.id === id)
+  const share = (r?: Result) => r?.own?.note?.match(/^(\d+) of (\d+)/)?.slice(1).map(Number)
+  if (suite === 'ask-the-tape') {
+    const s = share(find('ask-right'))
+    if (s) return `${s[0]} of ${s[1]} answers were right. We wrote the questions ourselves, so this is no public test.`
+  }
+  if (suite === 'own-days') {
+    const v = find('own-days-verdict')?.own
+    const costs = ['own-days-cost-network', 'own-days-cost-line'].map((id) => find(id)?.own?.value)
+    if (v && costs.every((c) => c !== undefined)) {
+      const none = costs.every((c) => c! < 0) ? ' After costs, neither earned anything.' : ''
+      return v.value ? `Yes. It did better than a straight line on both days.${none}` : `No. A simple straight line did better, so the network was dropped.${none}`
+    }
+  }
+  if (suite === 'research-assistant') {
+    const s = ['good', 'bad', 'fake'].map((k) => share(find(`research-assistant-${k}`)))
+    if (s.every(Boolean)) return `It judged ${s.reduce((n, x) => n + x![0], 0)} of ${s.reduce((n, x) => n + x![1], 0)} test markets right.`
+  }
+  return summary(list.filter((r) => r.suite === suite))
+}
