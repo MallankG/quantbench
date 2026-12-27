@@ -29,7 +29,10 @@ def test_exactly_four_tools_and_a_whole_study(tmp_path):
             assert (await ask("write_report", verdict="helps", text="yes"))["tries"]["backtest"] == 1
             # A wrong type must not be stopped before it reaches the log.
             assert (await ask("write_report", verdict=5, text=None))["error"]["code"] == "bad_verdict"
+            # Nor may a request that is hard to read or to print slip past it.
+            for odd in ({"lean": 10**5000}, '{"days": ' + "[" * 90_000 + "]" * 90_000 + "}"):
+                assert "error" in await ask("run_backtest", settings=odd, hypothesis="odd")
             log = await ask("read_log")
-            assert [e["kind"] for e in log["entries"]] == ["refused", "backtest", "report", "refused"]
+            assert [e["kind"] for e in log["entries"]] == ["refused", "backtest", "report", "refused", "refused", "refused"]
     anyio.run(talk)
     assert set(lab.backtester.opened) == set(DAYS["check"])

@@ -31,7 +31,8 @@ def result(suite: str, id: str, name: str, metric: str, unit: str, *, data: str,
         gap = ours["value"] - published["value"]
         if (better == "match" and abs(gap) > allowed) or (better == "higher" and gap < -allowed):
             status = "missed"
-            why = f"{abs(gap):.1f} {unit} {'below' if gap < 0 else 'above'} the published number; allowed was {allowed:g}. {why}".strip()
+            # "27 percent below" would mean a share of the published number.
+            why = f"{abs(gap):.1f} {'points' if unit == 'percent' else unit} {'below' if gap < 0 else 'above'} the published number; allowed was {allowed:g}. {why}".strip()
     run = None if ours is None else {"machine": MACHINE, "data": data, "code": commit(), "settings": settings,
                                      "date": datetime.date.today().isoformat()}
     return {"id": id, "suite": suite, "name": name, "metric": metric, "unit": unit, "better": better,

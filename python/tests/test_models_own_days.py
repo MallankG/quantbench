@@ -68,6 +68,22 @@ def test_final_run_needs_a_reason_the_second_time(tmp_path, monkeypatch):
     assert [e["why"] for e in json.loads(marker.read_text())] == ["first run", "the disk was full"]
 
 
+def test_one_claim_gives_one_final_score(tmp_path, monkeypatch):
+    # Nothing real is opened here: the scoring is a stand-in.
+    monkeypatch.setattr(od.results, "commit", lambda: "abc")
+    monkeypatch.setattr(od, "apply_frozen", lambda *_: {"verdict": {}})
+    monkeypatch.setattr(od, "write_results", lambda *_: None)
+    run = lambda *more: monkeypatch.setattr("sys.argv", ["own_days", "final", f"--out={tmp_path}", *more]) or od.main()
+    with pytest.raises(SystemExit):
+        run()  # not claimed
+    run("--claim")
+    run()
+    with pytest.raises(SystemExit):
+        run()  # the claim is used up
+    run("--claim", "--again=a mistake in the label")
+    run()
+
+
 @pytest.fixture(scope="module")
 def rows(tmp_path_factory):
     root = tmp_path_factory.mktemp("rows")

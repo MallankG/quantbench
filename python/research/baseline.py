@@ -7,8 +7,8 @@ the two can be compared. Its rule was fixed before any market was built:
 2. Take the setting with the best Sharpe ratio of the improvement.
 3. Check days: run that one setting, once.
 4. Verdict "helps" when the average improvement is above zero on the explore
-   days AND on the check days, AND the chance that the check result is real
-   (after counting the tries there) is at least 95%. Otherwise "does not help".
+   days AND on the check days, AND the deflated Sharpe score of the check result
+   (pure luck, with as many tries, would do worse this often) is at least 95%. Otherwise "does not help".
 
     python -m research.baseline --market planted/study-1/market.json --folder runs/baseline-1
 """
@@ -45,8 +45,8 @@ def study(lab: Lab, name: str, values: list[float]) -> dict:
     c = check["improvement"]
     text = (f"Tried {name} = {', '.join(f'{v:g}' for v in values)} on the explore days. "
             f"The best was {best['settings'][name]:g}. On the check days the improvement was "
-            f"{c['mean']:.4g} dollars a minute, with a {100 * c['chance_above_zero_after_tries']:.1f}% "
-            f"chance that it is real. The line set beforehand is {100 * SURE:.0f}%.")
+            f"{c['mean']:.4g} dollars a minute, with a deflated Sharpe score of "
+            f"{100 * c['chance_above_zero_after_tries']:.1f}%. The line set beforehand is {100 * SURE:.0f}%.")
     return {"verdict": verdict, "best": best, "check": check, "report": lab.write_report(verdict, text)}
 
 

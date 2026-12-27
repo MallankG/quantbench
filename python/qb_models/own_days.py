@@ -7,7 +7,7 @@ Train on 8 to 12 December, choose settings on 16 December, test once on 17 and 1
 
 Rows come from qb_dataset (engine/include/qb/flow/flow_rows.hpp), one for every ten
 changes of the book. The rule that decides whether the network stays is in `verdict`,
-and in docs/decisions/order-flow-model-keep-or-drop.md. Both were written before the test.
+and in docs/decisions/model-keep-or-drop.md. Both were written before the test.
 """
 import argparse
 import datetime
@@ -284,6 +284,14 @@ def claim_final_run(marker: pathlib.Path, again: str | None) -> None:
     marker.write_text(json.dumps(past, indent=1))
 
 
+def open_claim(marker: pathlib.Path) -> list[dict]:
+    """The runs so far. Stops when nobody claimed this run, or when the last claim has its score."""
+    past = json.loads(marker.read_text()) if marker.exists() else []
+    if not past or "scored" in past[-1]:
+        raise SystemExit("claim the final run first: scripts/train_own_days.sh --final does both")
+    return past
+
+
 def apply_frozen(data: pathlib.Path, out: pathlib.Path, days) -> dict:
     """Scores the frozen models on `days`. Nothing is fitted or chosen here."""
     frozen = json.loads((out / "frozen.json").read_text())
@@ -393,10 +401,11 @@ def main() -> None:
     elif a.claim:
         claim_final_run(a.out / "FINAL_RUN.json", a.again)
     else:
-        if not (a.out / "FINAL_RUN.json").exists():
-            raise SystemExit("claim the final run first: scripts/train_own_days.sh --final does both")
+        past = open_claim(a.out / "FINAL_RUN.json")
         r = apply_frozen(a.data, a.out, TEST)
         (a.out / "final.json").write_text(json.dumps(r, indent=1))
+        past[-1]["scored"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        (a.out / "FINAL_RUN.json").write_text(json.dumps(past, indent=1))
         write_results(r, TEST)
         print(json.dumps(r["verdict"], indent=1))
 

@@ -1,6 +1,7 @@
 """Which days the assistant may use. The final days stay closed, whatever is asked."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 # Fixed here, in code, so that no settings file can open them: the two real days
@@ -24,6 +25,9 @@ class Days:
 
     def __post_init__(self):
         every = [*self.explore, *self.check, *self.final]
+        # A day becomes a file name. "./2025-12-17" would open a final day under another name.
+        if bad := [d for d in every if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", d)]:
+            raise ValueError(f"days must be written YYYY-MM-DD, not {bad}")
         if len(set(every)) != len(every):
             raise ValueError("a day is in two groups")
         if bad := ALWAYS_FINAL & {*self.explore, *self.check}:
