@@ -19,7 +19,7 @@ public:
         const auto q = static_cast<le::Qty>(e.qty);
         switch (e.type) {
             case EventType::Add:
-                book_.on_add(kSymbol, e.order_id, static_cast<Side>(e.side), q, e.price, e.ts);
+                book_.on_add(kSymbol, e.order_id, e.side == 0 ? Side::Buy : Side::Sell, q, e.price, e.ts);
                 break;
             case EventType::Execute:
             case EventType::ExecuteAt:

@@ -79,7 +79,8 @@ inline constexpr ColumnDef kEventColumns[] = {
     {.name = "order_id", .unit = "id", .text = "The exchange's number for the order."},
     {.name = "aux",
      .unit = "id",
-     .text = "For replace: the new order's number. For trades and auctions: the match number."},
+     .text = "For replace: the new order's number. For execute_at, hidden and cross: the match "
+             "number. Otherwise 0."},
     {.name = "qty",
      .kind = Kind::Shares,
      .unit = "shares",

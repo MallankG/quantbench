@@ -41,7 +41,9 @@ struct Event {
     std::uint64_t seq = 0;  // place in the day's file, counted over all stocks; never repeats
     std::uint64_t ts = 0;
     OrderId order_id = 0;
-    std::uint64_t aux = 0;  // Replace: the new order id. Execute(At), Hidden, Cross: match number
+    // Replace: the new order id. ExecuteAt, Hidden, Cross: the match number. 0 for Execute,
+    // which has a match number on the wire, but LatencyEngine's parser does not pass it on.
+    std::uint64_t aux = 0;
     std::uint64_t qty = 0;  // Replace: the new size. Everything else: shares in this event
     Price price = 0;        // 0 where the message has none (Execute, Cancel, Delete, Action, System)
     EventType type = EventType::Add;

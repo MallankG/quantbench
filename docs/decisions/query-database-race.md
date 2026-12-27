@@ -8,7 +8,7 @@
 
 Twelve questions on one real day (8 December 2025, 20 stocks, 38 million events), asked to QuantBench, [DuckDB](https://duckdb.org) and [Polars](https://pola.rs). The questions are in [queries.py](../../python/db_race/queries.py), each written for all three.
 
-Six of them follow queries of [KX's NYSE TAQ benchmark](https://kx.com/blog/the-kx-nyse-taq-benchmark/), as KX describes them on its blog, in our own words. Each names the one it follows. We could not open KX's repository from our machine, so nothing was copied from it. The other six are common questions of the same kind.
+Seven of them (q01 to q07) follow queries of [KX's NYSE TAQ benchmark](https://kx.com/blog/the-kx-nyse-taq-benchmark/), as KX describes them on its blog, in our own words. Each names the one it follows. We could not open KX's repository from our machine, so nothing was copied from it. The other five are common questions of the same kind.
 
 ## Rules
 

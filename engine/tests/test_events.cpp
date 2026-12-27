@@ -22,6 +22,15 @@ TEST(Time, ParseAndFormat) {
         EXPECT_FALSE(parse_time(bad, ns)) << bad;
 }
 
+// A file can say anything, also a side that does not exist.
+TEST(Events, AnUnknownSideIsNoCrash) {
+    BookBuilder book(16);
+    Event e;
+    e.order_id = 1, e.qty = 100, e.price = 10'000, e.side = 200;
+    book.apply(e);
+    EXPECT_EQ(book.bbo().ask, 10'000);  // everything but 0 sells
+}
+
 // The book from Events must equal LatencyEngine's own, after every message.
 TEST(Events, SameBookAsTheRawFile) {
     const auto day = le::demo::make_day(7, 5);
