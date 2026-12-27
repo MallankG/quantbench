@@ -1,0 +1,1225 @@
+[
+ {
+  "better": "none",
+  "id": "queue-fill-back-BAC",
+  "metric": "fill rate",
+  "name": "BAC, filled from the back",
+  "own": {
+   "error": 0.021869,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.508217
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.6
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "share of orders",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-back-BAC",
+  "metric": "order value",
+  "name": "BAC, value at the back",
+  "own": {
+   "error": 0.074535,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.043407
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.14
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-front-BAC",
+  "metric": "order value",
+  "name": "BAC, value at the front",
+  "own": {
+   "error": 0.070216,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.076185
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.31
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-front-minus-back-BAC",
+  "metric": "order value",
+  "name": "BAC, front minus back",
+  "own": {
+   "error": 0.010718,
+   "note": "the front is worth more",
+   "value": 0.032778
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, difference",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.17
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-back-BAC",
+  "metric": "order value",
+  "name": "BAC, value at the back by the formula",
+  "own": {
+   "error": 0.08159,
+   "note": "formula with inputs measured on the same days. Our backtest says 0.043",
+   "value": 0.08944
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.14
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-front-BAC",
+  "metric": "order value",
+  "name": "BAC, value at the front by the formula",
+  "own": {
+   "error": 0.064652,
+   "note": "formula with inputs measured on the same days. Our backtest says 0.076",
+   "value": 0.132867
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.36
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-spread-BAC",
+  "metric": "spread",
+  "name": "BAC, average spread",
+  "own": {
+   "error": 0.016092,
+   "note": "at the moments of the test orders",
+   "value": 1.03055
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 2",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 1.017
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "cents",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-size-BAC",
+  "metric": "queue size",
+  "name": "BAC, shares in front of a new order",
+  "own": {
+   "error": 268.547522,
+   "note": "at the moments of the test orders",
+   "value": 905.345017
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 1, average of 22 days",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 46975.0
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-fill-back-CSCO",
+  "metric": "fill rate",
+  "name": "CSCO, filled from the back",
+  "own": {
+   "error": 0.037401,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.46045
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.59
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "share of orders",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-back-CSCO",
+  "metric": "order value",
+  "name": "CSCO, value at the back",
+  "own": {
+   "error": 0.070627,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": -0.066673
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.07
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-front-CSCO",
+  "metric": "order value",
+  "name": "CSCO, value at the front",
+  "own": {
+   "error": 0.067393,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": -0.043555
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.21
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-front-minus-back-CSCO",
+  "metric": "order value",
+  "name": "CSCO, front minus back",
+  "own": {
+   "error": 0.00945,
+   "note": "the front is worth more",
+   "value": 0.023118
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, difference",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.14
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-back-CSCO",
+  "metric": "order value",
+  "name": "CSCO, value at the back by the formula",
+  "own": {
+   "error": 0.056769,
+   "note": "formula with inputs measured on the same days. Our backtest says -0.067",
+   "value": 0.104709
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.08
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-front-CSCO",
+  "metric": "order value",
+  "name": "CSCO, value at the front by the formula",
+  "own": {
+   "error": 0.052064,
+   "note": "formula with inputs measured on the same days. Our backtest says -0.044",
+   "value": 0.128353
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.24
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-spread-CSCO",
+  "metric": "spread",
+  "name": "CSCO, average spread",
+  "own": {
+   "error": 0.035535,
+   "note": "at the moments of the test orders",
+   "value": 1.075717
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 2",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.996
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "cents",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-size-CSCO",
+  "metric": "queue size",
+  "name": "CSCO, shares in front of a new order",
+  "own": {
+   "error": 85.827717,
+   "note": "at the moments of the test orders",
+   "value": 346.727733
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-fill-back-F",
+  "metric": "fill rate",
+  "name": "F, filled from the back",
+  "own": {
+   "error": 0.037141,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.55635
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.64
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "share of orders",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-back-F",
+  "metric": "order value",
+  "name": "F, value at the back",
+  "own": {
+   "error": 0.085784,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.035713
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.15
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-front-F",
+  "metric": "order value",
+  "name": "F, value at the front",
+  "own": {
+   "error": 0.119136,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.11395
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.23
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-front-minus-back-F",
+  "metric": "order value",
+  "name": "F, front minus back",
+  "own": {
+   "error": 0.043783,
+   "note": "the front is worth more",
+   "value": 0.078237
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, difference",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.08
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-back-F",
+  "metric": "order value",
+  "name": "F, value at the back by the formula",
+  "own": {
+   "error": 0.076562,
+   "note": "formula with inputs measured on the same days. Our backtest says 0.036",
+   "value": 0.012644
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.13
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-front-F",
+  "metric": "order value",
+  "name": "F, value at the front by the formula",
+  "own": {
+   "error": 0.083972,
+   "note": "formula with inputs measured on the same days. Our backtest says 0.114",
+   "value": 0.08777
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.24
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-spread-F",
+  "metric": "spread",
+  "name": "F, average spread",
+  "own": {
+   "error": 0.0003,
+   "note": "at the moments of the test orders",
+   "value": 1.000317
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 2",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 1.005
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "cents",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-size-F",
+  "metric": "queue size",
+  "name": "F, shares in front of a new order",
+  "own": {
+   "error": 2144.923448,
+   "note": "at the moments of the test orders",
+   "value": 7584.684283
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-fill-back-INTC",
+  "metric": "fill rate",
+  "name": "INTC, filled from the back",
+  "own": {
+   "error": 0.024571,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.47755
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.61
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "share of orders",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-back-INTC",
+  "metric": "order value",
+  "name": "INTC, value at the back",
+  "own": {
+   "error": 0.049791,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": -0.039868
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.09
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-front-INTC",
+  "metric": "order value",
+  "name": "INTC, value at the front",
+  "own": {
+   "error": 0.048535,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": -0.017462
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.23
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-front-minus-back-INTC",
+  "metric": "order value",
+  "name": "INTC, front minus back",
+  "own": {
+   "error": 0.00635,
+   "note": "the front is worth more",
+   "value": 0.022407
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, difference",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.14
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-back-INTC",
+  "metric": "order value",
+  "name": "INTC, value at the back by the formula",
+  "own": {
+   "error": 0.051984,
+   "note": "formula with inputs measured on the same days. Our backtest says -0.04",
+   "value": 0.094989
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.11
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-front-INTC",
+  "metric": "order value",
+  "name": "INTC, value at the front by the formula",
+  "own": {
+   "error": 0.04885,
+   "note": "formula with inputs measured on the same days. Our backtest says -0.017",
+   "value": 0.127053
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.28
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-spread-INTC",
+  "metric": "spread",
+  "name": "INTC, average spread",
+  "own": {
+   "error": 0.03094,
+   "note": "at the moments of the test orders",
+   "value": 1.04815
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 2",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 1.005
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "cents",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-size-INTC",
+  "metric": "queue size",
+  "name": "INTC, shares in front of a new order",
+  "own": {
+   "error": 488.73012,
+   "note": "at the moments of the test orders",
+   "value": 1385.5589
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-fill-back-PFE",
+  "metric": "fill rate",
+  "name": "PFE, filled from the back",
+  "own": {
+   "error": 0.013794,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.5404
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.58
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "share of orders",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-back-PFE",
+  "metric": "order value",
+  "name": "PFE, value at the back",
+  "own": {
+   "error": 0.05996,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.000937
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.11
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-value-front-PFE",
+  "metric": "order value",
+  "name": "PFE, value at the front",
+  "own": {
+   "error": 0.061953,
+   "note": "same method, other years: not a repeat of the paper's number",
+   "value": 0.029508
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.21
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-front-minus-back-PFE",
+  "metric": "order value",
+  "name": "PFE, front minus back",
+  "own": {
+   "error": 0.010524,
+   "note": "the front is worth more",
+   "value": 0.028572
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, difference",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.1
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-back-PFE",
+  "metric": "order value",
+  "name": "PFE, value at the back by the formula",
+  "own": {
+   "error": 0.069437,
+   "note": "formula with inputs measured on the same days. Our backtest says 0.001",
+   "value": 0.02316
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.12
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-model-front-PFE",
+  "metric": "order value",
+  "name": "PFE, value at the front by the formula",
+  "own": {
+   "error": 0.068001,
+   "note": "formula with inputs measured on the same days. Our backtest says 0.03",
+   "value": 0.071507
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.16
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-spread-PFE",
+  "metric": "spread",
+  "name": "PFE, average spread",
+  "own": {
+   "error": 0.005414,
+   "note": "at the moments of the test orders",
+   "value": 1.005467
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 2",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 1.007
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "cents",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-size-PFE",
+  "metric": "queue size",
+  "name": "PFE, shares in front of a new order",
+  "own": {
+   "error": 450.744184,
+   "note": "at the moments of the test orders",
+   "value": 3269.563517
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "queue-front-minus-back-all",
+  "metric": "order value",
+  "name": "Five stocks together, front minus back",
+  "own": {
+   "error": 0.010327,
+   "note": "the front is worth more",
+   "value": 0.037022
+  },
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, average difference",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.126
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "10000 moments a day, 10:00 to 15:30, one tiny order at the back and one at the front each time, value read 60 s after the fill, rebate 0.3 ticks, error bars from the spread between days (each day is one vote)"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "queue-formula-bac-front",
+  "metric": "order value",
+  "name": "The paper's formula with the paper's inputs: BAC, front of the queue",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.36
+  },
+  "reproduced": {
+   "error": null,
+   "note": "average over the 22 days of its Table 1",
+   "value": 0.363227
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Table 1 of the paper",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "premium 0.8 ticks, half of all jumps go away from us, as in the paper"
+  },
+  "status": "done",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "queue-formula-bac-back",
+  "metric": "order value",
+  "name": "The paper's formula with the paper's inputs: BAC, back of the queue",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Moallemi and Yuan (2016 draft), Table 3, formula",
+   "url": "https://drupalgsb-test.paas.cc.columbia.edu/sites/default/files-efs/pubfiles/25461/queue-value-2016.pdf",
+   "value": 0.14
+  },
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Table 1 of the paper",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "premium 0.8 ticks, half of all jumps go away from us, as in the paper"
+  },
+  "status": "not_run",
+  "suite": "queue-position",
+  "unit": "ticks",
+  "why": "The answer depends on how the sizes of cancels are spread out. The paper fits a curve to them but does not print it."
+ }
+]

@@ -1,0 +1,209 @@
+[
+ {
+  "better": "match",
+  "id": "hedge-error-21",
+  "metric": "standard deviation of the profit",
+  "name": "Hedging error with 21 trades",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Derman and Kamal's rule, as in QuantLib's DiscreteHedging example",
+   "url": "https://rkapl123.github.io/QLAnnotatedSource/d8/d8b/_discrete_hedging_8cpp-example.html",
+   "value": 0.4432
+  },
+  "reproduced": {
+   "error": 0.002654,
+   "note": "the published number is the rule's value for this option",
+   "value": 0.428124
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one sold call, one month, stock and strike 100, volatility 20%, interest 5%, no costs, 50,000 paths. Counts as a match within 5%, because the rule itself is an approximation"
+  },
+  "status": "done",
+  "suite": "hedging",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "hedge-error-84",
+  "metric": "standard deviation of the profit",
+  "name": "Hedging error with 84 trades",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Derman and Kamal's rule, as in QuantLib's DiscreteHedging example",
+   "url": "https://rkapl123.github.io/QLAnnotatedSource/d8/d8b/_discrete_hedging_8cpp-example.html",
+   "value": 0.2216
+  },
+  "reproduced": {
+   "error": 0.001362,
+   "note": "the published number is the rule's value for this option",
+   "value": 0.219669
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one sold call, one month, stock and strike 100, volatility 20%, interest 5%, no costs, 50,000 paths. Counts as a match within 5%, because the rule itself is an approximation"
+  },
+  "status": "done",
+  "suite": "hedging",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "hedge-four-times-the-trades",
+  "metric": "error with 21 trades / error with 84 trades",
+  "name": "Four times the trades: how many times smaller is the error?",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Derman and Kamal's rule, as in QuantLib's DiscreteHedging example",
+   "url": "https://rkapl123.github.io/QLAnnotatedSource/d8/d8b/_discrete_hedging_8cpp-example.html",
+   "value": 2.0
+  },
+  "reproduced": {
+   "error": 0.017083,
+   "note": "",
+   "value": 1.948945
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "one sold call, one month, stock and strike 100, volatility 20%, interest 5%, no costs, 50,000 paths. Counts as a match within 5%, because the rule itself is an approximation"
+  },
+  "status": "done",
+  "suite": "hedging",
+  "unit": "times",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "hedge-real-error-15",
+  "metric": "standard deviation of the profit",
+  "name": "Real prices, hedging error with 15 trades",
+  "own": {
+   "error": 18.677238,
+   "note": "the rule says 22.9. With the volatility that really came it is 22.8",
+   "value": 45.144651
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+  },
+  "status": "done",
+  "suite": "hedging",
+  "unit": "percent of the option's price",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "hedge-real-cost-15",
+  "metric": "average cost",
+  "name": "Real prices, trading costs with 15 trades",
+  "own": {
+   "error": null,
+   "note": "a setting, not a measurement",
+   "value": 17.049698
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+  },
+  "status": "done",
+  "suite": "hedging",
+  "unit": "percent of the option's price",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "hedge-real-error-60",
+  "metric": "standard deviation of the profit",
+  "name": "Real prices, hedging error with 60 trades",
+  "own": {
+   "error": 23.251975,
+   "note": "the rule says 11.4. With the volatility that really came it is 11.2",
+   "value": 37.732051
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+  },
+  "status": "done",
+  "suite": "hedging",
+  "unit": "percent of the option's price",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "hedge-real-cost-60",
+  "metric": "average cost",
+  "name": "Real prices, trading costs with 60 trades",
+  "own": {
+   "error": null,
+   "note": "a setting, not a measurement",
+   "value": 24.415295
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+  },
+  "status": "done",
+  "suite": "hedging",
+  "unit": "percent of the option's price",
+  "why": ""
+ },
+ {
+  "better": "none",
+  "id": "hedge-real-four-times-the-trades",
+  "metric": "error with 15 trades / error with 60 trades",
+  "name": "Real prices: four times the trades, how many times smaller is the error?",
+  "own": {
+   "error": null,
+   "note": "the rule says 2",
+   "value": 1.196454
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "sold calls at the money that live 60 minutes, one after another from 10:31, on BAC CSCO F INTC PFE AAPL MSFT NVDA AMZN TSLA AMD GOOGL META JPM XOM KO T WMT MU VZ, 600 options in all. Volatility from the 60 minutes before. Costs of $0.009 a share: half a one-cent spread and a fee of $0.004. Error bars: leaving out one day at a time"
+  },
+  "status": "done",
+  "suite": "hedging",
+  "unit": "times",
+  "why": ""
+ }
+]

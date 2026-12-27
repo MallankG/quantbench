@@ -1,0 +1,244 @@
+{
+ "costs": {
+  "fee_per_share": 0.001,
+  "rebate_case": {
+   "fee_per_share": -0.002,
+   "taker_fee_per_share": 0.003
+  },
+  "taker_fee_per_share": 0.004
+ },
+ "days": [
+  "2025-12-08",
+  "2025-12-09",
+  "2025-12-10",
+  "2025-12-11",
+  "2025-12-12",
+  "2025-12-16"
+ ],
+ "points": [
+  {
+   "after": 27.88263333333333,
+   "after_error": 55.35115109693803,
+   "after_with_rebate": 145.91136666666665,
+   "after_with_rebate_error": 83.95504890435195,
+   "before": 68.60799999999999,
+   "before_error": 64.46023575079062,
+   "fill_rule": "queue",
+   "latency_us": 0.0,
+   "shares": 39594.26666666667,
+   "strategy": "avellaneda_stoikov"
+  },
+  {
+   "after": 20.90883333333333,
+   "after_error": 47.922867687093834,
+   "after_with_rebate": 131.82576666666668,
+   "after_with_rebate_error": 76.22541082725509,
+   "before": 59.355999999999995,
+   "before_error": 56.83163751172572,
+   "fill_rule": "queue",
+   "latency_us": 10.0,
+   "shares": 37240.466666666674,
+   "strategy": "avellaneda_stoikov"
+  },
+  {
+   "after": -22.770500000000002,
+   "after_error": 30.62826782988291,
+   "after_with_rebate": 41.958499999999994,
+   "after_with_rebate_error": 46.00792295896745,
+   "before": 0.3109999999999964,
+   "before_error": 35.47470584364798,
+   "fill_rule": "queue",
+   "latency_us": 100.0,
+   "shares": 21850.0,
+   "strategy": "avellaneda_stoikov"
+  },
+  {
+   "after": -67.95863333333332,
+   "after_error": 49.155895173833564,
+   "after_with_rebate": 13.739500000000005,
+   "after_with_rebate_error": 46.8652682710759,
+   "before": -39.41166666666667,
+   "before_error": 46.98252208378746,
+   "fill_rule": "queue",
+   "latency_us": 1000.0,
+   "shares": 27471.666666666664,
+   "strategy": "avellaneda_stoikov"
+  },
+  {
+   "after": -131.16633333333334,
+   "after_error": 69.1340471966475,
+   "after_with_rebate": -10.785533333333333,
+   "after_with_rebate_error": 61.00509699735223,
+   "before": -89.836,
+   "before_error": 63.8214988606155,
+   "fill_rule": "queue",
+   "latency_us": 10000.0,
+   "shares": 40345.73333333333,
+   "strategy": "avellaneda_stoikov"
+  },
+  {
+   "after": -2.8006666666666655,
+   "after_error": 7.726179699116717,
+   "after_with_rebate": -0.7434666666666652,
+   "after_with_rebate_error": 7.577435054588603,
+   "before": -1.5803333333333338,
+   "before_error": 7.816690347700272,
+   "fill_rule": "strict",
+   "latency_us": 100.0,
+   "shares": 782.9333333333333,
+   "strategy": "avellaneda_stoikov"
+  },
+  {
+   "after": -126.10403333333333,
+   "after_error": 49.133073387312756,
+   "after_with_rebate": 284.99016666666665,
+   "after_with_rebate_error": 94.39453795602329,
+   "before": 11.487999999999992,
+   "before_error": 55.64942938393108,
+   "fill_rule": "queue",
+   "latency_us": 0.0,
+   "shares": 137133.3333333333,
+   "strategy": "maker"
+  },
+  {
+   "after": -175.16603333333333,
+   "after_error": 62.5580621115501,
+   "after_with_rebate": 220.74876666666668,
+   "after_with_rebate_error": 84.31719896263104,
+   "before": -42.74966666666666,
+   "before_error": 59.71988949644964,
+   "fill_rule": "queue",
+   "latency_us": 10.0,
+   "shares": 132052.46666666665,
+   "strategy": "maker"
+  },
+  {
+   "after": -284.6114666666666,
+   "after_error": 83.63058782735028,
+   "after_with_rebate": 104.28446666666669,
+   "after_with_rebate_error": 80.86249061566129,
+   "before": -154.62699999999998,
+   "before_error": 74.05789414441514,
+   "fill_rule": "queue",
+   "latency_us": 100.0,
+   "shares": 129696.06666666668,
+   "strategy": "maker"
+  },
+  {
+   "after": -495.908,
+   "after_error": 120.6045028152249,
+   "after_with_rebate": -67.13359999999999,
+   "after_with_rebate_error": 102.889640852104,
+   "before": -352.6253333333334,
+   "before_error": 107.87515978370278,
+   "fill_rule": "queue",
+   "latency_us": 1000.0,
+   "shares": 142989.86666666667,
+   "strategy": "maker"
+  },
+  {
+   "after": -536.2441333333333,
+   "after_error": 134.2668440654674,
+   "after_with_rebate": -89.67046666666667,
+   "after_with_rebate_error": 119.04017943754243,
+   "before": -386.9643333333333,
+   "before_error": 121.97370161543292,
+   "fill_rule": "queue",
+   "latency_us": 10000.0,
+   "shares": 148934.6,
+   "strategy": "maker"
+  },
+  {
+   "after": -74.65396666666666,
+   "after_error": 30.47041679496695,
+   "after_with_rebate": -59.21376666666666,
+   "after_with_rebate_error": 29.300585602157142,
+   "before": -69.149,
+   "before_error": 29.974351996728213,
+   "fill_rule": "strict",
+   "latency_us": 100.0,
+   "shares": 5211.866666666667,
+   "strategy": "maker"
+  },
+  {
+   "after": -563.7865666666667,
+   "after_error": 278.210836131349,
+   "after_with_rebate": 304.1854333333334,
+   "after_with_rebate_error": 171.25023407922782,
+   "before": -273.13633333333325,
+   "before_error": 229.12628749535241,
+   "fill_rule": "queue",
+   "latency_us": 0.0,
+   "shares": 289565.1333333333,
+   "strategy": "maker_ofi"
+  },
+  {
+   "after": -625.1471333333333,
+   "after_error": 265.69690559339654,
+   "after_with_rebate": 188.80653333333333,
+   "after_with_rebate_error": 165.51130575089786,
+   "before": -352.58966666666663,
+   "before_error": 218.78675269137977,
+   "fill_rule": "queue",
+   "latency_us": 10.0,
+   "shares": 271543.26666666666,
+   "strategy": "maker_ofi"
+  },
+  {
+   "after": -707.7192666666667,
+   "after_error": 244.9033980374529,
+   "after_with_rebate": -39.378666666666646,
+   "after_with_rebate_error": 118.1058158020043,
+   "before": -483.90066666666667,
+   "before_error": 195.22435372558306,
+   "fill_rule": "queue",
+   "latency_us": 100.0,
+   "shares": 222969.0,
+   "strategy": "maker_ofi"
+  },
+  {
+   "after": -794.5222666666667,
+   "after_error": 215.70596481990663,
+   "after_with_rebate": -217.77619999999996,
+   "after_with_rebate_error": 129.916552134449,
+   "before": -601.5033333333333,
+   "before_error": 177.41337929927647,
+   "fill_rule": "queue",
+   "latency_us": 1000.0,
+   "shares": 192388.73333333334,
+   "strategy": "maker_ofi"
+  },
+  {
+   "after": -759.5263,
+   "after_error": 226.02889203387295,
+   "after_with_rebate": -210.08676666666662,
+   "after_with_rebate_error": 151.81484495354854,
+   "before": -575.6866666666666,
+   "before_error": 193.14378421277968,
+   "fill_rule": "queue",
+   "latency_us": 10000.0,
+   "shares": 183272.53333333333,
+   "strategy": "maker_ofi"
+  },
+  {
+   "after": -125.48743333333333,
+   "after_error": 73.94949398274382,
+   "after_with_rebate": -94.96350000000001,
+   "after_with_rebate_error": 72.72445633258553,
+   "before": -114.44366666666667,
+   "before_error": 73.42180593014163,
+   "fill_rule": "strict",
+   "latency_us": 100.0,
+   "shares": 10332.666666666668,
+   "strategy": "maker_ofi"
+  }
+ ],
+ "stocks": [
+  "BAC",
+  "CSCO",
+  "F",
+  "INTC",
+  "PFE"
+ ],
+ "unit": "dollars per stock and day"
+}

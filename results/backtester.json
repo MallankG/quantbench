@@ -1,0 +1,194 @@
+[
+ {
+  "better": "lower",
+  "id": "backtest-book",
+  "metric": "time per event",
+  "name": "Only rebuild the book",
+  "own": {
+   "error": 11.556651,
+   "note": "average of 10 runs",
+   "value": 216.357948
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "quotes of 100 shares, 100 microseconds of simulated delay"
+  },
+  "status": "done",
+  "suite": "backtester",
+  "unit": "nanoseconds",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "backtest-maker",
+  "metric": "time per event",
+  "name": "Backtest, maker",
+  "own": {
+   "error": 21.422745,
+   "note": "average of 10 runs",
+   "value": 381.749411
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "quotes of 100 shares, 100 microseconds of simulated delay"
+  },
+  "status": "done",
+  "suite": "backtester",
+  "unit": "nanoseconds",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "backtest-maker_ofi",
+  "metric": "time per event",
+  "name": "Backtest, maker_ofi",
+  "own": {
+   "error": 10.049334,
+   "note": "average of 10 runs",
+   "value": 443.244924
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "quotes of 100 shares, 100 microseconds of simulated delay"
+  },
+  "status": "done",
+  "suite": "backtester",
+  "unit": "nanoseconds",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "backtest-avellaneda_stoikov",
+  "metric": "time per event",
+  "name": "Backtest, avellaneda_stoikov",
+  "own": {
+   "error": 29.94989,
+   "note": "average of 10 runs",
+   "value": 472.676902
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "quotes of 100 shares, 100 microseconds of simulated delay"
+  },
+  "status": "done",
+  "suite": "backtester",
+  "unit": "nanoseconds",
+  "why": ""
+ },
+ {
+  "better": "lower",
+  "id": "backtest-queue-study",
+  "metric": "time per event",
+  "name": "10,000 pairs of test orders in one pass",
+  "own": {
+   "error": 13.383264,
+   "note": "average of 10 runs",
+   "value": 517.955408
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "quotes of 100 shares, 100 microseconds of simulated delay"
+  },
+  "status": "done",
+  "suite": "backtester",
+  "unit": "nanoseconds",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "backtest-threads-1",
+  "metric": "speed",
+  "name": "16 backtests on 1 threads",
+  "own": {
+   "error": 0.173962,
+   "note": "average of 10 runs",
+   "value": 2.433593
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "quotes of 100 shares, 100 microseconds of simulated delay"
+  },
+  "status": "done",
+  "suite": "backtester",
+  "unit": "million events per second",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "backtest-threads-2",
+  "metric": "speed",
+  "name": "16 backtests on 2 threads",
+  "own": {
+   "error": 0.033909,
+   "note": "average of 10 runs",
+   "value": 2.264972
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "quotes of 100 shares, 100 microseconds of simulated delay"
+  },
+  "status": "done",
+  "suite": "backtester",
+  "unit": "million events per second",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "backtest-threads-4",
+  "metric": "speed",
+  "name": "16 backtests on 4 threads",
+  "own": {
+   "error": 0.099532,
+   "note": "average of 10 runs",
+   "value": 2.497391
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "quotes of 100 shares, 100 microseconds of simulated delay"
+  },
+  "status": "done",
+  "suite": "backtester",
+  "unit": "million events per second",
+  "why": ""
+ }
+]

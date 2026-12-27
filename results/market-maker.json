@@ -1,0 +1,1160 @@
+[
+ {
+  "better": "match",
+  "id": "maker-paper-t1-inventory-spread",
+  "metric": "average spread",
+  "name": "Table 1, inventory strategy, gamma 0.1: average spread",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 1.49
+  },
+  "reproduced": {
+   "error": 0.0,
+   "note": "100000 paths. With 1000 paths, as in the paper: 1.492",
+   "value": 1.49177
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-inventory-profit",
+  "metric": "average profit",
+  "name": "Table 1, inventory strategy, gamma 0.1: average profit",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 65.0
+  },
+  "reproduced": {
+   "error": 0.040491,
+   "note": "100000 paths. With 1000 paths, as in the paper: 64.933",
+   "value": 64.85928
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-inventory-profit-sd",
+  "metric": "spread of profits (standard deviation)",
+  "name": "Table 1, inventory strategy, gamma 0.1: spread of profits (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 6.6
+  },
+  "reproduced": {
+   "error": 0.028631,
+   "note": "100000 paths. With 1000 paths, as in the paper: 6.62",
+   "value": 6.532759
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-inventory-inventory",
+  "metric": "average final inventory",
+  "name": "Table 1, inventory strategy, gamma 0.1: average final inventory",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 0.08
+  },
+  "reproduced": {
+   "error": 0.018126,
+   "note": "100000 paths. With 1000 paths, as in the paper: 0.012",
+   "value": -0.01341
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-inventory-inventory-sd",
+  "metric": "spread of final inventories (standard deviation)",
+  "name": "Table 1, inventory strategy, gamma 0.1: spread of final inventories (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 2.9
+  },
+  "reproduced": {
+   "error": 0.012817,
+   "note": "100000 paths. With 1000 paths, as in the paper: 2.906",
+   "value": 2.924424
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-symmetric-spread",
+  "metric": "average spread",
+  "name": "Table 1, symmetric strategy, gamma 0.1: average spread",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 1.49
+  },
+  "reproduced": {
+   "error": 0.0,
+   "note": "100000 paths. With 1000 paths, as in the paper: 1.492",
+   "value": 1.49177
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-symmetric-profit",
+  "metric": "average profit",
+  "name": "Table 1, symmetric strategy, gamma 0.1: average profit",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 68.4
+  },
+  "reproduced": {
+   "error": 0.083197,
+   "note": "100000 paths. With 1000 paths, as in the paper: 68.295",
+   "value": 68.180136
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-symmetric-profit-sd",
+  "metric": "spread of profits (standard deviation)",
+  "name": "Table 1, symmetric strategy, gamma 0.1: spread of profits (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 12.7
+  },
+  "reproduced": {
+   "error": 0.058829,
+   "note": "100000 paths. With 1000 paths, as in the paper: 13.472",
+   "value": 13.42286
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-symmetric-inventory",
+  "metric": "average final inventory",
+  "name": "Table 1, symmetric strategy, gamma 0.1: average final inventory",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 0.26
+  },
+  "reproduced": {
+   "error": 0.052031,
+   "note": "100000 paths. With 1000 paths, as in the paper: 0.131",
+   "value": -0.011
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t1-symmetric-inventory-sd",
+  "metric": "spread of final inventories (standard deviation)",
+  "name": "Table 1, symmetric strategy, gamma 0.1: spread of final inventories (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 1",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 8.4
+  },
+  "reproduced": {
+   "error": 0.036791,
+   "note": "100000 paths. With 1000 paths, as in the paper: 8.544",
+   "value": 8.39464
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-inventory-spread",
+  "metric": "average spread",
+  "name": "Table 2, inventory strategy, gamma 0.01: average spread",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 1.35
+  },
+  "reproduced": {
+   "error": 0.0,
+   "note": "100000 paths. With 1000 paths, as in the paper: 1.349",
+   "value": 1.349009
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-inventory-profit",
+  "metric": "average profit",
+  "name": "Table 2, inventory strategy, gamma 0.01: average profit",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 68.6
+  },
+  "reproduced": {
+   "error": 0.05547,
+   "note": "100000 paths. With 1000 paths, as in the paper: 68.282",
+   "value": 68.347246
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-inventory-profit-sd",
+  "metric": "spread of profits (standard deviation)",
+  "name": "Table 2, inventory strategy, gamma 0.01: spread of profits (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 8.7
+  },
+  "reproduced": {
+   "error": 0.039223,
+   "note": "100000 paths. With 1000 paths, as in the paper: 9.191",
+   "value": 8.949387
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-inventory-inventory",
+  "metric": "average final inventory",
+  "name": "Table 2, inventory strategy, gamma 0.01: average final inventory",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 0.12
+  },
+  "reproduced": {
+   "error": 0.032269,
+   "note": "100000 paths. With 1000 paths, as in the paper: 0.099",
+   "value": -0.0134
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-inventory-inventory-sd",
+  "metric": "spread of final inventories (standard deviation)",
+  "name": "Table 2, inventory strategy, gamma 0.01: spread of final inventories (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 5.1
+  },
+  "reproduced": {
+   "error": 0.022817,
+   "note": "100000 paths. With 1000 paths, as in the paper: 5.345",
+   "value": 5.20618
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-symmetric-spread",
+  "metric": "average spread",
+  "name": "Table 2, symmetric strategy, gamma 0.01: average spread",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 1.35
+  },
+  "reproduced": {
+   "error": 0.0,
+   "note": "100000 paths. With 1000 paths, as in the paper: 1.349",
+   "value": 1.349009
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-symmetric-profit",
+  "metric": "average profit",
+  "name": "Table 2, symmetric strategy, gamma 0.01: average profit",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 68.8
+  },
+  "reproduced": {
+   "error": 0.084432,
+   "note": "100000 paths. With 1000 paths, as in the paper: 68.496",
+   "value": 68.639374
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-symmetric-profit-sd",
+  "metric": "spread of profits (standard deviation)",
+  "name": "Table 2, symmetric strategy, gamma 0.01: spread of profits (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 12.8
+  },
+  "reproduced": {
+   "error": 0.059702,
+   "note": "100000 paths. With 1000 paths, as in the paper: 13.459",
+   "value": 13.622207
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-symmetric-inventory",
+  "metric": "average final inventory",
+  "name": "Table 2, symmetric strategy, gamma 0.01: average final inventory",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 0.09
+  },
+  "reproduced": {
+   "error": 0.053953,
+   "note": "100000 paths. With 1000 paths, as in the paper: 0.012",
+   "value": -0.01634
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t2-symmetric-inventory-sd",
+  "metric": "spread of final inventories (standard deviation)",
+  "name": "Table 2, symmetric strategy, gamma 0.01: spread of final inventories (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 2",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 8.7
+  },
+  "reproduced": {
+   "error": 0.03815,
+   "note": "100000 paths. With 1000 paths, as in the paper: 8.899",
+   "value": 8.704754
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-inventory-spread",
+  "metric": "average spread",
+  "name": "Table 3, inventory strategy, gamma 1.0: average spread",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 3.02
+  },
+  "reproduced": {
+   "error": 0.0,
+   "note": "100000 paths. With 1000 paths, as in the paper: 3.032",
+   "value": 3.031651
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-inventory-profit",
+  "metric": "average profit",
+  "name": "Table 3, inventory strategy, gamma 1.0: average profit",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 31.4
+  },
+  "reproduced": {
+   "error": 0.029922,
+   "note": "100000 paths. With 1000 paths, as in the paper: 31.432",
+   "value": 31.425318
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-inventory-profit-sd",
+  "metric": "spread of profits (standard deviation)",
+  "name": "Table 3, inventory strategy, gamma 1.0: spread of profits (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 5.0
+  },
+  "reproduced": {
+   "error": 0.021158,
+   "note": "100000 paths. With 1000 paths, as in the paper: 4.728",
+   "value": 4.8275
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-inventory-inventory",
+  "metric": "average final inventory",
+  "name": "Table 3, inventory strategy, gamma 1.0: average final inventory",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 0.02
+  },
+  "reproduced": {
+   "error": 0.010186,
+   "note": "100000 paths. With 1000 paths, as in the paper: 0.057",
+   "value": -0.00115
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-inventory-inventory-sd",
+  "metric": "spread of final inventories (standard deviation)",
+  "name": "Table 3, inventory strategy, gamma 1.0: spread of final inventories (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 1.7
+  },
+  "reproduced": {
+   "error": 0.007203,
+   "note": "100000 paths. With 1000 paths, as in the paper: 1.662",
+   "value": 1.643404
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-symmetric-spread",
+  "metric": "average spread",
+  "name": "Table 3, symmetric strategy, gamma 1.0: average spread",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 3.02
+  },
+  "reproduced": {
+   "error": 0.0,
+   "note": "100000 paths. With 1000 paths, as in the paper: 3.032",
+   "value": 3.031651
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-symmetric-profit",
+  "metric": "average profit",
+  "name": "Table 3, symmetric strategy, gamma 1.0: average profit",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 44.0
+  },
+  "reproduced": {
+   "error": 0.066549,
+   "note": "100000 paths. With 1000 paths, as in the paper: 43.733",
+   "value": 43.652862
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-symmetric-profit-sd",
+  "metric": "spread of profits (standard deviation)",
+  "name": "Table 3, symmetric strategy, gamma 1.0: spread of profits (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 11.0
+  },
+  "reproduced": {
+   "error": 0.047057,
+   "note": "100000 paths. With 1000 paths, as in the paper: 11.021",
+   "value": 10.736932
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-symmetric-inventory",
+  "metric": "average final inventory",
+  "name": "Table 3, symmetric strategy, gamma 1.0: average final inventory",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 0.0
+  },
+  "reproduced": {
+   "error": 0.031951,
+   "note": "100000 paths. With 1000 paths, as in the paper: 0.181",
+   "value": -0.01496
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "maker-paper-t3-symmetric-inventory-sd",
+  "metric": "spread of final inventories (standard deviation)",
+  "name": "Table 3, symmetric strategy, gamma 1.0: spread of final inventories (standard deviation)",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Avellaneda and Stoikov (2008), Table 3",
+   "url": "https://math.nyu.edu/%7Eavellane/HighFrequencyTrading.pdf",
+   "value": 5.1
+  },
+  "reproduced": {
+   "error": 0.022592,
+   "note": "100000 paths. With 1000 paths, as in the paper: 5.336",
+   "value": 5.154856
+  },
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "simulated prices",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "price 100, volatility 2, 200 steps of 0.005, k 1.5, A 140. Counts as a match within 3 standard errors of the paper's 1,000 paths plus its rounding"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "shares",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-avellaneda_stoikov-queue-before",
+  "metric": "average profit per stock and day",
+  "name": "avellaneda_stoikov on real days, before costs, queue fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 35.474706,
+   "note": "cannot be told apart from zero",
+   "value": 0.311
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-avellaneda_stoikov-queue-after",
+  "metric": "average profit per stock and day",
+  "name": "avellaneda_stoikov on real days, after costs, queue fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 30.628268,
+   "note": "cannot be told apart from zero",
+   "value": -22.7705
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-avellaneda_stoikov-strict-before",
+  "metric": "average profit per stock and day",
+  "name": "avellaneda_stoikov on real days, before costs, strict fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 7.81669,
+   "note": "cannot be told apart from zero",
+   "value": -1.580333
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-avellaneda_stoikov-strict-after",
+  "metric": "average profit per stock and day",
+  "name": "avellaneda_stoikov on real days, after costs, strict fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 7.72618,
+   "note": "cannot be told apart from zero",
+   "value": -2.800667
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-maker-queue-before",
+  "metric": "average profit per stock and day",
+  "name": "maker on real days, before costs, queue fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 74.057894,
+   "note": "loses money",
+   "value": -154.627
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-maker-queue-after",
+  "metric": "average profit per stock and day",
+  "name": "maker on real days, after costs, queue fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 83.630588,
+   "note": "loses money",
+   "value": -284.611467
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-maker-strict-before",
+  "metric": "average profit per stock and day",
+  "name": "maker on real days, before costs, strict fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 29.974352,
+   "note": "loses money",
+   "value": -69.149
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-maker-strict-after",
+  "metric": "average profit per stock and day",
+  "name": "maker on real days, after costs, strict fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 30.470417,
+   "note": "loses money",
+   "value": -74.653967
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-maker_ofi-queue-before",
+  "metric": "average profit per stock and day",
+  "name": "maker_ofi on real days, before costs, queue fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 195.224354,
+   "note": "loses money",
+   "value": -483.900667
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-maker_ofi-queue-after",
+  "metric": "average profit per stock and day",
+  "name": "maker_ofi on real days, after costs, queue fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 244.903398,
+   "note": "loses money",
+   "value": -707.719267
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-maker_ofi-strict-before",
+  "metric": "average profit per stock and day",
+  "name": "maker_ofi on real days, before costs, strict fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 73.421806,
+   "note": "loses money",
+   "value": -114.443667
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "higher",
+  "id": "maker-real-maker_ofi-strict-after",
+  "metric": "average profit per stock and day",
+  "name": "maker_ofi on real days, after costs, strict fill rule, 100 microseconds of delay",
+  "own": {
+   "error": 73.949494,
+   "note": "loses money",
+   "value": -125.487433
+  },
+  "published": null,
+  "reproduced": null,
+  "run": {
+   "code": "b3034da5bd6e",
+   "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "stocks BAC CSCO F INTC PFE, quotes of 100 shares, at most 1,000 held, 09:31 to 15:55, position closed at the end. maker: half spread $0.005, shift $0.001 per 100 shares. maker_ofi: the same, fair price moved by $0.002 per queue of order flow. avellaneda_stoikov: gamma 0.01 per 100 shares, volatility and k learned from the same day's past. Settings were chosen once and not tuned. Costs: $0.001 a share for quotes, $0.004 a share for closing. Error bars: each day is one vote"
+  },
+  "status": "done",
+  "suite": "market-maker",
+  "unit": "dollars",
+  "why": ""
+ }
+]

@@ -100,14 +100,17 @@ Answer: `{"columns": [{"name","type"}], "rows": [[...]], "stats": {"rows_scanned
 | POST `/price` | `{type: "put"/"call", style: "american"/"european", spot, strike, rate, dividend, vol, years, steps?, paths?}` | `{methods: [{name, price, error, micros, delta, gamma, vega, theta, note}], reference}` |
 | POST `/implied-vol` | same with `price` instead of `vol` | `{vol, iterations: [{vol, price, step: "start"/"newton"/"bisect"}]}` |
 | POST `/backtest` | `{day, symbol, strategy: "maker"/"maker_ofi"/"avellaneda_stoikov", params, latency_us, fee_per_share, fill_rule: "queue"/"strict"}` | `{summary: {pnl_before, pnl_after, fills, shares, max_position, rejected}, curve: [{t, before, after, position, mid}], fills: [...first 200], hash, micros, caveat}` |
-| POST `/hedge` | `{source: "simulated"/"tape", rebalances: [..], cost_per_share, paths, ...}` | `{points: [{rebalances, error, cost, error_se}], caveat}` |
+| POST `/hedge` | `{source: "simulated"/"tape", rebalances: [..], cost_per_share, paths, ...}` | `{points: [{rebalances, error, cost, error_se, mean, total, rule}], unit, options, caveat}` |
 | POST `/predict` | `{day, symbol, time}` | `{probs: {down, flat, up}, micros, caveat}` |
 
 Prices: `error` and each Greek can be `null` where a method does not give it. Vega is per 1.00 of volatility, theta per year. `qb::answer_price(body)` and `qb::answer_implied_vol(body)` in `qb/pricer/price_all.hpp` take the JSON body and return the answer. They throw `qb::PricerError` (`code`, `what()`) for a 400. One `/price` call can take about half a second of one core, so limit how many run at once.
 
 `ts` and `t` are texts like "09:30:00". `last_trade` is `{price, qty, time}` or null. `/book` shows the moment just before `time`.
 
-Errors use `{"error": {"code", "message"}}` with status 400, 404, 405 or 413; 500 without details when it was our fault. To add addresses, write a function `add_..._routes(Api&)` in one header in `qb/server/` and call it in `apps/qb_server.cpp`. The server is read-only, limits body size (64 KB), threads and work per request.
+`/backtest`: `from`, `to` (default `"09:31"`, `"15:55"`) and `taker_fee_per_share` (for closing the position at the end) are optional. `params`: `quote_qty max_position half_spread skew_per_100 signal_move signal_half_life gamma sigma k`, money in dollars. The answer also holds `events` and `request` (as run).
+`/hedge`: all numbers in `points` are in percent of the option's price at the start (`unit` says so), because on the tape options of many sizes are mixed. `error` is the standard deviation of the profit before costs, `rule` is Derman and Kamal's value for it. For `tape`, `minutes` is the life of one option. The caller looks up `day` and `symbol` and passes the prices in.
+
+Errors use `{"error": {"code", "message"}}` with status 400, 404 or 413. The server is read-only, limits body size (64 KB), threads and work per request.
 
 ## 5. Model file `.qbm` (`qb/model/`, written by `python/qb_models/export.py`)
 
