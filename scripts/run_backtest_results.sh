@@ -2,7 +2,8 @@
 # Runs every backtester study again and writes results/{queue-position,market-maker,hedging}.json
 # and results/curves/*. Results of the same code and data are always the same.
 #   scripts/run_backtest_results.sh /data/cuts/2025-12-08.itch /data/cuts/2025-12-09.itch ...
-# Give it exactly the days that should count. It never adds days by itself.
+# Give it exactly the days that should count. It never adds days by itself. The test
+# days, 17 and 18 December, open only with --final=yes as the first word.
 set -euo pipefail
 [ $# -gt 0 ] || { echo "name the day files" >&2; exit 2; }
 root=$(cd "$(dirname "$0")/.." && pwd)

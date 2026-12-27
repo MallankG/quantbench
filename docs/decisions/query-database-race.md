@@ -20,7 +20,7 @@ Seven of them (q01 to q07) follow queries of [KX's NYSE TAQ benchmark](https://k
 
 ## Where the others are better
 
-- **Wide, simple scans** (q11, messages by type): DuckDB beats us, more clearly with four threads. A likely reason, which we did not prove: it keeps the type in 8 bits, so one instruction handles many, while we widen every number to 64 bits.
+- **Wide, simple scans** (q11, messages by type): DuckDB beats us with one thread and with four. A likely reason, which we did not prove: it keeps the type in 8 bits, so one instruction handles many, while we widen every number to 64 bits.
 - **Anything we did not build.** They answer all of SQL, sort and join freely, and handle data that does not fit in memory. We answer one kind of plan about three fixed tables.
 
 ## Why we win where we do

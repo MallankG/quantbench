@@ -28,7 +28,7 @@
         "seq": {"unit": "count", "text": "Place of the message in the day's file, counted over all stocks. Never repeats."},
         "ts": {"unit": "time", "text": "When it happened, New York time, to the nanosecond."},
         "order_id": {"unit": "id", "text": "The exchange's number for the order. The same number links its events."},
-        "aux": {"unit": "id", "text": "For replace: the new order's number. For trades and auctions: the match number."},
+        "aux": {"unit": "id", "text": "For replace: the new order's number. For hidden trades and auctions: the match number. 0 for every other type."},
         "qty": {"unit": "shares", "text": "Shares in this event. For replace: the new size.", "trap": "delete has no size, so its qty is 0."},
         "price": {"unit": "dollars", "text": "Price in the message.", "trap": "Missing for execute, cancel and delete. For trade prices use the trades table."},
         "type": {"unit": "name", "text": "add, execute, execute_at, cancel, delete, replace, hidden, cross, action or system.", "trap": "execute_at rows of an auction are counted again in its cross row. For volume use the trades table."},

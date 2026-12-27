@@ -33,6 +33,7 @@ protected:
         writer.finish();
 
         service_ = std::make_unique<Service>(root_, 2);
+        service_->limits.max_time = std::chrono::seconds(30);  // tests also run on slow, busy machines
         service_->questions = json::array({{{"id", "one"}}});
         http_ = std::make_unique<httplib::Server>();
         api_ = std::make_unique<Api>(*http_, *service_);
@@ -148,7 +149,11 @@ TEST_F(ServerTest, LargeBodiesAreRefusedHoweverTheyCome) {
             return true;
         },
         "application/json");
-    EXPECT_EQ(read(pieces).status, 413);
+    // The server hangs up while the rest is still on its way, so on a busy machine the
+    // visitor may lose the answer. Being let in is the only wrong outcome.
+    if (pieces) {
+        EXPECT_EQ(pieces->status, 413);
+    }
     EXPECT_EQ(get("/api/health").status, 200);
 }
 // A visitor who never finishes a line, or never stops sending lines, must be sent

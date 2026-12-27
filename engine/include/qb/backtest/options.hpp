@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+#include "qb/flow/day_source.hpp"
+
 namespace qb::backtest {
 
 class Options {
@@ -15,6 +17,7 @@ public:
     // typing mistake cannot quietly run something else.
     Options(int argc, char** argv, std::map<std::string, std::string> known)
         : values_(std::move(known)) {
+        values_.emplace("final", "no");
         for (int i = 1; i < argc; ++i) {
             const std::string a = argv[i];
             if (!a.starts_with("--")) {
@@ -30,6 +33,9 @@ public:
             }
             values_[name] = a.substr(eq + 1);
         }
+        for (const std::string& f : files)
+            if (is_test_day(f) && values_["final"] != "yes")
+                throw std::runtime_error(f + " is a test day; only the run with --final=yes may open it");
     }
     const std::string& operator[](const std::string& name) const { return values_.at(name); }
     double number(const std::string& name) const {
