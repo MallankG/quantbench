@@ -1,0 +1,919 @@
+[
+ {
+  "method": "Black-Scholes formula",
+  "micros": 0.159,
+  "option": "European call",
+  "rel_error": 0.0,
+  "setting": "exact"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 1.896,
+  "option": "European call",
+  "rel_error": 0.00032988642638209775,
+  "setting": "13 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 2.305,
+  "option": "European call",
+  "rel_error": 0.0001982828843942741,
+  "setting": "17 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 3.312,
+  "option": "European call",
+  "rel_error": 9.447812786156362e-05,
+  "setting": "25 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 4.29,
+  "option": "European call",
+  "rel_error": 5.509966871020122e-05,
+  "setting": "33 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 6.588,
+  "option": "European call",
+  "rel_error": 2.5414084654840075e-05,
+  "setting": "49 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 8.97,
+  "option": "European call",
+  "rel_error": 1.4568408986725956e-05,
+  "setting": "65 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 14.215,
+  "option": "European call",
+  "rel_error": 6.600177315685407e-06,
+  "setting": "97 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 20.27,
+  "option": "European call",
+  "rel_error": 3.748724805352488e-06,
+  "setting": "129 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 37.564,
+  "option": "European call",
+  "rel_error": 1.6824230872902746e-06,
+  "setting": "193 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 58.698,
+  "option": "European call",
+  "rel_error": 9.510112815025451e-07,
+  "setting": "257 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 110.675,
+  "option": "European call",
+  "rel_error": 4.2475553863052795e-07,
+  "setting": "385 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 199.507,
+  "option": "European call",
+  "rel_error": 2.3951448691050814e-07,
+  "setting": "513 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 409.489,
+  "option": "European call",
+  "rel_error": 1.0671558559049998e-07,
+  "setting": "769 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 711.439,
+  "option": "European call",
+  "rel_error": 6.010253983390612e-08,
+  "setting": "1025 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 1508.784,
+  "option": "European call",
+  "rel_error": 2.674324206530798e-08,
+  "setting": "1537 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 1.633,
+  "option": "European call",
+  "rel_error": 0.016517705623556256,
+  "setting": "12 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 2.082,
+  "option": "European call",
+  "rel_error": 0.016971255372107086,
+  "setting": "16 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 3.02,
+  "option": "European call",
+  "rel_error": 0.008308900861701662,
+  "setting": "24 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 3.966,
+  "option": "European call",
+  "rel_error": 0.016606628962233527,
+  "setting": "32 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 6.261,
+  "option": "European call",
+  "rel_error": 0.006087301744370999,
+  "setting": "48 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 8.877,
+  "option": "European call",
+  "rel_error": 0.003126750579954596,
+  "setting": "64 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 14.154,
+  "option": "European call",
+  "rel_error": 0.003092500939017917,
+  "setting": "96 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 19.743,
+  "option": "European call",
+  "rel_error": 0.003786714912349942,
+  "setting": "128 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 42.129,
+  "option": "European call",
+  "rel_error": 0.0010436444501875641,
+  "setting": "192 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 60.076,
+  "option": "European call",
+  "rel_error": 0.0010377971093833427,
+  "setting": "256 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 107.629,
+  "option": "European call",
+  "rel_error": 0.0005307322585271779,
+  "setting": "384 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 189.677,
+  "option": "European call",
+  "rel_error": 0.0007760154945962716,
+  "setting": "512 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 346.515,
+  "option": "European call",
+  "rel_error": 0.0002610395538586996,
+  "setting": "768 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 684.869,
+  "option": "European call",
+  "rel_error": 0.0001957876516711643,
+  "setting": "1024 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 1539.706,
+  "option": "European call",
+  "rel_error": 0.00013053042034083528,
+  "setting": "1536 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 6519.699,
+  "option": "European call",
+  "rel_error": 0.00011633802799426718,
+  "setting": "2048 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 23866.836,
+  "option": "European call",
+  "rel_error": 0.00010003157670057661,
+  "setting": "3072 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 61766.352,
+  "option": "European call",
+  "rel_error": 7.562679460182409e-05,
+  "setting": "4096 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 222611.58,
+  "option": "European call",
+  "rel_error": 5.032553610173629e-05,
+  "setting": "6144 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 516533.143,
+  "option": "European call",
+  "rel_error": 2.4476067951195724e-05,
+  "setting": "8192 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 2257890.503,
+  "option": "European call",
+  "rel_error": 2.848873286054321e-05,
+  "setting": "12288 steps"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 4.026,
+  "option": "European call",
+  "rel_error": 0.021710007816844845,
+  "setting": "24 prices by 6 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 5.884,
+  "option": "European call",
+  "rel_error": 0.011540045174989744,
+  "setting": "32 prices by 8 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 10.341,
+  "option": "European call",
+  "rel_error": 0.004856365962115472,
+  "setting": "48 prices by 12 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 16.838,
+  "option": "European call",
+  "rel_error": 0.0026729576427875212,
+  "setting": "64 prices by 16 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 32.435,
+  "option": "European call",
+  "rel_error": 0.0011659509715847838,
+  "setting": "96 prices by 24 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 53.528,
+  "option": "European call",
+  "rel_error": 0.0006505595448182966,
+  "setting": "128 prices by 32 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 114.151,
+  "option": "European call",
+  "rel_error": 0.00028704833491921544,
+  "setting": "192 prices by 48 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 197.45,
+  "option": "European call",
+  "rel_error": 0.00016093257363569702,
+  "setting": "256 prices by 64 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 422.976,
+  "option": "European call",
+  "rel_error": 7.130514777231589e-05,
+  "setting": "384 prices by 96 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 754.063,
+  "option": "European call",
+  "rel_error": 4.0050514002798465e-05,
+  "setting": "512 prices by 128 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 1694.889,
+  "option": "European call",
+  "rel_error": 1.777517757572955e-05,
+  "setting": "768 prices by 192 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 10922.266,
+  "option": "European call",
+  "rel_error": 9.991702981992923e-06,
+  "setting": "1024 prices by 256 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 22797.816,
+  "option": "European call",
+  "rel_error": 4.437782011534885e-06,
+  "setting": "1536 prices by 384 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 35981.236,
+  "option": "European call",
+  "rel_error": 2.4954287959344512e-06,
+  "setting": "2048 prices by 512 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 78228.516,
+  "option": "European call",
+  "rel_error": 1.1087171367663018e-06,
+  "setting": "3072 prices by 768 times"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 50.036,
+  "option": "European call",
+  "rel_error": 0.011820933566094647,
+  "setting": "1000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 104.133,
+  "option": "European call",
+  "rel_error": 0.008256306131881438,
+  "setting": "2000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 208.063,
+  "option": "European call",
+  "rel_error": 0.005140777944312695,
+  "setting": "4000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 414.672,
+  "option": "European call",
+  "rel_error": 0.004541125498915065,
+  "setting": "8000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 908.002,
+  "option": "European call",
+  "rel_error": 0.002910362992237167,
+  "setting": "16000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 2071.245,
+  "option": "European call",
+  "rel_error": 0.0016931576395492472,
+  "setting": "32000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 11585.505,
+  "option": "European call",
+  "rel_error": 0.0014765037491967588,
+  "setting": "64000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 23043.485,
+  "option": "European call",
+  "rel_error": 0.0009680294229513751,
+  "setting": "128000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 45764.861,
+  "option": "European call",
+  "rel_error": 0.0007358920255661263,
+  "setting": "256000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 83889.215,
+  "option": "European call",
+  "rel_error": 0.0006054105768244957,
+  "setting": "512000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 157820.029,
+  "option": "European call",
+  "rel_error": 0.00033565789585116474,
+  "setting": "1024000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 306251.824,
+  "option": "European call",
+  "rel_error": 0.00022889472570184957,
+  "setting": "2048000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 608504.016,
+  "option": "European call",
+  "rel_error": 0.0001414356732012206,
+  "setting": "4096000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 1240568.077,
+  "option": "European call",
+  "rel_error": 0.00011770603376321641,
+  "setting": "8192000 paths"
+ },
+ {
+  "method": "Monte Carlo",
+  "micros": 2160543.101,
+  "option": "European call",
+  "rel_error": 8.191076716017299e-05,
+  "setting": "16384000 paths"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 1.903,
+  "option": "American put",
+  "rel_error": 0.004485453645080906,
+  "setting": "13 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 2.379,
+  "option": "American put",
+  "rel_error": 0.004098916793873308,
+  "setting": "17 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 3.319,
+  "option": "American put",
+  "rel_error": 0.0026774071129492816,
+  "setting": "25 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 4.32,
+  "option": "American put",
+  "rel_error": 0.002005362200358296,
+  "setting": "33 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 6.637,
+  "option": "American put",
+  "rel_error": 0.0013701998635232693,
+  "setting": "49 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 9.006,
+  "option": "American put",
+  "rel_error": 0.0009765074367534821,
+  "setting": "65 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 14.279,
+  "option": "American put",
+  "rel_error": 0.0006811511505724344,
+  "setting": "97 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 20.777,
+  "option": "American put",
+  "rel_error": 0.0005564858131350547,
+  "setting": "129 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 37.393,
+  "option": "American put",
+  "rel_error": 0.00038265030635264985,
+  "setting": "193 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 57.592,
+  "option": "American put",
+  "rel_error": 0.0002961377485908301,
+  "setting": "257 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 116.594,
+  "option": "American put",
+  "rel_error": 0.0001954788473457203,
+  "setting": "385 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 184.92,
+  "option": "American put",
+  "rel_error": 0.00015166448893477735,
+  "setting": "513 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 392.854,
+  "option": "American put",
+  "rel_error": 0.00010488903698013807,
+  "setting": "769 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 678.4,
+  "option": "American put",
+  "rel_error": 7.992897803066334e-05,
+  "setting": "1025 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 1478.378,
+  "option": "American put",
+  "rel_error": 5.357310959830386e-05,
+  "setting": "1537 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 2591.092,
+  "option": "American put",
+  "rel_error": 4.0280501944600644e-05,
+  "setting": "2049 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 16518.678,
+  "option": "American put",
+  "rel_error": 2.7467080253584797e-05,
+  "setting": "3073 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 37026.261,
+  "option": "American put",
+  "rel_error": 2.0890136433582285e-05,
+  "setting": "4097 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 100046.71,
+  "option": "American put",
+  "rel_error": 1.3954022683781986e-05,
+  "setting": "6145 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 220244.642,
+  "option": "American put",
+  "rel_error": 1.0499006521724752e-05,
+  "setting": "8193 steps"
+ },
+ {
+  "method": "Tree, Leisen-Reimer",
+  "micros": 608884.087,
+  "option": "American put",
+  "rel_error": 7.0923816799517425e-06,
+  "setting": "12289 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 1.655,
+  "option": "American put",
+  "rel_error": 0.023247552247627534,
+  "setting": "12 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 2.234,
+  "option": "American put",
+  "rel_error": 0.00952580663701541,
+  "setting": "16 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 3.088,
+  "option": "American put",
+  "rel_error": 0.021503861259570822,
+  "setting": "24 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 3.997,
+  "option": "American put",
+  "rel_error": 0.008438069913871082,
+  "setting": "32 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 6.29,
+  "option": "American put",
+  "rel_error": 0.002918404904147298,
+  "setting": "48 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 8.85,
+  "option": "American put",
+  "rel_error": 0.008213215864693257,
+  "setting": "64 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 14.136,
+  "option": "American put",
+  "rel_error": 0.001649863954526709,
+  "setting": "96 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 20.174,
+  "option": "American put",
+  "rel_error": 0.004008105236245285,
+  "setting": "128 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 35.456,
+  "option": "American put",
+  "rel_error": 0.0023527002182714973,
+  "setting": "192 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 55.982,
+  "option": "American put",
+  "rel_error": 0.0008066173116773045,
+  "setting": "256 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 103.82,
+  "option": "American put",
+  "rel_error": 0.0004640498953254468,
+  "setting": "384 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 194.819,
+  "option": "American put",
+  "rel_error": 0.0002571244889676416,
+  "setting": "512 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 355.366,
+  "option": "American put",
+  "rel_error": 0.00028710149097910254,
+  "setting": "768 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 676.344,
+  "option": "American put",
+  "rel_error": 0.00012685938680745412,
+  "setting": "1024 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 5939.959,
+  "option": "American put",
+  "rel_error": 0.00033466279288973944,
+  "setting": "1536 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 5638.332,
+  "option": "American put",
+  "rel_error": 0.00022329163403056462,
+  "setting": "2048 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 13002.637,
+  "option": "American put",
+  "rel_error": 0.0001633204757625073,
+  "setting": "3072 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 25086.607,
+  "option": "American put",
+  "rel_error": 9.977839951336165e-05,
+  "setting": "4096 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 71237.245,
+  "option": "American put",
+  "rel_error": 2.0809456636405876e-05,
+  "setting": "6144 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 111548.515,
+  "option": "American put",
+  "rel_error": 3.806266184458451e-05,
+  "setting": "8192 steps"
+ },
+ {
+  "method": "Tree, Cox-Ross-Rubinstein",
+  "micros": 278087.026,
+  "option": "American put",
+  "rel_error": 1.7819007737340797e-05,
+  "setting": "12288 steps"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 4.275,
+  "option": "American put",
+  "rel_error": 0.029678995423163324,
+  "setting": "24 prices by 6 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 6.337,
+  "option": "American put",
+  "rel_error": 0.015295117379887202,
+  "setting": "32 prices by 8 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 11.673,
+  "option": "American put",
+  "rel_error": 0.006306577707929972,
+  "setting": "48 prices by 12 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 18.468,
+  "option": "American put",
+  "rel_error": 0.003405796278767359,
+  "setting": "64 prices by 16 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 37.065,
+  "option": "American put",
+  "rel_error": 0.0014906142136046352,
+  "setting": "96 prices by 24 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 61.548,
+  "option": "American put",
+  "rel_error": 0.0008126928713034776,
+  "setting": "128 prices by 32 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 129.718,
+  "option": "American put",
+  "rel_error": 0.00036792449948452877,
+  "setting": "192 prices by 48 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 225.222,
+  "option": "American put",
+  "rel_error": 0.00020230939750764954,
+  "setting": "256 prices by 64 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 521.31,
+  "option": "American put",
+  "rel_error": 9.038899986502091e-05,
+  "setting": "384 prices by 96 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 909.478,
+  "option": "American put",
+  "rel_error": 5.0772128299070296e-05,
+  "setting": "512 prices by 128 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 5953.21,
+  "option": "American put",
+  "rel_error": 2.2328404623350728e-05,
+  "setting": "768 prices by 192 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 7996.916,
+  "option": "American put",
+  "rel_error": 1.2692074156550603e-05,
+  "setting": "1024 prices by 256 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 23593.752,
+  "option": "American put",
+  "rel_error": 5.644702392948453e-06,
+  "setting": "1536 prices by 384 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 33544.241,
+  "option": "American put",
+  "rel_error": 3.1765935940564205e-06,
+  "setting": "2048 prices by 512 times"
+ },
+ {
+  "method": "Finite differences",
+  "micros": 74293.396,
+  "option": "American put",
+  "rel_error": 1.4086239256139166e-06,
+  "setting": "3072 prices by 768 times"
+ },
+ {
+  "method": "Longstaff-Schwartz",
+  "micros": 38856.264,
+  "option": "American put",
+  "rel_error": 0.052500508636694705,
+  "setting": "2500 paths, 50 dates"
+ },
+ {
+  "method": "Longstaff-Schwartz",
+  "micros": 148187.884,
+  "option": "American put",
+  "rel_error": 0.02215127655242705,
+  "setting": "10000 paths, 50 dates"
+ },
+ {
+  "method": "Longstaff-Schwartz",
+  "micros": 625414.724,
+  "option": "American put",
+  "rel_error": 0.007438494491861351,
+  "setting": "40000 paths, 50 dates"
+ },
+ {
+  "method": "Longstaff-Schwartz",
+  "micros": 2758126.498,
+  "option": "American put",
+  "rel_error": 0.005573505115915936,
+  "setting": "160000 paths, 50 dates"
+ },
+ {
+  "method": "Longstaff-Schwartz",
+  "micros": 146520.511,
+  "option": "American put",
+  "rel_error": 0.050181992370724744,
+  "setting": "2500 paths, 200 dates"
+ },
+ {
+  "method": "Longstaff-Schwartz",
+  "micros": 598685.158,
+  "option": "American put",
+  "rel_error": 0.024690856336534887,
+  "setting": "10000 paths, 200 dates"
+ },
+ {
+  "method": "Longstaff-Schwartz",
+  "micros": 2178110.532,
+  "option": "American put",
+  "rel_error": 0.0074327404743429505,
+  "setting": "40000 paths, 200 dates"
+ }
+]

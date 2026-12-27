@@ -1,0 +1,1771 @@
+[
+ {
+  "better": "match",
+  "id": "ls-grid-36-20-1",
+  "metric": "price",
+  "name": "American put, stock 36, volatility 20%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 4.478
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 4.4867.",
+   "value": 4.477820086291456
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-36-20-1",
+  "metric": "price",
+  "name": "American put, stock 36, volatility 20%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.0196,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 4.472
+  },
+  "reproduced": {
+   "error": 0.011819086493841575,
+   "note": "Our grid gives 4.4778 for the same option.",
+   "value": 4.4732141338356906
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 1"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-36-20-2",
+  "metric": "price",
+  "name": "American put, stock 36, volatility 20%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 4.84
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 4.8483.",
+   "value": 4.840232703177551
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-36-20-2",
+  "metric": "price",
+  "name": "American put, stock 36, volatility 20%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.02352,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 4.821
+  },
+  "reproduced": {
+   "error": 0.013398462866321154,
+   "note": "Our grid gives 4.8402 for the same option.",
+   "value": 4.829232155152694
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 2"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-36-40-1",
+  "metric": "price",
+  "name": "American put, stock 36, volatility 40%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 7.101
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 7.1090.",
+   "value": 7.101281505686962
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-36-40-1",
+  "metric": "price",
+  "name": "American put, stock 36, volatility 40%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.0392,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 7.091
+  },
+  "reproduced": {
+   "error": 0.0164392521646678,
+   "note": "Our grid gives 7.1013 for the same option.",
+   "value": 7.101764020276344
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 3"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-36-40-2",
+  "metric": "price",
+  "name": "American put, stock 36, volatility 40%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 8.508
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 8.5142.",
+   "value": 8.506795286043253
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-36-40-2",
+  "metric": "price",
+  "name": "American put, stock 36, volatility 40%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.04704,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 8.488
+  },
+  "reproduced": {
+   "error": 0.020238078659208836,
+   "note": "Our grid gives 8.5068 for the same option.",
+   "value": 8.49798621671528
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 4"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-38-20-1",
+  "metric": "price",
+  "name": "American put, stock 38, volatility 20%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 3.25
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 3.2572.",
+   "value": 3.250133290089133
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-38-20-1",
+  "metric": "price",
+  "name": "American put, stock 38, volatility 20%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.01764,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 3.244
+  },
+  "reproduced": {
+   "error": 0.00925233237767975,
+   "note": "Our grid gives 3.2501 for the same option.",
+   "value": 3.240438567497007
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 5"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-38-20-2",
+  "metric": "price",
+  "name": "American put, stock 38, volatility 20%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 3.745
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 3.7514.",
+   "value": 3.7447661694916037
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-38-20-2",
+  "metric": "price",
+  "name": "American put, stock 38, volatility 20%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.02156,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 3.735
+  },
+  "reproduced": {
+   "error": 0.011853988060599346,
+   "note": "Our grid gives 3.7448 for the same option.",
+   "value": 3.7386727939807027
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 6"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-38-40-1",
+  "metric": "price",
+  "name": "American put, stock 38, volatility 40%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 6.148
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 6.1546.",
+   "value": 6.147601878644264
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-38-40-1",
+  "metric": "price",
+  "name": "American put, stock 38, volatility 40%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.037239999999999995,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 6.139
+  },
+  "reproduced": {
+   "error": 0.01550016925636778,
+   "note": "Our grid gives 6.1476 for the same option.",
+   "value": 6.129636423017095
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 7"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-38-40-2",
+  "metric": "price",
+  "name": "American put, stock 38, volatility 40%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 7.67
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 7.6749.",
+   "value": 7.66803953061901
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-38-40-2",
+  "metric": "price",
+  "name": "American put, stock 38, volatility 40%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.04312,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 7.669
+  },
+  "reproduced": {
+   "error": 0.01914541279677748,
+   "note": "Our grid gives 7.6680 for the same option.",
+   "value": 7.66543685330783
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 8"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-40-20-1",
+  "metric": "price",
+  "name": "American put, stock 40, volatility 20%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 2.314
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 2.3196.",
+   "value": 2.3140774868491927
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-40-20-1",
+  "metric": "price",
+  "name": "American put, stock 40, volatility 20%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.01764,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 2.313
+  },
+  "reproduced": {
+   "error": 0.010306575385958392,
+   "note": "Our grid gives 2.3141 for the same option.",
+   "value": 2.3075429601360287
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 9"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-40-20-2",
+  "metric": "price",
+  "name": "American put, stock 40, volatility 20%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 2.885
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 2.8900.",
+   "value": 2.884565641537531
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-40-20-2",
+  "metric": "price",
+  "name": "American put, stock 40, volatility 20%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.0196,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 2.879
+  },
+  "reproduced": {
+   "error": 0.012867217889158709,
+   "note": "Our grid gives 2.8846 for the same option.",
+   "value": 2.8866991868306795
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 10"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-40-40-1",
+  "metric": "price",
+  "name": "American put, stock 40, volatility 40%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 5.312
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 5.3183.",
+   "value": 5.311982128833141
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-40-40-1",
+  "metric": "price",
+  "name": "American put, stock 40, volatility 40%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.03528,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 5.308
+  },
+  "reproduced": {
+   "error": 0.017522290491674457,
+   "note": "Our grid gives 5.3120 for the same option.",
+   "value": 5.3145467640500375
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 11"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-40-40-2",
+  "metric": "price",
+  "name": "American put, stock 40, volatility 40%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 6.92
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 6.9235.",
+   "value": 6.917083011769541
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-40-40-2",
+  "metric": "price",
+  "name": "American put, stock 40, volatility 40%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.04312,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 6.921
+  },
+  "reproduced": {
+   "error": 0.01966153713533638,
+   "note": "Our grid gives 6.9171 for the same option.",
+   "value": 6.903854058191065
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 12"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-42-20-1",
+  "metric": "price",
+  "name": "American put, stock 42, volatility 20%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 1.617
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 1.6212.",
+   "value": 1.616984447940552
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-42-20-1",
+  "metric": "price",
+  "name": "American put, stock 42, volatility 20%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.01372,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 1.617
+  },
+  "reproduced": {
+   "error": 0.011362627150635862,
+   "note": "Our grid gives 1.6170 for the same option.",
+   "value": 1.619062173701595
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 13"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-42-20-2",
+  "metric": "price",
+  "name": "American put, stock 42, volatility 20%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 2.212
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 2.2167.",
+   "value": 2.2123688517134332
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-42-20-2",
+  "metric": "price",
+  "name": "American put, stock 42, volatility 20%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.0196,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 2.206
+  },
+  "reproduced": {
+   "error": 0.0137490262647709,
+   "note": "Our grid gives 2.2124 for the same option.",
+   "value": 2.214788210981928
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 14"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-42-40-1",
+  "metric": "price",
+  "name": "American put, stock 42, volatility 40%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 4.582
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 4.5882.",
+   "value": 4.5824844704103285
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-42-40-1",
+  "metric": "price",
+  "name": "American put, stock 42, volatility 40%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.03332,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 4.588
+  },
+  "reproduced": {
+   "error": 0.019715538441127688,
+   "note": "Our grid gives 4.5825 for the same option.",
+   "value": 4.577380696981072
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 15"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-42-40-2",
+  "metric": "price",
+  "name": "American put, stock 42, volatility 40%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 6.248
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 6.2502.",
+   "value": 6.244322129197068
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-42-40-2",
+  "metric": "price",
+  "name": "American put, stock 42, volatility 40%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.04116,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 6.243
+  },
+  "reproduced": {
+   "error": 0.021056739870686937,
+   "note": "Our grid gives 6.2443 for the same option.",
+   "value": 6.231770102536867
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 16"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-44-20-1",
+  "metric": "price",
+  "name": "American put, stock 44, volatility 20%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 1.11
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 1.1130.",
+   "value": 1.109874076404086
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-44-20-1",
+  "metric": "price",
+  "name": "American put, stock 44, volatility 20%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.01372,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 1.118
+  },
+  "reproduced": {
+   "error": 0.010760738079681462,
+   "note": "Our grid gives 1.1099 for the same option.",
+   "value": 1.1159187513449331
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 17"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-44-20-2",
+  "metric": "price",
+  "name": "American put, stock 44, volatility 20%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 1.69
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 1.6933.",
+   "value": 1.6898327197008982
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-44-20-2",
+  "metric": "price",
+  "name": "American put, stock 44, volatility 20%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.01764,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 1.675
+  },
+  "reproduced": {
+   "error": 0.013625653745403215,
+   "note": "Our grid gives 1.6898 for the same option.",
+   "value": 1.6878539888934647
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 18"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-44-40-1",
+  "metric": "price",
+  "name": "American put, stock 44, volatility 40%, 1 year, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 3.948
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 3.9528.",
+   "value": 3.9477015945428864
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-44-40-1",
+  "metric": "price",
+  "name": "American put, stock 44, volatility 40%, 1 year, simulation",
+  "own": null,
+  "published": {
+   "error": 0.03332,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 3.957
+  },
+  "reproduced": {
+   "error": 0.021045576683171568,
+   "note": "Our grid gives 3.9477 for the same option.",
+   "value": 3.935678892740274
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 19"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-grid-44-40-2",
+  "metric": "price",
+  "name": "American put, stock 44, volatility 40%, 2 years, grid",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 5.647
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Usable 50 times a year, as in the paper. Usable at any moment: 5.6467.",
+   "value": 5.641247956433347
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, grid of 1,600 prices by 1600 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "ls-simulation-44-40-2",
+  "metric": "price",
+  "name": "American put, stock 44, volatility 40%, 2 years, simulation",
+  "own": null,
+  "published": {
+   "error": 0.04116,
+   "source": "Longstaff and Schwartz (2001), Table 1",
+   "url": "https://people.math.ethz.ch/~hjfurrer/teaching/LongstaffSchwartzAmericanOptionsLeastSquareMonteCarlo.pdf",
+   "value": 5.622
+  },
+  "reproduced": {
+   "error": 0.02353444453136073,
+   "note": "Our grid gives 5.6412 for the same option.",
+   "value": 5.62343456997501
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 40, rate 6%, 100,000 paths (half of them mirrored), 50 dates a year, a constant and three weighted Laguerre polynomials, seed 20"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-price-90",
+  "metric": "price",
+  "name": "European call, stock 90, price",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 2.758443856146076
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 2.7584438561460733
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-delta-90",
+  "metric": "delta",
+  "name": "European call, stock 90, delta",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 0.334542751969886
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 0.3345427519698856
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars per dollar",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-gamma-90",
+  "metric": "gamma",
+  "name": "European call, stock 90, gamma",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 0.02697175510004
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 0.026971755100039643
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "delta per dollar",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-vega-90",
+  "metric": "vega",
+  "name": "European call, stock 90, vega",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 32.770682446548165
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 32.770682446548165
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars per 1.00 of volatility",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-price-100",
+  "metric": "price",
+  "name": "European call, stock 100, price",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 7.485087593912603
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 7.485087593912615
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-delta-100",
+  "metric": "delta",
+  "name": "European call, stock 100, delta",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 0.608341880846395
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 0.6083418808463948
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars per dollar",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-gamma-100",
+  "metric": "gamma",
+  "name": "European call, stock 100, gamma",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 0.02560926102038
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 0.025609261020380313
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "delta per dollar",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-vega-100",
+  "metric": "vega",
+  "name": "European call, stock 100, vega",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 38.41389153057048
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 38.413891530570474
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars per 1.00 of volatility",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-price-110",
+  "metric": "price",
+  "name": "European call, stock 110, price",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 14.70201966972077
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 14.702019669720778
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-delta-110",
+  "metric": "delta",
+  "name": "European call, stock 110, delta",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 0.818694517094515
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 0.8186945170945148
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars per dollar",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-gamma-110",
+  "metric": "gamma",
+  "name": "European call, stock 110, gamma",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 0.015975258690289
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 0.01597525869028934
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "delta per dollar",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-call-vega-110",
+  "metric": "vega",
+  "name": "European call, stock 110, vega",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 28.995094522875153
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 28.995094522875153
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars per 1.00 of volatility",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-put-90",
+  "metric": "price",
+  "name": "American put, stock 90",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 10.72648671009451
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Grid. BENCHOP asks for a relative error below 1e-4. QuantLib's high-precision engine gives our value, not BENCHOP's, in the digits where the two differ (scripts/check_quantlib.py).",
+   "value": 10.726541706067184
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-put-100",
+  "metric": "price",
+  "name": "American put, stock 100",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 4.820608184813253
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Grid. BENCHOP asks for a relative error below 1e-4. QuantLib's high-precision engine gives our value, not BENCHOP's, in the digits where the two differ (scripts/check_quantlib.py).",
+   "value": 4.820643846400288
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-put-110",
+  "metric": "price",
+  "name": "American put, stock 110",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 1.828207584020458
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Grid. BENCHOP asks for a relative error below 1e-4. QuantLib's high-precision engine gives our value, not BENCHOP's, in the digits where the two differ (scripts/check_quantlib.py).",
+   "value": 1.8282251289292464
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 3%, volatility 15%, 1 year, grid of 1,600 prices by 800 times, Richardson step"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-hard-call-97",
+  "metric": "price",
+  "name": "European call with 1% volatility, stock 97",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 0.033913177006141
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 0.033913177006142575
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-hard-put-97",
+  "metric": "price",
+  "name": "American put with 1% volatility, stock 97",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 3.000000000000682
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Grid. The best choice is to use the option at once.",
+   "value": 3.0
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-hard-call-98",
+  "metric": "price",
+  "name": "European call with 1% volatility, stock 98",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 0.512978189232598
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 0.5129781892326088
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-hard-put-98",
+  "metric": "price",
+  "name": "American put with 1% volatility, stock 98",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 2.000000000010786
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Grid. The best choice is to use the option at once.",
+   "value": 2.0
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-hard-call-99",
+  "metric": "price",
+  "name": "European call with 1% volatility, stock 99",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 1.469203342553328
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Black-Scholes formula",
+   "value": 1.4692033425533313
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ },
+ {
+  "better": "match",
+  "id": "benchop-hard-put-99",
+  "metric": "price",
+  "name": "American put with 1% volatility, stock 99",
+  "own": null,
+  "published": {
+   "error": null,
+   "source": "BENCHOP (2015), problem 1",
+   "url": "https://www.it.uu.se/research/scientific_computing/project/compfin/benchop/original/benchop.pdf",
+   "value": 1.000000000010715
+  },
+  "reproduced": {
+   "error": null,
+   "note": "Grid. The best choice is to use the option at once.",
+   "value": 1.0
+  },
+  "run": {
+   "code": "fea3ad2a173b",
+   "data": "none: the test defines the option",
+   "date": "2026-12-26",
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "settings": "strike 100, rate 10%, volatility 1%, a quarter of a year"
+  },
+  "status": "done",
+  "suite": "option-prices",
+  "unit": "dollars",
+  "why": ""
+ }
+]
