@@ -25,6 +25,10 @@ Folders: `<root>/<YYYY-MM-DD>/<SYMBOL>/<table>.qbt`. Market-wide system events u
 
 Blocks of 65,536 rows. Each block of each column keeps min, max and a checksum.
 
+`#include "qb/tickdb/database.hpp"` to read, `"qb/tickdb/day_writer.hpp"` to write. `Database` opens every table when it is made, so it is safe from many threads and shows that moment: make a new one to see new days. `symbols()` lists stocks only, not `_MARKET`. `TableCursor` walks a table row by row; `event_at`, `quote_at` and `trade_at` in `schema.hpp` turn decoded columns into structs.
+
+Every block of a column is read alone, with one exception: decoding `order_id` or `aux` also decodes `type`. They are the slowest columns, so leave them out when a query does not need them.
+
 ```cpp
 namespace qb {
 struct ColumnInfo { std::string name; };
