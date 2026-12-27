@@ -19,7 +19,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up days 2026-01-05, 2026-01-06, 2026-01-07 from qb_make_demo, events 1d9a60af5b0c",
-    "code": "00165f9c0cbc",
+    "code": "f608e32aa656",
     "settings": "a language model working through a command line, ten questions in each conversation, 27 Dec 2026. Every answer was traced back to its queries",
     "date": "2026-12-27"
    }
@@ -43,7 +43,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up days 2026-01-05, 2026-01-06, 2026-01-07 from qb_make_demo, events 1d9a60af5b0c",
-    "code": "00165f9c0cbc",
+    "code": "f608e32aa656",
     "settings": "a language model working through a command line, ten questions in each conversation, 27 Dec 2026. Every answer was traced back to its queries",
     "date": "2026-12-27"
    }
@@ -67,7 +67,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up days 2026-01-05, 2026-01-06, 2026-01-07 from qb_make_demo, events 1d9a60af5b0c",
-    "code": "00165f9c0cbc",
+    "code": "f608e32aa656",
     "settings": "a language model working through a command line, ten questions in each conversation, 27 Dec 2026. Every answer was traced back to its queries",
     "date": "2026-12-27"
    }
@@ -85,7 +85,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -109,7 +109,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -133,7 +133,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -157,7 +157,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -181,7 +181,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -205,7 +205,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -229,7 +229,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -253,7 +253,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "Nasdaq ITCH, BAC, 2025-12-08, 350662 events",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -277,7 +277,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -301,7 +301,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -324,7 +324,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -347,7 +347,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -370,7 +370,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -393,7 +393,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -416,7 +416,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -439,7 +439,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -462,7 +462,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -485,7 +485,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -508,7 +508,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -531,7 +531,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -555,7 +555,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -578,7 +578,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -601,7 +601,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -624,7 +624,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -647,7 +647,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -670,7 +670,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -693,7 +693,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -716,7 +716,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -739,7 +739,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -762,7 +762,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -785,7 +785,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -808,7 +808,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -831,7 +831,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -854,7 +854,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -877,7 +877,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -900,7 +900,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -924,7 +924,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -948,7 +948,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -972,7 +972,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -996,7 +996,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1020,7 +1020,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1044,7 +1044,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1068,7 +1068,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1092,7 +1092,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1116,7 +1116,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1140,7 +1140,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1164,7 +1164,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1188,7 +1188,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1212,7 +1212,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1236,7 +1236,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1260,7 +1260,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1284,7 +1284,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1308,7 +1308,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1332,7 +1332,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1356,7 +1356,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1380,7 +1380,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1404,7 +1404,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1428,7 +1428,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1452,7 +1452,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1476,7 +1476,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1500,7 +1500,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1524,7 +1524,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1548,7 +1548,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1572,7 +1572,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1596,7 +1596,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1620,7 +1620,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1644,7 +1644,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1668,7 +1668,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1692,7 +1692,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1716,7 +1716,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1740,7 +1740,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1764,7 +1764,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1788,7 +1788,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1812,7 +1812,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1836,7 +1836,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1860,7 +1860,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1884,7 +1884,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1908,7 +1908,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1932,7 +1932,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1956,7 +1956,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -1980,7 +1980,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2004,7 +2004,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2028,7 +2028,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2052,7 +2052,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2076,7 +2076,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2100,7 +2100,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2124,7 +2124,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2148,7 +2148,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2172,7 +2172,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2196,7 +2196,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2220,7 +2220,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2244,7 +2244,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2268,7 +2268,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2292,7 +2292,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2316,7 +2316,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2340,7 +2340,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2364,7 +2364,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2388,7 +2388,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2412,7 +2412,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2436,7 +2436,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2460,7 +2460,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2484,7 +2484,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2508,7 +2508,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2532,7 +2532,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2556,7 +2556,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2580,7 +2580,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2604,7 +2604,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2628,7 +2628,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2652,7 +2652,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2676,7 +2676,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2700,7 +2700,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2724,7 +2724,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2748,7 +2748,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2772,7 +2772,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2796,7 +2796,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2820,7 +2820,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2844,7 +2844,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2868,7 +2868,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2892,7 +2892,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2916,7 +2916,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2940,7 +2940,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2964,7 +2964,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -2988,7 +2988,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3012,7 +3012,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3036,7 +3036,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3060,7 +3060,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3084,7 +3084,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3107,7 +3107,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3130,7 +3130,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3153,7 +3153,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3176,7 +3176,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3199,7 +3199,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3222,7 +3222,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3245,7 +3245,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3268,7 +3268,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3291,7 +3291,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3314,7 +3314,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3337,7 +3337,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3360,7 +3360,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3383,7 +3383,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3406,7 +3406,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3429,7 +3429,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3458,7 +3458,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "events and quotes of 2025-12-09, 20 stocks, full blocks",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3485,7 +3485,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3509,7 +3509,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3532,7 +3532,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3555,7 +3555,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3579,7 +3579,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3602,7 +3602,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3626,7 +3626,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3649,7 +3649,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3673,7 +3673,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3696,7 +3696,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3720,7 +3720,7 @@
    "status": "done",
    "why": "",
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "20 stocks of 2025-12-09",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3739,7 +3739,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3762,7 +3762,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3785,7 +3785,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3808,7 +3808,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3831,7 +3831,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3854,7 +3854,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3877,7 +3877,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3900,7 +3900,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "all 63 tables of 2025-12-09 in the database, 271 MB",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -3929,7 +3929,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
    }
@@ -3952,7 +3952,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
    }
@@ -3975,7 +3975,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
    }
@@ -3998,7 +3998,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
    }
@@ -4021,7 +4021,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
    }
@@ -4044,7 +4044,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
    }
@@ -4067,7 +4067,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
    }
@@ -4090,7 +4090,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
    }
@@ -4113,7 +4113,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
    }
@@ -4136,7 +4136,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
    }
@@ -4159,7 +4159,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
    }
@@ -4182,7 +4182,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
    }
@@ -4205,7 +4205,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
    }
@@ -4228,7 +4228,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
    }
@@ -4251,7 +4251,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
    }
@@ -4274,7 +4274,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
    }
@@ -4297,7 +4297,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
    }
@@ -4320,7 +4320,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
    }
@@ -4343,7 +4343,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
    }
@@ -4366,7 +4366,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
    }
@@ -4389,7 +4389,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
    }
@@ -4412,7 +4412,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
    }
@@ -4435,7 +4435,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
    }
@@ -4458,7 +4458,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
    }
@@ -4481,7 +4481,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
    }
@@ -4504,7 +4504,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
    }
@@ -4527,7 +4527,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
    }
@@ -4550,7 +4550,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
    }
@@ -4573,7 +4573,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
    }
@@ -4596,7 +4596,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
    }
@@ -4619,7 +4619,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
    }
@@ -4642,7 +4642,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
    }
@@ -4665,7 +4665,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
    }
@@ -4688,7 +4688,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
    }
@@ -4711,7 +4711,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
    }
@@ -4734,7 +4734,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
    }
@@ -4757,7 +4757,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
    }
@@ -4780,7 +4780,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
    }
@@ -4803,7 +4803,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
    }
@@ -4826,7 +4826,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
    }
@@ -4849,7 +4849,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
    }
@@ -4872,7 +4872,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
    }
@@ -4895,7 +4895,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
    }
@@ -4918,7 +4918,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
    }
@@ -4941,7 +4941,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
    }
@@ -4964,7 +4964,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
    }
@@ -4987,7 +4987,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
    }
@@ -5010,7 +5010,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
    }
@@ -5033,7 +5033,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
    }
@@ -5056,7 +5056,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
    }
@@ -5079,7 +5079,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
    }
@@ -5102,7 +5102,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
    }
@@ -5125,7 +5125,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
    }
@@ -5148,7 +5148,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
    }
@@ -5171,7 +5171,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
    }
@@ -5194,7 +5194,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
    }
@@ -5217,7 +5217,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
    }
@@ -5240,7 +5240,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
    }
@@ -5263,7 +5263,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
    }
@@ -5286,7 +5286,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
    }
@@ -5309,7 +5309,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
    }
@@ -5332,7 +5332,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
    }
@@ -5355,7 +5355,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
    }
@@ -5378,7 +5378,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
    }
@@ -5401,7 +5401,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
    }
@@ -5424,7 +5424,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
    }
@@ -5447,7 +5447,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
    }
@@ -5470,7 +5470,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
    }
@@ -5493,7 +5493,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
    }
@@ -5516,7 +5516,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
    }
@@ -5539,7 +5539,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
    }
@@ -5562,7 +5562,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
    }
@@ -5585,7 +5585,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
    }
@@ -5608,7 +5608,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
    }
@@ -5631,7 +5631,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
    }
@@ -5654,7 +5654,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
    }
@@ -5677,7 +5677,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
    }
@@ -5700,7 +5700,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
    }
@@ -5723,7 +5723,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
    }
@@ -5746,7 +5746,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
    }
@@ -5769,7 +5769,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
    }
@@ -5792,7 +5792,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
    }
@@ -5815,7 +5815,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
    }
@@ -5838,7 +5838,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
    }
@@ -5861,7 +5861,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
    }
@@ -5884,7 +5884,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
    }
@@ -5907,7 +5907,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
    }
@@ -5930,7 +5930,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
    }
@@ -5953,7 +5953,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
    }
@@ -5976,7 +5976,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
    }
@@ -5999,7 +5999,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
    }
@@ -6022,7 +6022,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
    }
@@ -6045,7 +6045,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
    }
@@ -6068,7 +6068,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
    }
@@ -6091,7 +6091,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
    }
@@ -6114,7 +6114,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
    }
@@ -6137,7 +6137,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "AAPL, 1 thread, warm, median of 9"
    }
@@ -6160,7 +6160,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "AAPL, 1 thread, warm, median of 3, row by row with std::map, reads all columns"
    }
@@ -6183,7 +6183,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "events of all stocks above 100 dollars, per minute and type, median of 9"
    }
@@ -6206,7 +6206,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "events of all stocks above 100 dollars, per minute and type, median of 9"
    }
@@ -6229,7 +6229,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "per value, batch of 2,048, no branch on the data"
    }
@@ -6252,7 +6252,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "per value, batch of 2,048, four values at a time"
    }
@@ -6275,7 +6275,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "per value, batch of 2,048, no branch on the data"
    }
@@ -6298,7 +6298,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "per value, batch of 2,048, four values at a time"
    }
@@ -6321,7 +6321,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "per value, batch of 2,048, no branch on the data"
    }
@@ -6344,7 +6344,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "date": "2026-12-27",
     "settings": "per value, batch of 2,048, four values at a time"
    }
@@ -6387,7 +6387,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 30 rounds of 32,768 random windows (983,040 in all, about 4.8 passes), best round by validation loss; CPU only; full test set of 139,204 windows",
     "date": "2026-12-27"
    }
@@ -6416,7 +6416,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 32,768 random windows (327,680 in all, about 1.6 passes), best round by validation loss; began with its own weights for 10 events ahead; CPU only; full test set of 139,204 windows",
     "date": "2026-12-27"
    }
@@ -6440,7 +6440,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 32,768 random windows (327,680 in all, about 1.6 passes), best round by validation loss; began with its own weights for 10 events ahead; CPU only; full test set of 139,204 windows",
     "date": "2026-12-27"
    }
@@ -6469,7 +6469,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 32,768 random windows (327,680 in all, about 1.6 passes), best round by validation loss; began with its own weights for 10 events ahead; CPU only; full test set of 139,204 windows",
     "date": "2026-12-27"
    }
@@ -6498,7 +6498,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 32,768 random windows (327,680 in all, about 1.6 passes), best round by validation loss; began with its own weights for 10 events ahead; CPU only; full test set of 139,204 windows",
     "date": "2026-12-27"
    }
@@ -6527,7 +6527,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; began with its own weights for 100 events ahead; CPU only; full test set of 139,488 windows",
     "date": "2026-12-27"
    }
@@ -6556,7 +6556,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; began with its own weights for 100 events ahead; CPU only; full test set of 139,488 windows",
     "date": "2026-12-27"
    }
@@ -6585,7 +6585,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; began with its own weights for 100 events ahead; CPU only; full test set of 139,488 windows",
     "date": "2026-12-27"
    }
@@ -6614,7 +6614,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; began with its own weights for 100 events ahead; CPU only; full test set of 139,488 windows",
     "date": "2026-12-27"
    }
@@ -6643,7 +6643,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 13 rounds of 65,536 random windows (851,968 in all, about 4.2 passes), best round by validation loss; CPU only; full test set of 139,488 windows",
     "date": "2026-12-27"
    }
@@ -6667,7 +6667,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "144 features of the newest row, 63 steps",
     "date": "2026-12-27"
    }
@@ -6691,7 +6691,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "144 features of the newest row, 61 steps",
     "date": "2026-12-27"
    }
@@ -6715,7 +6715,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "144 features of the newest row, 63 steps",
     "date": "2026-12-27"
    }
@@ -6739,7 +6739,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "144 features of the newest row, 69 steps",
     "date": "2026-12-27"
    }
@@ -6763,7 +6763,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "144 features of the newest row, 54 steps",
     "date": "2026-12-27"
    }
@@ -6787,7 +6787,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "window 128, 144 features, 367,787 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; CPU only; full test set of 139,460 windows",
     "date": "2026-12-27"
    }
@@ -6816,7 +6816,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "see the five rows",
     "date": "2026-12-27"
    }
@@ -6840,7 +6840,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-    "code": "1ee207dcc5f1",
+    "code": "54b8318686df",
     "settings": "PyTorch, 32-bit numbers, windows spread evenly over the test days",
     "date": "2026-12-27"
    }
@@ -6863,7 +6863,7 @@
     "value": 0.428124
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -6892,7 +6892,7 @@
     "value": 0.219669
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -6921,7 +6921,7 @@
     "value": 1.948945
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -6945,7 +6945,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -6969,7 +6969,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -6993,7 +6993,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7017,7 +7017,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7041,7 +7041,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7070,7 +7070,7 @@
     "value": 1.49177
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7099,7 +7099,7 @@
     "value": 64.85928
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7128,7 +7128,7 @@
     "value": 6.532759
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7157,7 +7157,7 @@
     "value": -0.01341
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7186,7 +7186,7 @@
     "value": 2.924424
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7215,7 +7215,7 @@
     "value": 1.49177
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7244,7 +7244,7 @@
     "value": 68.180136
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7273,7 +7273,7 @@
     "value": 13.42286
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7302,7 +7302,7 @@
     "value": -0.011
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7331,7 +7331,7 @@
     "value": 8.39464
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7360,7 +7360,7 @@
     "value": 1.349009
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7389,7 +7389,7 @@
     "value": 68.347246
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7418,7 +7418,7 @@
     "value": 8.949387
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7447,7 +7447,7 @@
     "value": -0.0134
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7476,7 +7476,7 @@
     "value": 5.20618
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7505,7 +7505,7 @@
     "value": 1.349009
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7534,7 +7534,7 @@
     "value": 68.639374
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7563,7 +7563,7 @@
     "value": 13.622207
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7592,7 +7592,7 @@
     "value": -0.01634
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7621,7 +7621,7 @@
     "value": 8.704754
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7650,7 +7650,7 @@
     "value": 3.031651
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7679,7 +7679,7 @@
     "value": 31.425318
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7708,7 +7708,7 @@
     "value": 4.8275
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7737,7 +7737,7 @@
     "value": -0.00115
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7766,7 +7766,7 @@
     "value": 1.643404
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7795,7 +7795,7 @@
     "value": 3.031651
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7824,7 +7824,7 @@
     "value": 43.652862
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7853,7 +7853,7 @@
     "value": 10.736932
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7882,7 +7882,7 @@
     "value": -0.01496
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7911,7 +7911,7 @@
     "value": 5.154856
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "simulated prices",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7935,7 +7935,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7959,7 +7959,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -7983,7 +7983,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8007,7 +8007,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8031,7 +8031,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8055,7 +8055,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8079,7 +8079,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8103,7 +8103,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8127,7 +8127,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8151,7 +8151,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8175,7 +8175,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8199,7 +8199,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -8229,7 +8229,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8253,7 +8253,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8277,7 +8277,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8301,7 +8301,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8325,7 +8325,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8349,7 +8349,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8373,7 +8373,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8397,7 +8397,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8421,7 +8421,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8445,7 +8445,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8469,7 +8469,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8493,7 +8493,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8517,7 +8517,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8541,7 +8541,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8565,7 +8565,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8589,7 +8589,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8613,7 +8613,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8637,7 +8637,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8661,7 +8661,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8685,7 +8685,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8709,7 +8709,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8733,7 +8733,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8757,7 +8757,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8781,7 +8781,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8805,7 +8805,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8829,7 +8829,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8853,7 +8853,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8877,7 +8877,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8901,7 +8901,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8925,7 +8925,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8949,7 +8949,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8973,7 +8973,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -8997,7 +8997,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "the same rows; the paper's size (window 384), random weights",
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
     "date": "2026-12-27"
    }
@@ -9020,7 +9020,7 @@
     "value": 4.477820086291456
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9049,7 +9049,7 @@
     "value": 4.4732141338356906
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9078,7 +9078,7 @@
     "value": 4.840232703177551
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9107,7 +9107,7 @@
     "value": 4.829232155152694
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9136,7 +9136,7 @@
     "value": 7.101281505686962
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9165,7 +9165,7 @@
     "value": 7.101764020276344
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9194,7 +9194,7 @@
     "value": 8.506795286043253
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9223,7 +9223,7 @@
     "value": 8.49798621671528
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9252,7 +9252,7 @@
     "value": 3.250133290089133
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9281,7 +9281,7 @@
     "value": 3.240438567497007
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9310,7 +9310,7 @@
     "value": 3.7447661694916037
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9339,7 +9339,7 @@
     "value": 3.7386727939807027
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9368,7 +9368,7 @@
     "value": 6.147601878644264
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9397,7 +9397,7 @@
     "value": 6.129636423017095
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9426,7 +9426,7 @@
     "value": 7.66803953061901
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9455,7 +9455,7 @@
     "value": 7.66543685330783
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9484,7 +9484,7 @@
     "value": 2.3140774868491927
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9513,7 +9513,7 @@
     "value": 2.3075429601360287
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9542,7 +9542,7 @@
     "value": 2.884565641537531
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9571,7 +9571,7 @@
     "value": 2.8866991868306795
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9600,7 +9600,7 @@
     "value": 5.311982128833141
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9629,7 +9629,7 @@
     "value": 5.3145467640500375
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9658,7 +9658,7 @@
     "value": 6.917083011769541
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9687,7 +9687,7 @@
     "value": 6.903854058191065
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9716,7 +9716,7 @@
     "value": 1.616984447940552
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9745,7 +9745,7 @@
     "value": 1.619062173701595
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9774,7 +9774,7 @@
     "value": 2.2123688517134332
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9803,7 +9803,7 @@
     "value": 2.214788210981928
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9832,7 +9832,7 @@
     "value": 4.5824844704103285
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9861,7 +9861,7 @@
     "value": 4.577380696981072
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9890,7 +9890,7 @@
     "value": 6.244322129197068
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9919,7 +9919,7 @@
     "value": 6.231770102536867
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9948,7 +9948,7 @@
     "value": 1.109874076404086
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -9977,7 +9977,7 @@
     "value": 1.1159187513449331
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10006,7 +10006,7 @@
     "value": 1.6898327197008982
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10035,7 +10035,7 @@
     "value": 1.6878539888934647
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10064,7 +10064,7 @@
     "value": 3.9477015945428864
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10093,7 +10093,7 @@
     "value": 3.935678892740274
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10122,7 +10122,7 @@
     "value": 5.641247956433347
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10151,7 +10151,7 @@
     "value": 5.62343456997501
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10180,7 +10180,7 @@
     "value": 2.7584438561460733
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10209,7 +10209,7 @@
     "value": 0.3345427519698856
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10238,7 +10238,7 @@
     "value": 0.026971755100039643
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10267,7 +10267,7 @@
     "value": 32.770682446548165
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10296,7 +10296,7 @@
     "value": 7.485087593912615
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10325,7 +10325,7 @@
     "value": 0.6083418808463948
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10354,7 +10354,7 @@
     "value": 0.025609261020380313
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10383,7 +10383,7 @@
     "value": 38.413891530570474
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10412,7 +10412,7 @@
     "value": 14.702019669720778
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10441,7 +10441,7 @@
     "value": 0.8186945170945148
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10470,7 +10470,7 @@
     "value": 0.01597525869028934
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10499,7 +10499,7 @@
     "value": 28.995094522875153
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10528,7 +10528,7 @@
     "value": 10.726541706067184
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10557,7 +10557,7 @@
     "value": 4.820643846400288
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10586,7 +10586,7 @@
     "value": 1.8282251289292464
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10615,7 +10615,7 @@
     "value": 0.033913177006142575
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10644,7 +10644,7 @@
     "value": 3
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10673,7 +10673,7 @@
     "value": 0.5129781892326088
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10702,7 +10702,7 @@
     "value": 2
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10731,7 +10731,7 @@
     "value": 1.4692033425533313
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10760,7 +10760,7 @@
     "value": 1
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10784,7 +10784,7 @@
     "value": 0.158
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10808,7 +10808,7 @@
     "value": 3.309
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10832,7 +10832,7 @@
     "value": 21017.175
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10856,7 +10856,7 @@
     "value": 441.301
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10880,7 +10880,7 @@
     "value": 899277.093
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10904,7 +10904,7 @@
     "value": 684.961
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10928,7 +10928,7 @@
     "value": 12468.707
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10952,7 +10952,7 @@
     "value": 497.482
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -10976,7 +10976,7 @@
     "value": 0.005573505115915936
    },
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11000,7 +11000,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11024,7 +11024,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11048,7 +11048,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11072,7 +11072,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11096,7 +11096,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11120,7 +11120,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11144,7 +11144,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11168,7 +11168,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "a44079422e4d",
+    "code": "116c7173860f",
     "data": "none: the test defines the option",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11203,7 +11203,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "price change in cents over 10 seconds, 10:00 to 15:30, one line per stock and half hour",
     "date": "2026-12-27"
    }
@@ -11227,7 +11227,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "as above; the source says this lowers the score to between 35% and 60%",
     "date": "2026-12-27"
    }
@@ -11256,7 +11256,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "adjusted R-squared of one-minute log returns, 10:00 to 15:30, one line per stock and half hour",
     "date": "2026-12-27"
    }
@@ -11285,7 +11285,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "line from one half hour, scored on the next, 10:00 to 15:30, one line per stock and half hour",
     "date": "2026-12-27"
    }
@@ -11314,7 +11314,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "first principal component of ten levels, 10:00 to 15:30, one line per stock and half hour",
     "date": "2026-12-27"
    }
@@ -11343,7 +11343,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "component and line from one half hour, scored on the next, 10:00 to 15:30, one line per stock and half hour",
     "date": "2026-12-27"
    }
@@ -11372,7 +11372,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "lags of 1 to 30 minutes, refitted each minute on the last 30; pure noise scores -45.2 in this design, which is why -0.37 is read as a fraction and not as -0.37%",
     "date": "2026-12-27"
    }
@@ -11396,7 +11396,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "one lag, refitted each minute on the last 30",
     "date": "2026-12-27"
    }
@@ -11420,7 +11420,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
     "date": "2026-12-27"
    }
@@ -11444,7 +11444,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1; signals: the most certain 10%, cut set on 2025-12-16",
     "date": "2026-12-27"
    }
@@ -11468,7 +11468,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
     "date": "2026-12-27"
    }
@@ -11492,7 +11492,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1; signals: the most certain 10%, cut set on 2025-12-16",
     "date": "2026-12-27"
    }
@@ -11516,7 +11516,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
     "date": "2026-12-27"
    }
@@ -11539,7 +11539,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11568,7 +11568,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11597,7 +11597,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11626,7 +11626,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11655,7 +11655,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11684,7 +11684,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11713,7 +11713,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11742,7 +11742,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11771,7 +11771,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11800,7 +11800,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11829,7 +11829,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11858,7 +11858,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11887,7 +11887,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11916,7 +11916,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11945,7 +11945,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11969,7 +11969,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -11998,7 +11998,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12027,7 +12027,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12056,7 +12056,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12085,7 +12085,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12114,7 +12114,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12143,7 +12143,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12172,7 +12172,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12196,7 +12196,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12225,7 +12225,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12254,7 +12254,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12283,7 +12283,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12312,7 +12312,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12341,7 +12341,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12370,7 +12370,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12399,7 +12399,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12423,7 +12423,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12452,7 +12452,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12481,7 +12481,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12510,7 +12510,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12539,7 +12539,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12568,7 +12568,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12597,7 +12597,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12626,7 +12626,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12650,7 +12650,7 @@
    "published": null,
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12679,7 +12679,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Nasdaq ITCH, 2025-12-08 2025-12-09 2025-12-10 2025-12-11 2025-12-12 2025-12-16 2025-12-17 2025-12-18",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12708,7 +12708,7 @@
     "value": 0.363227
    },
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Table 1 of the paper",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12733,7 +12733,7 @@
    },
    "reproduced": null,
    "run": {
-    "code": "b273fb4b9110",
+    "code": "ad74e704e762",
     "data": "Table 1 of the paper",
     "date": "2026-12-27",
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
@@ -12763,7 +12763,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "20 days, 50 kills each; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12787,7 +12787,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "20 days, 50 kills each; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12811,7 +12811,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12835,7 +12835,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "2,000,000 messages a run; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12859,7 +12859,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "2,000,000 messages a run; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12883,7 +12883,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12907,7 +12907,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12927,7 +12927,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12947,7 +12947,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up orders on the machine's own network",
-    "code": "3db7b393bc80",
+    "code": "578c32622ccb",
     "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 2.21",
     "date": "2026-12-27"
    }
@@ -12971,7 +12971,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up markets with a known truth, research/studies.py",
-    "code": "19b05bc936d5",
+    "code": "b39e7ba42f64",
     "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
     "date": "2026-12-26"
    }
@@ -12995,7 +12995,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up markets with a known truth, research/studies.py",
-    "code": "19b05bc936d5",
+    "code": "b39e7ba42f64",
     "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
     "date": "2026-12-26"
    }
@@ -13019,7 +13019,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up markets with a known truth, research/studies.py",
-    "code": "19b05bc936d5",
+    "code": "b39e7ba42f64",
     "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
     "date": "2026-12-26"
    }
@@ -13043,7 +13043,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up markets with a known truth, research/studies.py",
-    "code": "00165f9c0cbc",
+    "code": "f608e32aa656",
     "settings": "a language model working through a command line, 27 Dec 2026",
     "date": "2026-12-27"
    }
@@ -13067,7 +13067,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up markets with a known truth, research/studies.py",
-    "code": "00165f9c0cbc",
+    "code": "f608e32aa656",
     "settings": "a language model working through a command line, 27 Dec 2026",
     "date": "2026-12-27"
    }
@@ -13091,7 +13091,7 @@
    "run": {
     "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
     "data": "Made-up markets with a known truth, research/studies.py",
-    "code": "00165f9c0cbc",
+    "code": "f608e32aa656",
     "settings": "a language model working through a command line, 27 Dec 2026",
     "date": "2026-12-27"
    }

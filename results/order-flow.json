@@ -23,7 +23,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "price change in cents over 10 seconds, 10:00 to 15:30, one line per stock and half hour",
    "date": "2026-12-27"
   }
@@ -47,7 +47,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "as above; the source says this lowers the score to between 35% and 60%",
    "date": "2026-12-27"
   }
@@ -76,7 +76,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "adjusted R-squared of one-minute log returns, 10:00 to 15:30, one line per stock and half hour",
    "date": "2026-12-27"
   }
@@ -105,7 +105,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "line from one half hour, scored on the next, 10:00 to 15:30, one line per stock and half hour",
    "date": "2026-12-27"
   }
@@ -134,7 +134,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "first principal component of ten levels, 10:00 to 15:30, one line per stock and half hour",
    "date": "2026-12-27"
   }
@@ -163,7 +163,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "component and line from one half hour, scored on the next, 10:00 to 15:30, one line per stock and half hour",
    "date": "2026-12-27"
   }
@@ -192,7 +192,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "lags of 1 to 30 minutes, refitted each minute on the last 30; pure noise scores -45.2 in this design, which is why -0.37 is read as a fraction and not as -0.37%",
    "date": "2026-12-27"
   }
@@ -216,7 +216,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "one lag, refitted each minute on the last 30",
    "date": "2026-12-27"
   }

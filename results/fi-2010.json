@@ -23,7 +23,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 30 rounds of 32,768 random windows (983,040 in all, about 4.8 passes), best round by validation loss; CPU only; full test set of 139,204 windows",
    "date": "2026-12-27"
   }
@@ -52,7 +52,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 32,768 random windows (327,680 in all, about 1.6 passes), best round by validation loss; began with its own weights for 10 events ahead; CPU only; full test set of 139,204 windows",
    "date": "2026-12-27"
   }
@@ -76,7 +76,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 32,768 random windows (327,680 in all, about 1.6 passes), best round by validation loss; began with its own weights for 10 events ahead; CPU only; full test set of 139,204 windows",
    "date": "2026-12-27"
   }
@@ -105,7 +105,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 32,768 random windows (327,680 in all, about 1.6 passes), best round by validation loss; began with its own weights for 10 events ahead; CPU only; full test set of 139,204 windows",
    "date": "2026-12-27"
   }
@@ -134,7 +134,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 384, 144 features, 3,016,779 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 32,768 random windows (327,680 in all, about 1.6 passes), best round by validation loss; began with its own weights for 10 events ahead; CPU only; full test set of 139,204 windows",
    "date": "2026-12-27"
   }
@@ -163,7 +163,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; began with its own weights for 100 events ahead; CPU only; full test set of 139,488 windows",
    "date": "2026-12-27"
   }
@@ -192,7 +192,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; began with its own weights for 100 events ahead; CPU only; full test set of 139,488 windows",
    "date": "2026-12-27"
   }
@@ -221,7 +221,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; began with its own weights for 100 events ahead; CPU only; full test set of 139,488 windows",
    "date": "2026-12-27"
   }
@@ -250,7 +250,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; began with its own weights for 100 events ahead; CPU only; full test set of 139,488 windows",
    "date": "2026-12-27"
   }
@@ -279,7 +279,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 100, 40 features, 143,907 weights, Adam at 0.001, groups of 32, seed 1; 13 rounds of 65,536 random windows (851,968 in all, about 4.2 passes), best round by validation loss; CPU only; full test set of 139,488 windows",
    "date": "2026-12-27"
   }
@@ -303,7 +303,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "144 features of the newest row, 63 steps",
    "date": "2026-12-27"
   }
@@ -327,7 +327,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "144 features of the newest row, 61 steps",
    "date": "2026-12-27"
   }
@@ -351,7 +351,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "144 features of the newest row, 63 steps",
    "date": "2026-12-27"
   }
@@ -375,7 +375,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "144 features of the newest row, 69 steps",
    "date": "2026-12-27"
   }
@@ -399,7 +399,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "144 features of the newest row, 54 steps",
    "date": "2026-12-27"
   }
@@ -423,7 +423,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "window 128, 144 features, 367,787 weights, Adam at 0.0003, groups of 32, seed 1; 10 rounds of 65,536 random windows (655,360 in all, about 3.2 passes), best round by validation loss; CPU only; full test set of 139,460 windows",
    "date": "2026-12-27"
   }
@@ -452,7 +452,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "see the five rows",
    "date": "2026-12-27"
   }
@@ -476,7 +476,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 (Ntakaris et al. 2017, CC BY 4.0), z-score, no auctions; train on days 1 to 7, test on days 8 to 10",
-   "code": "1ee207dcc5f1",
+   "code": "54b8318686df",
    "settings": "PyTorch, 32-bit numbers, windows spread evenly over the test days",
    "date": "2026-12-27"
   }

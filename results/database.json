@@ -17,7 +17,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
   }
@@ -40,7 +40,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
   }
@@ -63,7 +63,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
   }
@@ -86,7 +86,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
   }
@@ -109,7 +109,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
   }
@@ -132,7 +132,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
   }
@@ -155,7 +155,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
   }
@@ -178,7 +178,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 1: all quotes before 8 AM"
   }
@@ -201,7 +201,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
   }
@@ -224,7 +224,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
   }
@@ -247,7 +247,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
   }
@@ -270,7 +270,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
   }
@@ -293,7 +293,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
   }
@@ -316,7 +316,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
   }
@@ -339,7 +339,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
   }
@@ -362,7 +362,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 56: largest trade on each exchange (we have one exchange, so per stock)"
   }
@@ -385,7 +385,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
   }
@@ -408,7 +408,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
   }
@@ -431,7 +431,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
   }
@@ -454,7 +454,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
   }
@@ -477,7 +477,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
   }
@@ -500,7 +500,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
   }
@@ -523,7 +523,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
   }
@@ -546,7 +546,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX queries 24 to 29: 10-minute average mid by symbol (plain mid here, no pivot, no fill)"
   }
@@ -569,7 +569,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
   }
@@ -592,7 +592,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
   }
@@ -615,7 +615,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
   }
@@ -638,7 +638,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
   }
@@ -661,7 +661,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
   }
@@ -684,7 +684,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
   }
@@ -707,7 +707,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
   }
@@ -730,7 +730,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 81: as-of join for one quiet instrument"
   }
@@ -753,7 +753,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
   }
@@ -776,7 +776,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
   }
@@ -799,7 +799,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
   }
@@ -822,7 +822,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
   }
@@ -845,7 +845,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
   }
@@ -868,7 +868,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
   }
@@ -891,7 +891,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
   }
@@ -914,7 +914,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 84: as-of join of ten minutes before the close"
   }
@@ -937,7 +937,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
   }
@@ -960,7 +960,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
   }
@@ -983,7 +983,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
   }
@@ -1006,7 +1006,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
   }
@@ -1029,7 +1029,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
   }
@@ -1052,7 +1052,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
   }
@@ -1075,7 +1075,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
   }
@@ -1098,7 +1098,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 63: statistics over parts of the day (equal hours here)"
   }
@@ -1121,7 +1121,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
   }
@@ -1144,7 +1144,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
   }
@@ -1167,7 +1167,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
   }
@@ -1190,7 +1190,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
   }
@@ -1213,7 +1213,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
   }
@@ -1236,7 +1236,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
   }
@@ -1259,7 +1259,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
   }
@@ -1282,7 +1282,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: KX query 46: size-weighted prices of a set of instruments (trades here, not quotes)"
   }
@@ -1305,7 +1305,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
   }
@@ -1328,7 +1328,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
   }
@@ -1351,7 +1351,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
   }
@@ -1374,7 +1374,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
   }
@@ -1397,7 +1397,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
   }
@@ -1420,7 +1420,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
   }
@@ -1443,7 +1443,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
   }
@@ -1466,7 +1466,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: open, high, low, close and volume"
   }
@@ -1489,7 +1489,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
   }
@@ -1512,7 +1512,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
   }
@@ -1535,7 +1535,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
   }
@@ -1558,7 +1558,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
   }
@@ -1581,7 +1581,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
   }
@@ -1604,7 +1604,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
   }
@@ -1627,7 +1627,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
   }
@@ -1650,7 +1650,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: each quote counts for as long as it lasted"
   }
@@ -1673,7 +1673,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
   }
@@ -1696,7 +1696,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
   }
@@ -1719,7 +1719,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
   }
@@ -1742,7 +1742,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
   }
@@ -1765,7 +1765,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
   }
@@ -1788,7 +1788,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
   }
@@ -1811,7 +1811,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: a condition on a computed column"
   }
@@ -1834,7 +1834,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: a condition on a computed column"
   }
@@ -1857,7 +1857,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
   }
@@ -1880,7 +1880,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
   }
@@ -1903,7 +1903,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
   }
@@ -1926,7 +1926,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
   }
@@ -1949,7 +1949,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
   }
@@ -1972,7 +1972,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
   }
@@ -1995,7 +1995,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: the widest scan"
   }
@@ -2018,7 +2018,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: the widest scan"
   }
@@ -2041,7 +2041,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
   }
@@ -2064,7 +2064,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "compressed files read through the page cache, blocks of 65,536 rows. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
   }
@@ -2087,7 +2087,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
   }
@@ -2110,7 +2110,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, its own table format, symbol as ENUM, sorted by stock and seq, memory_limit 3GB, preserve_insertion_order off. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
   }
@@ -2133,7 +2133,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
   }
@@ -2156,7 +2156,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "DuckDB 2.0.1, Parquet with zstd, 122,880 rows per group, same order. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
   }
@@ -2179,7 +2179,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 1 thread, warm, median of 9 runs. Follows: ours: a needle in a haystack"
   }
@@ -2202,7 +2202,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "Polars 2.2.0, table already in memory, lazy plan, the faster of its in-memory and streaming engines. 4 threads, warm, median of 9 runs. Follows: ours: a needle in a haystack"
   }
@@ -2225,7 +2225,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "AAPL, 1 thread, warm, median of 9"
   }
@@ -2248,7 +2248,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "AAPL, 1 thread, warm, median of 3, row by row with std::map, reads all columns"
   }
@@ -2271,7 +2271,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "events of all stocks above 100 dollars, per minute and type, median of 9"
   }
@@ -2294,7 +2294,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "events of all stocks above 100 dollars, per minute and type, median of 9"
   }
@@ -2317,7 +2317,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "per value, batch of 2,048, no branch on the data"
   }
@@ -2340,7 +2340,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "per value, batch of 2,048, four values at a time"
   }
@@ -2363,7 +2363,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "per value, batch of 2,048, no branch on the data"
   }
@@ -2386,7 +2386,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "per value, batch of 2,048, four values at a time"
   }
@@ -2409,7 +2409,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "per value, batch of 2,048, no branch on the data"
   }
@@ -2432,7 +2432,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH 2025-12-08, 20 stocks: 38,080,419 events, 13,622,854 quotes, 1,935,103 trades",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "date": "2026-12-27",
    "settings": "per value, batch of 2,048, four values at a time"
   }

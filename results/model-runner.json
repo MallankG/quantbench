@@ -18,7 +18,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -42,7 +42,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -66,7 +66,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -90,7 +90,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -114,7 +114,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "FI-2010 test days (Ntakaris et al. 2017), 20 stretches of neighbouring windows",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -138,7 +138,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -162,7 +162,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -186,7 +186,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -210,7 +210,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -234,7 +234,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -258,7 +258,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -282,7 +282,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -306,7 +306,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -330,7 +330,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -354,7 +354,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -378,7 +378,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -402,7 +402,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -426,7 +426,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -450,7 +450,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "windows of FI-2010 rows from engine/models/fi2010.qbv; the trained model, window 128",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -474,7 +474,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -498,7 +498,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -522,7 +522,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -546,7 +546,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -570,7 +570,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -594,7 +594,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -618,7 +618,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -642,7 +642,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -666,7 +666,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -690,7 +690,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -714,7 +714,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -738,7 +738,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -762,7 +762,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }
@@ -786,7 +786,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "the same rows; the paper's size (window 384), random weights",
-   "code": "a44079422e4d",
+   "code": "116c7173860f",
    "settings": "one thread, CPU 1, PyTorch 2.16.0+cu132, softmax included, scaling of the input not; load of the machine at the start: 1.2",
    "date": "2026-12-27"
   }

@@ -18,7 +18,7 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up markets with a known truth, research/studies.py",
-      "code": "19b05bc936d5",
+      "code": "b39e7ba42f64",
       "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
       "date": "2026-12-26"
     }
@@ -42,7 +42,7 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up markets with a known truth, research/studies.py",
-      "code": "19b05bc936d5",
+      "code": "b39e7ba42f64",
       "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
       "date": "2026-12-26"
     }
@@ -66,7 +66,7 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up markets with a known truth, research/studies.py",
-      "code": "19b05bc936d5",
+      "code": "b39e7ba42f64",
       "settings": "Grid search over 3 values of one setting, then one look at the check days; 20 markets for each truth, none of them among the six studies",
       "date": "2026-12-26"
     }
@@ -90,7 +90,7 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up markets with a known truth, research/studies.py",
-      "code": "00165f9c0cbc",
+      "code": "f608e32aa656",
       "settings": "a language model working through a command line, 27 Dec 2026",
       "date": "2026-12-27"
     }
@@ -114,7 +114,7 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up markets with a known truth, research/studies.py",
-      "code": "00165f9c0cbc",
+      "code": "f608e32aa656",
       "settings": "a language model working through a command line, 27 Dec 2026",
       "date": "2026-12-27"
     }
@@ -138,7 +138,7 @@
     "run": {
       "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
       "data": "Made-up markets with a known truth, research/studies.py",
-      "code": "00165f9c0cbc",
+      "code": "f608e32aa656",
       "settings": "a language model working through a command line, 27 Dec 2026",
       "date": "2026-12-27"
     }

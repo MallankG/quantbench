@@ -18,7 +18,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
    "date": "2026-12-27"
   }
@@ -42,7 +42,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1; signals: the most certain 10%, cut set on 2025-12-16",
    "date": "2026-12-27"
   }
@@ -66,7 +66,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
    "date": "2026-12-27"
   }
@@ -90,7 +90,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1; signals: the most certain 10%, cut set on 2025-12-16",
    "date": "2026-12-27"
   }
@@ -114,7 +114,7 @@
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
    "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
-   "code": "b273fb4b9110",
+   "code": "ad74e704e762",
    "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
    "date": "2026-12-27"
   }
