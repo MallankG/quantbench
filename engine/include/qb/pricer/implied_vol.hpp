@@ -108,7 +108,8 @@ double find_vol(OptionSpec o, double price, OnStep&& on_step) {
         const auto grid = [&](double v) {
             OptionSpec at = o;
             at.vol = v;
-            return PriceGrid(at, {400, 100}).at(at.spot).price;
+            return drift_rules(at) ? tree_price(at, 501).price
+                                   : PriceGrid(at, {400, 100}).at(at.spot).price;
         };
         vol = solve_vol(
             price, guess, 1e-8,

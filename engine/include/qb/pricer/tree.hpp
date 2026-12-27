@@ -98,15 +98,20 @@ inline PricePoint tree_price(const OptionSpec& o, int steps,
 
     // Two steps in there are three nodes. A parabola through them, read at
     // today's price, gives delta and gamma without pricing again.
+    // Many deviations from the strike the nodes fall together, and slopes between them are
+    // only rounding noise. Nothing is random any more, so the formula knows the slope.
+    const bool certain = !(std::min(s[1] - s[0], s[2] - s[1]) > 1e-9 * s[1]);
     const double a = (v[1] - v[0]) / (s[1] - s[0]), b = (v[2] - v[1]) / (s[2] - s[1]);
     PricePoint r;
     const double bend = (b - a) / (s[2] - s[0]);
     r.gamma = 2 * bend;
     r.delta = a + bend * (2 * o.spot - s[0] - s[1]);
+    if (certain) r.gamma = 0, r.delta = bs_delta(o);
     step_back(1);
     step_back(0);
     r.price = v[0];
-    if (o.american() && r.price <= o.payoff(o.spot)) {  // using it now is best
+    const double use_now = o.payoff(o.spot);
+    if (o.american() && use_now > 0 && r.price <= use_now) {  // using it now is best
         return {r.price, sign, 0, 0};
     }
     r.theta = theta_from_equation(o, r.price, r.delta, r.gamma);

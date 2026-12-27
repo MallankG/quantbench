@@ -42,7 +42,7 @@ struct MethodPrice {
 };
 struct PriceReport {
     std::vector<MethodPrice> methods;
-    double reference = 0;  // the best answer we have: the formula, or a fine grid
+    double reference = 0;  // the best answer we have: the formula, or a fine grid or tree
 };
 
 namespace detail {
@@ -97,6 +97,7 @@ inline MethodPrice price_tree(const OptionSpec& o, int steps) {
 }
 
 inline MethodPrice price_grid(const OptionSpec& o, int steps) {
+    steps = std::max(steps, 40);  // the grid has a smallest size, and half of ours must differ
     const GridSize size{steps, steps / 4}, half{steps / 2, steps / 8};
     MethodPrice m;
     m.name = "Finite differences";
@@ -111,15 +112,30 @@ inline MethodPrice price_grid(const OptionSpec& o, int steps) {
     return m;
 }
 
+// Paths that all pay nothing do not differ, but that is no proof of an exact zero.
+inline void no_path_paid(MethodPrice& m) {
+    m.error.reset();
+    m.note += " No path paid anything, so all we know is that the price is very small.";
+}
+
 inline MethodPrice price_monte_carlo(const OptionSpec& o, std::uint64_t paths, std::uint64_t seed) {
     MethodPrice m;
     m.name = "Monte Carlo";
     const auto p = detail::timed(m.micros, [&] { return mc_european(o, paths, seed); });
     m.price = p.price;
     m.error = 1.96 * p.std_error;
-    m.greeks = mc_greeks(o, 1, paths, seed).value;
+    OptionSpec simulated = o;
+    if (wild(o)) simulated.type = OptionType::Put;  // see wild()
+    m.greeks = mc_greeks(simulated, 1, paths, seed).value;
+    if (simulated.type != o.type) {  // the slopes of call_minus_put()
+        const double stock = std::exp(-o.dividend * o.years);
+        m.greeks.delta += stock;
+        m.greeks.theta +=
+            o.dividend * o.spot * stock - o.rate * o.strike * std::exp(-o.rate * o.years);
+    }
     m.note = std::to_string(p.paths) +
              " random paths. The error shows where the true price lies about 95 times in 100.";
+    if (p.price == 0) no_path_paid(m);
     return m;
 }
 
@@ -140,6 +156,7 @@ inline MethodPrice price_longstaff_schwartz(const OptionSpec& o, std::uint64_t p
              std::to_string(dates) +
              " dates only, so the price is usually a little low. The error covers only the luck of "
              "the draw.";
+    if (p.price == 0) no_path_paid(m);
     return m;
 }
 
@@ -156,7 +173,9 @@ inline PriceReport price_all(const OptionSpec& o, const PriceSettings& s = {}) {
     r.methods.push_back(price_grid(o, s.steps));
     r.methods.push_back(o.american() ? price_longstaff_schwartz(o, s.paths, s.seed)
                                      : price_monte_carlo(o, s.paths, s.seed));
-    r.reference = o.american() ? refined_grid_price(o, {1'200, 300}).price : r.methods[0].price;
+    r.reference = !o.american()    ? r.methods[0].price
+                  : drift_rules(o) ? tree_price(o, 2'001).price
+                                   : refined_grid_price(o, {1'200, 300}).price;
     return r;
 }
 

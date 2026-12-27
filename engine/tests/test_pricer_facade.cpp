@@ -56,6 +56,46 @@ TEST(PriceAll, EuropeanMethodsAgreeWithinTheirErrors) {
     }
 }
 
+// Whoever claims an error must be about that close, up to a tenth of a cent.
+TEST(PriceAll, ErrorsAreHonestAtTheEdges) {
+    const auto check = [](const OptionSpec& o, const PriceSettings& s) {
+        const PriceReport r = price_all(o, s);
+        for (const MethodPrice& m : r.methods)
+            if (m.error) {
+                EXPECT_NEAR(m.price, r.reference, 3 * *m.error + 0.001)
+                    << m.name << ", vol " << o.vol << ", steps " << s.steps;
+            }
+    };
+    for (const auto type : {OptionType::Put, OptionType::Call}) {
+        for (const double vol : {0.2, 1.0, 3.0})
+            check({type, ExerciseStyle::European, 100, 100, 0.05, 0.02, vol, 10}, {});
+        for (const int steps : {10, 15, 20, 39, 40})  // here both grids once had the same size
+            check({type, ExerciseStyle::European, 100, 100, 0.05, 0.02, 0.2, 1}, {steps});
+    }
+}
+TEST(PriceAll, GreeksOfAWildCallAreRight) {
+    const OptionSpec o{OptionType::Call, ExerciseStyle::European, 100, 100, 0.05, 0.02, 3, 4};
+    const Greeks g = bs_greeks(o), mc = price_monte_carlo(o, 100'000, 1).greeks;
+    EXPECT_NEAR(mc.delta, g.delta, 0.01);
+    EXPECT_NEAR(mc.gamma, g.gamma, 2e-6);
+    EXPECT_NEAR(mc.vega, g.vega, 0.3);
+    EXPECT_NEAR(mc.theta, g.theta, 0.1);
+}
+TEST(PriceAll, NoErrorIsClaimedWhenNoPathPays) {
+    for (const auto style : {ExerciseStyle::European, ExerciseStyle::American}) {
+        const OptionSpec o{OptionType::Put, style, 100, 50, 0.05, 0, 0.2, 0.2};
+        const MethodPrice m = price_all(o).methods[3];
+        EXPECT_EQ(m.price, 0);
+        EXPECT_FALSE(m.error.has_value()) << m.name;
+    }
+}
+// Without dividends a call is never used early, so the formula is the truth here too.
+TEST(PriceAll, ReferenceHoldsWhenInterestDwarfsVolatility) {
+    const OptionSpec o{OptionType::Call, ExerciseStyle::American, 100, 2'000, 0.3, 0, 0.01, 10};
+    EXPECT_NEAR(price_all(o).reference, bs_price(o), 1e-3);
+    EXPECT_NEAR(implied_vol(o, bs_price(o)).vol, o.vol, 1e-5);
+}
+
 TEST(PriceAll, RefusesBadRequestsWithACode) {
     const auto with = [](const char* key, json value) {
         json b = kBody;
