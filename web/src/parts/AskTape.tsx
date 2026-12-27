@@ -49,7 +49,7 @@ export function AskTape() {
             <p className="mb-3">{inWords(q.plan)}</p>
             {q.note && <p className="mb-3 text-sm text-muted-foreground">{q.note}</p>}
             <PlanView plan={q.plan} />
-            <div ref={place} className="mt-6 mb-3 scroll-mt-20"><h3 className="font-semibold">Answer</h3><p className="mt-1 text-sm text-muted-foreground lg:hidden">{q.question}</p></div>
+            <div ref={place} className="mt-6 mb-3"><h3 className="font-semibold">Answer</h3><p className="mt-1 text-sm text-muted-foreground lg:hidden">{q.question}</p></div>
             {recorded && recorded.id !== q.id && <p className="mb-3 font-medium text-miss">Careful with this recording. It answers another question: "{recorded.question}"</p>}
             {answer.data || answer.busy || answer.refused ? <Held answer={answer} empty="h-40"><AnswerView answer={answer.data!} /></Held> : <Button onClick={() => run(q)}><Play />Run this question</Button>}
           </div>

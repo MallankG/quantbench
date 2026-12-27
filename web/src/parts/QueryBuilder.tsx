@@ -64,7 +64,7 @@ export function QueryBuilder({ market, times }: { market: Market; times: string[
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <div id="builder" className="min-w-0 scroll-mt-20 rounded-lg border bg-card p-4 sm:p-6">
+      <div id="builder" className="min-w-0 rounded-lg border bg-card p-4 sm:p-6">
         <div className="mb-6">
           <p className="mb-2 text-sm font-medium">Start from a question</p>
           <div className="flex flex-wrap gap-2">
