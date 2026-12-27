@@ -1,0 +1,210 @@
+[
+  {
+    "id": "recorder-kills",
+    "suite": "recorder",
+    "name": "Times the recorder was killed with kill -9",
+    "metric": "kills",
+    "unit": "kills",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 1000,
+      "error": null,
+      "note": "At random moments while a feed was running that lost one packet in ten on each side."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "20 days, 50 kills each; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "recorder-lost",
+    "suite": "recorder",
+    "name": "Logged messages lost after those kills",
+    "metric": "messages lost",
+    "unit": "messages",
+    "better": "lower",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 0,
+      "error": null,
+      "note": "Reported as logged, but missing or wrong in the log. 1,194,424 messages were sent, and at the end every log held each of them once, in order."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "20 days, 50 kills each; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "recorder-throughput",
+    "suite": "recorder",
+    "name": "Messages per second, recorded without falling behind",
+    "metric": "throughput",
+    "unit": "messages per second",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 1000000.0,
+      "error": null,
+      "note": "Highest tested rate at which three runs in a row fetched nothing again. At the next rate some messages had to be fetched again. Preliminary: other programs kept the machine busy."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "recorder-log-alone",
+    "suite": "recorder",
+    "name": "Messages per second, writing the log only",
+    "metric": "throughput",
+    "unit": "messages per second",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 8063967.0,
+      "error": null,
+      "note": "One thread, no network, a flush for every 100,000 messages. Middle of 5 runs. Preliminary: other programs kept the machine busy."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "2,000,000 messages a run; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "recorder-restart",
+    "suite": "recorder",
+    "name": "Messages per second, reading the log after a crash",
+    "metric": "throughput",
+    "unit": "messages per second",
+    "better": "higher",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 20616613.0,
+      "error": null,
+      "note": "Every checksum is checked. The log was still in memory. Middle of 5 runs. Preliminary: other programs kept the machine busy."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "2,000,000 messages a run; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "recorder-queue-p50",
+    "suite": "recorder",
+    "name": "Packet read until all of it is in the queue, p50",
+    "metric": "delay",
+    "unit": "ns",
+    "better": "lower",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 887.0,
+      "error": null,
+      "note": "At most this long for half of the packets. Preliminary: other programs kept the machine busy."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "recorder-queue-p99",
+    "suite": "recorder",
+    "name": "Packet read until all of it is in the queue, p99",
+    "metric": "delay",
+    "unit": "ns",
+    "better": "lower",
+    "published": null,
+    "reproduced": null,
+    "own": {
+      "value": 2118.0,
+      "error": null,
+      "note": "At most this long for 99 of 100 packets. Preliminary: other programs kept the machine busy."
+    },
+    "status": "done",
+    "why": "",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "100,000 messages per second; sender, recorder and disk on one machine, 2 feeds, 32 messages a packet, flush every 10 ms; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "recorder-exchange-p50",
+    "suite": "recorder",
+    "name": "Delay added to the exchange's answers, p50",
+    "metric": "added delay",
+    "unit": "ns",
+    "better": "lower",
+    "published": null,
+    "reproduced": null,
+    "own": null,
+    "status": "not_run",
+    "why": "Other programs kept the machine busy (load 12.31), so an answer took 56 ms even without a recorder. Only a quiet machine can show the difference.",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  },
+  {
+    "id": "recorder-exchange-p99",
+    "suite": "recorder",
+    "name": "Delay added to the exchange's answers, p99",
+    "metric": "added delay",
+    "unit": "ns",
+    "better": "lower",
+    "published": null,
+    "reproduced": null,
+    "own": null,
+    "status": "not_run",
+    "why": "Other programs kept the machine busy (load 12.31), so an answer took 106 ms even without a recorder. Only a quiet machine can show the difference.",
+    "run": {
+      "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+      "data": "Made-up orders on the machine's own network",
+      "code": "7357a46a3447",
+      "settings": "10 pairs of 4 seconds, 20,000 orders per second; load average before: 12.31",
+      "date": "2026-12-26"
+    }
+  }
+]
