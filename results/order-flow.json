@@ -1,0 +1,224 @@
+[
+ {
+  "id": "ofi-10s",
+  "suite": "order-flow",
+  "name": "Same ten seconds, best price",
+  "metric": "R-squared",
+  "unit": "percent",
+  "better": "match",
+  "published": {
+   "value": 65,
+   "error": null,
+   "source": "Cont, Kukanov and Stoikov (2014), abstract",
+   "url": "https://ar5iv.labs.arxiv.org/html/1011.6402"
+  },
+  "reproduced": null,
+  "own": {
+   "value": 69.7183,
+   "error": 2.4413,
+   "note": "average of 1320 stock-windows, spread between them 20.9, median 75.8; 0 left out; the error bar treats each of 6 days as one observation"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+   "code": "c3d649a2a800",
+   "settings": "price change in cents over 10 seconds, 10:00 to 15:30, one line per stock and half hour",
+   "date": "2026-12-26"
+  }
+ },
+ {
+  "id": "ofi-10s-still",
+  "suite": "order-flow",
+  "name": "Same ten seconds, without the events that moved the price",
+  "metric": "R-squared",
+  "unit": "percent",
+  "better": "none",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 59.6531,
+   "error": 2.1923,
+   "note": "average of 1320 stock-windows, spread between them 27.2, median 66.2; 0 left out; the error bar treats each of 6 days as one observation"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+   "code": "c3d649a2a800",
+   "settings": "as above; the source says this lowers the score to between 35% and 60%",
+   "date": "2026-12-26"
+  }
+ },
+ {
+  "id": "ofi-1m-best-in",
+  "suite": "order-flow",
+  "name": "Same minute, best price, on the data that was fitted",
+  "metric": "R-squared",
+  "unit": "percent",
+  "better": "match",
+  "published": {
+   "value": 71.16,
+   "error": null,
+   "source": "Cont, Cucuringu and Zhang (2023), best level, in sample",
+   "url": "https://arxiv.org/pdf/2112.13213v3"
+  },
+  "reproduced": null,
+  "own": {
+   "value": 73.1267,
+   "error": 2.9428,
+   "note": "average of 1320 stock-windows, spread between them 21.4, median 79.1; 0 left out; the error bar treats each of 6 days as one observation"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+   "code": "c3d649a2a800",
+   "settings": "adjusted R-squared of one-minute log returns, 10:00 to 15:30, one line per stock and half hour",
+   "date": "2026-12-26"
+  }
+ },
+ {
+  "id": "ofi-1m-best-out",
+  "suite": "order-flow",
+  "name": "Same minute, best price, on the next half hour",
+  "metric": "R-squared",
+  "unit": "percent",
+  "better": "match",
+  "published": {
+   "value": 64.64,
+   "error": null,
+   "source": "Cont, Cucuringu and Zhang (2023), best level, out of sample",
+   "url": "https://arxiv.org/pdf/2112.13213v3"
+  },
+  "reproduced": null,
+  "own": {
+   "value": 60.9536,
+   "error": 5.5071,
+   "note": "average of 1200 stock-windows, spread between them 84.4, median 72.1; 120 left out; the error bar treats each of 6 days as one observation"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+   "code": "c3d649a2a800",
+   "settings": "line from one half hour, scored on the next, 10:00 to 15:30, one line per stock and half hour",
+   "date": "2026-12-26"
+  }
+ },
+ {
+  "id": "ofi-1m-ten-in",
+  "suite": "order-flow",
+  "name": "Same minute, ten levels, on the data that was fitted",
+  "metric": "R-squared",
+  "unit": "percent",
+  "better": "match",
+  "published": {
+   "value": 87.14,
+   "error": null,
+   "source": "Cont, Cucuringu and Zhang (2023), integrated, in sample",
+   "url": "https://arxiv.org/pdf/2112.13213v3"
+  },
+  "reproduced": null,
+  "own": {
+   "value": 94.8234,
+   "error": 0.7397,
+   "note": "average of 1320 stock-windows, spread between them 7.7, median 97.8; 0 left out; the error bar treats each of 6 days as one observation"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+   "code": "c3d649a2a800",
+   "settings": "first principal component of ten levels, 10:00 to 15:30, one line per stock and half hour",
+   "date": "2026-12-26"
+  }
+ },
+ {
+  "id": "ofi-1m-ten-out",
+  "suite": "order-flow",
+  "name": "Same minute, ten levels, on the next half hour",
+  "metric": "R-squared",
+  "unit": "percent",
+  "better": "match",
+  "published": {
+   "value": 83.83,
+   "error": null,
+   "source": "Cont, Cucuringu and Zhang (2023), integrated, out of sample",
+   "url": "https://arxiv.org/pdf/2112.13213v3"
+  },
+  "reproduced": null,
+  "own": {
+   "value": 93.1282,
+   "error": 1.4797,
+   "note": "average of 1200 stock-windows, spread between them 12.1, median 97.2; 120 left out; the error bar treats each of 6 days as one observation"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+   "code": "c3d649a2a800",
+   "settings": "component and line from one half hour, scored on the next, 10:00 to 15:30, one line per stock and half hour",
+   "date": "2026-12-26"
+  }
+ },
+ {
+  "id": "ofi-next-minute",
+  "suite": "order-flow",
+  "name": "Next minute, seven lags",
+  "metric": "R-squared",
+  "unit": "percent",
+  "better": "match",
+  "published": {
+   "value": -37,
+   "error": null,
+   "source": "Cont, Cucuringu and Zhang (2023), Table 6, FPI[1], printed as -0.37 without a unit",
+   "url": "https://arxiv.org/pdf/2112.13213v3"
+  },
+  "reproduced": null,
+  "own": {
+   "value": -64.2759,
+   "error": 7.8563,
+   "note": "average of 120 stock-windows, spread between them 28.9, median -60.2; 0 left out; the error bar treats each of 6 days as one observation"
+  },
+  "status": "missed",
+  "why": "27.3 percent below the published number; allowed was 10. Both numbers say the same thing: order flow does not predict the next minute. Ours is further below zero because the seven lags overlap and a line through 30 minutes is unstable. The paper does not say how it averages or if it trims outliers. With one lag instead of seven, see the next row.",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+   "code": "c3d649a2a800",
+   "settings": "lags of 1 to 30 minutes, refitted each minute on the last 30; pure noise scores -45.2 in this design, which is why -0.37 is read as a fraction and not as -0.37%",
+   "date": "2026-12-26"
+  }
+ },
+ {
+  "id": "ofi-next-minute-one-lag",
+  "suite": "order-flow",
+  "name": "Next minute, last minute's flow only",
+  "metric": "R-squared",
+  "unit": "percent",
+  "better": "none",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": -4.7191,
+   "error": 1.1094,
+   "note": "average of 120 stock-windows, spread between them 4.0, median -3.8; 0 left out; the error bar treats each of 6 days as one observation"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+   "code": "c3d649a2a800",
+   "settings": "one lag, refitted each minute on the last 30",
+   "date": "2026-12-26"
+  }
+ }
+]

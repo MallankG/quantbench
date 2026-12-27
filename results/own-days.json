@@ -1,0 +1,72 @@
+[
+ {
+  "id": "own-days-verdict",
+  "suite": "own-days",
+  "name": "Does the network beat the straight line after costs?",
+  "metric": "1 = keep it, 0 = drop it",
+  "unit": "yes or no",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": null,
+  "status": "not_run",
+  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
+  "run": null
+ },
+ {
+  "id": "own-days-f1-line",
+  "suite": "own-days",
+  "name": "Straight line on order flow, one per stock: up, flat or down",
+  "metric": "macro F1",
+  "unit": "percent",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": null,
+  "status": "not_run",
+  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
+  "run": null
+ },
+ {
+  "id": "own-days-cost-line",
+  "suite": "own-days",
+  "name": "Straight line on order flow, one per stock: average signal after paying half the spread",
+  "metric": "earned per signal",
+  "unit": "half spreads",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": null,
+  "status": "not_run",
+  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
+  "run": null
+ },
+ {
+  "id": "own-days-f1-network",
+  "suite": "own-days",
+  "name": "Small MLPLOB, window 128, one for all stocks: up, flat or down",
+  "metric": "macro F1",
+  "unit": "percent",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": null,
+  "status": "not_run",
+  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
+  "run": null
+ },
+ {
+  "id": "own-days-cost-network",
+  "suite": "own-days",
+  "name": "Small MLPLOB, window 128, one for all stocks: average signal after paying half the spread",
+  "metric": "earned per signal",
+  "unit": "half spreads",
+  "better": "higher",
+  "published": null,
+  "reproduced": null,
+  "own": null,
+  "status": "not_run",
+  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
+  "run": null
+ }
+]

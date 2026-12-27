@@ -1,0 +1,325 @@
+{
+ "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
+ "unit": "R-squared in percent",
+ "by_stock": [
+  {
+   "symbol": "AAPL",
+   "all": 67.3,
+   "still": 50.79,
+   "best_in": 70.79,
+   "best_out": 61.25,
+   "ten_in": 95.65,
+   "ten_out": 94.09,
+   "seven_lags": -53.64,
+   "one_lag": -3.55,
+   "slope_times_depth": 0.4215
+  },
+  {
+   "symbol": "AMD",
+   "all": 56.66,
+   "still": 30.42,
+   "best_in": 61.83,
+   "best_out": 46.77,
+   "ten_in": 93.93,
+   "ten_out": 92.62,
+   "seven_lags": -88.13,
+   "one_lag": -5.58,
+   "slope_times_depth": 0.5882
+  },
+  {
+   "symbol": "AMZN",
+   "all": 66.84,
+   "still": 53.86,
+   "best_in": 68.29,
+   "best_out": 57.03,
+   "ten_in": 96.34,
+   "ten_out": 95.93,
+   "seven_lags": -60.8,
+   "one_lag": -3.92,
+   "slope_times_depth": 0.4436
+  },
+  {
+   "symbol": "BAC",
+   "all": 87.13,
+   "still": 85.12,
+   "best_in": 89.55,
+   "best_out": 85.96,
+   "ten_in": 99.06,
+   "ten_out": 98.82,
+   "seven_lags": -60.26,
+   "one_lag": -5.22,
+   "slope_times_depth": 0.2772
+  },
+  {
+   "symbol": "CSCO",
+   "all": 82.43,
+   "still": 78.52,
+   "best_in": 81.82,
+   "best_out": 72.61,
+   "ten_in": 99.12,
+   "ten_out": 98.83,
+   "seven_lags": -54.84,
+   "one_lag": -3.57,
+   "slope_times_depth": 0.4058
+  },
+  {
+   "symbol": "F",
+   "all": 88.04,
+   "still": 85.62,
+   "best_in": 92.07,
+   "best_out": 88.83,
+   "ten_in": 97.95,
+   "ten_out": 96.99,
+   "seven_lags": -62.59,
+   "one_lag": -3.34,
+   "slope_times_depth": 0.1567
+  },
+  {
+   "symbol": "GOOGL",
+   "all": 58.46,
+   "still": 46.71,
+   "best_in": 47.86,
+   "best_out": 35.31,
+   "ten_in": 93.33,
+   "ten_out": 91.24,
+   "seven_lags": -79.87,
+   "one_lag": -10.31,
+   "slope_times_depth": 0.4622
+  },
+  {
+   "symbol": "INTC",
+   "all": 78.66,
+   "still": 76.48,
+   "best_in": 84.14,
+   "best_out": 76.43,
+   "ten_in": 97.69,
+   "ten_out": 97.47,
+   "seven_lags": -59.18,
+   "one_lag": -4.19,
+   "slope_times_depth": 0.3166
+  },
+  {
+   "symbol": "JPM",
+   "all": 41.24,
+   "still": 20.8,
+   "best_in": 43.68,
+   "best_out": -27.7,
+   "ten_in": 89.13,
+   "ten_out": 86.52,
+   "seven_lags": -84.96,
+   "one_lag": -7.11,
+   "slope_times_depth": 0.5144
+  },
+  {
+   "symbol": "KO",
+   "all": 88.47,
+   "still": 86.19,
+   "best_in": 91.16,
+   "best_out": 88.24,
+   "ten_in": 99.27,
+   "ten_out": 99.11,
+   "seven_lags": -49.26,
+   "one_lag": -3.93,
+   "slope_times_depth": 0.3051
+  },
+  {
+   "symbol": "META",
+   "all": 45.82,
+   "still": 24.08,
+   "best_in": 56.24,
+   "best_out": 37.47,
+   "ten_in": 88.38,
+   "ten_out": 85.21,
+   "seven_lags": -66.51,
+   "one_lag": -5.05,
+   "slope_times_depth": 0.7481
+  },
+  {
+   "symbol": "MSFT",
+   "all": 51.81,
+   "still": 29.31,
+   "best_in": 50.21,
+   "best_out": 36.15,
+   "ten_in": 92.59,
+   "ten_out": 90.82,
+   "seven_lags": -63.84,
+   "one_lag": -3.83,
+   "slope_times_depth": 0.3829
+  },
+  {
+   "symbol": "MU",
+   "all": 45.06,
+   "still": 26.99,
+   "best_in": 58.12,
+   "best_out": 39.6,
+   "ten_in": 88.99,
+   "ten_out": 86.05,
+   "seven_lags": -63.79,
+   "one_lag": -4.85,
+   "slope_times_depth": 0.624
+  },
+  {
+   "symbol": "NVDA",
+   "all": 59.26,
+   "still": 53.73,
+   "best_in": 69.87,
+   "best_out": 60.04,
+   "ten_in": 89.53,
+   "ten_out": 82.22,
+   "seven_lags": -79.49,
+   "one_lag": -4.91,
+   "slope_times_depth": 0.3588
+  },
+  {
+   "symbol": "PFE",
+   "all": 88.61,
+   "still": 85.98,
+   "best_in": 92.93,
+   "best_out": 90.01,
+   "ten_in": 98.5,
+   "ten_out": 96.2,
+   "seven_lags": -69.57,
+   "one_lag": -5.28,
+   "slope_times_depth": 0.2029
+  },
+  {
+   "symbol": "T",
+   "all": 90.06,
+   "still": 88.06,
+   "best_in": 93.88,
+   "best_out": 89.59,
+   "ten_in": 98.35,
+   "ten_out": 97.64,
+   "seven_lags": -49.02,
+   "one_lag": -3.46,
+   "slope_times_depth": 0.1567
+  },
+  {
+   "symbol": "TSLA",
+   "all": 50.03,
+   "still": 33.75,
+   "best_in": 60.83,
+   "best_out": 51.68,
+   "ten_in": 81.48,
+   "ten_out": 75.78,
+   "seven_lags": -67.09,
+   "one_lag": -4.03,
+   "slope_times_depth": 0.3264
+  },
+  {
+   "symbol": "VZ",
+   "all": 88.49,
+   "still": 86.4,
+   "best_in": 91.98,
+   "best_out": 89.18,
+   "ten_in": 99.15,
+   "ten_out": 98.96,
+   "seven_lags": -58.22,
+   "one_lag": -4.29,
+   "slope_times_depth": 0.2452
+  },
+  {
+   "symbol": "WMT",
+   "all": 79.79,
+   "still": 74.86,
+   "best_in": 79.13,
+   "best_out": 72.47,
+   "ten_in": 99.03,
+   "ten_out": 99.11,
+   "seven_lags": -60.84,
+   "one_lag": -4.53,
+   "slope_times_depth": 0.3981
+  },
+  {
+   "symbol": "XOM",
+   "all": 80.21,
+   "still": 75.38,
+   "best_in": 78.15,
+   "best_out": 68.14,
+   "ten_in": 99.01,
+   "ten_out": 98.95,
+   "seven_lags": -53.62,
+   "one_lag": -3.44,
+   "slope_times_depth": 0.4071
+  }
+ ],
+ "by_half_hour": [
+  {
+   "start": "10:00",
+   "best_in": 67.94,
+   "best_out": 55.7,
+   "ten_in": 93.69,
+   "ten_out": 92.47
+  },
+  {
+   "start": "10:30",
+   "best_in": 70.74,
+   "best_out": 57.94,
+   "ten_in": 94.19,
+   "ten_out": 91.74
+  },
+  {
+   "start": "11:00",
+   "best_in": 70.04,
+   "best_out": 66.27,
+   "ten_in": 94.06,
+   "ten_out": 94.05
+  },
+  {
+   "start": "11:30",
+   "best_in": 75.01,
+   "best_out": 60.5,
+   "ten_in": 95.46,
+   "ten_out": 94.01
+  },
+  {
+   "start": "12:00",
+   "best_in": 72.94,
+   "best_out": 66.73,
+   "ten_in": 95.04,
+   "ten_out": 93.81
+  },
+  {
+   "start": "12:30",
+   "best_in": 75.75,
+   "best_out": 70.15,
+   "ten_in": 95.99,
+   "ten_out": 93.44
+  },
+  {
+   "start": "13:00",
+   "best_in": 76.06,
+   "best_out": 60.38,
+   "ten_in": 94.93,
+   "ten_out": 92.51
+  },
+  {
+   "start": "13:30",
+   "best_in": 74.21,
+   "best_out": 65.7,
+   "ten_in": 94.5,
+   "ten_out": 93.13
+  },
+  {
+   "start": "14:00",
+   "best_in": 73.73,
+   "best_out": 64.12,
+   "ten_in": 94.84,
+   "ten_out": 93.03
+  },
+  {
+   "start": "14:30",
+   "best_in": 74.71,
+   "best_out": 42.05,
+   "ten_in": 95.63,
+   "ten_out": 93.08
+  },
+  {
+   "start": "15:00",
+   "best_in": 73.27,
+   "best_out": null,
+   "ten_in": 94.73,
+   "ten_out": null
+  }
+ ]
+}
