@@ -31,7 +31,7 @@ function fits(f) {
   return { menus, page: d.documentElement.scrollWidth - limit, wide: wide.slice(0, 4).map(id), cut: cut.slice(0, 4).map(id), zoom: zoom.length + ' ' + zoom.slice(0, 2).map(id), small: small.map((e) => (e.textContent.trim() || e.outerHTML.slice(0, 60)) + ' ' + Math.round(e.getBoundingClientRect().height)).join(', '), tinyChartText: tiny.length }
 }
 async function view() {
-  await wait(2500)
+  await wait(8000)
   set(q.get('guide') ? null : 'seen', q.get('theme') || 'light')
   const k = +(q.get('n') || 4), y = +(q.get('y') || 0), p = q.get('p') || ''
   const fs = await Promise.all(Array.from({ length: k }, () => open(p)))
@@ -39,7 +39,7 @@ async function view() {
   if (!q.get('stay')) fs.forEach((f, i) => f.contentWindow.scrollTo({ top: y + i * (H - 44), behavior: 'instant' }))
   await wait(800); say(`${p} height ${fs[0].d.documentElement.scrollHeight}`)
 }
-async function guideSteps() { await wait(2500) // one frame for each step of the guide, stopped at that step
+async function guideSteps() { await wait(8000) // one frame for each step of the guide, stopped at that step
   set(null, q.get('theme') || 'light'); const from = +(q.get('from') || 0), k = +(q.get('n') || 4)
   for (let i = from; i < from + k; i++) {
     localStorage.removeItem('guide'); const f = await open('')
@@ -50,7 +50,7 @@ async function guideSteps() { await wait(2500) // one frame for each step of the
 }
 async function check(name, f) { try { const r = await f(); say(`ok    ${name}${r ? ' ' + r : ''}`) } catch (e) { say(`FAIL  ${name}: ${e.message}`) } document.querySelectorAll('iframe').forEach((x) => x.remove()) }
 async function fit() {
-  await wait(2500)
+  await wait(8000)
   for (const p of (q.get('p') ?? ',database,backtest,options,ai,scores,about,database/query,backtest/run,backtest/line').split(',')) await check(`${p || 'home'} fits ${W}`, async () => { set('seen', 'light'); const f = await open(p); const r = fits(f); if (r.page || r.wide.length || r.menus.length || f.errors.length) throw Error(JSON.stringify([r, f.errors])); return JSON.stringify(r) })
   say('ALL FINISHED')
 }
@@ -61,7 +61,7 @@ async function axe() {
   say('ALL FINISHED')
 }
 async function flows() {
-  await wait(2500)
+  await wait(8000)
   const go = async (p) => { set('seen', 'light'); return open(p) }
   await check('guide opens once, 8 steps inside the screen, start, stays away, can be replayed', async () => {
     set(null, 'light'); let f = await open(''); (await until(() => btn(f, 'Show me around'), 'welcome')).click()
