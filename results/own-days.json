@@ -1,19 +1,5 @@
 [
  {
-  "id": "own-days-verdict",
-  "suite": "own-days",
-  "name": "Does the network beat the straight line after costs?",
-  "metric": "1 = keep it, 0 = drop it",
-  "unit": "yes or no",
-  "better": "higher",
-  "published": null,
-  "reproduced": null,
-  "own": null,
-  "status": "not_run",
-  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
-  "run": null
- },
- {
   "id": "own-days-f1-line",
   "suite": "own-days",
   "name": "Straight line on order flow, one per stock: up, flat or down",
@@ -22,10 +8,20 @@
   "better": "higher",
   "published": null,
   "reproduced": null,
-  "own": null,
-  "status": "not_run",
-  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
-  "run": null
+  "own": {
+   "value": 36.511,
+   "error": 0.4026,
+   "note": "average of the stocks: CSCO 34.3, INTC 35.3, BAC 34.8, PFE 38.6, MSFT 39.5"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
+   "code": "b273fb4b9110",
+   "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
+   "date": "2026-12-27"
+  }
  },
  {
   "id": "own-days-cost-line",
@@ -36,10 +32,20 @@
   "better": "higher",
   "published": null,
   "reproduced": null,
-  "own": null,
-  "status": "not_run",
-  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
-  "run": null
+  "own": {
+   "value": -0.7141,
+   "error": null,
+   "note": "after minus before = one half spread; by stock, move against half spread in cents: CSCO 0.230 against 0.659, INTC 0.198 against 0.684, BAC 0.114 against 0.683, PFE 0.278 against 0.699, MSFT 0.848 against 3.783"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
+   "code": "b273fb4b9110",
+   "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1; signals: the most certain 10%, cut set on 2025-12-16",
+   "date": "2026-12-27"
+  }
  },
  {
   "id": "own-days-f1-network",
@@ -50,10 +56,20 @@
   "better": "higher",
   "published": null,
   "reproduced": null,
-  "own": null,
-  "status": "not_run",
-  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
-  "run": null
+  "own": {
+   "value": 35.4522,
+   "error": 0.3677,
+   "note": "average of the stocks: CSCO 35.4, INTC 34.6, BAC 36.1, PFE 35.8, MSFT 35.4"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
+   "code": "b273fb4b9110",
+   "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
+   "date": "2026-12-27"
+  }
  },
  {
   "id": "own-days-cost-network",
@@ -64,9 +80,43 @@
   "better": "higher",
   "published": null,
   "reproduced": null,
-  "own": null,
-  "status": "not_run",
-  "why": "All choices are frozen. The one test needs both days, 2025-12-17 and 2025-12-18: scripts/train_own_days.sh --final",
-  "run": null
+  "own": {
+   "value": -0.7307,
+   "error": null,
+   "note": "after minus before = one half spread; by stock, move against half spread in cents: CSCO 0.213 against 0.699, INTC 0.194 against 0.701, BAC 0.083 against 0.695, PFE 0.205 against 0.730, MSFT 1.210 against 3.325"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
+   "code": "b273fb4b9110",
+   "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1; signals: the most certain 10%, cut set on 2025-12-16",
+   "date": "2026-12-27"
+  }
+ },
+ {
+  "id": "own-days-verdict",
+  "suite": "own-days",
+  "name": "Does the network beat the straight line after costs?",
+  "metric": "1 = keep it, 0 = drop it",
+  "unit": "yes or no",
+  "better": "none",
+  "published": null,
+  "reproduced": null,
+  "own": {
+   "value": 0.0,
+   "error": null,
+   "note": "network minus line on each test day, in half spreads: -0.006, -0.035"
+  },
+  "status": "done",
+  "why": "",
+  "run": {
+   "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
+   "data": "Nasdaq ITCH, CSCO, INTC, BAC, PFE, MSFT, tested on 2025-12-17 and 2025-12-18",
+   "code": "b273fb4b9110",
+   "settings": "trained on 2025-12-08 to 2025-12-12, settings chosen on 2025-12-16, a row every 10 book changes, 50 rows ahead, seed 1",
+   "date": "2026-12-27"
+  }
  }
 ]

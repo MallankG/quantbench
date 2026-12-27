@@ -14,18 +14,18 @@
   },
   "reproduced": null,
   "own": {
-   "value": 69.7183,
-   "error": 2.4413,
-   "note": "average of 1320 stock-windows, spread between them 20.9, median 75.8; 0 left out; the error bar treats each of 6 days as one observation"
+   "value": 69.5481,
+   "error": 1.7031,
+   "note": "average of 1760 stock-windows, spread between them 20.9, median 75.9; 0 left out; the error bar treats each of 8 days as one observation"
   },
   "status": "done",
   "why": "",
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
-   "code": "c3d649a2a800",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
+   "code": "b273fb4b9110",
    "settings": "price change in cents over 10 seconds, 10:00 to 15:30, one line per stock and half hour",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   }
  },
  {
@@ -38,18 +38,18 @@
   "published": null,
   "reproduced": null,
   "own": {
-   "value": 59.6531,
-   "error": 2.1923,
-   "note": "average of 1320 stock-windows, spread between them 27.2, median 66.2; 0 left out; the error bar treats each of 6 days as one observation"
+   "value": 59.1934,
+   "error": 1.6767,
+   "note": "average of 1760 stock-windows, spread between them 27.4, median 66.2; 0 left out; the error bar treats each of 8 days as one observation"
   },
   "status": "done",
   "why": "",
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
-   "code": "c3d649a2a800",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
+   "code": "b273fb4b9110",
    "settings": "as above; the source says this lowers the score to between 35% and 60%",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   }
  },
  {
@@ -67,18 +67,18 @@
   },
   "reproduced": null,
   "own": {
-   "value": 73.1267,
-   "error": 2.9428,
-   "note": "average of 1320 stock-windows, spread between them 21.4, median 79.1; 0 left out; the error bar treats each of 6 days as one observation"
+   "value": 72.9818,
+   "error": 2.052,
+   "note": "average of 1760 stock-windows, spread between them 21.1, median 78.6; 0 left out; the error bar treats each of 8 days as one observation"
   },
   "status": "done",
   "why": "",
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
-   "code": "c3d649a2a800",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
+   "code": "b273fb4b9110",
    "settings": "adjusted R-squared of one-minute log returns, 10:00 to 15:30, one line per stock and half hour",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   }
  },
  {
@@ -96,18 +96,18 @@
   },
   "reproduced": null,
   "own": {
-   "value": 60.9536,
-   "error": 5.5071,
-   "note": "average of 1200 stock-windows, spread between them 84.4, median 72.1; 120 left out; the error bar treats each of 6 days as one observation"
+   "value": 61.8777,
+   "error": 4.0984,
+   "note": "average of 1600 stock-windows, spread between them 74.9, median 72.1; 160 left out; the error bar treats each of 8 days as one observation"
   },
   "status": "done",
   "why": "",
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
-   "code": "c3d649a2a800",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
+   "code": "b273fb4b9110",
    "settings": "line from one half hour, scored on the next, 10:00 to 15:30, one line per stock and half hour",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   }
  },
  {
@@ -125,18 +125,18 @@
   },
   "reproduced": null,
   "own": {
-   "value": 94.8234,
-   "error": 0.7397,
-   "note": "average of 1320 stock-windows, spread between them 7.7, median 97.8; 0 left out; the error bar treats each of 6 days as one observation"
+   "value": 94.6332,
+   "error": 0.6044,
+   "note": "average of 1760 stock-windows, spread between them 7.9, median 97.7; 0 left out; the error bar treats each of 8 days as one observation"
   },
   "status": "done",
   "why": "",
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
-   "code": "c3d649a2a800",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
+   "code": "b273fb4b9110",
    "settings": "first principal component of ten levels, 10:00 to 15:30, one line per stock and half hour",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   }
  },
  {
@@ -154,18 +154,18 @@
   },
   "reproduced": null,
   "own": {
-   "value": 93.1282,
-   "error": 1.4797,
-   "note": "average of 1200 stock-windows, spread between them 12.1, median 97.2; 120 left out; the error bar treats each of 6 days as one observation"
+   "value": 93.0872,
+   "error": 1.0189,
+   "note": "average of 1600 stock-windows, spread between them 11.6, median 97.2; 160 left out; the error bar treats each of 8 days as one observation"
   },
   "status": "done",
   "why": "",
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
-   "code": "c3d649a2a800",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
+   "code": "b273fb4b9110",
    "settings": "component and line from one half hour, scored on the next, 10:00 to 15:30, one line per stock and half hour",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   }
  },
  {
@@ -183,18 +183,18 @@
   },
   "reproduced": null,
   "own": {
-   "value": -64.2759,
-   "error": 7.8563,
-   "note": "average of 120 stock-windows, spread between them 28.9, median -60.2; 0 left out; the error bar treats each of 6 days as one observation"
+   "value": -62.2807,
+   "error": 6.2091,
+   "note": "average of 160 stock-windows, spread between them 26.5, median -59.1; 0 left out; the error bar treats each of 8 days as one observation"
   },
   "status": "missed",
-  "why": "27.3 percent below the published number; allowed was 10. Both numbers say the same thing: order flow does not predict the next minute. Ours is further below zero because the seven lags overlap and a line through 30 minutes is unstable. The paper does not say how it averages or if it trims outliers. With one lag instead of seven, see the next row.",
+  "why": "25.3 points below the published number; allowed was 10. Both numbers say the same thing: order flow does not predict the next minute. Ours is further below zero because the seven lags overlap and a line through 30 minutes is unstable. The paper does not say how it averages or if it trims outliers. With one lag instead of seven, see the next row.",
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
-   "code": "c3d649a2a800",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
+   "code": "b273fb4b9110",
    "settings": "lags of 1 to 30 minutes, refitted each minute on the last 30; pure noise scores -45.2 in this design, which is why -0.37 is read as a fraction and not as -0.37%",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   }
  },
  {
@@ -207,18 +207,18 @@
   "published": null,
   "reproduced": null,
   "own": {
-   "value": -4.7191,
-   "error": 1.1094,
-   "note": "average of 120 stock-windows, spread between them 4.0, median -3.8; 0 left out; the error bar treats each of 6 days as one observation"
+   "value": -4.5869,
+   "error": 0.7811,
+   "note": "average of 160 stock-windows, spread between them 3.7, median -3.8; 0 left out; the error bar treats each of 8 days as one observation"
   },
   "status": "done",
   "why": "",
   "run": {
    "machine": "Shared cloud VM, 4 vCPUs of an Intel Xeon at 2.1 GHz, 15 GB RAM, Linux",
-   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16",
-   "code": "c3d649a2a800",
+   "data": "Nasdaq ITCH, 20 stocks, days 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18",
+   "code": "b273fb4b9110",
    "settings": "one lag, refitted each minute on the last 30",
-   "date": "2026-12-26"
+   "date": "2026-12-27"
   }
  }
 ]
