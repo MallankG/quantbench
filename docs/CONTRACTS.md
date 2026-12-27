@@ -142,3 +142,20 @@ Every score on the site and in the README comes from these files. A file is a li
 - `status`: `done` (within tolerance of the published number, or nothing to compare), `missed` (ran, but further off than allowed; `why` says how far and what was tried), `not_run` (`why` says why).
 - `error` is half of a 95% interval, in the same unit, or null when the number is exact.
 - `scripts/check_results.py` refuses a file that breaks these rules.
+
+### Curves (`results/curves/*.json`)
+
+For charts such as speed against accuracy. A file is one curve chart, or a list of them. Everything else about the run (machine, data, code) stands in the result rows of the same suite.
+
+```json
+{
+  "id": "speed-accuracy-put", "suite": "option-speed",
+  "title": "Time against error, American put",
+  "x": {"label": "Time", "unit": "microseconds", "log": true},
+  "y": {"label": "Error", "unit": "dollars", "log": true},
+  "series": [{"name": "Binomial tree", "points": [[12.5, 0.004], [48.1, 0.001]]}],
+  "note": "One dot for each number of steps."
+}
+```
+
+A point is `[x, y]` or `[x, y, error]`, with `error` as above. At most four series. A file in another shape is fine for readers, but the website does not draw it. The website copies both folders with `npm run sync-results` in `web/`; its tests fail when the copy is old.

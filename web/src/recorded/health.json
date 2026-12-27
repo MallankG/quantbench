@@ -1,0 +1,1 @@
+{"sample":true,"recorded":"2026-12-26","commit":"","request":{"path":"/health"},"answer":{"ok":true,"version":"0.1.0","commit":"mock000","data":"made-up","days":["2026-01-05"],"symbols":["ACME","BOLT","CRUX"],"uptime_s":12}}
