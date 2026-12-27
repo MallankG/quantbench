@@ -36,11 +36,13 @@ endif()
 FetchContent_Declare(json
   GIT_REPOSITORY https://github.com/nlohmann/json GIT_TAG v3.11.3 GIT_SHALLOW ON SYSTEM)
 FetchContent_Declare(httplib
-  GIT_REPOSITORY https://github.com/yhirose/cpp-httplib GIT_TAG v0.18.3 GIT_SHALLOW ON SYSTEM)
+  GIT_REPOSITORY https://github.com/yhirose/cpp-httplib GIT_TAG v0.24.0 GIT_SHALLOW ON SYSTEM)
 set(JSON_BuildTests OFF CACHE INTERNAL "")
 foreach(extra OPENSSL ZLIB BROTLI)  # the web host in front of us does TLS and compression
   set(HTTPLIB_USE_${extra}_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
 endforeach()
+# Asking for names in the background makes its client fail now and then (seen in the tests).
+set(HTTPLIB_USE_NON_BLOCKING_GETADDRINFO OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(json httplib)
 
 # Header-only: every hot function is visible for inlining.

@@ -4,6 +4,7 @@
 #include <filesystem>
 
 #include "le/demo/replay.hpp"
+#include "le/net/socket.hpp"
 #include "qb/query/reference.hpp"
 #include "qb/server/lab_routes.hpp"
 #include "qb/server/market_routes.hpp"
@@ -149,6 +150,35 @@ TEST_F(ServerTest, LargeBodiesAreRefusedHoweverTheyCome) {
     EXPECT_EQ(read(pieces).status, 413);
     EXPECT_EQ(get("/api/health").status, 200);
 }
+// A visitor who never finishes a line, or never stops sending lines, must be sent
+// away before the server's memory is full.
+TEST_F(ServerTest, EndlessHeadersAreCutOff) {
+#ifndef CPPHTTPLIB_HEADER_MAX_COUNT
+    GTEST_SKIP() << "this cpp-httplib is older than the one in CMakeLists.txt and has no such limit";
+#endif
+    const auto taken = [&](const std::string& start, const std::string& piece) {
+        const le::net::Fd fd = le::net::tcp_connect({"127.0.0.1", static_cast<std::uint16_t>(port_)});
+        ::fcntl(fd.get(), F_SETFL, 0);  // wait for room
+        const timeval patience{2, 0};
+        ::setsockopt(fd.get(), SOL_SOCKET, SO_SNDTIMEO, &patience, sizeof patience);
+        std::size_t all = 0;
+        for (std::string next = start; all < 64'000'000; next = piece) {
+            const ssize_t n = ::send(fd.get(), next.data(), next.size(), MSG_NOSIGNAL);
+            if (n <= 0) break;
+            all += static_cast<std::size_t>(n);
+        }
+        return all;
+    };
+    const std::string start = "GET /api/health HTTP/1.1\r\n";
+    EXPECT_LT(taken(start, std::string(10'000, 'x')), 16'000'000U);
+    std::string lines;
+    for (int i = 0; i < 1000; ++i) lines += "a: b\r\n";
+    EXPECT_LT(taken(start, lines), 16'000'000U);
+    EXPECT_LT(taken("POST /api/query HTTP/1.1\r\nTransfer-Encoding: chunked\r\n\r\n",
+                    std::string(10'000, '1')),
+              16'000'000U);
+    EXPECT_EQ(get("/api/health").status, 200);
+}
 TEST_F(ServerTest, OneRequestPerConnection) {
     httplib::Client c = client();
     c.set_keep_alive(true);
@@ -202,7 +232,7 @@ TEST_F(ServerTest, CandlesAddUpToTheDay) {
 }
 TEST_F(ServerTest, ManyVisitorsAtOnce) {
     const std::string plan =
-        R"({"table": "quotes", "day": "all", "symbol": "all", "group_by": ["bucket:1s", "symbol"],
+        R"({"table": "quotes", "day": "all", "symbol": "all", "to": "10:30", "group_by": ["bucket:1s", "symbol"],
         "select": [{"fn": "twavg", "col": "mid"}, {"fn": "count"}], "limit": 1000})";
     const json expected = post("/api/query", plan).body["rows"];
     std::vector<std::thread> visitors;
@@ -248,6 +278,24 @@ TEST_F(ServerTest, LabsRefuseNonsense) {
     EXPECT_EQ(code(post("/api/predict", "{}")), "no_model");
 }
 
+// A trade can come without a price. Then its bucket has none, and still an answer.
+TEST(Candles, ATradeWithoutAPrice) {
+    const std::string root = std::filesystem::temp_directory_path() /
+                             ("qb_candles_" + std::to_string(::getpid()));
+    {
+        DayWriter w(root, "2030-01-07");
+        Event e;
+        e.type = EventType::Hidden, e.ts = 34'200 * kNanos, e.qty = 5;
+        w.append("ACME", e);
+        w.finish();
+    }
+    const Service s(root, 1);
+    const json c = candles(s, "2030-01-07", "ACME", "1m");
+    ASSERT_EQ(c.size(), 1U);
+    EXPECT_TRUE(c[0]["o"].is_null());
+    EXPECT_EQ(c[0]["v"], 5);
+    std::filesystem::remove_all(root);
+}
 TEST(Questions, EveryPlanIsCheckedAtTheStart) {
     const std::string path =
         std::filesystem::temp_directory_path() / ("qb_ask_" + std::to_string(::getpid()) + ".json");

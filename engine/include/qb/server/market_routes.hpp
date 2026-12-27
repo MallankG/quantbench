@@ -70,7 +70,10 @@ inline json candles(const Service& s, const std::string& day, const std::string&
         throw ApiError(400, "too_many", "Too many candles. Use a wider bucket.");
     json out = json::array();
     for (const auto& row : r.rows) {
-        const auto price = [&](std::size_t i) { return std::get<double>(row[i]); };
+        const auto price = [&](std::size_t i) {  // null when no trade had one
+            const auto* p = std::get_if<double>(&row[i]);
+            return p ? json(*p) : json();
+        };
         out.push_back({{"t", query::time_text(std::get<std::int64_t>(row[0]))},
                        {"o", price(1)},
                        {"h", price(2)},

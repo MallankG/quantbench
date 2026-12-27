@@ -32,7 +32,7 @@ struct Service {
         : db(folder), catalog(query::catalog_of(db)), pool(threads) {
         limits.threads = threads;
         limits.max_rows_scanned = 50'000'000;
-        limits.max_cells = 500'000;
+        limits.max_cells = 100'000;  // up to some 30 MB, and 8 visitors can ask at once
         limits.max_time = std::chrono::milliseconds(2'000);
         if (catalog.days.empty())
             throw std::runtime_error("the database in " + folder + " has no days");
