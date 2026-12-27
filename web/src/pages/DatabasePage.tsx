@@ -27,9 +27,9 @@ function Day({ market }: { market: Market }) {
   const [book] = useLive<Book>(at ? { path: `/book?${query}&time=${clock(at, true)}&levels=6` } : null, () => import('../recorded/book.json'))
   return (
     <Panel>
-      <div className="mb-6 flex flex-wrap items-end gap-4">
+      <div className="mb-6 flex flex-wrap items-end gap-4 max-sm:gap-x-3">
+        {market.days.length > 1 && <SelectField className="w-44 max-sm:w-full" label="Day" value={market.day} choices={market.days.map((d) => ({ value: d, name: dayName(d) }))} onChange={market.setDay} />}
         <SelectField className="w-32 max-sm:flex-1" label="Stock" value={market.symbol} choices={market.symbols.map((s) => ({ value: s, name: s }))} onChange={market.setSymbol} />
-        {market.days.length > 1 && <SelectField className="w-44 max-sm:flex-1" label="Day" value={market.day} choices={market.days.map((d) => ({ value: d, name: dayName(d) }))} onChange={market.setDay} />}
         <SelectField className="w-36 max-sm:flex-1" label="One candle is" value={bucket} choices={buckets} onChange={setBucket} />
         <div className="ml-auto max-sm:ml-0 max-sm:w-full"><Source answer={candles} /></div>
       </div>
@@ -46,7 +46,7 @@ export default function DatabasePage() {
   const times = useDayTimes(market)
   return (
     <Page here={['database', 'query']} title="Tick database" lead={<>A <Term word="tick">tick</Term> is one market event: an order, a cancel or a trade. A busy stock has millions of them a day. This database keeps them all, small enough to store and quick enough to search.</>}>
-      <Section title="Look around in a made-up day" text="Click a moment on the price chart. The database puts the order book of that moment together again, out of every event before it.">
+      <Section title="Look around in a made-up day" text="Pick a moment on the price chart. The database puts the order book of that moment together again, out of every event before it.">
         <Day market={market} />
       </Section>
       <Section id="query" title="Ask it a question" text={<>Choose from the menus. Your choice becomes a small plan, the engine checks it, and then it runs. A name that does not exist is refused, never guessed.</>}>

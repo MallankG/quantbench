@@ -23,9 +23,9 @@ export interface Choice<T extends string = string> { value: T; name: string }
 export function SelectField<T extends string>({ label, value, choices, onChange, className, hidden }: { label: string; value: T; choices: Choice<T>[]; onChange: (v: T) => void; className?: string; hidden?: boolean }) {
   const id = useId()
   return (
-    <div className={cn('min-w-0 [&_[data-slot=native-select-wrapper]]:w-full', className)}>
+    <div className={cn('min-w-0 [&_[data-slot=native-select-wrapper]]:w-full max-sm:[&_[data-slot=native-select-icon]]:right-2', className)}>
       <label htmlFor={id} className={hidden ? 'sr-only' : cn(labelStyle, 'mb-1.5 block')}>{label}</label>
-      <NativeSelect id={id} value={value} onChange={(e) => onChange(e.target.value as T)} className="bg-card max-sm:h-11 max-sm:text-base">
+      <NativeSelect id={id} value={value} onChange={(e) => onChange(e.target.value as T)} className="bg-card max-sm:h-11 max-sm:pr-7 max-sm:pl-2.5 max-sm:text-base">
         {choices.map((c) => <NativeSelectOption key={c.value} value={c.value}>{c.name}</NativeSelectOption>)}
       </NativeSelect>
     </div>

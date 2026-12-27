@@ -29,7 +29,7 @@ export function Candles({ title, candles, at, onPick }: { title: string; candles
   const pick = (px: number) => nearest(t, sx.back(px) - step / 2)
   const c = hover === null ? null : candles[hover]
   return (
-    <Frame title={title} note="click a time to see its order book" table={{
+    <Frame title={title} note="pick a time to see its order book" table={{
       head: ['Time', 'First', 'Highest', 'Lowest', 'Last', 'Shares'],
       rows: candles.map((k, i) => [clock(t[i]), dollars(k.o), dollars(k.h), dollars(k.l), dollars(k.c), count(k.v)]),
     }}>

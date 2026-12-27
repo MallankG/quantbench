@@ -28,7 +28,7 @@ export default function Home() {
 
       <section aria-labelledby="map-title" className="mt-12 md:mt-16">
         <h2 id="map-title" className="text-2xl font-semibold sm:text-3xl">How the data flows</h2>
-        <p className="mt-2 mb-6 max-w-[66ch] text-muted-foreground">Everything starts with the market feed. Click a part to see what it does, or follow one message from start to end.</p>
+        <p className="mt-2 mb-6 max-w-[66ch] text-muted-foreground">Everything starts with the market feed. Pick a part to see what it does, or follow one message from start to end.</p>
         <SystemMap />
       </section>
 
