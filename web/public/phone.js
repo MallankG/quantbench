@@ -26,7 +26,9 @@ function fits(f) {
   const zoom = [...d.querySelectorAll('input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea')].filter((e) => e.getClientRects().length && parseFloat(cs(e).fontSize) < 16)
   const small = [...d.querySelectorAll('button,[role=button],[role=switch],[role=combobox],select')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.height < 24 || r.width < 24) && cs(e).display !== 'inline' })
   const tiny = [...d.querySelectorAll('svg text')].filter((e) => { const r = e.getBoundingClientRect(); const s = e.ownerSVGElement, k = s && s.getScreenCTM() ? s.getScreenCTM().a : 1; return r.width && parseFloat(cs(e).fontSize) * k < 9 })
-  return { page: d.documentElement.scrollWidth - limit, wide: wide.slice(0, 4).map(id), cut: cut.slice(0, 4).map(id), zoom: zoom.length + ' ' + zoom.slice(0, 2).map(id), small: small.length + ' ' + small.slice(0, 3).map(id), tinyChartText: tiny.length }
+  const pen = document.createElement('canvas').getContext('2d')
+  const menus = [...d.querySelectorAll('select')].filter((e) => e.getClientRects().length).flatMap((e) => { const c = cs(e); pen.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; const room = e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight); return [...e.options].filter((o) => pen.measureText(o.text).width > room + 1).map((o) => `${o.text}${o.selected ? '(chosen)' : ''} ${Math.round(pen.measureText(o.text).width)}>${Math.round(room)}`) })
+  return { menus, page: d.documentElement.scrollWidth - limit, wide: wide.slice(0, 4).map(id), cut: cut.slice(0, 4).map(id), zoom: zoom.length + ' ' + zoom.slice(0, 2).map(id), small: small.map((e) => (e.textContent.trim() || e.outerHTML.slice(0, 60)) + ' ' + Math.round(e.getBoundingClientRect().height)).join(', '), tinyChartText: tiny.length }
 }
 async function view() {
   set(q.get('guide') ? null : 'seen', q.get('theme') || 'light')
@@ -47,7 +49,7 @@ async function guideSteps() { // one frame for each step of the guide, stopped a
 }
 async function check(name, f) { try { const r = await f(); say(`ok    ${name}${r ? ' ' + r : ''}`) } catch (e) { say(`FAIL  ${name}: ${e.message}`) } document.querySelectorAll('iframe').forEach((x) => x.remove()) }
 async function fit() {
-  for (const p of (q.get('p') ?? ',database,backtest,options,ai,scores,about,database/query,backtest/run,backtest/line').split(',')) await check(`${p || 'home'} fits ${W}`, async () => { set('seen', 'light'); const f = await open(p); const r = fits(f); if (r.page || r.wide.length || f.errors.length) throw Error(JSON.stringify([r, f.errors])); return JSON.stringify(r) })
+  for (const p of (q.get('p') ?? ',database,backtest,options,ai,scores,about,database/query,backtest/run,backtest/line').split(',')) await check(`${p || 'home'} fits ${W}`, async () => { set('seen', 'light'); const f = await open(p); const r = fits(f); if (r.page || r.wide.length || r.menus.length || f.errors.length) throw Error(JSON.stringify([r, f.errors])); return JSON.stringify(r) })
   say('ALL FINISHED')
 }
 async function axe() {
