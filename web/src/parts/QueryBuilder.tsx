@@ -9,7 +9,6 @@ import { AnswerView } from './Answer'
 import { PlanView } from './PlanView'
 import { SelectField, type Choice } from './fields'
 import { Held, Source } from './Status'
-import { cn } from '@/lib/utils'
 
 export interface Draft { table: string; measures: { fn: string; col: string }[]; group: string; filter: Condition | null; order: string; limit: number }
 
@@ -64,13 +63,13 @@ export function QueryBuilder({ market, times }: { market: Market; times: string[
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <div id="builder" className="min-w-0 rounded-lg border bg-card p-4 sm:p-6">
+      <div id="builder" className="min-w-0 rounded-md border bg-card p-4 sm:p-5">
         <div className="mb-6">
           <p className="mb-2 text-sm font-medium">Start from a question</p>
           <div className="flex flex-wrap gap-2">
             {presets.map((p) => {
               const on = JSON.stringify(p.draft) === JSON.stringify(draft)
-              return <Button key={p.name} size="sm" variant={on ? 'secondary' : 'outline'} aria-pressed={on} className={cn('rounded-full max-sm:h-10', on && 'ring-1 ring-primary')} onClick={() => { setDraft(p.draft); if (market.day) run(p.draft) }}>{p.name}</Button>
+              return <Button key={p.name} size="sm" variant={on ? 'default' : 'outline'} aria-pressed={on} className="max-sm:h-10" onClick={() => { setDraft(p.draft); if (market.day) run(p.draft) }}>{p.name}</Button>
             })}
           </div>
         </div>
@@ -101,7 +100,7 @@ export function QueryBuilder({ market, times }: { market: Market; times: string[
                 <SelectField hidden className="flex-[2] max-sm:basis-full" label="Column" value={draft.filter.col} choices={numbers.map((c) => ({ value: c.name, name: c.name }))} onChange={(col) => change({ filter: { ...draft.filter!, col } })} />
                 <SelectField hidden className="flex-1" label="Comparison" value={draft.filter.op} choices={(['>', '>=', '<', '<=', '='] as const).map((o) => ({ value: o, name: o }))} onChange={(op) => change({ filter: { ...draft.filter!, op } })} />
                 <input type="number" aria-label="Value" step="any" value={draft.filter.value as number /* as text, React would undo "0." while it is typed */} onChange={(e) => change({ filter: { ...draft.filter!, value: Number(e.target.value) } })}
-                  className="num h-9 w-24 min-w-0 rounded-md border border-input bg-card px-3 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-sm:h-11 max-sm:text-base" />
+                  className="num h-9 w-24 min-w-0 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring max-sm:h-11 max-sm:text-base" />
                 <Button variant="ghost" size="icon" className="max-sm:size-11" aria-label="Remove the condition" onClick={() => change({ filter: null })}><X /></Button>
               </div>
             </fieldset>
@@ -116,7 +115,7 @@ export function QueryBuilder({ market, times }: { market: Market; times: string[
           <div className="mt-2"><PlanView plan={plan} /></div>
         </details>
       </div>
-      <div className="min-w-0 rounded-lg border bg-card p-4 sm:p-6 lg:sticky lg:top-20">
+      <div className="min-w-0 rounded-md border bg-card p-4 sm:p-5 lg:sticky lg:top-17">
         <div className="mb-5 flex min-h-6 items-center justify-between gap-3"><h3 className="font-semibold">Answer</h3><Source answer={answer} /></div>
         {answer.data || answer.busy || answer.refused ? <Held answer={answer} empty="h-80"><AnswerView answer={answer.data!} /></Held>
           : <p className="grid h-80 place-items-center rounded-md bg-well p-6 text-center text-muted-foreground">Press Run. You get the answer, and what it took to find it.</p>}

@@ -33,7 +33,7 @@ export function Compare({ rows, onOpen }: { rows: Result[]; onOpen: (r: Result) 
       <ul>
         {rows.map((r) => (
           <li key={r.id}>
-            <button type="button" onClick={() => onOpen(r)} className="grid min-h-10 w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-4 rounded-md px-1 text-left text-sm outline-none hover:bg-accent/60 focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <button type="button" onClick={() => onOpen(r)} className="grid min-h-10 w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-4 rounded-md px-1 text-left text-sm hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring">
               <span className="py-1.5 leading-snug">{r.name}</span>
               <span className="relative mx-2 h-6" title={seen.flatMap((w) => (r[w.id] ? [`${w.name}: ${valueText(r[w.id]!, r.unit)}`] : [])).join(', ')}>
                 <span className="absolute inset-x-0 top-1/2 h-px bg-border" />
@@ -42,7 +42,7 @@ export function Compare({ rows, onOpen }: { rows: Result[]; onOpen: (r: Result) 
                   const v = r[w.id]
                   return v && (
                     <span key={w.id}>
-                      {!!v.error && <span className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full opacity-40" style={{ left: `${at(v.value - v.error)}%`, width: `${((2 * v.error) / span) * 100}%`, background: w.color }} />}
+                      {!!v.error && <span className="absolute top-1/2 h-1 -translate-y-1/2 rounded-[1px] opacity-40" style={{ left: `${at(v.value - v.error)}%`, width: `${((2 * v.error) / span) * 100}%`, background: w.color }} />}
                       <span className="absolute top-1/2 size-3 -translate-1/2 rounded-full border-2 border-card" style={{ left: `${at(v.value)}%`, background: w.color }} />
                     </span>
                   )
@@ -68,12 +68,12 @@ function Distance({ rows, onOpen }: { rows: Result[]; onOpen: (r: Result) => voi
       <ul>
         {list.map(({ r, gap, error }) => (
           <li key={r.id}>
-            <button type="button" onClick={() => onOpen(r)} className="grid min-h-9 w-full grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-x-4 rounded-md max-sm:py-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_5.5rem] px-1 text-left text-sm outline-none hover:bg-accent/60 focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <button type="button" onClick={() => onOpen(r)} className="grid min-h-9 w-full grid-cols-[minmax(0,1fr)_5.5rem] items-center gap-x-4 rounded-md max-sm:py-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_5.5rem] px-1 text-left text-sm hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring">
               <span className="leading-snug max-sm:col-span-2 sm:py-1.5">{r.name}</span>
               <span aria-hidden="true" className="relative mx-2 h-9">
                 <span className="absolute inset-x-0 top-1/2 h-px bg-border" />
                 <span className="absolute inset-y-0 left-1/2 w-px bg-input" />
-                {error > 0 && <span className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-s1 opacity-40" style={{ left: `${at(gap - error)}%`, width: `${at(gap + error) - at(gap - error)}%` }} />}
+                {error > 0 && <span className="absolute top-1/2 h-1 -translate-y-1/2 rounded-[1px] bg-s1 opacity-40" style={{ left: `${at(gap - error)}%`, width: `${at(gap + error) - at(gap - error)}%` }} />}
                 <span className="absolute top-1/2 size-3 -translate-1/2 rounded-full border-2 border-card bg-s1" style={{ left: `${at(gap)}%` }} />
               </span>
               <span className="num text-right">{gap > 0 && '+'}{valueText({ value: gap }, unit, 2)}</span>

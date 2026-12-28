@@ -34,9 +34,9 @@ export default function AboutPage() {
       </Section>
 
       <Section id="live" title="What is live, what is recorded">
-        <div className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-2">
-          <div className="bg-card p-6"><h3 className="font-semibold">Live</h3><ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground"><li>Price chart, order book and all queries</li><li>Backtests, option prices, implied volatility, hedging</li><li>The price-move model, running in C++</li></ul><p className="mt-3 text-sm text-muted-foreground">If the server does not answer, you see a recorded example with a label that says so.</p></div>
-          <div className="bg-card p-6"><h3 className="font-semibold">Recorded</h3><ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground"><li>All scores: they were measured before, with the scripts in the repository</li><li>The log of the research assistant</li><li>Everything that needs a language model. None runs on this site.</li></ul><p className="mt-3 text-sm text-muted-foreground">The small pictures about blocks, bits, the line and the risk gate are worked out in your browser.</p></div>
+        <div className="grid gap-px overflow-hidden rounded-md border bg-border md:grid-cols-2">
+          <div className="bg-card p-5"><h3 className="font-semibold">Live</h3><ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground"><li>Price chart, order book and all queries</li><li>Backtests, option prices, implied volatility, hedging</li><li>The price-move model, running in C++</li></ul><p className="mt-3 text-sm text-muted-foreground">If the server does not answer, you see a recorded example with a label that says so.</p></div>
+          <div className="bg-card p-5"><h3 className="font-semibold">Recorded</h3><ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground"><li>All scores: they were measured before, with the scripts in the repository</li><li>The log of the research assistant</li><li>Everything that needs a language model. None runs on this site.</li></ul><p className="mt-3 text-sm text-muted-foreground">The small pictures about blocks, bits, the line and the risk gate are worked out in your browser.</p></div>
         </div>
       </Section>
 
@@ -53,9 +53,9 @@ export default function AboutPage() {
       </Section>
 
       <Section title="Choices, and what they cost" text="Every design gives something up. These are the ones that shaped QuantBench.">
-        <ul className="grid gap-px overflow-hidden rounded-lg border bg-border">
+        <ul className="grid gap-px overflow-hidden rounded-md border bg-border">
           {choices.map((c) => (
-            <li key={c.title} className="grid gap-x-8 gap-y-2 bg-card p-5 md:grid-cols-[1.2fr_1fr_1fr]">
+            <li key={c.title} className="grid gap-x-8 gap-y-2 bg-card px-5 py-4 md:grid-cols-[1.2fr_1fr_1fr]">
               <h3 className="font-semibold">{c.title}</h3>
               <p className="text-sm text-muted-foreground"><span className="block text-xs">Why</span><span className="text-foreground">{c.picked}</span></p>
               <p className="text-sm text-muted-foreground"><span className="block text-xs">Instead of: {c.instead.toLowerCase().replace('sql', 'SQL')}</span><span className="text-foreground">{c.cost}</span></p>
@@ -65,9 +65,9 @@ export default function AboutPage() {
       </Section>
 
       <Section id="sister" title="Code and sister project">
-        <div className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-2">
-          <div className="bg-card p-6"><h3 className="font-semibold">QuantBench</h3><p className="mt-2 text-muted-foreground">C++20 for the engine, Python for training and for the language model, React for this site. </p>{REPO && <p className="mt-4">{out(REPO, 'Code on GitHub')}</p>}</div>
-          <div className="bg-card p-6"><h3 className="font-semibold">LatencyEngine</h3><p className="mt-2 text-muted-foreground">A stock exchange in C++ that runs in your browser. Trade on it, lose its packets, crash it and watch it recover. QuantBench uses its message reader, order book and risk gate.</p><p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">{out(SISTER, 'Open the exchange')}{out(SISTER_REPO, 'Code on GitHub')}</p></div>
+        <div className="grid gap-px overflow-hidden rounded-md border bg-border md:grid-cols-2">
+          <div className="bg-card p-5"><h3 className="font-semibold">QuantBench</h3><p className="mt-2 text-muted-foreground">C++20 for the engine, Python for training and for the language model, React for this site. </p>{REPO && <p className="mt-4">{out(REPO, 'Code on GitHub')}</p>}</div>
+          <div className="bg-card p-5"><h3 className="font-semibold">LatencyEngine</h3><p className="mt-2 text-muted-foreground">A stock exchange in C++ that runs in your browser. Trade on it, lose its packets, crash it and watch it recover. QuantBench uses its message reader, order book and risk gate.</p><p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">{out(SISTER, 'Open the exchange')}{out(SISTER_REPO, 'Code on GitHub')}</p></div>
         </div>
       </Section>
 

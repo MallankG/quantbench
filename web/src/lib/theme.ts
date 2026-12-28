@@ -7,7 +7,7 @@ export function useTheme() {
   const flip = () => {
     const next = !dark
     document.documentElement.classList.toggle('dark', next)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#0a1212' : '#eef2f1')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#4a1035' : '#5a1440')
     remember('theme', next ? 'dark' : 'light')
     setDark(next)
   }

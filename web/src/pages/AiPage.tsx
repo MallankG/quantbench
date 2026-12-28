@@ -13,7 +13,7 @@ import { TrialLog } from '../parts/TrialLog'
 
 function Score({ suite, children }: { suite: string; children: ReactNode }) {
   return (
-    <p className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-l-2 border-primary pl-4 text-[15px]">
+    <p className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t pt-3 text-[15px]">
       <span className="max-w-[75ch]">{children} <strong className="font-semibold">{answerIn(suite)}</strong></span>
       <a href={linkTo('scores', suite)} className="inline-flex min-h-8 items-center gap-1 font-medium text-primary underline underline-offset-4">The scores<ArrowRight className="size-4" /></a>
     </p>

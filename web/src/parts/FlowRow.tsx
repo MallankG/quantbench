@@ -13,8 +13,8 @@ export function FlowRow({ steps, label }: { steps: FlowStep[]; label: string }) 
         const { icon: Icon, name } = kinds[s.who]
         return (
           <Fragment key={s.name}>
-            {i > 0 && <li aria-hidden="true" className="grid w-full place-items-center text-muted-foreground md:w-9 md:shrink-0"><ArrowDown className="size-4 md:hidden" /><ArrowRight className="size-4 max-md:hidden" /></li>}
-            <li className={cn('min-w-0 flex-1 rounded-lg border bg-card p-4', s.who === 'ai' && 'border-dashed border-primary bg-primary/6', s.who === 'code' && 'border-input')}>
+            {i > 0 && <li aria-hidden="true" className="grid w-full place-items-center text-muted-foreground md:w-8 md:shrink-0"><ArrowDown className="size-4 md:hidden" /><ArrowRight className="size-4 max-md:hidden" /></li>}
+            <li className={cn('min-w-0 flex-1 rounded-md border bg-card p-4', s.who === 'ai' && 'border-dashed border-foreground/60', s.who === 'code' && 'border-input')}>
               <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Icon className="size-3.5" />{name}</p>
               <p className="mt-1.5 leading-snug font-semibold">{s.name}</p>
               <p className="mt-1 text-sm text-muted-foreground">{s.text}</p>

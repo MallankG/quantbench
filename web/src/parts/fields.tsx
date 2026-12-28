@@ -45,9 +45,9 @@ export function PickField<T extends string>({ label, name, value, choices, onCha
 
 export function Stat({ label, value, note, tone }: { label: ReactNode; value: string; note?: ReactNode; tone?: 'miss' | 'good' }) {
   return (
-    <div className="min-w-0 border-l-2 border-border pl-3.5">
+    <div className="min-w-0 border-t pt-2">
       <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className={cn('mt-0.5 text-2xl font-semibold tracking-tight', tone === 'miss' && 'text-miss', tone === 'good' && 'text-good')}>{value}</dd>
+      <dd className={cn('num text-[1.375rem] leading-tight font-semibold', tone === 'miss' && 'text-miss', tone === 'good' && 'text-good')}>{value}</dd>
       {note && <dd className="mt-0.5 text-xs text-muted-foreground">{note}</dd>}
     </div>
   )

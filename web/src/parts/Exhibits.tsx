@@ -32,7 +32,7 @@ export function Exhibits({ below }: { below: (id: PartId) => Box }) {
           {names.map((name, c) => (
             <div key={name} className="grid gap-[3px]">
               {Array.from({ length: 12 }, (_, r) => (
-                <span key={r} className={c === 1 && r === 6 ? 'h-[9px] rounded-[2px] bg-signal' : 'h-[9px] rounded-[2px] bg-s1'} style={{ width: `${(columns[c][(r * 3 + c) % 5] / 14) * 100}%`, opacity: c === 1 && r === 6 ? 1 : r === 6 ? 1 : 0.38 }} />
+                <span key={r} className={c === 1 && r === 6 ? 'h-[9px] rounded-[1px] bg-signal' : 'h-[9px] rounded-[1px] bg-s1'} style={{ width: `${(columns[c][(r * 3 + c) % 5] / 14) * 100}%`, opacity: c === 1 && r === 6 ? 1 : r === 6 ? 1 : 0.38 }} />
               ))}
               <span className="mt-1 text-[11px] text-muted-foreground">{name}</span>
             </div>

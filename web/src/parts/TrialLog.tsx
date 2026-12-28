@@ -46,7 +46,7 @@ export function TrialLog() {
             return (
               <li key={x.n} className="border-b last:border-0">
                 <button type="button" aria-pressed={x.n === t.n} onClick={() => setN(x.n)}
-                  className={cn('flex min-h-12 w-full items-start gap-3 px-3 py-2.5 text-left text-sm outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset', x.n === t.n && 'bg-accent')}>
+                  className={cn('flex min-h-12 w-full items-start gap-3 px-3 py-2.5 text-left text-sm hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring', x.n === t.n && 'bg-accent')}>
                   <Icon aria-hidden="true" className={cn('mt-0.5 size-4 shrink-0', x.kind === 'refused' || x.kind === 'failed' ? 'text-miss' : 'text-primary')} />
                   <span className="min-w-0 flex-1"><span className="font-medium">{name} {x.n}</span><span className="line-clamp-1 text-muted-foreground">{title(x)}</span></span>
                   {gain !== undefined && <span className={cn('num font-medium', gain < 0 && 'text-miss')}>{signed(gain)}</span>}

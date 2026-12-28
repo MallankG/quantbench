@@ -36,7 +36,7 @@ export function QueueLab() {
         <PickField label="When do you count as filled?" name="Fill rule" value={rule} onChange={setRule} choices={[{ value: 'queue', name: 'Queue rule' }, { value: 'strict', name: 'Strict rule' }]} />
       </div>
 
-      <div className="mt-6 rounded-md bg-well px-3 py-5 sm:px-5">
+      <div className="mt-5 rounded-md bg-well px-3 py-4 sm:px-4">
         <div className="mb-2 flex justify-between text-xs text-muted-foreground"><span>First in line</span><span>Last</span></div>
         <ol className="flex h-20 items-stretch gap-1" aria-label="The line, first to last">
           {everyone.map((o) => {
@@ -44,8 +44,8 @@ export function QueueLab() {
             const done = you && line.filled
             return (
               <li key={o.name} style={{ flexGrow: o.shares, flexBasis: 0 }}
-                className={cn('flex min-w-0 flex-col justify-between rounded-md px-2 py-1.5 text-sm transition-[flex-grow] duration-500 sm:px-2.5',
-                  you ? 'min-w-14 bg-signal text-signal-ink' : 'bg-secondary', done && 'ring-2 ring-good ring-offset-2 ring-offset-well')}>
+                className={cn('flex min-w-0 flex-col justify-between rounded-sm px-2 py-1.5 text-sm transition-[flex-grow] duration-500 sm:px-2.5',
+                  you ? 'min-w-14 bg-signal text-signal-ink' : 'border border-input/60 bg-secondary', done && 'ring-2 ring-good ring-offset-2 ring-offset-well')}>
                 <span className="flex items-center justify-between gap-1 font-semibold">{o.name}<span className="num text-xs font-normal opacity-75">#{o.arrival}</span></span>
                 <span className="num truncate text-xs">{o.shares}<span className="max-sm:hidden"> shares</span></span>
               </li>
@@ -55,7 +55,7 @@ export function QueueLab() {
         </ol>
       </div>
 
-      <div className="mt-6 grid gap-x-10 gap-y-6 md:min-h-32 md:grid-cols-[1.5fr_1fr]">
+      <div className="mt-6 grid gap-x-10 gap-y-6 md:min-h-28 md:grid-cols-[1.5fr_1fr]">
         <div aria-live="polite">
           <p className="num text-sm text-muted-foreground">Step {at} of {story.length}</p>
           <h4 className="mt-1 text-lg font-semibold">{now?.title ?? 'Three orders are waiting'}</h4>
@@ -63,7 +63,7 @@ export function QueueLab() {
           {now && rule === 'strict' && at === 6 && <p className="mt-2 max-w-[60ch] text-miss">The strict rule does not count this. It only believes a trade at a worse price, so it misses fills like this one.</p>}
         </div>
         <dl className="grid grid-cols-2 content-start gap-6">
-          <div><dt className="text-sm text-muted-foreground">Shares ahead of you</dt><dd className="mt-1 text-4xl font-semibold tracking-tight">{line.you ? count(ahead) : '–'}</dd></div>
+          <div><dt className="text-sm text-muted-foreground">Shares ahead of you</dt><dd className="mt-1 num text-3xl leading-none font-semibold">{line.you ? count(ahead) : '–'}</dd></div>
           <div><dt className="text-sm text-muted-foreground">Your order</dt>
             <dd className={cn('mt-2 flex items-center gap-2 text-lg font-semibold', line.filled && 'text-good')}>{line.filled ? <><Check className="size-5" />Filled</> : line.you ? <><Hourglass className="size-5" />Waiting</> : 'Not sent'}</dd></div>
         </dl>

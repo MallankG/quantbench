@@ -155,7 +155,7 @@ export function Plot(p: Props) {
             <p className="num mb-1 text-muted-foreground">{p.label} {xText(x[hover])}</p>
             {series.map((s) => s.values[hover] !== null && (
               <p key={s.name} className="flex items-center gap-2 whitespace-nowrap">
-                <span className="h-0.5 w-3 rounded" style={{ background: s.color }} />
+                <span className="h-0.5 w-3" style={{ background: s.color }} />
                 <strong className="num">{yText(s.values[hover]!)}</strong>
                 <span className="text-muted-foreground">{s.name}</span>
               </p>
@@ -170,7 +170,7 @@ export function Plot(p: Props) {
 export function Tip({ x, width, children }: { x: number; width: number; children: ReactNode }) {
   const left = x > width / 2
   return (
-    <div role="status" className="pointer-events-none absolute top-2 z-10 rounded-md border bg-popover px-3 py-2 text-xs shadow-md"
+    <div role="status" className="pointer-events-none absolute top-2 z-10 rounded-md border border-input bg-popover px-3 py-2 text-xs shadow-[0_6px_18px_-6px_rgb(0_0_0/0.3)]"
       style={{ [left ? 'right' : 'left']: (left ? width - x : x) + 12, transition: calm() ? 'none' : 'opacity 0.1s' }}>
       {children}
     </div>

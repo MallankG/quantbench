@@ -91,7 +91,7 @@ export function Guide({ onEnd }: { onEnd: () => void }) {
       if (e.key === 'ArrowLeft' && no > 0) setNo(no - 1)
     }}>
       <div ref={hole} className="guide-hole" />
-      <div ref={card} className="guide-card rounded-xl border bg-card p-5 shadow-2xl">
+      <div ref={card} className="guide-card rounded-md border border-input bg-card p-5 shadow-[0_18px_48px_-12px_rgb(0_0_0/0.5)]">
         <div aria-live="polite">
           <h2 className="text-lg font-semibold">{step.title}</h2>
           <p className="mt-1.5 text-[15px] text-muted-foreground">{step.text}</p>

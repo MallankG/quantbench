@@ -48,13 +48,13 @@ export function SkipLab() {
           return [
             <span key={b.from} className={cn('num pr-2 leading-5 whitespace-nowrap', hit ? 'font-medium' : 'text-muted-foreground')}>{clock(b.from)}</span>,
             ...COLUMNS.map((c) => (
-              <span key={b.from + c} className={cn('h-5 rounded-[3px] transition-colors duration-200', hit && needs.includes(c) ? 'bg-s1' : hit || needs.includes(c) ? 'bg-accent' : 'bg-muted')} />
+              <span key={b.from + c} className={cn('h-5 rounded-[1px] transition-colors duration-200', hit && needs.includes(c) ? 'bg-s1' : hit || needs.includes(c) ? 'bg-accent' : 'bg-muted')} />
             )),
           ]
         })}
       </div>
       <p className="mt-5 text-[15px]" aria-live="polite">
-        <strong className="text-2xl font-semibold tracking-tight">{reads * needs.length} of {total}</strong> blocks are read. {percent(1 - (reads * needs.length) / total)} of the day is never touched.
+        <strong className="num text-xl font-semibold">{reads * needs.length} of {total}</strong> blocks are read. {percent(1 - (reads * needs.length) / total)} of the day is never touched.
       </p>
     </Panel>
   )
@@ -93,7 +93,7 @@ export function PackLab() {
               <svg viewBox={`0 0 ${WIDTH * 6} 12`} className="h-auto w-full" aria-hidden="true">
                 {bits.map((b, j) => {
                   const lead = WIDTH - j > (packed ? p.bits : used)
-                  return <rect key={j} x={j * 6} y="0" width="5" height="12" rx="1" fill={lead ? 'var(--muted)' : b ? 'var(--s1)' : 'var(--wire)'} opacity={packed && lead ? 0 : 1} style={{ transition: 'opacity 0.3s' }} />
+                  return <rect key={j} x={j * 6} y="0" width="5" height="12" fill={lead ? 'var(--muted)' : b ? 'var(--s1)' : 'var(--wire)'} opacity={packed && lead ? 0 : 1} style={{ transition: 'opacity 0.3s' }} />
                 })}
               </svg>
               <code className={cn('num w-36 text-right font-mono text-xs max-sm:w-auto max-sm:text-left', i > 0 && step > 0 ? 'font-medium' : 'text-muted-foreground')}>{count(v)}</code>
@@ -103,7 +103,7 @@ export function PackLab() {
       </div>
       <div className="mt-5 grid items-end gap-x-8 gap-y-3 sm:grid-cols-2">
         <p className="text-[15px]" aria-live="polite">
-          <strong className="text-2xl font-semibold tracking-tight">{step < 3 ? 8 * 64 : packedBits} bits</strong>{step === 3 ? `: ${p.bits} for each change, plus 128 bits of head. With 65,536 rows in a block, the head hardly counts.` : ' for eight numbers.'}
+          <strong className="num text-xl font-semibold">{step < 3 ? 8 * 64 : packedBits} bits</strong>{step === 3 ? `: ${p.bits} for each change, plus 128 bits of head. With 65,536 rows in a block, the head hardly counts.` : ' for eight numbers.'}
         </p>
         <SliderField label="Events arrive" name="How unevenly events arrive" min={0} max={1} step={0.05} value={uneven} text={uneven < 0.34 ? 'evenly' : uneven < 0.67 ? 'normally' : 'in bursts'} onChange={setUneven} />
       </div>

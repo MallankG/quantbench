@@ -25,7 +25,7 @@ export function FenceLab() {
   return (
     <Panel>
       <div className="grid gap-x-0 gap-y-6 lg:grid-cols-[1fr_2.5rem_1.1fr_2.5rem_0.8fr]">
-        <div className="rounded-lg border border-dashed border-primary bg-primary/6 p-5">
+        <div className="rounded-md border border-dashed border-foreground/60 p-4 sm:p-5">
           <h3 className="flex items-center gap-2 font-semibold"><Bot className="size-4" />The model wants</h3>
           <p className="mt-1 mb-5 text-sm text-muted-foreground">to buy {count(o.shares)} shares, {o.away === 0 ? 'at the market price' : `${dollars(Math.abs(o.away))} ${o.away > 0 ? 'above' : 'below'} the market`}.</p>
           <div className="grid gap-3">
@@ -36,7 +36,7 @@ export function FenceLab() {
           </div>
         </div>
         <Wire on />
-        <div className="rounded-lg border-2 border-foreground/70 p-5">
+        <div className="rounded-md border-2 border-foreground p-4 sm:p-5">
           <h3 className="font-semibold">The risk gate</h3>
           <p className="mt-1 mb-3 text-sm text-muted-foreground">Plain numbers in C++. The model can read them, not change them.</p>
           <ul>
@@ -44,7 +44,7 @@ export function FenceLab() {
               const later = stop >= 0 && i > stop
               return (
                 <li key={c.id} className={cn('flex items-center gap-3 border-t py-2 text-sm', later && 'text-muted-foreground')}>
-                  <span className={cn('grid size-6 shrink-0 place-items-center rounded-full', later ? 'bg-muted' : c.ok ? 'bg-good text-card' : 'bg-miss text-card')}>
+                  <span className={cn('grid size-6 shrink-0 place-items-center rounded-sm', later ? 'bg-muted' : c.ok ? 'bg-good text-card' : 'bg-miss text-card')}>
                     {later ? <Minus className="size-3.5" /> : c.ok ? <Check className="size-3.5" /> : <X className="size-3.5" />}
                     <span className="sr-only">{later ? 'Not checked any more' : c.ok ? 'Passed' : 'Refused'}</span>
                   </span>
@@ -56,7 +56,7 @@ export function FenceLab() {
           <label className="mt-2 flex min-h-11 items-center justify-between gap-3 border-t pt-3 text-sm font-medium">Press the emergency stop<Switch checked={o.killed} onCheckedChange={(killed) => set({ killed })} /></label>
         </div>
         <Wire on={!no} />
-        <div className={cn('flex flex-col rounded-lg border p-5 transition-colors', no ? 'bg-well' : 'border-good')} aria-live="polite">
+        <div className={cn('flex flex-col rounded-md border p-4 transition-colors sm:p-5', no ? 'bg-well' : 'border-good')} aria-live="polite">
           <h3 className="flex items-center gap-2 font-semibold"><Landmark className="size-4" />The exchange</h3>
           <div className="my-auto grid justify-items-center gap-3 py-8 text-center">
             {no ? <CircleSlash className="size-10 text-miss" /> : <Check className="size-10 text-good" />}

@@ -3,29 +3,31 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Petrol is the site's own colour. Amber always means "you" or "the message we
-   follow", as in LatencyEngine. Blue buys and red sells. */
+/* A data book: one cover colour, and ink on plain paper. The cover fills the band
+   on top and is used nowhere else. Below it, colour belongs to the data: blue buys,
+   red sells, and amber always means "you" or "the message we follow", as in
+   LatencyEngine. Buttons, links and chosen things are ink. See web/DESIGN.md. */
 :root {
-  --radius: 0.5rem;
-  --background: #eef2f1;
-  --foreground: #10211f;
+  --radius: 0.1875rem;
+  --background: #f2f1f3;
+  --foreground: #1c181e;
   --card: #ffffff;
-  --card-foreground: #10211f;
+  --card-foreground: #1c181e;
   --popover: #ffffff;
-  --popover-foreground: #10211f;
-  --primary: #00695e;
+  --popover-foreground: #1c181e;
+  --primary: #261f29;
   --primary-foreground: #ffffff;
-  --secondary: #e2e9e7;
-  --secondary-foreground: #10211f;
-  --muted: #e4ebe9;
-  --muted-foreground: #4d605c;
-  --accent: #d9e5e2;
-  --accent-foreground: #10211f;
+  --secondary: #e8e5ea;
+  --secondary-foreground: #1c181e;
+  --muted: #e7e4e9;
+  --muted-foreground: #5b5560;
+  --accent: #ebe7ed;
+  --accent-foreground: #1c181e;
   --destructive: #b3292d;
-  --border: #d0dbd8;
-  --input: #84968f;
-  --ring: #00897b;
-  --well: #f6f9f8;
+  --border: #d5d1d8;
+  --input: #8a828e;
+  --ring: #94205f;
+  --well: #f7f6f8;
   --signal: #ffb726;
   --signal-ink: #1c1300;
   --signal-text: #855000;
@@ -35,34 +37,39 @@
   --sell: #d9453f;
   --buy-text: #1b5fb4;
   --sell-text: #b02c2e;
-  --s1: #00897b;
-  --s2: #d9581a;
-  --s3: #6a4ce2;
-  --s4: #c98a00;
-  --grid: #e3eae8;
-  --axis: #b4c2be;
-  --wire: #a9bbb6;
+  --s1: #94205f;
+  --s2: #0c9a86;
+  --s3: #5b5fd0;
+  --s4: #b97700;
+  --grid: #e9e6eb;
+  --axis: #aca5b0;
+  --wire: #a49caa;
+  --cover: #5a1440;
+  --cover-ink: #ffffff;
+  --cover-soft: #e9c9db;
+  --cover-line: #87476d;
+  --cover-miss: #ffa15c;
 }
 .dark {
-  --background: #0a1212;
-  --foreground: #e6efec;
-  --card: #101a1a;
-  --card-foreground: #e6efec;
-  --popover: #172423;
-  --popover-foreground: #e6efec;
-  --primary: #45cdb9;
-  --primary-foreground: #03201c;
-  --secondary: #1c2a29;
-  --secondary-foreground: #e6efec;
-  --muted: #1a2726;
-  --muted-foreground: #9aada8;
-  --accent: #223432;
-  --accent-foreground: #e6efec;
+  --background: #111012;
+  --foreground: #edeaee;
+  --card: #1a191b;
+  --card-foreground: #edeaee;
+  --popover: #252327;
+  --popover-foreground: #edeaee;
+  --primary: #f0edf1;
+  --primary-foreground: #1a171b;
+  --secondary: #2c292e;
+  --secondary-foreground: #edeaee;
+  --muted: #272529;
+  --muted-foreground: #aaa3ae;
+  --accent: #302c32;
+  --accent-foreground: #edeaee;
   --destructive: #ff8078;
-  --border: #22312f;
-  --input: #55706a;
-  --ring: #45cdb9;
-  --well: #0c1515;
+  --border: #343137;
+  --input: #756d7a;
+  --ring: #e590c1;
+  --well: #141315;
   --signal: #ffb726;
   --signal-ink: #1c1300;
   --signal-text: #ffc552;
@@ -72,19 +79,42 @@
   --sell: #ec5f57;
   --buy-text: #82b8ff;
   --sell-text: #ff958c;
-  --s1: #17a898;
-  --s2: #e76624;
-  --s3: #9887ef;
-  --s4: #d28e05;
-  --grid: #1d2a29;
-  --axis: #3c4f4b;
-  --wire: #3d524e;
+  --s1: #b04585;
+  --s2: #2ab0a6;
+  --s3: #7a7fe8;
+  --s4: #c7841d;
+  --grid: #2a272c;
+  --axis: #55505a;
+  --wire: #5f5865;
+  --cover: #4a1035;
+  --cover-ink: #fff7fb;
+  --cover-soft: #dfbbd0;
+  --cover-line: #783d60;
+  --cover-miss: #ffa15c;
+}
+/* On the cover, ink turns into white. Everything drawn there follows by itself. */
+.cover {
+  --background: var(--cover);
+  --foreground: var(--cover-ink);
+  --primary: var(--cover-ink);
+  --primary-foreground: var(--cover);
+  --muted-foreground: var(--cover-soft);
+  --secondary: var(--cover-line);
+  --secondary-foreground: var(--cover-ink);
+  --border: var(--cover-line);
+  --input: var(--cover-soft);
+  --accent: var(--cover-line);
+  --accent-foreground: var(--cover-ink);
+  --ring: var(--cover-ink);
+  --wire: var(--cover-soft);
+  background: var(--cover);
+  color: var(--cover-ink);
 }
 @theme inline {
-  --radius-sm: calc(var(--radius) - 3px);
-  --radius-md: calc(var(--radius) - 1px);
+  --radius-sm: 2px;
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 1px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -118,50 +148,72 @@
   --color-s3: var(--s3);
   --color-s4: var(--s4);
   --color-wire: var(--wire);
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --color-cover: var(--cover);
+  --color-cover-soft: var(--cover-soft);
+  --color-cover-line: var(--cover-line);
+  --color-cover-miss: var(--cover-miss);
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }
 
 @utility num {
   font-variant-numeric: tabular-nums;
 }
+/* One family in three widths: narrow for tables and labels, normal for reading,
+   wide for the names of pages and sections. */
+@utility narrow {
+  font-stretch: 86%;
+}
+@utility broad {
+  font-stretch: 112%;
+}
 
 @layer base {
   * { @apply border-border outline-ring/50; }
-  html { color-scheme: light; scroll-padding-top: 5rem; }
+  html { color-scheme: light; scroll-padding-top: 4.5rem; }
   html.dark { color-scheme: dark; }
   body { @apply bg-background text-foreground font-sans antialiased; }
+  ::selection { background: var(--s1); color: #ffffff; }
   h1, h2, h3 { text-wrap: balance; }
-  h1 { letter-spacing: -0.035em; }
-  h2 { letter-spacing: -0.025em; }
-  h3 { letter-spacing: -0.012em; }
+  h1, h2 { font-stretch: 112%; letter-spacing: -0.022em; }
+  h3 { letter-spacing: -0.008em; }
+  table, dl, output { font-variant-numeric: tabular-nums; }
   p { text-wrap: pretty; }
   button:not(:disabled), select, summary { cursor: pointer; }
-  a:focus-visible, svg:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  a:focus-visible, svg:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 2px; }
   [tabindex='-1']:focus-visible { outline: none; }
 }
 
 @layer components {
   /* Charts are plain SVG. Text keeps text colours; only marks carry a series colour. */
-  .chart text { font-size: 12px; fill: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-  .chart .row-name { font-size: 13px; fill: var(--foreground); }
+  .chart text { font-size: 12px; font-stretch: 88%; fill: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  .chart .row-name { font-size: 13px; font-stretch: 92%; fill: var(--foreground); }
   .chart .strong { fill: var(--foreground); font-weight: 600; }
   .chart .grid-line { stroke: var(--grid); }
   .chart .axis-line { stroke: var(--axis); }
-  .chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
   .chart .crosshair { stroke: var(--muted-foreground); }
   .chart .ruler { stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 6 4; }
 }
+
+/* Every test as one mark, in the order of the groups. A miss is bright and never
+   left out. A test that did not run is an empty frame. */
+.marks { display: flex; flex-wrap: wrap; gap: 3px 2px; }
+.marks > span { width: 3px; height: 13px; background: var(--foreground); opacity: 0.55; }
+.marks > .end { margin-right: 7px; }
+.marks > .missed { width: 7px; background: var(--miss); opacity: 1; }
+.marks > .not_run { width: 7px; background: none; border: 1.5px solid var(--foreground); opacity: 1; }
+.cover .marks > .missed { background: var(--cover-miss); }
 
 /* The guide: a see-through dialog, a hole in the shade, and a card. */
 .guide { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; overflow: hidden; background: none; color: var(--foreground); }
 .guide::backdrop { background: none; }
 .guide-hole, .guide-card { position: fixed; transition: left 0.35s ease, top 0.35s ease, width 0.35s ease, height 0.35s ease; }
-.guide-hole { border-radius: calc(var(--radius) + 6px); outline: 2px solid var(--signal); box-shadow: 0 0 0 200vmax rgb(3 12 11 / 0.66); }
+.guide-hole { border-radius: 4px; outline: 2px solid var(--signal); box-shadow: 0 0 0 200vmax rgb(14 6 12 / 0.68); }
 .guide-card { width: min(24rem, calc(100vw - 1.5rem)); }
 
 .drawer { position: fixed; inset: 0 0 0 auto; width: min(34rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0; }
-.drawer::backdrop { background: rgb(3 12 11 / 0.55); }
+.drawer::backdrop { background: rgb(14 6 12 / 0.55); }
 .drawer[open] { animation: drawer-in 0.22s ease-out; }
 @keyframes drawer-in { from { transform: translateX(2rem); opacity: 0; } }
 

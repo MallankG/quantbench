@@ -45,7 +45,7 @@ export function DotRows({ chart }: { chart: Dots }) {
           }}>
           {marks.map((v) => <g key={v}><line x1={at(v)} x2={at(v)} y1={0} y2={height - BOTTOM} className={v === 0 ? 'axis-line' : 'grid-line'} /><text x={at(v)} y={height - BOTTOM + 16} textAnchor="middle">{short(v)}</text></g>)}
           <text x={(left + width - RIGHT) / 2} y={height - 5} textAnchor="middle">{chart.x.label}{chart.x.unit && ` (${chart.x.unit})`}</text>
-          {row !== null && <rect x={0} width={width} y={row * line} height={line} rx={6} fill="var(--accent)" opacity={0.6} />}
+          {row !== null && <rect x={0} width={width} y={row * line} height={line} rx={2} fill="var(--accent)" opacity={0.6} />}
           {chart.rows.map((r, i) => (
             <g key={r}>
               <text x={above ? 4 : left - 14} y={above ? i * line + 14 : y(i) + 4} textAnchor={above ? 'start' : 'end'} className="row-name">{r}</text>

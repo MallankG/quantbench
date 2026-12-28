@@ -60,12 +60,12 @@ export function SystemMap() {
                 <path d={d} fill="none" stroke={followed ? 'var(--signal)' : lit ? 'var(--primary)' : 'var(--wire)'} strokeWidth={followed ? 2.5 : 1.5} />
                 <path d="M-7 -4L0 0L-7 4" transform={`translate(${x} ${y}) rotate(${turn})`} fill="none" stroke={followed ? 'var(--signal)' : lit ? 'var(--primary)' : 'var(--wire)'} strokeWidth="1.5" />
                 {moving && !now && Array.from({ length: many }, (_, i) => (
-                  <rect key={i} x="-4" y="-2.5" width="8" height="5" rx="1.5" fill="var(--primary)">
+                  <rect key={i} x="-4" y="-2.5" width="8" height="5" rx="1" fill="var(--s1)">
                     <animateMotion dur={`${seconds.toFixed(2)}s`} begin={`${(-(i * seconds) / many).toFixed(2)}s`} repeatCount="indefinite" path={d} rotate="auto" />
                   </rect>
                 ))}
                 {followed && !calm() && (
-                  <rect key={stop} x="-9" y="-6" width="18" height="12" rx="3" fill="var(--signal)" stroke="var(--card)" strokeWidth="2">
+                  <rect key={stop} x="-9" y="-6" width="18" height="12" rx="2" fill="var(--signal)" stroke="var(--card)" strokeWidth="2">
                     <animateMotion dur={`${Math.max(0.8, seconds).toFixed(2)}s`} repeatCount="indefinite" path={d} rotate="auto" />
                   </rect>
                 )}
@@ -82,19 +82,19 @@ export function SystemMap() {
             <button key={id} type="button" aria-pressed={on} onClick={() => { setStop(null); setPlaying(false); setChosen(id) }}
               style={{ left: x, top: y, width: w, height: h }}
               className={cn(
-                'absolute flex flex-col justify-center gap-1 rounded-lg border bg-card px-3 text-left transition-colors outline-none hover:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                'absolute flex flex-col justify-center gap-0.5 rounded-md border bg-card px-3 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
                 id === 'ai' ? 'border-dashed border-input' : 'border-input',
                 on && 'border-solid border-primary bg-primary text-primary-foreground',
                 on && now && 'border-signal bg-signal text-signal-ink hover:border-signal',
               )}>
-              <span className="flex items-center gap-2 text-sm leading-tight font-semibold"><Icon className="size-4 shrink-0 max-[420px]:hidden" />{name}</span>
-              <span className={cn('text-xs leading-tight', on ? 'opacity-85' : 'text-muted-foreground')}>{tag}</span>
+              <span className="flex items-center gap-2 text-[15px] leading-tight font-semibold"><Icon className="size-4 shrink-0 max-[420px]:hidden" />{name}</span>
+              <span className={cn('narrow text-[13px] leading-tight', on ? 'opacity-85' : 'text-muted-foreground')}>{tag}</span>
             </button>
           )
         })}
       </div>
 
-      <div className="mt-6 rounded-lg border bg-card" aria-live="polite">
+      <div className="mt-5 rounded-md border bg-card" aria-live="polite">
         {now && stop !== null && (
           <div className="flex items-center gap-1 border-b py-1.5 pr-1.5 pl-5">
             <span className="num text-sm font-medium text-signal-text">Stop {stop + 1} of {journey.length}</span>
@@ -106,7 +106,7 @@ export function SystemMap() {
             </span>
           </div>
         )}
-        <div className="grid gap-x-10 gap-y-5 p-5 md:min-h-44 md:grid-cols-[1.6fr_1fr] md:p-6">
+        <div className="grid gap-x-10 gap-y-5 p-4 sm:p-5 md:min-h-40 md:grid-cols-[1.6fr_1fr]">
           <div>
             <h3 className="text-lg font-semibold">{p.name}</h3>
             <p className="mt-1.5 max-w-[62ch] break-words">{now ? now[words] : p[words]}</p>

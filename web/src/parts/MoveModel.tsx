@@ -32,7 +32,7 @@ function Cells({ look, on }: { look: Look; on: boolean }) {
         const [r, c] = [Math.floor(i / columns), i % columns]
         const strong = look === 'row' ? r === 3 : look === 'column' ? c === 4 : look === 'less' || look === 'three'
         const uneven = look === 'grid' ? 0.15 + 0.75 * Math.abs(Math.sin(r * 1.7 + c * c * 2.3)) : 0.4
-        return <rect key={i} x={left + c * 10 + 1} y={top + r * 10 + 1} width="8" height="8" rx="1.5" fill={on && strong ? 'var(--signal)' : 'var(--s1)'} opacity={strong ? 1 : look === 'row' || look === 'column' ? 0.22 : uneven} />
+        return <rect key={i} x={left + c * 10 + 1} y={top + r * 10 + 1} width="8" height="8" rx="0.5" fill={on && strong ? 'var(--signal)' : 'var(--s1)'} opacity={strong ? 1 : look === 'row' || look === 'column' ? 0.22 : uneven} />
       })}
     </svg>
   )
@@ -54,10 +54,10 @@ export function MoveModel({ market }: { market: Market }) {
         <div role="group" aria-label="Layers of the network" className="mt-4 grid grid-cols-3 gap-1.5 md:grid-cols-6">
           {layers.map((l, i) => (
             <button key={l.name} type="button" aria-pressed={layer === i} onClick={() => setLayer(i)}
-              className={cn('relative rounded-lg border bg-well px-1.5 pt-3 pb-2.5 text-center text-sm font-medium outline-none transition-colors hover:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50', layer === i && 'border-primary bg-card ring-1 ring-primary')}>
+              className={cn('relative rounded-md border bg-well px-1.5 pt-3 pb-2.5 text-center text-sm font-medium transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring', layer === i && 'border-primary bg-card outline-1 -outline-offset-2 outline-primary')}>
               <Cells look={l.look} on={layer === i} />
               <span className="mt-2 block leading-tight">{l.name}</span>
-              {i > 0 && <ArrowRight aria-hidden="true" className="absolute top-9 -left-3 z-10 size-4 rounded-full bg-card text-muted-foreground max-md:hidden" />}
+              {i > 0 && <ArrowRight aria-hidden="true" className="absolute top-9 -left-3 z-10 size-4 rounded-sm bg-card text-muted-foreground max-md:hidden" />}
             </button>
           ))}
         </div>

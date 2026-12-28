@@ -8,10 +8,10 @@ export function Bars({ bars, label, max, title }: { bars: Bar[]; label: string; 
   const top = max ?? Math.max(...bars.map((b) => Math.abs(b.value)), 1e-12)
   const minus = bars.some((b) => b.value < 0)
   const list = (
-    <dl aria-label={label} className="grid grid-cols-[minmax(5rem,auto)_1fr_auto] items-center gap-x-4 gap-y-2.5 text-sm">
+    <dl aria-label={label} className="grid grid-cols-[minmax(5rem,auto)_1fr_auto] items-center gap-x-4 gap-y-2 text-sm">
       {bars.map((b) => {
         const share = `${Math.min(100, (Math.abs(b.value) / top) * 100)}%`
-        const bar = <span className="block h-4 min-w-px transition-[width] duration-300" style={{ width: share, background: b.color ?? 'var(--s1)', borderRadius: b.value < 0 ? '4px 0 0 4px' : '0 4px 4px 0' }} />
+        const bar = <span className="block h-3.5 min-w-px transition-[width] duration-300" style={{ width: share, background: b.color ?? 'var(--s1)', borderRadius: b.value < 0 ? '2px 0 0 2px' : '0 2px 2px 0' }} />
         return (
           <div key={b.key} className="col-span-3 grid grid-cols-subgrid items-center">
             <dt className="text-muted-foreground">{b.name}</dt>

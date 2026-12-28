@@ -19,7 +19,7 @@ export function StatusStrip({ health }: { health: Answer<Health> }) {
   const waited = Date.now() - since
   const live = health.from === 'live' ? health.data : null
   return (
-    <div id="status" className="grid rounded-lg border bg-card text-sm md:grid-cols-2 md:divide-x">
+    <div id="status" className="grid rounded-md border bg-card text-sm md:grid-cols-2 md:divide-x">
       <div className="flex min-h-16 items-center gap-3 px-5 py-3" role="status">
         {phase === 'live' ? (
           <>
@@ -37,8 +37,8 @@ export function StatusStrip({ health }: { health: Answer<Health> }) {
             <LoaderCircle className="size-5 shrink-0 animate-spin text-primary motion-reduce:animate-none" />
             <div className="min-w-0 flex-1">
               <p><strong className="font-semibold">{phase === 'waking' ? 'Waking the server up.' : 'Looking for the server.'}</strong> <span className="text-muted-foreground">It sleeps when nobody visits.</span></p>
-              <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
-                <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${Math.min(96, 6 + (waited / LONGEST_WAIT_MS) * 90)}%` }} />
+              <div className="mt-2 h-1 overflow-hidden rounded-[1px] bg-muted" aria-hidden="true">
+                <div className="h-full bg-primary transition-[width] duration-500" style={{ width: `${Math.min(96, 6 + (waited / LONGEST_WAIT_MS) * 90)}%` }} />
               </div>
             </div>
           </>

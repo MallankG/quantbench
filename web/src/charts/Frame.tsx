@@ -6,12 +6,12 @@ export interface Key { name: string; color: string; mark?: 'line' | 'dot' | 'box
 
 export function Legend({ keys }: { keys: Key[] }) {
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+    <ul className="flex flex-wrap gap-x-5 gap-y-1 narrow text-[13px] text-muted-foreground">
       {keys.map((k) => (
         <li key={k.name} className="flex items-center gap-2">
           <svg width="16" height="10" aria-hidden="true">
             {k.mark === 'dot' ? <circle cx="8" cy="5" r="4" fill={k.color} />
-              : k.mark === 'box' ? <rect x="3" width="10" height="10" rx="2" fill={k.color} />
+              : k.mark === 'box' ? <rect x="3" width="10" height="10" rx="1" fill={k.color} />
               : <line x1="1" x2="15" y1="5" y2="5" stroke={k.color} strokeWidth="2" strokeLinecap="round" strokeDasharray={k.mark === 'dash' ? '4 3' : undefined} />}
           </svg>
           {k.name}

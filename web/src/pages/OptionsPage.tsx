@@ -29,7 +29,7 @@ function Methods({ data }: { data: PriceAnswer }) {
   const at = (v: number) => `${50 + Math.min(1, Math.max(-1, (v - from) / far)) * 46}%`
   return (
     <>
-      {best !== null && <p className="mb-4 text-[15px]">Best answer we have: <strong className="num text-2xl font-semibold tracking-tight">{dollars(best, 4)}</strong></p>}
+      {best !== null && <p className="mb-4 text-[15px]">Best answer we have: <strong className="num text-xl font-semibold">{dollars(best, 4)}</strong></p>}
       <ul className="grid divide-y border-y">
         {data.methods.map((m) => (
           <li key={m.name} className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-3.5 xl:grid-cols-[13.5rem_1fr_6rem_5rem]">
@@ -37,7 +37,7 @@ function Methods({ data }: { data: PriceAnswer }) {
             <div aria-hidden="true" className="relative h-6 max-xl:order-3 max-xl:col-span-2">
               <span className="absolute inset-x-0 top-1/2 h-px bg-border" />
               <span className="absolute inset-y-0 left-1/2 w-px bg-input" />
-              {m.error !== null && m.error > 0 && <span className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-s1/35 transition-all duration-300" style={{ left: at(m.price - m.error), right: `calc(100% - ${at(m.price + m.error)})` }} />}
+              {m.error !== null && m.error > 0 && <span className="absolute top-1/2 h-1 -translate-y-1/2 rounded-[1px] bg-s1/35 transition-all duration-300" style={{ left: at(m.price - m.error), right: `calc(100% - ${at(m.price + m.error)})` }} />}
               <span className={cn('absolute top-1/2 size-3 -translate-1/2 rounded-full border-2 transition-all duration-300', m.error === null ? 'border-s1 bg-card' : 'border-card bg-s1')} style={{ left: at(m.price) }} />
             </div>
             <div className="num text-right max-xl:order-2"><p className="font-semibold">{dollars(m.price, 4)}</p><p className="text-xs text-muted-foreground">{m.error === null ? 'other question' : m.error === 0 ? 'exact' : `± ${figures(m.error, 2)}`}</p></div>
@@ -66,12 +66,12 @@ function Greeks({ data, inputs }: { data: PriceAnswer; inputs: OptionInputs }) {
     theta !== null && { name: 'theta' as const, value: fixed(theta / 365, 4), text: `If a day passes and nothing else happens, this option ${moves(theta)} about ${cents(theta / 365)}.` },
   ].filter((c) => c !== false)
   return (
-    <dl className="grid gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-4">
+    <dl className="divide-y rounded-md border bg-card">
       {cards.map((c) => (
-        <div key={c.name} className="bg-card p-5 sm:p-6">
-          <dt className="text-muted-foreground"><Term word={c.name} /></dt>
-          <dd className="mt-1 text-3xl font-semibold tracking-tight">{c.value}</dd>
-          <dd className="mt-3 text-sm text-muted-foreground">{c.text}</dd>
+        <div key={c.name} className="grid grid-cols-[1fr_auto] items-baseline gap-x-8 gap-y-1 px-4 py-3 sm:px-5 md:grid-cols-[7rem_7rem_minmax(0,1fr)]">
+          <dt className="font-medium"><Term word={c.name} /></dt>
+          <dd className="num text-right text-xl font-semibold">{c.value}</dd>
+          <dd className="max-w-[80ch] text-[15px] text-muted-foreground max-md:col-span-2">{c.text}</dd>
         </div>
       ))}
     </dl>
@@ -95,7 +95,7 @@ function Implied({ inputs, fair }: { inputs: OptionInputs; fair: number }) {
           <div className="grid gap-x-10 gap-y-6 md:grid-cols-[1fr_1.4fr]">
             <div>
               <p className="text-sm text-muted-foreground">This price fits a volatility of</p>
-              <p className="mt-1 text-5xl font-semibold tracking-tight">{percent(answer.data.vol, 2)}</p>
+              <p className="mt-1 num text-4xl leading-none font-semibold">{percent(answer.data.vol, 2)}</p>
               <p className="mt-4 text-[15px] text-muted-foreground">Newton's method follows the slope of the price and is there after a few guesses. When the slope is too flat to trust, the engine halves the range that is left. That is slower but cannot get lost.</p>
             </div>
             <Table label="Every guess">
@@ -130,7 +130,7 @@ export default function OptionsPage() {
     <Page here={['options']} title="Options pricer" lead={<>An <Term word="option" /> is the right, but not the duty, to buy or sell a stock at a fixed price until a set date. What is such a right worth today? Here are up to five ways to find out.</>}>
       <Section title="Price one yourself" text={<>The settings start with an example from a paper by Longstaff and Schwartz (2001): a <Term word="put">put</Term> on a stock at $36 with a <Term word="strike">strike</Term> of $40.</>}>
         <div className="grid items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)]">
-          <Panel className="lg:sticky lg:top-20">
+          <Panel className="lg:sticky lg:top-17">
             <div className="grid gap-4">
               <PickField label={<Term word="put">Put or call</Term>} name="Put or call" value={o.type} onChange={(type) => set({ type })} choices={[{ value: 'put', name: 'Put' }, { value: 'call', name: 'Call' }]} />
               <PickField label="When can it be used?" name="Style" value={o.style} onChange={(style) => set({ style })} choices={[{ value: 'american', name: 'Any day' }, { value: 'european', name: 'Last day' }]} />
@@ -144,7 +144,7 @@ export default function OptionsPage() {
           </Panel>
           <div className="grid min-w-0 gap-6">
             <Panel id="methods">
-              <div className="mb-5 flex min-h-6 items-center justify-between gap-3"><h3 className="font-semibold">Method by method</h3><Source answer={answer} /></div>
+              <div className="mb-5 flex min-h-6 items-center justify-between gap-3"><h3 className="text-lg font-semibold">Method by method</h3><Source answer={answer} /></div>
               <Held answer={answer} empty="h-96">{answer.data && <Methods data={answer.data} />}</Held>
             </Panel>
             <Panel>

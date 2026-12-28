@@ -34,7 +34,7 @@ export function AskTape() {
             {questions.map((x) => (
               <li key={x.id}>
                 <button type="button" aria-pressed={q?.id === x.id} onClick={() => run(x)}
-                  className={cn('flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2 text-left outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50', q?.id === x.id && 'bg-accent font-medium')}>
+                  className={cn('flex min-h-11 w-full items-center gap-3 rounded-md px-3 py-2 text-left hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring', q?.id === x.id && 'bg-accent font-medium')}>
                   <span className="flex-1">{x.question}</span><Play className="size-4 shrink-0 text-primary" />
                 </button>
               </li>

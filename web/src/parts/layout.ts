@@ -63,7 +63,7 @@ function tall(width: number): Layout {
 export const layoutFor = (width: number) => (width < 900 ? tall(width) : wide(width))
 
 // A line through the points with round corners.
-export function rounded(points: Point[], radius = 10) {
+export function rounded(points: Point[], radius = 3) {
   let d = `M${points[0].join(' ')}`
   for (let i = 1; i < points.length - 1; i++) {
     const [p, c, n] = [points[i - 1], points[i], points[i + 1]]

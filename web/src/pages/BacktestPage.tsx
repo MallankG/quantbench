@@ -124,7 +124,7 @@ export default function BacktestPage() {
       </Section>
       <Section id="run" title="Run a strategy" text={<>Pick a <Term word="market-maker">market maker</Term>, set its limits, and let it trade the made-up day. The C++ engine replays every message.</>}>
         <div className="grid items-start gap-6 lg:grid-cols-[21rem_minmax(0,1fr)]">
-          <Panel className="lg:sticky lg:top-20">
+          <Panel className="lg:sticky lg:top-17">
             <div className="grid gap-5">
               <SelectField label="Strategy" value={strategy} choices={strategies} onChange={setStrategy} />
               <p className="-mt-3 text-sm text-muted-foreground">{strategies.find((s) => s.value === strategy)!.text}</p>
@@ -138,7 +138,7 @@ export default function BacktestPage() {
             </div>
           </Panel>
           <Panel>
-            <div className="mb-5 flex min-h-6 items-center justify-between gap-3"><h3 className="font-semibold">Result</h3><Source answer={answer} /></div>
+            <div className="mb-5 flex min-h-6 items-center justify-between gap-3"><h3 className="text-lg font-semibold">Result</h3><Source answer={answer} /></div>
             {answer.data || answer.busy || answer.refused ? <Held answer={answer} empty="h-96"><Result data={answer.data!} /></Held>
               : <p className="grid h-96 place-items-center rounded-md bg-well p-6 text-center text-muted-foreground">Press Run. The strategy then trades the whole made-up day.</p>}
           </Panel>

@@ -6,6 +6,7 @@ import { linkTo, pages, type PageId } from '@/lib/pages'
 import { useTheme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 import { Logo } from './Logo'
+import { measure } from './Page'
 
 // Empty while the repository is private, because a visitor would only see an error.
 // Once it is public: 'https://github.com/MallankG/quantbench'.
@@ -17,22 +18,24 @@ export function Header({ page, onGuide }: { page: PageId; onGuide: () => void })
   const [dark, flip] = useTheme()
   const [menu, setMenu] = useState(false)
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="mx-auto flex h-14 max-w-[78rem] items-center gap-6 px-4 sm:px-8">
-        <a href={linkTo('home')} className="flex min-h-10 items-center gap-2.5 text-[17px] font-semibold tracking-tight"><Logo className="size-7" />QuantBench</a>
-        <nav aria-label="Pages" className="flex h-full gap-1 max-lg:hidden">
-          {pages.slice(1).map((p) => (
-            <a key={p.id} href={linkTo(p.id)} aria-current={p.id === page ? 'page' : undefined}
-              className={cn('relative flex items-center px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground', p.id === page && 'font-medium text-foreground after:absolute after:inset-x-2.5 after:-bottom-px after:h-0.5 after:bg-primary')}>
-              {p.name}
-            </a>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-1">
-          <Button id="guide-button" variant="outline" size="sm" className="max-sm:h-10" onClick={onGuide}><Compass />Guide</Button>
-          {REPO && <Button asChild variant="ghost" size="icon" className="max-sm:hidden"><a href={REPO} aria-label="The code on GitHub"><Code /></a></Button>}
-          <Button variant="ghost" size="icon" className="max-sm:size-10" aria-label={dark ? 'Use light colours' : 'Use dark colours'} onClick={flip}>{dark ? <Sun /> : <Moon />}</Button>
-          <Button variant="ghost" size="icon" className="max-sm:size-10 lg:hidden" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(true)}><Menu /></Button>
+    <header className="sticky top-0 z-40">
+      <div className="cover border-b">
+        <div className={cn(measure, 'flex h-13 items-center gap-7')}>
+          <a href={linkTo('home')} className="flex min-h-10 broad items-center gap-2.5 text-[17px] font-bold tracking-tight"><Logo className="size-6" />QuantBench</a>
+          <nav aria-label="Pages" className="flex h-full gap-1 max-lg:hidden">
+            {pages.slice(1).map((p) => (
+              <a key={p.id} href={linkTo(p.id)} aria-current={p.id === page ? 'page' : undefined}
+                className={cn('relative flex items-center px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground', p.id === page && 'font-semibold text-foreground after:absolute after:inset-x-2.5 after:-bottom-px after:h-[3px] after:bg-primary')}>
+                {p.name}
+              </a>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-1">
+            <Button id="guide-button" variant="outline" size="sm" className="max-sm:h-10" onClick={onGuide}><Compass />Guide</Button>
+            {REPO && <Button asChild variant="ghost" size="icon" className="max-sm:hidden"><a href={REPO} aria-label="The code on GitHub"><Code /></a></Button>}
+            <Button variant="ghost" size="icon" className="max-sm:size-10" aria-label={dark ? 'Use light colours' : 'Use dark colours'} onClick={flip}>{dark ? <Sun /> : <Moon />}</Button>
+            <Button variant="ghost" size="icon" className="max-sm:size-10 lg:hidden" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(true)}><Menu /></Button>
+          </div>
         </div>
       </div>
       <Sheet open={menu} onClose={() => setMenu(false)} title="Pages" className="w-[min(20rem,85vw)]">
@@ -52,7 +55,7 @@ export function Footer() {
   const link = 'underline decoration-dotted underline-offset-4 hover:text-foreground'
   return (
     <footer className="border-t">
-      <div className="mx-auto grid max-w-[78rem] gap-x-10 gap-y-4 px-4 py-10 text-sm text-muted-foreground sm:px-8 md:grid-cols-[1fr_auto]">
+      <div className={cn(measure, 'grid gap-x-10 gap-y-4 py-8 text-sm text-muted-foreground md:grid-cols-[1fr_auto]')}>
         <p className="max-w-[60ch]">A personal project by Mallank Gogri. The market on this site is made up, nothing here is investment advice, and no order ever leaves the page.</p>
         <p className="flex flex-wrap gap-x-6 gap-y-2">
           {REPO && <a className={link} href={REPO}>Code</a>}
