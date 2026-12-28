@@ -38,7 +38,7 @@ FetchContent_Declare(json
 FetchContent_Declare(httplib
   GIT_REPOSITORY https://github.com/yhirose/cpp-httplib GIT_TAG v0.24.0 GIT_SHALLOW ON SYSTEM)
 set(JSON_BuildTests OFF CACHE INTERNAL "")
-foreach(extra OPENSSL ZLIB BROTLI)  # the web host in front of us does TLS and compression
+foreach(extra OPENSSL ZLIB BROTLI ZSTD)  # the web host in front of us does TLS and compression
   set(HTTPLIB_USE_${extra}_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
 endforeach()
 # Asking for names in the background makes its client fail now and then (seen in the tests).
