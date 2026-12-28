@@ -74,6 +74,7 @@ test.describe('the guide', () => {
   test('can be left with Escape or Skip', async ({ page }) => {
     await page.goto('/')
     const guide = page.getByRole('dialog', { name: 'Guide' })
+    await expect(guide).toBeVisible() // a key pressed before it opens goes nowhere
     await page.keyboard.press('Escape')
     await expect(guide).toBeHidden()
     await page.getByRole('button', { name: 'Guide' }).click()

@@ -151,6 +151,8 @@ const ask: Question[] = [
   { id: 'side', question: 'Did buyers or sellers push BOLT more?', plan: { table: 'trades', day: DAY, symbol: 'BOLT', from: '09:30', to: '10:30', group_by: ['aggressor'], select: [{ fn: 'sum', col: 'qty', as: 'shares' }], order_by: [{ col: 'shares', dir: 'desc' }], limit: 5 } },
   { id: 'volume', question: 'How many CRUX shares traded in each minute?', plan: { table: 'trades', day: DAY, symbol: 'CRUX', from: '09:30', to: '10:30', group_by: ['bucket:1m'], select: [{ fn: 'sum', col: 'qty', as: 'shares' }], limit: 500 } },
   { id: 'vwap', question: 'What was the average price of large ACME trades?', plan: { table: 'trades', day: DAY, symbol: 'ACME', from: '09:30', to: '10:30', where: [{ col: 'qty', op: '>=', value: 300 }], select: [{ fn: 'vwap', as: 'average_price' }, { fn: 'count', as: 'trades' }] } },
+  // The words of the real server, so that a test can press it on either one.
+  { id: 'minute-candles', question: 'What did BOLT do in its first ten minutes?', note: 'First, highest, lowest and last price of each minute, and the shares traded.', plan: { table: 'trades', day: DAY, symbol: 'BOLT', from: '09:30', to: '09:40', group_by: ['bucket:1m'], select: [{ fn: 'first', col: 'price', as: 'open' }, { fn: 'max', col: 'price', as: 'high' }, { fn: 'min', col: 'price', as: 'low' }, { fn: 'last', col: 'price', as: 'close' }, { fn: 'sum', col: 'qty', as: 'shares' }] } },
 ]
 
 const number = (v: unknown, name: string, from: number, to: number) => {
