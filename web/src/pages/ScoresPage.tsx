@@ -23,7 +23,7 @@ const states: Record<Status, { icon: LucideIcon; name: string; tone: string }> =
 }
 function State({ r }: { r: Result }) {
   const { icon: Icon, name, tone } = states[r.status]
-  return <span className={cn('inline-flex items-center gap-1.5 text-sm font-medium whitespace-nowrap', tone)}><Icon className="size-4" />{r.status === 'done' && !reached(r) ? 'Measured' : name}</span>
+  return <span className={cn('text-sm font-medium whitespace-nowrap', tone)}><Icon className="mr-1.5 inline size-4 -translate-y-px" />{r.status === 'done' && !reached(r) ? 'Measured' : name}</span>
 }
 const Value = ({ r, where }: { r: Result; where: (typeof WHERE)[number]['id'] }) =>
   r[where] ? <span className="num font-medium">{valueText(r[where], r.unit)}</span> : <span className="text-muted-foreground"><span aria-hidden="true">–</span><span className="sr-only">none</span></span>

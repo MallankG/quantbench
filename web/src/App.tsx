@@ -32,7 +32,7 @@ export function App() {
 
   return (
     <>
-      <a href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus() }} className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Skip to the content</a>
+      <a href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus() }} className="sr-only z-50 rounded-md bg-primary text-primary-foreground focus:not-sr-only focus:fixed focus:px-4 focus:py-2 focus:top-2 focus:left-2">Skip to the content</a>
       <Header page={page} onGuide={() => setGuiding(true)} />
       <main ref={main} id="main" tabIndex={-1} className="min-h-[80vh] outline-none">
         <Net key={page}>
@@ -55,7 +55,9 @@ function Arrive({ page, section, before, quiet }: { page: PageId; section: strin
     const moved = before.current !== page
     before.current = page
     if (quiet.current) return // the guide does its own scrolling
-    if (section) return document.getElementById(section)?.scrollIntoView()
+    // No return value here: in new browsers scrollIntoView gives back a promise, and
+    // React would call it as the clean-up when the next page opens.
+    if (section) { document.getElementById(section)?.scrollIntoView(); return }
     if (!moved) return
     scrollTo(0, 0)
     document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true })

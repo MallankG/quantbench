@@ -163,6 +163,7 @@
    wide for the names of pages and sections. */
 @utility narrow {
   font-stretch: 86%;
+  word-spacing: 0.06em;
 }
 @utility broad {
   font-stretch: 112%;
@@ -212,7 +213,10 @@
 .guide-hole { border-radius: 4px; outline: 2px solid var(--signal); box-shadow: 0 0 0 200vmax rgb(14 6 12 / 0.68); }
 .guide-card { width: min(24rem, calc(100vw - 1.5rem)); }
 
-.drawer { position: fixed; inset: 0 0 0 auto; width: min(34rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0; }
+/* In the components layer, so that a panel can ask for its own width. */
+@layer components {
+  .drawer { position: fixed; inset: 0 0 0 auto; width: min(34rem, 100%); height: 100dvh; max-width: none; max-height: none; margin: 0; }
+}
 .drawer::backdrop { background: rgb(14 6 12 / 0.55); }
 .drawer[open] { animation: drawer-in 0.22s ease-out; }
 @keyframes drawer-in { from { transform: translateX(2rem); opacity: 0; } }

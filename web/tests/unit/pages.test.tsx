@@ -41,7 +41,7 @@ beforeEach(async () => {
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} })
   vi.stubGlobal('matchMedia', () => ({ matches: true }))
   vi.stubGlobal('scrollTo', () => {})
-  Element.prototype.scrollIntoView = () => {}
+  Element.prototype.scrollIntoView = (() => Promise.resolve()) as never // what new browsers give back
   Element.prototype.hasPointerCapture = () => false
   // jsdom has no modal dialogs yet.
   HTMLDialogElement.prototype.showModal = function () { this.open = true }
@@ -61,6 +61,15 @@ describe('every page', () => {
     expect(screen.queryByText(/Placeholder, not measured|Recorded example/)).toBeNull()
     const { violations } = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } })
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
+    expect(errors).not.toHaveBeenCalled()
+  }, 20_000)
+})
+
+describe('a link to a part of a page', () => {
+  it('can be left again for another page', async () => {
+    await open('scores/option-prices')
+    act(() => { location.hash = '#/about' })
+    expect(await screen.findByRole('heading', { level: 1, name: 'How it works' }, { timeout: 5000 })).toBeTruthy()
     expect(errors).not.toHaveBeenCalled()
   }, 20_000)
 })
