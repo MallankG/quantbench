@@ -20,7 +20,7 @@ export function Header({ page, onGuide }: { page: PageId; onGuide: () => void })
   return (
     <header className="sticky top-0 z-40">
       <div className="cover border-b">
-        <div className={cn(measure, 'flex h-13 items-center gap-7')}>
+        <div className={cn(measure, 'flex h-13 items-center gap-7 max-sm:gap-2')}>
           <a href={linkTo('home')} className="flex min-h-10 broad items-center gap-2.5 text-[17px] font-bold tracking-tight"><Logo className="size-6" />QuantBench</a>
           <nav aria-label="Pages" className="flex h-full gap-1 max-lg:hidden">
             {pages.slice(1).map((p) => (
