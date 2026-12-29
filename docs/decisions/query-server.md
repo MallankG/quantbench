@@ -24,7 +24,7 @@ To add an address, write `add_..._routes(Api&)` in one header and call it in `qb
 ## Why
 
 - **Mistakes of ours stay in the log.** A visitor gets "Something went wrong", never a path or a message from inside.
-- **The data on the public site is made up.** `qb_make_demo` builds it while the container is built, from a fixed seed, so real market data is never published.
+- **The data on the public site is made up.** `qb_make_demo` builds it while the container is built, from a fixed seed, so real market data is never published. The site has twelve invented companies. Without `--stocks 12` the program makes only the first three, ACME, BOLT and CRUX, and those trade the same days either way: the score of "Ask the tape" was measured on them.
 - **Prepared questions are checked at the start.** If one no longer fits the data, the server refuses to start, and we notice before a visitor does.
 
 ## What it costs us

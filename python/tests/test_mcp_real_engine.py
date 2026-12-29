@@ -56,6 +56,14 @@ def test_the_question_files_are_up_to_date():
     assert [q["answer"] is None for q in gold["questions"]] == [q["kind"] == REFUSE for q in gold["questions"]]
 
 
+def test_more_companies_leave_the_first_three_alone(db, tmp_path):
+    """The gold answers hold for the public site too, which has twelve companies."""
+    subprocess.run([APPS / "qb_make_demo", "--out", tmp_path, "--stocks", "12"], check=True, capture_output=True)
+    three, twelve = ({p.relative_to(root): p.read_bytes() for p in pathlib.Path(root).rglob("*.qbt")} for root in (db, tmp_path))
+    assert len({p.parts[1] for p in twelve}) == 13  # the twelve, and the market's own events
+    assert three and all(twelve[p] == rows for p, rows in three.items())
+
+
 def test_both_ways_agree_on_a_fresh_database(db, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["build", "--query", str(APPS / "qb_query"), "--db", db])
     assert build.main() == 0

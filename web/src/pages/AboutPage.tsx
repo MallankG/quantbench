@@ -40,7 +40,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section id="data" title="The data" text={<>The live part uses a made-up market with invented companies. LatencyEngine creates it, in the same format that Nasdaq uses. The scores about markets come from real Nasdaq days in December 2025, except where a row says "made-up". Open a row to see its data. Nasdaq offers these files as samples, but no terms were found that allow publishing them again. So neither the files nor any rows from them are on this site or in the repository. Only summary numbers are.</>} />
+      <Section id="data" title="The data" text={<>The live part uses a made-up market with twelve invented companies. LatencyEngine creates it, in the same format that Nasdaq uses. The scores about markets come from real Nasdaq days in December 2025, except where a row says "made-up". Open a row to see its data. Nasdaq offers these files as samples, but no terms were found that allow publishing them again. So neither the files nor any rows from them are on this site or in the repository. Only summary numbers are.</>} />
 
       <Section title="What it cannot do">
         <ul className="grid max-w-[70ch] list-disc gap-2.5 pl-5">

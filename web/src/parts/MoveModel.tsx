@@ -10,6 +10,9 @@ import { SelectField, SliderField } from './fields'
 import { Panel } from './Page'
 import { Held, Source } from './Status'
 
+// The stocks that engine/models/demo.qbm was trained on.
+const LEARNED = ['ACME', 'BOLT', 'CRUX']
+
 type Look = 'grid' | 'even' | 'row' | 'column' | 'less' | 'three'
 const layers: { name: string; look: Look; text: string }[] = [
   { name: 'The last moments', look: 'grid', text: 'The order book at many moments in a row. Each row is one moment. Each column is one fact about it: a price or a number of shares.' },
@@ -47,6 +50,7 @@ export function MoveModel({ market }: { market: Market }) {
   const at = Math.min(to, Math.max(from, picked || from + 600))
   const [answer] = useLive<PredictAnswer>(market.day ? { path: '/predict', body: { day: market.day, symbol: market.symbol, time: clock(at, true) } } : null, () => import('../recorded/predict.json'))
   const p = answer.data?.probs
+  const shown = (answer.request?.body as { symbol?: string } | undefined)?.symbol // the stock of the answer on show
   return (
     <div className="grid gap-6">
       <Panel>
@@ -79,7 +83,7 @@ export function MoveModel({ market }: { market: Market }) {
                     { key: 'flat', name: 'Stays', value: p.flat, text: percent(p.flat, 1), color: 'var(--wire)' },
                     { key: 'down', name: 'Price goes down', value: p.down, text: percent(p.down, 1), color: 'var(--sell)' },
                   ]} />
-                  <p className="mt-4 text-sm text-muted-foreground">Worked out in {took(answer.data!.micros)} by the C++ code. {answer.data!.caveat}</p>
+                  <p className="mt-4 text-sm text-muted-foreground">Worked out in {took(answer.data!.micros)} by the C++ code. {answer.data!.caveat}{shown && !LEARNED.includes(shown) && ` It learned from ${LEARNED.slice(0, -1).join(', ')} and ${LEARNED.at(-1)} only, so it never saw ${shown} before.`}</p>
                 </>
               )}
             </Held>

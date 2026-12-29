@@ -90,7 +90,7 @@ ctest --test-dir engine/build --output-on-failure
 Make three made-up days and ask a question:
 
 ```bash
-engine/build/apps/qb_make_demo --out engine/demo-db
+engine/build/apps/qb_make_demo --out engine/demo-db --stocks 12
 echo '{"table": "trades", "day": "2026-01-05", "symbol": "all", "group_by": ["symbol"],
        "select": [{"fn": "vwap"}, {"fn": "sum", "col": "qty"}]}' \
   | engine/build/apps/qb_query --db engine/demo-db --plan - --table
