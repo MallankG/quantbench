@@ -22,8 +22,12 @@ export function AskTape() {
   const run = (x: Question) => {
     setId(x.id)
     void ask({ path: '/query', body: x.plan })
-    // On a small screen the answer is far below the list. Go there, or a tap seems to do nothing.
-    if (innerWidth < 1024) requestAnimationFrame(() => place.current?.scrollIntoView({ block: 'start' }))
+    // The answer can be below the edge of the screen. Go there, or a press seems to do nothing.
+    requestAnimationFrame(() => {
+      const top = place.current?.getBoundingClientRect().top ?? 0
+      if (innerWidth < 1024) place.current?.scrollIntoView({ block: 'start' })
+      else if (top < 0 || top > innerHeight - 200) place.current?.scrollIntoView({ block: 'center' })
+    })
   }
   return (
     <Panel>
