@@ -4,6 +4,13 @@ A quant research platform in C++20: it stores every event of a trading day, answ
 
 **Try it:** [quantbench-one.vercel.app](https://quantbench-one.vercel.app). The live site runs on a made-up market.
 
+![The website's front page: a mark for every test, misses included, above a map of how the data flows](docs/images/website-home.png)
+
+<p>
+  <img src="docs/images/tick-database.png" width="49%" alt="Tick database: the price of a made-up stock through the day, with the order book rebuilt for the chosen moment">
+  <img src="docs/images/options-pricer.png" width="49%" alt="Options pricer: one option priced by several methods, each with its error and the time it took">
+</p>
+
 **Contents:** [Why](#why) · [Results](#results) · [Quick start](#quick-start) · [Folders](#folders) · [How it uses LatencyEngine](#how-it-uses-latencyengine) · [Limits](#limits) · [What I learned](#what-i-learned) · [Licence](#licence)
 
 ```mermaid
