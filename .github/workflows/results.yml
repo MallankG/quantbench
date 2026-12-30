@@ -1,0 +1,25 @@
+name: Results
+# Apart from ci.yml, because this must also run when only the README or the docs change.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: results-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  results:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_results.py
+      - run: python3 scripts/results_table.py --check
