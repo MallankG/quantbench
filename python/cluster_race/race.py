@@ -22,13 +22,12 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STOCKS = ["BAC", "CSCO", "INTC", "KO", "PFE"]
-# 40 settings for the race, and the 100 of the estimate for the full run.
-RACE = {"grid": {"strategy": ["maker", "maker_ofi"], "latency_us": [50, 100, 200, 500],
-                 "params": {"half_spread": [0.005, 0.01, 0.015, 0.02, 0.03]}}}
 HUNDRED = {"grid": {"strategy": ["maker", "maker_ofi"], "latency_us": [50, 100, 200, 500, 1000],
                     "params": {"half_spread": [0.005, 0.01, 0.015, 0.02, 0.03], "skew_per_100": [0.001, 0.002]}}}
-SMALL = {"days": ["2026-01-05"], "symbols": ["ACME"], "base": {"to": "09:59"}, **RACE}
+TINY = {"days": ["2026-01-05"], "symbols": ["ACME"], "base": {"to": "09:59"},
+        "grid": {"strategy": ["maker", "maker_ofi"], "latency_us": [50, 100, 200, 500], "params": {"half_spread": [0.005, 0.01, 0.015, 0.02, 0.03]}}}
 FAST_NET, SLOW_NET = (1000, 5000), (100, 50000)  # Mbit/s, and microseconds one way
+RAY_AHEAD = {FAST_NET: 2, SLOW_NET: 4}  # calls waiting at each actor. The best of 2, 3 and 4 on each network
 
 
 class Machines:
@@ -120,7 +119,7 @@ def with_ray(build, jobs, way, workers, net, truth) -> float:
                 time.sleep(6)
         waiter = f"import ray,time; ray.init(address='auto',log_to_driver=False)\nwhile ray.cluster_resources().get('CPU',0)<{workers}: time.sleep(.2)"
         checked(m.start(0, [sys.executable, "-c", waiter], common, **quiet), "the start of Ray")
-        out = m.start(0, [sys.executable, pathlib.Path(__file__).with_name("ray_side.py"), way, build / "apps/qb_job", jobs, workers],
+        out = m.start(0, [sys.executable, pathlib.Path(__file__).with_name("ray_side.py"), way, build / "apps/qb_job", jobs, workers, RAY_AHEAD[net]],
                       common, stdout=subprocess.PIPE, text=True)
         text = out.communicate()[0]
         checked(out, "ray_side.py")
@@ -166,7 +165,7 @@ def main() -> None:
 
     db, demo = a.db.resolve(), a.made_up.resolve()
     if {"speed", "slow", "frozen"} & set(parts):
-        plan, truth, jobs = prepare("race", {"days": ["2025-12-08"], "symbols": STOCKS, **RACE}, db)
+        plan, truth, jobs = prepare("race", {"days": ["2025-12-08"], "symbols": STOCKS, **HUNDRED}, db)
         if "speed" in parts:
             rounds("speed", {**{f"ours-{n}": lambda n=n: ours(build, plan, db, n, FAST_NET, truth) for n in (1, 2, 4)},
                              **{f"alone-{n}": lambda n=n: alone(build, plan, db, n, work / "x") for n in (1, 2, 4)},
@@ -177,7 +176,7 @@ def main() -> None:
         if "frozen" in parts:
             rounds("frozen", {"ours-4": lambda: ours(build, plan, db, 4, FAST_NET, truth, freeze_after=4)}, 3)
     if "small" in parts:
-        plan2, truth2, jobs2 = prepare("small", SMALL, demo)
+        plan2, truth2, jobs2 = prepare("small", TINY, demo)
         rounds("small", {"ours-4": lambda: ours(build, plan2, demo, 4, FAST_NET, truth2), "alone-4": lambda: alone(build, plan2, demo, 4, work / "x"),
                          **{f"ray-{w}-4": lambda w=w: with_ray(build, jobs2, w, 4, FAST_NET, truth2) for w in ("tasks", "actors")}})
     if "full" in parts:

@@ -56,7 +56,7 @@ def main() -> None:
         "Made-up days", f"{chaos['jobs']} jobs a run, 4 workers, a lease of 0.4 seconds", status="missed" if bad else "done",
         why=f"{bad} of {rounds} runs broke a rule: {'; '.join(chaos['bad'])}" if bad else "")
 
-    speed, jobs = raw["speed"], "200 jobs: 40 settings on 5 stocks"
+    speed, jobs = raw["speed"], "500 jobs: 100 settings on 5 stocks"
     ones = seconds(speed["alone-1"])
     faster = {}
     for way, name in (("ours", "workers"), ("alone", "threads in one program")):
@@ -71,7 +71,7 @@ def main() -> None:
                 (ONE_COMPUTER if way == "ours" else "No coordinator and no network: what this computer can give at all. ")
                 + f"One thread needs {statistics.mean(ones):.1f} seconds.", REAL,
                 f"{jobs}; network of {FAST}; {len(ratios)} runs in turns" if way == "ours" else f"{jobs}; {len(ratios)} runs in turns", speed["load"])
-    for part, net, data, what, words in (("speed", FAST, REAL, jobs, "200 jobs"), ("slow", SLOW, REAL, jobs, "200 jobs, slow network"),
+    for part, net, data, what, words in (("speed", FAST, REAL, jobs, "500 jobs"), ("slow", SLOW, REAL, jobs, "500 jobs, slow network"),
                                          ("small", FAST, "One made-up day of one stock", "40 jobs of a few milliseconds", "40 tiny jobs")):
         for way, name in (("ours-4", "QuantBench"), ("ray-tasks-4", "Ray, plain tasks"), ("ray-actors-4", "Ray, actors that keep their data")):
             note = ("From the start of the programs to the finished file, data included." if way == "ours-4" else
@@ -80,7 +80,7 @@ def main() -> None:
                      f"{what}; network of {net}" + ("; Ray 2.61.0, the same C++ program for each job" if "ray" in way else ""))
     time_row("distributed-small-alone", "40 tiny jobs on one machine with 4 threads", "small", "alone-4", "No coordinator and no network.",
              "One made-up day of one stock", "40 jobs of a few milliseconds")
-    time_row("distributed-frozen", "200 jobs, 4 workers, one is frozen after 4 seconds and never wakes up", "frozen", "ours-4",
+    time_row("distributed-frozen", "500 jobs, 4 workers, one is frozen after 4 seconds and never wakes up", "frozen", "ours-4",
              "Its jobs go to others when nothing else is left, or when its lease of 5 seconds ends.", REAL, f"{jobs}; network of {FAST}")
     full = "10,000 jobs: 100 settings, 20 stocks, 5 days"
     five = "Nasdaq ITCH, 8 to 12 December 2025, 20 stocks"

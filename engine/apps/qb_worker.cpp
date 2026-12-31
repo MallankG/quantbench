@@ -15,7 +15,7 @@ int main(int argc, char** argv) try {
          {"name",
           {std::string(host) + "-" + std::to_string(::getpid()), "how the records call it"}},
          {"threads", {"1", "backtests at the same time"}},
-         {"ahead", {"1", "jobs that wait here, so that no thread waits for the network"}},
+         {"ahead", {"1", "jobs that wait here; grows by itself on a slow network"}},
          {"keep", {"2", "stocks and days in memory, 50 to 500 MB each on a busy day"}},
          {"cache", {"/tmp/qb-worker", "folder for stocks and days that were fetched"}},
          {"patience", {"60", "seconds without a coordinator before giving up"}}});

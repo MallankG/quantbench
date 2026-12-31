@@ -19,7 +19,6 @@ import time
 
 import ray
 
-AHEAD = 2  # calls that an actor has at any time, so that it never waits for the network. Ours has the same
 
 
 class Program:
@@ -64,7 +63,8 @@ def with_tasks(program: str, jobs: list, data: dict) -> dict:
     return dict(zip(calls.values(), ray.get(list(calls))))
 
 
-def with_actors(program: str, jobs: list, data: dict, runners: list) -> dict:
+def with_actors(program: str, jobs: list, data: dict, runners: list, ahead: int) -> dict:
+    """`ahead`: calls that an actor has at any time, so that it never waits for the network."""
     groups, weight = collections.defaultdict(collections.deque), {}
     for name, request, key, events in jobs:
         groups[name].append((request, key))
@@ -82,7 +82,7 @@ def with_actors(program: str, jobs: list, data: dict, runners: list) -> dict:
             del groups[name]
         calls[runner.run.remote(name, data[name], request)] = (runner, key)
 
-    for _ in range(AHEAD):
+    for _ in range(ahead):
         for r in runners:
             give(r)
     while calls:
@@ -94,7 +94,7 @@ def with_actors(program: str, jobs: list, data: dict, runners: list) -> dict:
 
 
 def main() -> None:
-    way, program, lines, cpus = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]), int(sys.argv[4])
+    way, program, lines, cpus, ahead = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
     ray.init(address="auto", log_to_driver=False, logging_level="ERROR")
     runners = []
     if way == "actors":  # they start before the clock does, like Ray itself
@@ -107,7 +107,7 @@ def main() -> None:
         if name not in data:
             data[name] = ray.put(pathlib.Path(path).read_bytes())
         jobs.append((name, request, key, events))
-    answers = with_actors(program, jobs, data, runners) if way == "actors" else with_tasks(program, jobs, data)
+    answers = with_actors(program, jobs, data, runners, ahead) if way == "actors" else with_tasks(program, jobs, data)
     seconds = time.perf_counter() - start
     json.dump({"seconds": seconds, "answers": {k: json.loads(v) for k, v in answers.items()}}, sys.stdout)
 

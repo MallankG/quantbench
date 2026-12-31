@@ -18,7 +18,8 @@ public:
         std::shared_ptr<std::atomic<bool>> stop;  // true: somebody else was faster
     };
 
-    // `ahead`: jobs that wait here, so that no thread waits for the network.
+    // `ahead`: jobs that wait here, so that no thread waits for the network. It grows by
+    // itself when that was not enough, because nobody knows the network beforehand.
     WorkerDesk(std::string id, std::string name, std::string version, std::uint32_t threads,
                std::uint32_t ahead)
         : id_(std::move(id)),
@@ -56,6 +57,9 @@ public:
             std::erase_if(waiting_, [&](const Job& job) { return job.key == key; });
             if (const auto at = running_.find(key); at != running_.end()) *at->second.stop = true;
         }
+        // A thread ran dry while this answer with more work was on its way.
+        if (worked_ && !r.jobs.empty() && nothing_to_do() && slots_ < threads_ + kMostAhead)
+            ++slots_;
         for (const Job& job : r.jobs) waiting_.push_back(job);
     }
 
@@ -67,6 +71,7 @@ public:
         return t;
     }
     void finish(const std::string& key, std::string answer) {
+        worked_ = true;
         if (running_.erase(key) != 0) finished_.push_back({key, std::move(answer)});
     }
     void fail(const std::string& key, std::string error) {
@@ -83,9 +88,12 @@ public:
     const std::map<std::string, Task>& running() const noexcept { return running_; }
 
 private:
+    static constexpr std::uint32_t kMostAhead = 64;
+
     std::string id_, name_, version_;
     std::uint32_t threads_, slots_;
     std::uint64_t turn_ = 0;
+    bool worked_ = false;  // before the first job, a thread always waits
     std::deque<Job> waiting_;
     std::map<std::string, Task> running_;
     std::vector<Finished> finished_;

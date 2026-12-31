@@ -189,6 +189,32 @@ TEST(WorkerDesk, SaysAResultAgainUntilItIsConfirmed) {
     desk.hear({});
     EXPECT_FALSE(desk.news());
 }
+// On a slow network one job in reserve is not enough. The worker finds out by itself.
+TEST(WorkerDesk, KeepsMoreInReserveAfterItRanDry) {
+    WorkerDesk desk("a", "a", "v", 1, 1);
+    int next = 0;
+    const auto hear = [&](std::uint32_t n) {
+        Reply r;
+        while (n-- > 0) r.jobs.push_back({"job" + std::to_string(next++), "d", {}});
+        desk.hear(r);
+    };
+    const auto work = [&] { desk.finish(desk.take()->job.key, "1"); };
+    hear(desk.say({}).want);
+    EXPECT_EQ(desk.room(), 0U);  // two jobs. The first wait of all does not count
+    work();
+    const std::uint32_t more = desk.say({}).want;
+    EXPECT_EQ(more, 1U);
+    desk.take();  // still busy when the answer comes
+    hear(more);
+    EXPECT_EQ(desk.room(), 0U);
+    desk.finish("job1", "1");
+    const std::uint32_t again = desk.say({}).want;
+    work();  // now it is dry before the answer comes
+    hear(again);
+    EXPECT_EQ(desk.room(), 2U);  // of three places, one is taken
+    hear(0);
+    EXPECT_EQ(desk.room(), 2U);  // no work anywhere is no reason to ask for more
+}
 TEST(WorkerDesk, StopsWhatSomebodyElseFinished) {
     WorkerDesk desk("a", "a", "v", 1, 1);
     Reply r;
