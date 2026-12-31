@@ -23,6 +23,12 @@ One page for each big choice: the problem, the options, what we picked, what it 
 - [backtest-time-money-and-risk](backtest-time-money-and-risk.md): delay, costs, the end of the day and the risk gate.
 - [backtest-hedging-and-market-making](backtest-hedging-and-market-making.md): the hedging lab and the market maker, in the papers and on real days.
 
+## Many machines
+
+- **[distributed-runs](distributed-runs.md)**: workers borrow jobs, each answer counts once, and when it pays off.
+- [distributed-same-digits](distributed-same-digits.md): why two processors can disagree in the last digit, and how we stop it.
+- [distributed-race](distributed-race.md): the same jobs with Ray.
+
 ## Options
 
 - **[pricer-methods](pricer-methods.md)**: five methods for one price, which one to trust when, and one finding about BENCHOP.

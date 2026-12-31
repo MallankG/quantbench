@@ -160,7 +160,6 @@ def main() -> None:
                 t = ways[name]()
                 times[name].append(t)
                 print(f"{part}, round {i + 1}, {name}: {t if isinstance(t, float) else t['seconds']:.2f} s", flush=True)
-        times["load"] = os.getloadavg()[0]
         a.raw.write_text(json.dumps(raw, indent=1))
 
     db, demo = a.db.resolve(), a.made_up.resolve()

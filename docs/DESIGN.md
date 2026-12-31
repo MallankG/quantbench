@@ -2,7 +2,7 @@
 
 How the parts fit together, and where each choice is explained. The exact formats between the parts are in [CONTRACTS.md](CONTRACTS.md), the reasons with their costs in the [decision pages](decisions/README.md).
 
-**Contents:** [Whole picture](#the-whole-picture) · [One message](#the-path-of-one-message) · [Storage](#storage-format) · [Queries](#a-query) · [Backtester](#backtester-clock-and-fills) · [Studies](#studies-on-top-of-the-backtester) · [Pricer](#options-pricer) · [Model](#price-move-model-and-its-runner) · [Recorder](#recorder) · [Server](#server-and-website) · [AI fences](#the-ai-fences) · [Code rules](#code-rules)
+**Contents:** [Whole picture](#the-whole-picture) · [One message](#the-path-of-one-message) · [Storage](#storage-format) · [Queries](#a-query) · [Backtester](#backtester-clock-and-fills) · [Studies](#studies-on-top-of-the-backtester) · [Many machines](#one-run-on-many-machines) · [Pricer](#options-pricer) · [Model](#price-move-model-and-its-runner) · [Recorder](#recorder) · [Server](#server-and-website) · [AI fences](#the-ai-fences) · [Code rules](#code-rules)
 
 ## The whole picture
 
@@ -23,6 +23,7 @@ flowchart TB
     DEC --> FL[Order flow and model rows]
     FL --> PY[Training in Python] --> RUN[Model runner in C++]
   end
+  BT <--> CL[Coordinator and workers,<br/>for large sweeps]
   BT --> LAB[Queue study, market maker, hedging lab]
   PR[Options pricer] --> LAB
   QE --> SRV[qb_server]
@@ -133,6 +134,32 @@ The second market is simulated: LatencyEngine's matching engine and its crowd of
 | Order flow | How much of a price move does it explain? | Most of the same minute, nothing of the next |
 
 The hedging lab trades at the mid price of the tape plus a fixed cost per share. Its stock orders do not wait in the queue.
+
+## One run on many machines
+
+A large sweep can be shared by several machines ([distributed-runs](decisions/distributed-runs.md)). It only pays off when there is a lot to calculate.
+
+```mermaid
+flowchart LR
+  P[Plan: settings,<br/>stocks and days] --> C[Coordinator]
+  C -- jobs --> W1[Worker 1]
+  C -- jobs --> W2[Worker 2]
+  W1 -- "alive, answers, room for more" --> C
+  W2 -- "alive, answers, room for more" --> C
+  C -- "each answer, before it is confirmed" --> L[(Log)]
+  C -- "each stock and day once" --> W2
+  C --> F[One file, the same bytes<br/>as from one machine]
+```
+
+| What goes wrong | What happens |
+|---|---|
+| A worker dies or freezes | After five seconds of silence its jobs go to others |
+| It was only slow and answers later | The answer is taken, if it is the first. If it is the second, it must be the same |
+| A message gets lost or comes twice | The worker says everything again. Old messages are known by their number and ignored |
+| Two answers differ | The job ends with an error, and the run says so |
+| The coordinator is killed | It reads its log and goes on. Workers repeat what was not confirmed |
+| The last jobs are with a slow worker | Idle workers get copies, and the first answer wins |
+| A processor rounds in another way | The worker is refused before it gets a job ([distributed-same-digits](decisions/distributed-same-digits.md)) |
 
 ## Options pricer
 

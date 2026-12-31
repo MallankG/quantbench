@@ -22,6 +22,7 @@ It is easy to write a backtest that shows a profit, and hard to know if it is tr
 | **Query engine** | Answers a typed question over millions of rows and says how many it read | People, the website and a language model need one safe door to the data |
 | **Recorder** | Writes a live feed to a log first, and makes a database day of it at the end | A feed comes only once. A crash must not lose what was already logged |
 | **Backtester** | Follows every real order, so that ours waits in the queue as it would have | The queue decides who gets the good fills |
+| **Distributed runs** | Shares one large sweep of backtests between several machines | A sweep of many settings and days is slow on one computer. It only pays off on large runs |
 | **Queue study** | Drops tiny test orders at the front and at the back of the queue | It repeats a published test, and shows what being early is worth |
 | **Options pricer** | Five methods for one price, with sensitivities and an honest error | Each method checks the others |
 | **Hedging lab** | Sells a made-up option and holds stock against it, on simulated and real prices | It joins pricer and tape, and shows where a textbook rule stops working |
@@ -39,6 +40,7 @@ It is easy to write a backtest that shows a profit, and hard to know if it is tr
 | Turn a Nasdaq day into a database, and prove that nothing was lost | `qb_ingest`, then `qb_ingest --verify` |
 | Ask a question | `qb_query`, or the page "Database" |
 | Test a market maker | `qb_backtest`, or the page "Backtester" |
+| Try many settings on many days | `qb_sweep` on one machine, `qb_coordinator` and `qb_worker` on several |
 | Price an option in five ways | `qb_price`, or the page "Options" |
 | Record a live feed and kill it in the middle | `engine/scripts/record_demo.sh` |
 | Repeat a score | The script named in [TESTING.md](TESTING.md) |

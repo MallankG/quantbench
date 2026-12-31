@@ -1,0 +1,74 @@
+{
+  "id": "distributed-speedup",
+  "suite": "distributed",
+  "title": "How much faster with more workers, all on one computer with 4 CPUs",
+  "x": {
+    "label": "Workers, or threads in one program",
+    "unit": "",
+    "log": false
+  },
+  "y": {
+    "label": "Times faster than one thread",
+    "unit": "times",
+    "log": false
+  },
+  "series": [
+    {
+      "name": "Workers over a slow network",
+      "points": [
+        [
+          1,
+          0.966,
+          0.049
+        ],
+        [
+          2,
+          1.909,
+          0.095
+        ],
+        [
+          4,
+          3.51,
+          0.376
+        ]
+      ]
+    },
+    {
+      "name": "Threads in one program",
+      "points": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1.928,
+          0.044
+        ],
+        [
+          4,
+          3.65,
+          0.085
+        ]
+      ]
+    },
+    {
+      "name": "Perfect",
+      "points": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    }
+  ],
+  "note": "The four virtual CPUs share real ones, so even threads without a network stay below four times."
+}

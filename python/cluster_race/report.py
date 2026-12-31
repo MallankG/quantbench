@@ -33,19 +33,18 @@ def main() -> None:
     code = subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     rows = []
 
-    def row(id_, name, metric, unit, better, value, error, note, data, settings, load=None, status="done", why=""):
-        text = settings + (f"; load average after: {load:.1f}" if load is not None else "")
+    def row(id_, name, metric, unit, better, value, error, note, data, settings, status="done", why=""):
         rows.append({"id": id_, "suite": "distributed", "name": name, "metric": metric, "unit": unit, "better": better,
                      "published": None, "reproduced": None,
                      "own": None if value is None else {"value": value, "error": error, "note": note}, "status": status, "why": why,
-                     "run": None if value is None else {"machine": MACHINE, "data": data, "code": code, "settings": text,
+                     "run": None if value is None else {"machine": MACHINE, "data": data, "code": code, "settings": settings,
                                                         "date": str(datetime.date.today())}})
 
     def time_row(id_, name, part, way, note, data, settings):
         t = seconds(raw[part][way])
         half = spread(t)
         row(id_, name, "time", "seconds", "lower", round(statistics.mean(t), 2), half and round(half, 2), note, data,
-            f"{settings}; mean of {len(t)} runs" if len(t) > 1 else f"{settings}; one run", raw[part]["load"])
+            f"{settings}; mean of {len(t)} runs" if len(t) > 1 else f"{settings}; one run")
 
     good, rounds = chaos["good"], chaos["rounds"]
     bad = rounds - good
@@ -70,7 +69,7 @@ def main() -> None:
                 "higher" if way == "ours" else "none", round(faster[way, n][0], 3), round(faster[way, n][1], 3),
                 (ONE_COMPUTER if way == "ours" else "No coordinator and no network: what this computer can give at all. ")
                 + f"One thread needs {statistics.mean(ones):.1f} seconds.", REAL,
-                f"{jobs}; network of {FAST}; {len(ratios)} runs in turns" if way == "ours" else f"{jobs}; {len(ratios)} runs in turns", speed["load"])
+                f"{jobs}; network of {FAST}; {len(ratios)} runs in turns" if way == "ours" else f"{jobs}; {len(ratios)} runs in turns")
     for part, net, data, what, words in (("speed", FAST, REAL, jobs, "500 jobs"), ("slow", SLOW, REAL, jobs, "500 jobs, slow network"),
                                          ("small", FAST, "One made-up day of one stock", "40 jobs of a few milliseconds", "40 tiny jobs")):
         for way, name in (("ours-4", "QuantBench"), ("ray-tasks-4", "Ray, plain tasks"), ("ray-actors-4", "Ray, actors that keep their data")):
@@ -85,12 +84,13 @@ def main() -> None:
     full = "10,000 jobs: 100 settings, 20 stocks, 5 days"
     five = "Nasdaq ITCH, 8 to 12 December 2025, 20 stocks"
     ours = raw["full"]["ours-4"][0]
-    time_row("distributed-full-alone", "100 settings over five days: one machine, 4 threads", "full", "alone-4", "No coordinator and no network.", five, full)
+    time_row("distributed-full-alone", "100 settings over five days: one machine, 4 threads", "full", "alone-4", "No coordinator and no network. Loads one stock and day at a time, with one thread, and the other threads wait for that.", five, full)
     time_row("distributed-full-ours", "100 settings over five days: 4 workers with one thread each", "full", "ours-4",
-             f"{ONE_COMPUTER}So this shows what the sharing out costs, not what more machines bring. "
+             f"{ONE_COMPUTER}So this shows what the sharing out costs, not what more machines bring. Faster than one program only "
+             "because the workers load their data side by side. "
              f"{ours['bytes_sent'] / 1e9:.1f} GB of data were sent.", five, f"{full}; network of {FAST}")
     row("distributed-three-machines", "100 settings over five days: three real machines with 4 threads each", "time", "seconds", "lower", None, None, "",
-        "", "", status="not_run", why="No machines were rented. The estimate was about 5 minutes. This needs three real computers.")
+        "", "", status="not_run", why="No machines were rented. The estimate was about 5 minutes. From the times measured here it would be 6 to 7.")
 
     (ROOT / "results/distributed.json").write_text(json.dumps(rows, indent=2) + "\n")
     curve = {"id": "distributed-speedup", "suite": "distributed", "title": "How much faster with more workers, all on one computer with 4 CPUs",

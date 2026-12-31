@@ -24,6 +24,7 @@ flowchart LR
   P[Options pricer] --> H[Hedging lab]
   DB --> H
   M[Price-move model<br/>in C++] -. can move quotes .-> B
+  C[Coordinator and workers<br/>for large sweeps] -- many settings --> B
   B --> G{{Risk gate}}
   A[Language model<br/>from outside] -- typed plan --> Q
   A -- approved settings --> B
@@ -69,6 +70,15 @@ It is a learning project. It sends no orders to any market, and nothing here say
 | The same question: DuckDB | - | - | 48.63 ms | measured |
 | C++ and PyTorch decide the same, 10,000 windows | - | - | 10000 of 10000 | measured |
 | Logged messages lost in 1,000 kills of the recorder | - | - | 0 messages | measured |
+| 100 runs over four workers with random kills, freezes and slow workers: same answers as one machine | - | - | 100 of 100 | measured |
+| Four one-thread workers against one thread, on one computer | - | - | 3.51 ± 0.38 times | measured |
+| 100 settings, 20 stocks, five days: one machine, 4 threads | - | - | 1,085 seconds | measured |
+| The same with four one-thread workers on that computer | - | - | 1,016 seconds | measured |
+| 100 settings, 20 stocks, five days: three real machines | - | - | - | not run |
+| 500 backtests, four workers: QuantBench | - | - | 13.90 ± 0.85 seconds | measured |
+| The same with Ray, its faster way | - | - | 14.25 ± 0.77 seconds | measured |
+| 40 tiny backtests, four workers | - | - | 0.420 ± 0.030 seconds | measured |
+| The same on one machine without workers | - | - | 0.240 ± 0.010 seconds | measured |
 | Ask the tape, 100 questions to a language model: right answers, a right refusal counts as right | - | - | 100 of 100 | measured |
 | Ask the tape, 100 questions to a language model: answered although the data cannot answer it | - | - | 0 of 12 | measured |
 | Ask the tape, 100 questions to a language model: refused although the data has the answer | - | - | 0 of 88 | measured |
@@ -79,6 +89,7 @@ It is a learning project. It sends no orders to any market, and nothing here say
 - **Missed: American put by simulation: closest relative error, goal 0.0001.** The goal of 1e-4 was not reached; the best error was 5.6e-03. The option can be used on a limited number of dates only, the rule for early use is not perfect, and the random part halves only with four times the paths.
 - **Missed: Order flow predicts the next minute, seven lags (R-squared).** 25.3 points below the published number; allowed was 10. Both numbers say the same thing: order flow does not predict the next minute. Ours is further below zero because the seven lags overlap and a line through 30 minutes is unstable. The paper does not say how it averages or if it trims outliers. With one lag instead of seven, see the next row.
 - **Missed: Research assistant, a language model on planted markets: bad idea: the report says no (assistant).** The target is 100% right. Wrong: study-a said unclear.
+- **Not run: 100 settings, 20 stocks, five days: three real machines.** No machines were rented. The estimate was about 5 minutes. From the times measured here it would be 6 to 7.
 
 <!-- results: end -->
 
@@ -119,15 +130,26 @@ engine/build/apps/qb_price --type=put --style=american --spot=36 --strike=40 --r
 engine/build/apps/qb_backtest --made-up=1 --request='{"strategy": "maker", "latency_us": 100}'
 ```
 
+Try many settings at once, on one machine or shared by several. `plan.json` is explained in [CONTRACTS.md](docs/CONTRACTS.md#7-one-run-on-several-machines-qbcluster-appsqb_coordinatorcpp-appsqb_workercpp). Both ways write the same file, byte for byte. Several machines only pay off on large runs ([why](docs/decisions/distributed-runs.md#when-it-pays-off)):
+
+```bash
+echo '{"grid": {"strategy": ["maker", "maker_ofi"], "latency_us": [50, 100, 200, 500]}}' > plan.json
+engine/build/apps/qb_sweep --db engine/demo-db --plan plan.json --threads 4 --out one.json
+
+engine/build/apps/qb_coordinator --db engine/demo-db --plan plan.json --log results.log --out many.json &
+engine/build/apps/qb_worker --at 127.0.0.1:7070 --name a & engine/build/apps/qb_worker --at 127.0.0.1:7070 --name b
+wait; cmp one.json many.json && echo the same
+```
+
 Real Nasdaq days are not in this repository and may not be put there. [fetch_nasdaq.sh](scripts/fetch_nasdaq.sh) streams them from Nasdaq and keeps 20 stocks. [TESTING.md](docs/TESTING.md) says how to repeat each result.
 
 ## Folders
 
 | Folder | What is in it |
 |---|---|
-| `engine/include/qb/` | The C++ code, header-only: `ingest`, `tickdb`, `query`, `backtest`, `pricer`, `flow`, `model`, `recorder`, `server` |
+| `engine/include/qb/` | The C++ code, header-only: `ingest`, `tickdb`, `query`, `backtest`, `cluster`, `pricer`, `flow`, `model`, `recorder`, `server` |
 | `engine/apps/`, `tests/`, `bench/`, `fuzz/`, `race/` | Programs, tests, timing, fuzzers, the race against FastPFor |
-| `python/` | Model training (`qb_models`), the tools for a language model (`qb_mcp`, `research`), its 100 questions (`ask_eval`), the database race (`db_race`) |
+| `python/` | Model training (`qb_models`), the tools for a language model (`qb_mcp`, `research`), its 100 questions (`ask_eval`), the races against other databases and against Ray (`db_race`, `cluster_race`) |
 | `web/` | The site: React and TypeScript |
 | `results/`, `scripts/` | Every score as JSON, and the scripts that made them |
 | `docs/` | [Product](docs/PRODUCT.md), [design](docs/DESIGN.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), [contracts](docs/CONTRACTS.md), [decision pages](docs/decisions/README.md) |
@@ -146,6 +168,7 @@ CMake fetches one pinned commit (`QB_LATENCYENGINE_COMMIT` in [engine/CMakeLists
 - **The query language is small.** No SQL, no nested questions, no comparing two columns.
 - **The option models** use one constant volatility and a constant dividend rate.
 - **No language model is part of this repository.** One connects from outside, and it can never send an order.
+- **Several machines only help on large runs,** and one coordinator hands out the work. If its disk is lost, the run starts again. So far all workers ran on one computer with a slowed network, never on real separate machines.
 - **x86 only,** with AVX2.
 
 ## What I learned
@@ -156,6 +179,8 @@ CMake fetches one pinned commit (`QB_LATENCYENGINE_COMMIT` in [engine/CMakeLists
 - **Published cases do not find all bugs.** My first option grid matched every number in the papers and was wrong by dollars at 200% volatility. Random extreme inputs found that.
 - **Know your data before you compress it.** Storing an order id as "the 12th newest order" saved more than any clever bit trick.
 - **A second, simple version is the best test.** The query engine, the bit-packing and the model runner each have a slow twin that must agree.
+- **Two processors can disagree about the last digit.** The C library picks another `exp` on an older processor. My tests did not show it, because rounding to a cent hides most of it. I had to look at the digits themselves.
+- **Make doing it twice harmless.** Once an answer counts only once, a lost message, a dead worker and a slow one all have the same cure: do it again.
 - **Write the rule down before you see the score.** How the neural network can lose was fixed in code before the test days were opened.
 
 More on each: [the decision pages](docs/decisions/README.md).

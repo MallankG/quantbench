@@ -44,6 +44,15 @@ README = [
     ("q11-duckdb-4t", "The same question: DuckDB"),
     ("model-runner-same-decision", "C++ and PyTorch decide the same, 10,000 windows"),
     ("recorder-lost", "Logged messages lost in 1,000 kills of the recorder"),
+    ("distributed-chaos", "100 runs over four workers with random kills, freezes and slow workers: same answers as one machine"),
+    ("distributed-speedup-ours-4", "Four one-thread workers against one thread, on one computer"),
+    ("distributed-full-alone", "100 settings, 20 stocks, five days: one machine, 4 threads"),
+    ("distributed-full-ours", "The same with four one-thread workers on that computer"),
+    ("distributed-three-machines", "100 settings, 20 stocks, five days: three real machines"),
+    ("distributed-speed-ours", "500 backtests, four workers: QuantBench"),
+    ("distributed-speed-ray-actors", "The same with Ray, its faster way"),
+    ("distributed-small-ours", "40 tiny backtests, four workers"),
+    ("distributed-small-alone", "The same on one machine without workers"),
     ("ask-*", "Ask the tape, 100 questions to a language model"),
     ("research-*", "Research assistant, a language model on planted markets"),
 ]
@@ -51,7 +60,7 @@ WAITING = {"id": "", "published": None, "reproduced": None, "own": None, "unit":
            "status": "not_run", "why": "No language model has taken this test yet."}
 TABLES = {"README.md": README}
 NO_AI = "research-grid-"  # a plain grid search, there only to compare a model with
-OTHERS = re.compile("duckdb|polars|pytorch|fastpfor|simple")  # what we compare with
+OTHERS = re.compile("duckdb|polars|pytorch|fastpfor|simple|-ray-")  # what we compare with
 DIGITS = {"benchop-call-price-100": 16}  # here the point is that nearly all digits agree
 SHORT = {"percent": "%", "dollars": " dollars", "times": " times", "microseconds": " µs",
          "bytes per event": " bytes", "bits per value": " bits", "of 12,424": " of 12,424"}
