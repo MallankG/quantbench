@@ -7,6 +7,7 @@ export const glossary = {
   'black-scholes': ['Black-Scholes', 'A formula from 1973 that gives the fair price of an option that can only be used on its last day.'],
   block: ['Block', '65,536 rows that are stored together. Each block notes its lowest and highest value.'],
   columnar: ['Columnar', 'All prices are stored together, all times are stored together, and so on. A question about prices never has to read the rest.'],
+  coordinator: ['Coordinator', 'The one program that knows which backtest is with which machine. It collects the answers and writes each to its disk before it says that it has it.'],
   delta: ['Delta', 'How much the option price moves when the stock moves by one dollar.'],
   'european-option': ['European option', 'An option that can only be used on its last day.'],
   f1: ['F1 score', 'A score for predictions from 0 to 100. It goes down for missed moves and also for false alarms.'],

@@ -118,6 +118,19 @@ test('a backtest runs and shows its warning', async ({ page }) => {
   await expect(page.getByText('Not a promise and not advice.')).toBeVisible()
 })
 
+test('the recorded run shows a worker dying, and all jobs done', async ({ page }) => {
+  await open(page, 'backtest/machines')
+  await expect(page.getByRole('heading', { name: 'Share the work, and lose a machine' })).toBeInViewport()
+  const run = page.locator('#machine-run')
+  await run.getByRole('button', { name: 'Worker B is killed' }).click()
+  await expect(run.getByText('Silent')).toBeVisible()
+  await run.getByRole('button', { name: 'counts as dead' }).click()
+  await expect(run.getByRole('listitem').filter({ hasText: 'Worker B' }).getByText('Counts as dead', { exact: true })).toBeVisible()
+  await run.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect(run.getByText('144 of 144 done')).toBeVisible({ timeout: 20_000 })
+  await expect(run.getByText('the result is the same to the last digit')).toBeVisible()
+})
+
 test('sliders work with the keyboard and change the price', async ({ page }) => {
   await open(page, 'options')
   const best = page.getByText('Best answer we have:')

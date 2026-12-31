@@ -13,6 +13,7 @@ import { linkTo } from '@/lib/pages'
 import { useMarket } from '@/lib/useMarket'
 import { PickField, SelectField, SliderField, Stat } from '../parts/fields'
 import { anchor, Page, Panel, Section } from '../parts/Page'
+import { MachinesLab } from '../parts/MachinesLab'
 import { QueueLab } from '../parts/QueueLab'
 import { Held, Source } from '../parts/Status'
 import { Term } from '../parts/Term'
@@ -144,6 +145,9 @@ export default function BacktestPage() {
           </Panel>
         </div>
         <div className="mt-6"><Delays inputs={inputs} /></div>
+      </Section>
+      <Section id="machines" title="Share the work, and lose a machine" text={<>Trying many settings on many days takes long, so several machines can share the backtests. One <Term word="coordinator">coordinator</Term> lends out the jobs. A machine that dies must not change the result, or lose any of it. This only pays off on large runs: for a small one, a single machine is quicker. {anchor('scores', 'distributed', 'See the numbers')}</>}>
+        <MachinesLab />
       </Section>
       <Section title="How do we know that it is right?" text={<>Small days written by hand, where each fill can be checked on paper. A test that changes everything after 11:00 and checks that no earlier decision changes. A repeat of a published study on what the front of the line is worth. {anchor('scores', 'queue-position', 'See the numbers')}</>} />
     </Page>

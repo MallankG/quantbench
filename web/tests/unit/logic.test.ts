@@ -262,7 +262,7 @@ describe('recorded examples', () => {
       const r = load(f)
       expect(typeof r.sample, f).toBe('boolean')
       expect(r.recorded, f).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-      if (f === 'trials.json') continue
+      if (f === 'trials.json' || f === 'cluster.json') continue // each has tests of its own
       expect(r.request.path, f).toMatch(/^\//)
       expect(r.answer, f).toBeTruthy()
       if (!r.sample) expect(r.commit, f).not.toBe('')

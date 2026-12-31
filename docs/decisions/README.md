@@ -28,6 +28,7 @@ One page for each big choice: the problem, the options, what we picked, what it 
 - **[distributed-runs](distributed-runs.md)**: workers borrow jobs, each answer counts once, and when it pays off.
 - [distributed-same-digits](distributed-same-digits.md): why two processors can disagree in the last digit, and how we stop it.
 - [distributed-race](distributed-race.md): the same jobs with Ray.
+- [distributed-recorded-run](distributed-recorded-run.md): why the website plays a recording.
 
 ## Options
 

@@ -14,3 +14,4 @@ dist/
 /engine/demo-db/
 *.pt
 .DS_Store
+test-results/

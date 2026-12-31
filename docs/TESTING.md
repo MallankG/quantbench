@@ -98,6 +98,8 @@ Nasdaq days come from `scripts/fetch_nasdaq.sh OUT_DIR LE_BIN_DIR`, and `qb_inge
 
 The scripts look for a finished build in different places. `BUILD=$PWD/engine/build` (`QB_BUILD=` for the two `run_backtest` scripts) names it for all but `bench_tickdb.sh`, which makes its own, and `bench_recorder.sh`, which takes it as an argument.
 
+`scripts/record_cluster.py` records the run with a dying worker that the website plays. It needs no market data.
+
 Then three checks:
 
 ```bash
