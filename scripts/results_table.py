@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Writes the result tables of README.md and docs/INTERVIEW.md from results/*.json.
+"""Writes the result table of README.md from results/*.json.
 
-    python3 scripts/results_table.py           writes them
-    python3 scripts/results_table.py --check   changes nothing, exit code 1 if a table is old
+    python3 scripts/results_table.py           writes it
+    python3 scripts/results_table.py --check   changes nothing, exit code 1 if the table is old
 
 A table stands between two marker lines. Rounding never helps us: "lower is better"
 is rounded up, "higher is better" down, and the other way round for a tool we compare
@@ -47,35 +47,9 @@ README = [
     ("ask-*", "Ask the tape, 100 questions to a language model"),
     ("research-*", "Research assistant, a language model on planted markets"),
 ]
-INTERVIEW = [
-    ("engine-fast-1t", "VWAP and volume per minute of one stock's day, our engine"),
-    ("engine-simple-1t", "The same, simple row-by-row version"),
-    ("engine-steal-4t", "Uneven work, 4 threads, work stealing"),
-    ("engine-even-4t", "Uneven work, 4 threads, split evenly"),
-    ("q05-quantbench-1t", "Trades joined with their quotes, QuantBench"),
-    ("q05-duckdb-1t", "The same, DuckDB"),
-    ("q05-polars-1t", "The same, Polars"),
-    ("q11-quantbench-1t", "Messages by type, QuantBench"),
-    ("q11-duckdb-1t", "The same, DuckDB"),
-    ("job-all-ours-bits", "Six columns from disk, our codecs, size of a value"),
-    ("job-all-simdfastpfor-bits", "The same, FastPFor library"),
-    ("job-all-ours-unpack", "Six columns to 64 bits, our codecs, speed"),
-    ("job-all-simdfastpfor-unpack", "The same, FastPFor library"),
-    ("backtest-maker", "Backtest of the plain maker, time per market event"),
-    ("backtest-threads-1", "16 backtests on 1 thread"),
-    ("backtest-threads-4", "16 backtests on 4 threads"),
-    ("time-to-goal-tree-lr-put", "American put within 0.01%, Leisen-Reimer tree"),
-    ("time-to-goal-grid-put", "The same, finite differences"),
-    ("batch-price-simd", "Option formula for a list, AVX2, one thread"),
-    ("model-runner-small-cpp-avx-512-p50", "Small model, C++, median"),
-    ("model-runner-small-pytorch-compiled-p50", "Small model, compiled PyTorch, median"),
-    ("model-runner-paper-cpp-avx2-p50", "Model of the paper's size, C++ with AVX2, median"),
-    ("model-runner-paper-pytorch-compiled-p50", "The same, compiled PyTorch"),
-    ("recorder-throughput", "Recorder, fastest rate without falling behind"),
-]
 WAITING = {"id": "", "published": None, "reproduced": None, "own": None, "unit": "", "better": "none", "run": None,
            "status": "not_run", "why": "No language model has taken this test yet."}
-TABLES = {"README.md": README, "docs/INTERVIEW.md": INTERVIEW}
+TABLES = {"README.md": README}
 NO_AI = "research-grid-"  # a plain grid search, there only to compare a model with
 OTHERS = re.compile("duckdb|polars|pytorch|fastpfor|simple")  # what we compare with
 DIGITS = {"benchop-call-price-100": 16}  # here the point is that nearly all digits agree

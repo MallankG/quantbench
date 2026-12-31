@@ -100,7 +100,7 @@ Then three checks:
 
 ```bash
 python3 scripts/check_results.py           # every file follows the rules in CONTRACTS.md
-python3 scripts/results_table.py           # writes the tables in the README and in INTERVIEW.md
+python3 scripts/results_table.py           # writes the table in the README
 cd web && npm run sync-results             # copies the results into the website
 ```
 
