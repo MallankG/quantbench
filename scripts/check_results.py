@@ -7,7 +7,7 @@ import sys
 
 SUITES = {"option-prices", "option-speed", "queue-position", "order-flow", "fi-2010", "own-days", "database",
           "compression", "market-maker", "hedging", "ask-the-tape", "research-assistant", "model-runner",
-          "recorder", "backtester"}
+          "recorder", "backtester", "distributed"}
 problems, seen, count = [], set(), 0
 for path in sorted((pathlib.Path(__file__).parent.parent / "results").glob("*.json")):
     for r in json.loads(path.read_text()):

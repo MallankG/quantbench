@@ -26,6 +26,7 @@ The container runs the server as an ordinary user and holds only the program, th
 - **There is no limit per visitor.** Somebody who sends many expensive requests can keep both places for prices and backtests busy, and others get "busy".
 - **There is no login.** Everything on the server is meant to be public.
 - **Outside the public server, the tools trust their user.** `qb_query`, `qb_ingest` and the recorder read and write the folders you name.
+- **The coordinator and its workers trust each other.** There is no password and no encryption between them. Whoever reaches the port can fetch the days in the plan and send wrong answers. It listens on this machine only, unless you say otherwise. Use a private network, and never give it Nasdaq days on a public one. What a worker sends never becomes a path or a command, and a worker checks each day it fetched by its fingerprint. That finds damage, not an attacker.
 - **The recorder has no encryption and no signatures,** like the feed of LatencyEngine that it listens to. A forged packet on the same network would be believed. Use it on one machine or on a trusted network.
 
 ## The website

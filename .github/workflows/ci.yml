@@ -39,7 +39,7 @@ jobs:
     env:
       CXX: ${{ matrix.cxx }}
       # These look for free network ports. Side by side, two of them can pick the same one.
-      NETWORK: ^(RecorderLive|RecorderKill|ServerTest|Candles|Questions|Workshop)\.
+      NETWORK: ^(RecorderLive|RecorderKill|ServerTest|Candles|Questions|Workshop|ClusterRun)\.
     steps:
       - uses: actions/checkout@v7
         with:
@@ -76,7 +76,7 @@ jobs:
     timeout-minutes: 30
     env:
       CXX: g++
-      TESTS: test_query_engine test_server_http test_tickdb_database test_recorder_live test_recorder_day test_backtest_run
+      TESTS: test_query_engine test_server_http test_tickdb_database test_recorder_live test_recorder_day test_backtest_run test_cluster_run
     steps:
       - uses: actions/checkout@v7
         with:

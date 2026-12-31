@@ -1,10 +1,13 @@
 #pragma once
 // What to quote. A strategy sees every event of the past up to now and answers with
 // the two quotes it would like to have. Sending, waiting and risk are not its job.
+//
+// Every machine must come to the same quotes, so there is no std::exp or std::log here.
 #include <cmath>
 #include <concepts>
 
 #include "qb/backtest/desk.hpp"
+#include "qb/common/portable_math.hpp"
 
 namespace qb::backtest {
 
@@ -82,11 +85,11 @@ private:
 class OrderFlowSignal {
 public:
     explicit OrderFlowSignal(double coefficient, double half_life_seconds = 1.0)
-        : coefficient_(coefficient), rate_(std::log(2.0) / (half_life_seconds * 1e9)) {}
+        : coefficient_(coefficient), rate_(portable::kLn2 / (half_life_seconds * 1e9)) {}
 
     double operator()(const Event& e, const BookBuilder& market) {
         const le::Bbo now = market.bbo();
-        flow_ *= std::exp(-rate_ * static_cast<double>(e.ts - last_ts_));
+        flow_ *= portable::exp(-rate_ * static_cast<double>(e.ts - last_ts_));
         last_ts_ = e.ts;
         if (!(now == last_) && now.two_sided()) {
             if (last_.two_sided()) {
@@ -126,7 +129,7 @@ struct AvellanedaStoikov {
         return gamma * sigma * sigma * time_left;
     }
     static double width(double gamma, double sigma, double time_left, double k) noexcept {
-        return shift_per_unit(gamma, sigma, time_left) + 2 / gamma * std::log1p(gamma / k);
+        return shift_per_unit(gamma, sigma, time_left) + 2 / gamma * portable::log1p(gamma / k);
     }
 };
 

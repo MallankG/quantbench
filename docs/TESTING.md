@@ -13,6 +13,7 @@ Three questions, three kinds of proof. Is the code right? The tests say so. Are 
 | **Same result every time** | Fixed seeds, and a fingerprint over each run. Any number of threads gives the same bits |
 | **Broken input** | Damaged blocks, plans, model files and logs. A log cut off at every byte of its last records |
 | **Crashes** | A database writer killed at 56 chosen moments, a recorder killed 120 times. Nothing that was finished or logged may be lost |
+| **Machines that fail** | The rules of the coordinator are played through with made-up clocks, lost messages and dead workers, thousands of times in a second. Then the real programs are killed, frozen and slowed down at random. The final file must have the same bytes as that of one machine |
 | **The real server** | It starts on a real port with a small database, gets bodies that are too long, and 8 visitors at once |
 | **The website** | Unit tests, then a real browser on a large and on small screens, with an accessibility check and no error allowed in the console |
 
@@ -39,7 +40,7 @@ cmake --build engine/build-asan && UBSAN_OPTIONS=halt_on_error=1 ctest --test-di
 
 ```bash
 cmake -S engine -B engine/build-tsan -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DQB_SANITIZE=thread
-tests="test_query_engine test_server_http test_tickdb_database test_recorder_live test_recorder_day test_backtest_run"
+tests="test_query_engine test_server_http test_tickdb_database test_recorder_live test_recorder_day test_backtest_run test_cluster_run"
 cmake --build engine/build-tsan --target $tests && for t in $tests; do engine/build-tsan/tests/$t || break; done
 ```
 
@@ -89,6 +90,7 @@ Every number on the site and in the README comes from `results/*.json`, and each
 | `own-days` | `scripts/train_own_days.sh`, then once `--final` | Nasdaq days, PyTorch |
 | `model-runner` | `scripts/bench_model.sh` | PyTorch, FI-2010 |
 | `recorder` | `scripts/bench_recorder.sh BUILD` | Nothing |
+| `distributed` | `scripts/bench_cluster.sh DB` | Nasdaq days of 8 to 12 December 2025, root for the slow network, `pip install -r python/cluster_race/requirements.txt` |
 | `ask-the-tape` | [ask_eval/RUN.md](../python/ask_eval/RUN.md) | A language model from outside |
 | `research-assistant` | [research/RUN.md](../python/research/RUN.md) | A language model from outside. The grid search needs none |
 

@@ -159,3 +159,36 @@ For charts such as speed against accuracy. A file is one curve chart, or a list 
 ```
 
 A point is `[x, y]` or `[x, y, error]`, with `error` as above. At most four series. A file in another shape is fine for readers, but the website does not draw it. The website copies both folders with `npm run sync-results` in `web/`; its tests fail when the copy is old.
+
+## 7. One run on several machines (`qb/cluster/`, `apps/qb_coordinator.cpp`, `apps/qb_worker.cpp`)
+
+**The plan.** One setting on one stock and day is one job. `days` and `symbols` may be left out, and then all count. A plan with a test day (17 or 18 December 2025) is refused, and so is one that contains the same job twice.
+
+```json
+{"days": ["2026-01-05"], "symbols": ["ACME", "BOLT"],
+ "base": {"to": "15:00"},
+ "grid": {"strategy": ["maker", "maker_ofi"], "latency_us": [50, 100], "params": {"half_spread": [0.005, 0.01]}}}
+```
+
+Instead of `base` and `grid` there may be `settings`, a list of single settings. A setting has the fields of `/backtest` in section 4.
+
+**Fingerprints.** `key` of a job: its settings as run, the fingerprint of its data file, and the code version. The code version is the commit and a fingerprint of 100,000 calculations and three short backtests on this machine.
+
+**HTTP on the coordinator.** All worker traffic is one kind of message.
+
+| Method, path | Body | Answer |
+|---|---|---|
+| POST `/sync` | `{worker, name, version, turn, finished: [[key, answer]], failed: [[key, error]], holding: [key], loaded: [data], want, idle}` | `{state: "go"/"done"/"refused"/"stale", message, lease_ms, jobs: [[key, data, request]], drop: [key]}` |
+| GET `/data/<fingerprint>` | | the `events.qbt` of one stock and day |
+| GET `/status` | | counts, for people |
+
+- `turn` grows with each message of a worker. A message with an old number is answered with `stale` and changes nothing.
+- `holding` is the whole truth about a worker: a job that the coordinator thinks it has, and that is not in the list, goes back.
+- A worker repeats `finished` until an answer to that message arrives. The coordinator answers only after the log is on the disk.
+- `answer` is a text and is compared as a text: `{"events", "hash", "summary"}`.
+
+**The log.** The recorder's format, with one record `[key, answer, second different answer or ""]` for each result. Several runs may share a log.
+
+**The final file.** `{version, jobs, fingerprint, results: [{key, data, request, answer}]}`, in the order of the plan, with `error` in place of `answer` when a job failed. No time and no machine is in it, so the same work gives the same bytes anywhere.
+
+**The record of a run** (`--story`). One JSON line for each step: `{"t": milliseconds, "what": "borrowed", "worker": "w1", "job": 17}`. `what` is `started`, `joined`, `borrowed`, `copied`, `finished`, `repeated`, `disputed`, `failed`, `lost`, `refused` or `ended`.
