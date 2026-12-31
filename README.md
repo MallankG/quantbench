@@ -123,7 +123,7 @@ Real Nasdaq days are not in this repository and may not be put there. [fetch_nas
 | `python/` | Model training (`qb_models`), the tools for a language model (`qb_mcp`, `research`), its 100 questions (`ask_eval`), the database race (`db_race`) |
 | `web/` | The site: React and TypeScript |
 | `results/`, `scripts/` | Every score as JSON, and the scripts that made them |
-| `docs/` | [Product](docs/PRODUCT.md), [design](docs/DESIGN.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), [contracts](docs/CONTRACTS.md), [decision pages](docs/decisions/README.md), [interview questions](docs/INTERVIEW.md) |
+| `docs/` | [Product](docs/PRODUCT.md), [design](docs/DESIGN.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), [contracts](docs/CONTRACTS.md), [decision pages](docs/decisions/README.md) |
 
 ## How it uses LatencyEngine
 
